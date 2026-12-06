@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05T07:46:40.316Z",
+  "updated": "2026-12-06T07:33:48.412Z",
   "players": [
     {
       "name": "斉藤光毅",
@@ -10,7 +10,7 @@
       "assists": 0,
       "rating": "6.61",
       "minutes": 478,
-      "appearances": 14
+      "appearances": 15
     },
     {
       "name": "森下龍矢",
@@ -19,9 +19,9 @@
       "leagueCode": "ELC",
       "goals": 2,
       "assists": 3,
-      "rating": "6.58",
-      "minutes": 1020,
-      "appearances": 15
+      "rating": "6.53",
+      "minutes": 1065,
+      "appearances": 16
     },
     {
       "name": "大橋祐紀",
@@ -31,8 +31,8 @@
       "goals": 0,
       "assists": 1,
       "rating": "6.45",
-      "minutes": 180,
-      "appearances": 10
+      "minutes": 194,
+      "appearances": 11
     },
     {
       "name": "岩田智輝",
@@ -41,9 +41,9 @@
       "leagueCode": "ELC",
       "goals": 0,
       "assists": 2,
-      "rating": "6.53",
-      "minutes": 1526,
-      "appearances": 18
+      "rating": "6.52",
+      "minutes": 1616,
+      "appearances": 19
     },
     {
       "name": "松木玖生",
@@ -175,7 +175,7 @@
       "assists": 0,
       "rating": "6.41",
       "minutes": 27,
-      "appearances": 16
+      "appearances": 17
     },
     {
       "name": "毎熊晟矢",
@@ -186,7 +186,7 @@
       "assists": 1,
       "rating": "6.62",
       "minutes": 203,
-      "appearances": 18
+      "appearances": 19
     },
     {
       "name": "三戸舜介",
@@ -195,20 +195,20 @@
       "leagueCode": "DED",
       "goals": 0,
       "assists": 3,
-      "rating": "6.46",
-      "minutes": 647,
-      "appearances": 9
+      "rating": "6.42",
+      "minutes": 716,
+      "appearances": 10
     },
     {
       "name": "上田綺世",
       "team": "Lille",
       "league": "Eredivisie",
       "leagueCode": "DED",
-      "goals": 8,
+      "goals": 9,
       "assists": 1,
-      "rating": "7.12",
-      "minutes": 862,
-      "appearances": 12
+      "rating": "7.08",
+      "minutes": 947,
+      "appearances": 13
     },
     {
       "name": "安藤智哉",
@@ -294,9 +294,9 @@
       "leagueCode": "OTHER",
       "goals": 3,
       "assists": 1,
-      "rating": "6.67",
-      "minutes": 1050,
-      "appearances": 14
+      "rating": "6.62",
+      "minutes": 1064,
+      "appearances": 15
     },
     {
       "name": "平河悠",
@@ -305,9 +305,9 @@
       "leagueCode": "ELC",
       "goals": 1,
       "assists": 0,
-      "rating": "6.38",
-      "minutes": 749,
-      "appearances": 16
+      "rating": "6.36",
+      "minutes": 834,
+      "appearances": 17
     },
     {
       "name": "藤本寛也",
@@ -329,7 +329,7 @@
       "assists": 0,
       "rating": "6.71",
       "minutes": 968,
-      "appearances": 15
+      "appearances": 16
     },
     {
       "name": "板倉滉",
@@ -340,7 +340,7 @@
       "assists": 0,
       "rating": "6.28",
       "minutes": 525,
-      "appearances": 10
+      "appearances": 11
     },
     {
       "name": "宮代大聖",
@@ -360,9 +360,9 @@
       "leagueCode": "BL1",
       "goals": 6,
       "assists": 1,
-      "rating": "6.95",
-      "minutes": 1201,
-      "appearances": 16
+      "rating": "6.92",
+      "minutes": 1291,
+      "appearances": 17
     },
     {
       "name": "後藤啓介",
@@ -371,9 +371,9 @@
       "leagueCode": "BL1",
       "goals": 4,
       "assists": 0,
-      "rating": "6.83",
-      "minutes": 249,
-      "appearances": 17
+      "rating": "6.78",
+      "minutes": 256,
+      "appearances": 18
     },
     {
       "name": "坂元達裕",
@@ -382,9 +382,9 @@
       "leagueCode": "PL",
       "goals": 1,
       "assists": 0,
-      "rating": "6.31",
-      "minutes": 712,
-      "appearances": 14
+      "rating": "6.32",
+      "minutes": 802,
+      "appearances": 15
     },
     {
       "name": "久保建英",
@@ -395,7 +395,7 @@
       "assists": 1,
       "rating": "6.62",
       "minutes": 559,
-      "appearances": 19
+      "appearances": 20
     },
     {
       "name": "鎌田大地",
@@ -404,9 +404,9 @@
       "leagueCode": "PL",
       "goals": 3,
       "assists": 3,
-      "rating": "6.64",
-      "minutes": 1375,
-      "appearances": 18
+      "rating": "6.62",
+      "minutes": 1465,
+      "appearances": 19
     },
     {
       "name": "冨安健洋",
@@ -426,9 +426,9 @@
       "leagueCode": "PL",
       "goals": 1,
       "assists": 0,
-      "rating": "6.35",
-      "minutes": 525,
-      "appearances": 14
+      "rating": "6.37",
+      "minutes": 551,
+      "appearances": 15
     },
     {
       "name": "田中碧",
@@ -437,9 +437,9 @@
       "leagueCode": "PL",
       "goals": 0,
       "assists": 1,
-      "rating": "6.47",
-      "minutes": 847,
-      "appearances": 14
+      "rating": "6.46",
+      "minutes": 923,
+      "appearances": 15
     },
     {
       "name": "佐藤龍之介",
@@ -480,10 +480,10 @@
       "league": "Bundesliga",
       "leagueCode": "BL1",
       "goals": 2,
-      "assists": 0,
-      "rating": "6.56",
-      "minutes": 626,
-      "appearances": 13
+      "assists": 1,
+      "rating": "6.65",
+      "minutes": 706,
+      "appearances": 14
     },
     {
       "name": "瀬古歩夢",
@@ -493,8 +493,8 @@
       "goals": 0,
       "assists": 1,
       "rating": "6.56",
-      "minutes": 871,
-      "appearances": 10
+      "minutes": 961,
+      "appearances": 11
     },
     {
       "name": "中村草太",
@@ -503,9 +503,9 @@
       "leagueCode": "FL1",
       "goals": 1,
       "assists": 1,
-      "rating": "6.56",
-      "minutes": 409,
-      "appearances": 10
+      "rating": "6.55",
+      "minutes": 488,
+      "appearances": 11
     },
     {
       "name": "水多海斗",
@@ -513,10 +513,10 @@
       "league": "Ligue 1",
       "leagueCode": "FL1",
       "goals": 0,
-      "assists": 1,
-      "rating": "6.38",
-      "minutes": 401,
-      "appearances": 12
+      "assists": 2,
+      "rating": "6.53",
+      "minutes": 491,
+      "appearances": 13
     },
     {
       "name": "遠藤航",
@@ -547,9 +547,9 @@
       "leagueCode": "BL1",
       "goals": 0,
       "assists": 2,
-      "rating": "6.48",
-      "minutes": 1065,
-      "appearances": 12
+      "rating": "6.47",
+      "minutes": 1154,
+      "appearances": 13
     },
     {
       "name": "川崎颯太",
@@ -571,7 +571,7 @@
       "assists": 0,
       "rating": "6.31",
       "minutes": 580,
-      "appearances": 11
+      "appearances": 12
     },
     {
       "name": "鈴木彩艶",
@@ -580,9 +580,9 @@
       "leagueCode": "PL",
       "goals": 0,
       "assists": 0,
-      "rating": "6.95",
-      "minutes": 1405,
-      "appearances": 17
+      "rating": "6.89",
+      "minutes": 1495,
+      "appearances": 18
     },
     {
       "name": "関根大輝",
@@ -591,9 +591,9 @@
       "leagueCode": "OTHER",
       "goals": 1,
       "assists": 1,
-      "rating": "6.53",
-      "minutes": 1019,
-      "appearances": 11
+      "rating": "6.52",
+      "minutes": 1109,
+      "appearances": 12
     },
     {
       "name": "高橋仁胡",
@@ -624,9 +624,9 @@
       "leagueCode": "DED",
       "goals": 3,
       "assists": 1,
-      "rating": "6.86",
-      "minutes": 1234,
-      "appearances": 14
+      "rating": "6.84",
+      "minutes": 1324,
+      "appearances": 15
     },
     {
       "name": "横山歩夢",
@@ -646,9 +646,9 @@
       "leagueCode": "BL1",
       "goals": 1,
       "assists": 0,
-      "rating": "6.63",
-      "minutes": 993,
-      "appearances": 13
+      "rating": "6.61",
+      "minutes": 1083,
+      "appearances": 14
     },
     {
       "name": "高井幸大",
@@ -690,9 +690,9 @@
       "leagueCode": "OTHER",
       "goals": 1,
       "assists": 2,
-      "rating": "6.62",
-      "minutes": 898,
-      "appearances": 10
+      "rating": "6.59",
+      "minutes": 988,
+      "appearances": 11
     },
     {
       "name": "南野拓実",
@@ -701,9 +701,9 @@
       "leagueCode": "FL1",
       "goals": 0,
       "assists": 0,
-      "rating": "6.21",
-      "minutes": 324,
-      "appearances": 9
+      "rating": "6.19",
+      "minutes": 397,
+      "appearances": 10
     },
     {
       "name": "守田英正",
@@ -723,9 +723,9 @@
       "leagueCode": "BL1",
       "goals": 0,
       "assists": 2,
-      "rating": "6.24",
-      "minutes": 604,
-      "appearances": 8
+      "rating": "6.20",
+      "minutes": 694,
+      "appearances": 9
     },
     {
       "name": "ハーフナー・ニッキ",
@@ -745,9 +745,9 @@
       "leagueCode": "BL1",
       "goals": 0,
       "assists": 0,
-      "rating": "5.81",
-      "minutes": 32,
-      "appearances": 8
+      "rating": "5.92",
+      "minutes": 50,
+      "appearances": 9
     }
   ]
 }
