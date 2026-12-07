@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06T07:33:48.412Z",
+  "updated": "2026-12-07T08:12:44.346Z",
   "players": [
     {
       "name": "斉藤光毅",
@@ -217,9 +217,9 @@
       "leagueCode": "OTHER",
       "goals": 0,
       "assists": 0,
-      "rating": "6.58",
-      "minutes": 565,
-      "appearances": 11
+      "rating": "6.63",
+      "minutes": 655,
+      "appearances": 12
     },
     {
       "name": "藤田譲瑠チマ",
@@ -241,18 +241,18 @@
       "assists": 1,
       "rating": "6.81",
       "minutes": 422,
-      "appearances": 13
+      "appearances": 14
     },
     {
       "name": "旗手怜央",
       "team": "Burnley",
       "league": "Premiership",
       "leagueCode": "SPL",
-      "goals": 1,
+      "goals": 2,
       "assists": 3,
-      "rating": "6.41",
-      "minutes": 951,
-      "appearances": 16
+      "rating": "6.47",
+      "minutes": 1024,
+      "appearances": 17
     },
     {
       "name": "伊東純也",
@@ -450,7 +450,7 @@
       "assists": 0,
       "rating": "6.46",
       "minutes": 373,
-      "appearances": 12
+      "appearances": 13
     },
     {
       "name": "伊藤洋輝",
@@ -678,10 +678,10 @@
       "league": "Ligue 1",
       "leagueCode": "FL1",
       "goals": 2,
-      "assists": 2,
+      "assists": 3,
       "rating": "6.95",
-      "minutes": 634,
-      "appearances": 11
+      "minutes": 713,
+      "appearances": 12
     },
     {
       "name": "福田師王",
