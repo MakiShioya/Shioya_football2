@@ -1,0 +1,118 @@
+{
+  "updated": "2026-12-08T06:09:09.491Z",
+  "dateLabel": "2026年12月8日号",
+  "formation": "3-5-2",
+  "totalScore": 80.63,
+  "list": [
+    {
+      "name": "鈴木彩艶",
+      "posId": "GK",
+      "top": 85,
+      "left": 50,
+      "finalScore": 7.66,
+      "originalRating": 6.96,
+      "suit": 1,
+      "isDummy": false
+    },
+    {
+      "name": "板倉滉",
+      "posId": "RCB",
+      "top": 70,
+      "left": 75,
+      "finalScore": 7.33,
+      "originalRating": 7.72,
+      "suit": 1,
+      "isDummy": false
+    },
+    {
+      "name": "瀬古歩夢",
+      "posId": "CB",
+      "top": 70,
+      "left": 50,
+      "finalScore": 6.93,
+      "originalRating": 6.54,
+      "suit": 1,
+      "isDummy": false
+    },
+    {
+      "name": "町田浩樹",
+      "posId": "LCB",
+      "top": 70,
+      "left": 25,
+      "finalScore": 6.84,
+      "originalRating": 6.33,
+      "suit": 1,
+      "isDummy": false
+    },
+    {
+      "name": "坂元達裕",
+      "posId": "RSH",
+      "top": 45,
+      "left": 85,
+      "finalScore": 7.48,
+      "originalRating": 6.8,
+      "suit": 1,
+      "isDummy": false
+    },
+    {
+      "name": "中村敬斗",
+      "posId": "LSH",
+      "top": 45,
+      "left": 15,
+      "finalScore": 7.29,
+      "originalRating": 6.88,
+      "suit": 1,
+      "isDummy": false
+    },
+    {
+      "name": "佐野海舟",
+      "posId": "DMF",
+      "top": 55,
+      "left": 50,
+      "finalScore": 6.87,
+      "originalRating": 6.36,
+      "suit": 1,
+      "isDummy": false
+    },
+    {
+      "name": "旗手怜央",
+      "posId": "RCMF",
+      "top": 40,
+      "left": 70,
+      "finalScore": 7.57,
+      "originalRating": 7.28,
+      "suit": 1,
+      "isDummy": false
+    },
+    {
+      "name": "田中碧",
+      "posId": "LCMF",
+      "top": 40,
+      "left": 30,
+      "finalScore": 7.16,
+      "originalRating": 6.51,
+      "suit": 1,
+      "isDummy": false
+    },
+    {
+      "name": "町野修斗",
+      "posId": "RCF",
+      "top": 20,
+      "left": 65,
+      "finalScore": 8.27,
+      "originalRating": 7.66,
+      "suit": 1,
+      "isDummy": false
+    },
+    {
+      "name": "前田大然",
+      "posId": "LCF",
+      "top": 20,
+      "left": 35,
+      "finalScore": 7.23,
+      "originalRating": 6.57,
+      "suit": 1,
+      "isDummy": false
+    }
+  ]
+}
