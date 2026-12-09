@@ -42,8 +42,20 @@ git add public/data/matches/ public/data/transfers.json public/index_web.html pu
 # 変更があった場合のみコミットとプッシュを行う
 if ! git diff --staged --quiet; then
     git commit -m "Auto-update matches data and index_web.html from local Mac"
-    git pull --rebase origin main
-    git push origin main
+    # 失敗したら（ネットの不調・Actions の push と重なった等）最大3回まで、間をあけてやり直す
+    for i in 1 2 3; do
+        if git pull --rebase origin main && git push origin main; then
+            echo "[Push] 成功しました（$i 回目）"
+            break
+        fi
+        git rebase --abort 2>/dev/null
+        if [ "$i" = 3 ]; then
+            echo "[Error] push に3回失敗しました"
+        else
+            echo "[Retry] push に失敗。60秒後にやり直します ($i/3)"
+            sleep 60
+        fi
+    done
 else
     echo "変更がないためプッシュをスキップしました。"
 fi
