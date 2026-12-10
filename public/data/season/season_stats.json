@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09T11:22:23.547Z",
+  "updated": "2026-12-10T14:28:39.996Z",
   "players": [
     {
       "name": "斉藤光毅",
@@ -52,9 +52,9 @@
       "leagueCode": "ELC",
       "goals": 4,
       "assists": 1,
-      "rating": "6.70",
-      "minutes": 1320,
-      "appearances": 18
+      "rating": "6.66",
+      "minutes": 1404,
+      "appearances": 19
     },
     {
       "name": "塩貝健人",
@@ -204,11 +204,11 @@
       "team": "Lille",
       "league": "Eredivisie",
       "leagueCode": "DED",
-      "goals": 9,
+      "goals": 10,
       "assists": 1,
-      "rating": "7.08",
-      "minutes": 947,
-      "appearances": 13
+      "rating": "7.15",
+      "minutes": 1032,
+      "appearances": 14
     },
     {
       "name": "安藤智哉",
@@ -250,9 +250,9 @@
       "leagueCode": "SPL",
       "goals": 2,
       "assists": 3,
-      "rating": "6.47",
-      "minutes": 1024,
-      "appearances": 17
+      "rating": "6.44",
+      "minutes": 1102,
+      "appearances": 18
     },
     {
       "name": "伊東純也",
@@ -305,9 +305,9 @@
       "leagueCode": "ELC",
       "goals": 1,
       "assists": 0,
-      "rating": "6.36",
-      "minutes": 834,
-      "appearances": 17
+      "rating": "6.33",
+      "minutes": 839,
+      "appearances": 18
     },
     {
       "name": "藤本寛也",
@@ -624,9 +624,9 @@
       "leagueCode": "DED",
       "goals": 3,
       "assists": 1,
-      "rating": "6.84",
-      "minutes": 1324,
-      "appearances": 15
+      "rating": "6.80",
+      "minutes": 1414,
+      "appearances": 16
     },
     {
       "name": "横山歩夢",
