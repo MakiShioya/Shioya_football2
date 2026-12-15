@@ -1,0 +1,118 @@
+{
+  "updated": "2026-12-15T14:09:12.744Z",
+  "dateLabel": "2026年12月15日号",
+  "formation": "3-4-2-1",
+  "totalScore": 81.24,
+  "list": [
+    {
+      "name": "小久保玲央ブライアン",
+      "posId": "GK",
+      "top": 85,
+      "left": 50,
+      "finalScore": 7.25,
+      "originalRating": 7.63,
+      "suit": 1,
+      "isDummy": false
+    },
+    {
+      "name": "町田浩樹",
+      "posId": "RCB",
+      "top": 70,
+      "left": 75,
+      "finalScore": 7.21,
+      "originalRating": 6.68,
+      "suit": 1,
+      "isDummy": false
+    },
+    {
+      "name": "安藤智哉",
+      "posId": "CB",
+      "top": 70,
+      "left": 50,
+      "finalScore": 6.87,
+      "originalRating": 7.23,
+      "suit": 1,
+      "isDummy": false
+    },
+    {
+      "name": "谷口彰悟",
+      "posId": "LCB",
+      "top": 70,
+      "left": 25,
+      "finalScore": 6.81,
+      "originalRating": 6.61,
+      "suit": 1,
+      "isDummy": false
+    },
+    {
+      "name": "久保建英",
+      "posId": "RSH",
+      "top": 45,
+      "left": 85,
+      "finalScore": 8.83,
+      "originalRating": 9.29,
+      "suit": 1,
+      "isDummy": false
+    },
+    {
+      "name": "中村敬斗",
+      "posId": "LSH",
+      "top": 45,
+      "left": 15,
+      "finalScore": 7.63,
+      "originalRating": 7.2,
+      "suit": 1,
+      "isDummy": false
+    },
+    {
+      "name": "岩田智輝",
+      "posId": "RDMF",
+      "top": 50,
+      "left": 65,
+      "finalScore": 6.75,
+      "originalRating": 6.49,
+      "suit": 1,
+      "isDummy": false
+    },
+    {
+      "name": "佐野海舟",
+      "posId": "LDMF",
+      "top": 50,
+      "left": 35,
+      "finalScore": 6.71,
+      "originalRating": 6.21,
+      "suit": 1,
+      "isDummy": false
+    },
+    {
+      "name": "鈴木唯人",
+      "posId": "ROMF",
+      "top": 30,
+      "left": 65,
+      "finalScore": 8.13,
+      "originalRating": 7.53,
+      "suit": 1,
+      "isDummy": false
+    },
+    {
+      "name": "鎌田大地",
+      "posId": "LOMF",
+      "top": 30,
+      "left": 35,
+      "finalScore": 7.25,
+      "originalRating": 6.59,
+      "suit": 1,
+      "isDummy": false
+    },
+    {
+      "name": "大橋祐紀",
+      "posId": "CF",
+      "top": 15,
+      "left": 50,
+      "finalScore": 7.8,
+      "originalRating": 7.5,
+      "suit": 1,
+      "isDummy": false
+    }
+  ]
+}
