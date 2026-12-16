@@ -3,6 +3,10 @@
 # 1. Shioya_football2 ディレクトリに移動
 cd ~/Shioya_football2
 
+# 実行の区切り（朝の見回りが「いちばん新しい実行」を見つけるための目印。消さない）
+echo ""
+echo "===== 自動更新 開始 $(date '+%Y-%m-%d %H:%M') ====="
+
 # 2. 環境変数の設定 (Node.jsやGitのコマンドを見つけるため)
 export PATH=$PATH:/usr/local/bin:/opt/homebrew/bin:/Users/$USER/.nvm/versions/node/$(node -v 2>/dev/null)/bin
 
@@ -63,3 +67,5 @@ if ! git diff --staged --quiet; then
 else
     echo "変更がないためプッシュをスキップしました。"
 fi
+
+echo "===== 自動更新 終了 $(date '+%Y-%m-%d %H:%M') ====="
