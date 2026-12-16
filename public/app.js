@@ -47,6 +47,8 @@ function competitionInfo(match) {
 var isFav = (key, full) => (window.isFavoritePlayer ? window.isFavoritePlayer(key, full) : (!!key && key === window.currentFavoriteId));
 
 let JAPANESE_PLAYERS = {};
+// iPhone アプリ（Capacitor）の中か。アプリの中では選手・チームのページへのリンクを出さない
+const IS_WEB = !(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
 // 日本人選手のいるチームの試合か（同じ名前の別の国のチームは除く）
 function isJapaneseTeamMatch(match) {
     if (window.hasNamesakeTeam && window.hasNamesakeTeam(match)) return false;
@@ -240,11 +242,14 @@ function renderMatches() {
         const awayJP = TEAM_DISPLAYS[awayNameRaw] || awayNameRaw;
 
         // チーム名から国旗を削除
-        const displayHomeName = homeJP;
-        const displayAwayName = awayJP;
+        // Web 版では、日本人のいるチームの名前をチームのページへ、選手の名前を選手ページへのリンクにする（アプリの中ではリンクにしない）
+        const teamLink = (raw, jp) => (IS_WEB && JAPANESE_PLAYERS[raw] && window.teamSlug) ? `<a href="team/${window.teamSlug(raw)}/" style="color: inherit; text-decoration: none;">${jp}</a>` : jp;
+        const displayHomeName = teamLink(homeNameRaw, homeJP);
+        const displayAwayName = teamLink(awayNameRaw, awayJP);
 
-        const homePlayersStr = homeData.names.join(', ');
-        const awayPlayersStr = awayData.names.join(', ');
+        const playersStr = d => d.names.map((n, i) => IS_WEB ? `<a href="player/${encodeURIComponent(d.fulls[i])}/" style="color: white;">${n}</a>` : n).join(', ');
+        const homePlayersStr = playersStr(homeData);
+        const awayPlayersStr = playersStr(awayData);
         
         const homeBadge = homePlayersStr ? `<div style="font-size: 0.75em; color: white; background: #0046A7; padding: 3px 8px; border-radius: 10px; margin-top: 8px; display: inline-block;">${homePlayersStr}</div>` : '';
         const awayBadge = awayPlayersStr ? `<div style="font-size: 0.75em; color: white; background: #0046A7; padding: 3px 8px; border-radius: 10px; margin-top: 8px; display: inline-block;">${awayPlayersStr}</div>` : '';

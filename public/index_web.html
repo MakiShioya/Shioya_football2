@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content, viewport-fit=cover">
-    <meta name="description" content="海外サッカーでプレーする日本人選手の試合日程（日本時間）・結果・成績を毎日更新。今日・明日の試合、選手別・リーグ別の日程、過去の試合結果、移籍情報をまとめて確認できます。">
+    <meta name="description" content="海外サッカーでプレーする日本人選手の試合日程（日本時間）・結果・成績を毎朝更新。今日12月17日は日本人選手のいるチームの試合が5試合（鈴木唯人・後藤啓介・山本理仁・新川志音ほか）。選手別・リーグ別・チーム別の日程や移籍情報も。">
     <meta property="og:title" content="海外サッカー 日本人選手の試合日程・結果 | しおやフットボール">
-<meta property="og:description" content="海外サッカーでプレーする日本人選手の試合日程（日本時間）・結果・成績・移籍情報を毎日更新">
+<meta property="og:description" content="海外サッカーでプレーする日本人選手の試合日程（日本時間）・結果・成績を毎朝更新。今日12月17日は日本人選手のいるチームの試合が5試合（鈴木唯人・後藤啓介・山本理仁・新川志音ほか）。選手別・リーグ別・チーム別の日程や移籍情報も。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://football.shioya-soft.com/">
 <meta property="og:image" content="https://football.shioya-soft.com/ogp.png">
@@ -22,13 +22,11 @@
   "@type": "WebSite",
   "name": "しおやフットボール",
   "url": "https://football.shioya-soft.com/",
-  "description": "海外で活躍する日本人サッカー選手の試合日程・成績・移籍情報を確認できるサイト"
+  "description": "海外で活躍する日本人サッカー選手の試合日程・成績・移籍情報を確認できるサイト",
+  "inLanguage": "ja",
+  "publisher": { "@type": "Organization", "name": "しおやソフト", "url": "https://shioya-soft.com/" }
 }
 </script>
-    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-functions-compat.js"></script>    
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4686002256203931" crossorigin="anonymous"></script>
     <link rel="preload" href="font/split/shioya-hand.0.woff2" as="font" type="font/woff2" crossorigin>
     
@@ -144,6 +142,9 @@
         /* 現在のページのメニューボタンの枠線を強調 */
         .btn-schedule { border-color: white !important; }
     </style>
+    <script type="application/ld+json">
+[{"@context":"https://schema.org","@type":"SportsEvent","name":"カウノ・ジャルギリス vs フライブルク","description":"ECL：カウノ・ジャルギリス 対 フライブルク（日本人選手が所属するチームの試合）","startDate":"2026-12-17T20:00:00+00:00","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","sport":"サッカー","location":{"@type":"Place","name":"Darius and Girėnas Stadium","address":{"@type":"PostalAddress","addressLocality":"Kaunas"}},"homeTeam":{"@type":"SportsTeam","name":"カウノ・ジャルギリス"},"awayTeam":{"@type":"SportsTeam","name":"フライブルク"},"competitor":[{"@type":"SportsTeam","name":"カウノ・ジャルギリス"},{"@type":"SportsTeam","name":"フライブルク"}],"url":"https://football.shioya-soft.com/"},{"@context":"https://schema.org","@type":"SportsEvent","name":"ルガーノ vs シント＝トロイデン","description":"ECL：ルガーノ 対 シント＝トロイデン（日本人選手が所属するチームの試合）","startDate":"2026-12-17T20:00:00+00:00","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","sport":"サッカー","location":{"@type":"Place","name":"AIL Arena","address":{"@type":"PostalAddress","addressLocality":"Lugano"}},"homeTeam":{"@type":"SportsTeam","name":"ルガーノ"},"awayTeam":{"@type":"SportsTeam","name":"シント＝トロイデン"},"competitor":[{"@type":"SportsTeam","name":"ルガーノ"},{"@type":"SportsTeam","name":"シント＝トロイデン"}],"url":"https://football.shioya-soft.com/"},{"@context":"https://schema.org","@type":"SportsEvent","name":"モナコ vs リンカーン・レッド・インプス","description":"ECL：モナコ 対 リンカーン・レッド・インプス（日本人選手が所属するチームの試合）","startDate":"2026-12-17T20:00:00+00:00","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","sport":"サッカー","location":{"@type":"Place","name":"Stade Louis II","address":{"@type":"PostalAddress","addressLocality":"Monaco"}},"homeTeam":{"@type":"SportsTeam","name":"モナコ"},"awayTeam":{"@type":"SportsTeam","name":"リンカーン・レッド・インプス"},"competitor":[{"@type":"SportsTeam","name":"モナコ"},{"@type":"SportsTeam","name":"リンカーン・レッド・インプス"}],"url":"https://football.shioya-soft.com/"},{"@context":"https://schema.org","@type":"SportsEvent","name":"パナシナイコス vs ブライトン","description":"ECL：パナシナイコス 対 ブライトン（日本人選手が所属するチームの試合）","startDate":"2026-12-17T20:00:00+00:00","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","sport":"サッカー","location":{"@type":"Place","name":"Apostolos Nikolaidis Stadium","address":{"@type":"PostalAddress","addressLocality":"Athens"}},"homeTeam":{"@type":"SportsTeam","name":"パナシナイコス"},"awayTeam":{"@type":"SportsTeam","name":"ブライトン"},"competitor":[{"@type":"SportsTeam","name":"パナシナイコス"},{"@type":"SportsTeam","name":"ブライトン"}],"url":"https://football.shioya-soft.com/"},{"@context":"https://schema.org","@type":"SportsEvent","name":"クラヨーヴァ vs コペンハーゲン","description":"ECL：クラヨーヴァ 対 コペンハーゲン（日本人選手が所属するチームの試合）","startDate":"2026-12-17T20:00:00+00:00","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","sport":"サッカー","location":{"@type":"Place","name":"Stadionul Ion Oblemenco","address":{"@type":"PostalAddress","addressLocality":"Craiova"}},"homeTeam":{"@type":"SportsTeam","name":"クラヨーヴァ"},"awayTeam":{"@type":"SportsTeam","name":"コペンハーゲン"},"competitor":[{"@type":"SportsTeam","name":"クラヨーヴァ"},{"@type":"SportsTeam","name":"コペンハーゲン"}],"url":"https://football.shioya-soft.com/"}]
+    </script>
 </head>
 <body>
 <script>
@@ -200,194 +201,131 @@
     </div>
 
     <main id="match-list">
- <h2 data-match-date="20261216" style="font-size: 1.1rem; text-align: center;">今日 12月16日（水）の日本人選手の試合</h2>
+ <h2 data-match-date="20261217" style="font-size: 1.1rem; text-align: center;">今日 12月17日（木）の日本人選手の試合</h2>
 
             <div class="match-card">
                 <div style="position: relative; margin-bottom: 10px; text-align: center;">
-                    <span style="position: absolute; left: 0; top: 50%; transform: translateY(-50%); font-size: 1.1rem;">🇳🇱</span>
-                    <span style="font-size: 0.85em; color: #666; font-weight: bold;">26:45 (日本時間)</span>
-                    <div style="font-size: 0.72em; color: #666;">KNVBカップ</div>
-                </div>
-                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
-                    <div style="width: 38%; text-align: center;">
-                        <div class="player-name" style="font-weight: bold; font-size: 1rem; line-height: 1.4;">GVVV</div>
-                        
-                    </div>
-                    <div style="width: 24%; text-align: center; margin-top: 5px; display: flex; justify-content: center; align-items: center;">
-                        <div style="font-size: 1.3em; font-weight: 900; color: #432517;">VS</div>
-                    </div>
-                    <div style="width: 38%; text-align: center;">
-                        <div class="player-name" style="font-weight: bold; font-size: 1rem; line-height: 1.4;">フェイエノールト</div>
-                        <div style="font-size: 0.75em; color: white; background: #0046A7; padding: 3px 8px; border-radius: 10px; margin-top: 8px; display: inline-block;">渡辺</div>
-                    </div>
-                </div>
-                
-            </div>
-
-            <div class="match-card">
-                <div style="position: relative; margin-bottom: 10px; text-align: center;">
-                    <span style="position: absolute; left: 0; top: 50%; transform: translateY(-50%); font-size: 1.1rem;">🇪🇸</span>
-                    <span style="font-size: 0.85em; color: #666; font-weight: bold;">27:00 (日本時間)</span>
-                    <div style="font-size: 0.72em; color: #666;">コパ・デル・レイ</div>
-                </div>
-                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
-                    <div style="width: 38%; text-align: center;">
-                        <div class="player-name" style="font-weight: bold; font-size: 1rem; line-height: 1.4;">レウス</div>
-                        
-                    </div>
-                    <div style="width: 24%; text-align: center; margin-top: 5px; display: flex; justify-content: center; align-items: center;">
-                        <div style="font-size: 1.3em; font-weight: 900; color: #432517;">VS</div>
-                    </div>
-                    <div style="width: 38%; text-align: center;">
-                        <div class="player-name" style="font-weight: bold; font-size: 1rem; line-height: 1.4;">レアル・ソシエダ</div>
-                        <div style="font-size: 0.75em; color: white; background: #0046A7; padding: 3px 8px; border-radius: 10px; margin-top: 8px; display: inline-block;">タケ</div>
-                    </div>
-                </div>
-                <div style="font-size: 0.75em; color: #666; margin-top: 8px; text-align: center;">視聴：U-NEXT サッカーパック（有料）</div>
-            </div>
-
-            <div class="match-card">
-                <div style="position: relative; margin-bottom: 10px; text-align: center;">
-                    <span style="position: absolute; left: 0; top: 50%; transform: translateY(-50%); font-size: 1.1rem;"></span>
-                    <span style="font-size: 0.85em; color: #666; font-weight: bold;">28:00 (日本時間)</span>
-                    <div style="font-size: 0.72em; color: #666;">PLインターナショナルカップ（U21）</div>
-                </div>
-                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
-                    <div style="width: 38%; text-align: center;">
-                        <div class="player-name" style="font-weight: bold; font-size: 1rem; line-height: 1.4;">ノッティンガム・フォレストU21</div>
-                        
-                    </div>
-                    <div style="width: 24%; text-align: center; margin-top: 5px; display: flex; justify-content: center; align-items: center;">
-                        <div style="font-size: 1.3em; font-weight: 900; color: #432517;">VS</div>
-                    </div>
-                    <div style="width: 38%; text-align: center;">
-                        <div class="player-name" style="font-weight: bold; font-size: 1rem; line-height: 1.4;">レアル・ソシエダB</div>
-                        <div style="font-size: 0.75em; color: white; background: #0046A7; padding: 3px 8px; border-radius: 10px; margin-top: 8px; display: inline-block;">喜多</div>
-                    </div>
-                </div>
-                
-            </div>
-
-            <div class="match-card">
-                <div style="position: relative; margin-bottom: 10px; text-align: center;">
-                    <span style="position: absolute; left: 0; top: 50%; transform: translateY(-50%); font-size: 1.1rem;">🇳🇱</span>
-                    <span style="font-size: 0.85em; color: #666; font-weight: bold;">28:00 (日本時間)</span>
-                    <div style="font-size: 0.72em; color: #666;">KNVBカップ</div>
-                </div>
-                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
-                    <div style="width: 38%; text-align: center;">
-                        <div class="player-name" style="font-weight: bold; font-size: 1rem; line-height: 1.4;">ホーク</div>
-                        
-                    </div>
-                    <div style="width: 24%; text-align: center; margin-top: 5px; display: flex; justify-content: center; align-items: center;">
-                        <div style="font-size: 1.3em; font-weight: 900; color: #432517;">VS</div>
-                    </div>
-                    <div style="width: 38%; text-align: center;">
-                        <div class="player-name" style="font-weight: bold; font-size: 1rem; line-height: 1.4;">AZ</div>
-                        <div style="font-size: 0.75em; color: white; background: #0046A7; padding: 3px 8px; border-radius: 10px; margin-top: 8px; display: inline-block;">毎熊, 市原</div>
-                    </div>
-                </div>
-                
-            </div>
-
-            <div class="match-card">
-                <div style="position: relative; margin-bottom: 10px; text-align: center;">
-                    <span style="position: absolute; left: 0; top: 50%; transform: translateY(-50%); font-size: 1.1rem;"></span>
-                    <span style="font-size: 0.85em; color: #666; font-weight: bold;">28:30 (日本時間)</span>
-                    <div style="font-size: 0.72em; color: #666;">リーグカップ</div>
-                </div>
-                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
-                    <div style="width: 38%; text-align: center;">
-                        <div class="player-name" style="font-weight: bold; font-size: 1rem; line-height: 1.4;">クリスタル・パレス</div>
-                        <div style="font-size: 0.75em; color: white; background: #0046A7; padding: 3px 8px; border-radius: 10px; margin-top: 8px; display: inline-block;">鎌田, 冨安</div>
-                    </div>
-                    <div style="width: 24%; text-align: center; margin-top: 5px; display: flex; justify-content: center; align-items: center;">
-                        <div style="font-size: 1.3em; font-weight: 900; color: #432517;">VS</div>
-                    </div>
-                    <div style="width: 38%; text-align: center;">
-                        <div class="player-name" style="font-weight: bold; font-size: 1rem; line-height: 1.4;">サンダーランド</div>
-                        
-                    </div>
-                </div>
-                
-            </div>
-
-            <div class="match-card">
-                <div style="position: relative; margin-bottom: 10px; text-align: center;">
-                    <span style="position: absolute; left: 0; top: 50%; transform: translateY(-50%); font-size: 1.1rem;"></span>
+                    <span style="position: absolute; left: 0; top: 50%; transform: translateY(-50%); font-size: 1.1rem;">🇪🇺</span>
                     <span style="font-size: 0.85em; color: #666; font-weight: bold;">29:00 (日本時間)</span>
-                    <div style="font-size: 0.72em; color: #666;">リーグカップ</div>
+                    <div style="font-size: 0.72em; color: #666;">ECL</div>
                 </div>
                 <div style="display: flex; justify-content: space-between; align-items: flex-start;">
                     <div style="width: 38%; text-align: center;">
-                        <div class="player-name" style="font-weight: bold; font-size: 1rem; line-height: 1.4;">リヴァプール</div>
-                        <div style="font-size: 0.75em; color: white; background: #0046A7; padding: 3px 8px; border-radius: 10px; margin-top: 8px; display: inline-block;">遠藤</div>
+                        <div class="player-name" style="font-weight: bold; font-size: 1rem; line-height: 1.4;">カウノ・ジャルギリス</div>
+                        
                     </div>
                     <div style="width: 24%; text-align: center; margin-top: 5px; display: flex; justify-content: center; align-items: center;">
                         <div style="font-size: 1.3em; font-weight: 900; color: #432517;">VS</div>
                     </div>
                     <div style="width: 38%; text-align: center;">
-                        <div class="player-name" style="font-weight: bold; font-size: 1rem; line-height: 1.4;">ボーンマス</div>
-                        
+                        <div class="player-name" style="font-weight: bold; font-size: 1rem; line-height: 1.4;"><a href="team/sc-freiburg/" style="color: inherit; text-decoration: none;">フライブルク</a></div>
+                        <div style="font-size: 0.75em; color: white; background: #0046A7; padding: 3px 8px; border-radius: 10px; margin-top: 8px; display: inline-block;"><a href="player/%E9%88%B4%E6%9C%A8%E5%94%AF%E4%BA%BA/" style="color: white;">唯人</a>, <a href="player/%E5%BE%8C%E8%97%A4%E5%95%93%E4%BB%8B/" style="color: white;">後藤</a>, <a href="player/%E5%B1%B1%E6%9C%AC%E7%90%86%E4%BB%81/" style="color: white;">山本</a></div>
                     </div>
                 </div>
-                
+                <div style="font-size: 0.75em; color: #666; margin-top: 8px; text-align: center;">視聴：WOWOWオンデマンド（有料）</div>
             </div>
 
             <div class="match-card">
                 <div style="position: relative; margin-bottom: 10px; text-align: center;">
-                    <span style="position: absolute; left: 0; top: 50%; transform: translateY(-50%); font-size: 1.1rem;">🇳🇱</span>
+                    <span style="position: absolute; left: 0; top: 50%; transform: translateY(-50%); font-size: 1.1rem;">🇪🇺</span>
                     <span style="font-size: 0.85em; color: #666; font-weight: bold;">29:00 (日本時間)</span>
-                    <div style="font-size: 0.72em; color: #666;">KNVBカップ</div>
+                    <div style="font-size: 0.72em; color: #666;">ECL</div>
                 </div>
                 <div style="display: flex; justify-content: space-between; align-items: flex-start;">
                     <div style="width: 38%; text-align: center;">
-                        <div class="player-name" style="font-weight: bold; font-size: 1rem; line-height: 1.4;">PSV</div>
-                        <div style="font-size: 0.75em; color: white; background: #0046A7; padding: 3px 8px; border-radius: 10px; margin-top: 8px; display: inline-block;">航大</div>
+                        <div class="player-name" style="font-weight: bold; font-size: 1rem; line-height: 1.4;">ルガーノ</div>
+                        
                     </div>
                     <div style="width: 24%; text-align: center; margin-top: 5px; display: flex; justify-content: center; align-items: center;">
                         <div style="font-size: 1.3em; font-weight: 900; color: #432517;">VS</div>
                     </div>
                     <div style="width: 38%; text-align: center;">
-                        <div class="player-name" style="font-weight: bold; font-size: 1rem; line-height: 1.4;">フィテッセ</div>
-                        
+                        <div class="player-name" style="font-weight: bold; font-size: 1rem; line-height: 1.4;"><a href="team/st-truiden/" style="color: inherit; text-decoration: none;">シント＝トロイデン</a></div>
+                        <div style="font-size: 0.75em; color: white; background: #0046A7; padding: 3px 8px; border-radius: 10px; margin-top: 8px; display: inline-block;"><a href="player/%E6%96%B0%E5%B7%9D%E5%BF%97%E9%9F%B3/" style="color: white;">新川</a>, <a href="player/%E6%9D%BE%E6%BE%A4%E6%B5%B7%E6%96%97/" style="color: white;">松澤</a>, <a href="player/%E8%8D%92%E6%9C%A8%E9%81%BC%E5%A4%AA%E9%83%8E/" style="color: white;">荒木</a>, <a href="player/%E7%9F%B3%E6%B8%A1%E3%83%8D%E3%83%AB%E3%82%BD%E3%83%B3/" style="color: white;">石渡</a>, <a href="player/%E7%95%91%E5%A4%A7%E9%9B%85/" style="color: white;">畑</a>, <a href="player/%E5%B0%8F%E4%B9%85%E4%BF%9D%E7%8E%B2%E5%A4%AE%E3%83%96%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3/" style="color: white;">小久保</a>, <a href="player/%E8%B0%B7%E5%8F%A3%E5%BD%B0%E6%82%9F/" style="color: white;">谷口</a>, <a href="player/%E9%AB%98%E4%BA%95%E5%B9%B8%E5%A4%A7/" style="color: white;">高井</a></div>
                     </div>
                 </div>
-                
+                <div style="font-size: 0.75em; color: #666; margin-top: 8px; text-align: center;">視聴：WOWOWオンデマンド（有料）</div>
             </div>
 
             <div class="match-card">
                 <div style="position: relative; margin-bottom: 10px; text-align: center;">
-                    <span style="position: absolute; left: 0; top: 50%; transform: translateY(-50%); font-size: 1.1rem;">🇪🇸</span>
+                    <span style="position: absolute; left: 0; top: 50%; transform: translateY(-50%); font-size: 1.1rem;">🇪🇺</span>
                     <span style="font-size: 0.85em; color: #666; font-weight: bold;">29:00 (日本時間)</span>
-                    <div style="font-size: 0.72em; color: #666;">コパ・デル・レイ</div>
+                    <div style="font-size: 0.72em; color: #666;">ECL</div>
                 </div>
                 <div style="display: flex; justify-content: space-between; align-items: flex-start;">
                     <div style="width: 38%; text-align: center;">
-                        <div class="player-name" style="font-weight: bold; font-size: 1rem; line-height: 1.4;">サン・アンドレウ</div>
+                        <div class="player-name" style="font-weight: bold; font-size: 1rem; line-height: 1.4;"><a href="team/monaco/" style="color: inherit; text-decoration: none;">モナコ</a></div>
+                        <div style="font-size: 0.75em; color: white; background: #0046A7; padding: 3px 8px; border-radius: 10px; margin-top: 8px; display: inline-block;"><a href="player/%E5%8D%97%E9%87%8E%E6%8B%93%E5%AE%9F/" style="color: white;">南野</a></div>
+                    </div>
+                    <div style="width: 24%; text-align: center; margin-top: 5px; display: flex; justify-content: center; align-items: center;">
+                        <div style="font-size: 1.3em; font-weight: 900; color: #432517;">VS</div>
+                    </div>
+                    <div style="width: 38%; text-align: center;">
+                        <div class="player-name" style="font-weight: bold; font-size: 1rem; line-height: 1.4;">リンカーン・レッド・インプス</div>
+                        
+                    </div>
+                </div>
+                <div style="font-size: 0.75em; color: #666; margin-top: 8px; text-align: center;">視聴：WOWOWオンデマンド（有料）</div>
+            </div>
+
+            <div class="match-card">
+                <div style="position: relative; margin-bottom: 10px; text-align: center;">
+                    <span style="position: absolute; left: 0; top: 50%; transform: translateY(-50%); font-size: 1.1rem;">🇪🇺</span>
+                    <span style="font-size: 0.85em; color: #666; font-weight: bold;">29:00 (日本時間)</span>
+                    <div style="font-size: 0.72em; color: #666;">ECL</div>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                    <div style="width: 38%; text-align: center;">
+                        <div class="player-name" style="font-weight: bold; font-size: 1rem; line-height: 1.4;">パナシナイコス</div>
                         
                     </div>
                     <div style="width: 24%; text-align: center; margin-top: 5px; display: flex; justify-content: center; align-items: center;">
                         <div style="font-size: 1.3em; font-weight: 900; color: #432517;">VS</div>
                     </div>
                     <div style="width: 38%; text-align: center;">
-                        <div class="player-name" style="font-weight: bold; font-size: 1rem; line-height: 1.4;">バレンシア</div>
-                        <div style="font-size: 0.75em; color: white; background: #0046A7; padding: 3px 8px; border-radius: 10px; margin-top: 8px; display: inline-block;">佐藤</div>
+                        <div class="player-name" style="font-weight: bold; font-size: 1rem; line-height: 1.4;"><a href="team/brighton/" style="color: inherit; text-decoration: none;">ブライトン</a></div>
+                        <div style="font-size: 0.75em; color: white; background: #0046A7; padding: 3px 8px; border-radius: 10px; margin-top: 8px; display: inline-block;"><a href="player/%E4%B8%89%E7%AC%98%E8%96%AB/" style="color: white;">三笘</a></div>
                     </div>
                 </div>
-                <div style="font-size: 0.75em; color: #666; margin-top: 8px; text-align: center;">視聴：U-NEXT サッカーパック（有料）</div>
+                <div style="font-size: 0.75em; color: #666; margin-top: 8px; text-align: center;">視聴：WOWOWオンデマンド（有料）</div>
+            </div>
+
+            <div class="match-card">
+                <div style="position: relative; margin-bottom: 10px; text-align: center;">
+                    <span style="position: absolute; left: 0; top: 50%; transform: translateY(-50%); font-size: 1.1rem;">🇪🇺</span>
+                    <span style="font-size: 0.85em; color: #666; font-weight: bold;">29:00 (日本時間)</span>
+                    <div style="font-size: 0.72em; color: #666;">ECL</div>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                    <div style="width: 38%; text-align: center;">
+                        <div class="player-name" style="font-weight: bold; font-size: 1rem; line-height: 1.4;">クラヨーヴァ</div>
+                        
+                    </div>
+                    <div style="width: 24%; text-align: center; margin-top: 5px; display: flex; justify-content: center; align-items: center;">
+                        <div style="font-size: 1.3em; font-weight: 900; color: #432517;">VS</div>
+                    </div>
+                    <div style="width: 38%; text-align: center;">
+                        <div class="player-name" style="font-weight: bold; font-size: 1rem; line-height: 1.4;"><a href="team/fc-copenhagen/" style="color: inherit; text-decoration: none;">コペンハーゲン</a></div>
+                        <div style="font-size: 0.75em; color: white; background: #0046A7; padding: 3px 8px; border-radius: 10px; margin-top: 8px; display: inline-block;"><a href="player/%E9%88%B4%E6%9C%A8%E6%B7%B3%E4%B9%8B%E4%BB%8B/" style="color: white;">淳之介</a></div>
+                    </div>
+                </div>
+                <div style="font-size: 0.75em; color: #666; margin-top: 8px; text-align: center;">視聴：WOWOWオンデマンド（有料）</div>
             </div></main>
     <section style="width: 95%; max-width: 500px; margin: -110px auto 0; background: #fff8dc; border: 3px solid #8b4513; border-radius: 12px; padding: 12px 14px; color: #333;">
         <div style="text-align: center; margin: 0 0 14px;"><a href="schedule/" style="display: inline-block; padding: 10px 16px; background: #8b4513; color: #ECDBBF; border-radius: 10px; font-weight: bold; text-decoration: none;">今週・来週の試合日程を見る（全選手）</a></div>
-        <h2 style="font-size: 1rem; margin: 0 0 8px; color: #432517;">明日 12月17日（木）の日本人選手の試合</h2>
+        <h2 style="font-size: 1rem; margin: 0 0 8px; color: #432517;">昨日 12月16日（水）の日本人選手の試合</h2>
         <ul style="list-style: none; margin: 0 0 8px; padding: 0; font-size: 0.85rem; line-height: 1.6;">
-            <li style="padding: 7px 0; border-top: 1px dashed #d2b48c;"><span style="color: #666;">29:00 ECL</span><br><b>カウノ・ジャルギリス 対 フライブルク</b><br><a href="player/%E9%88%B4%E6%9C%A8%E5%94%AF%E4%BA%BA/" style="color: #8b4513;">鈴木唯人</a>、<a href="player/%E5%BE%8C%E8%97%A4%E5%95%93%E4%BB%8B/" style="color: #8b4513;">後藤啓介</a>、<a href="player/%E5%B1%B1%E6%9C%AC%E7%90%86%E4%BB%81/" style="color: #8b4513;">山本理仁</a></li>
-            <li style="padding: 7px 0; border-top: 1px dashed #d2b48c;"><span style="color: #666;">29:00 ECL</span><br><b>ルガーノ 対 シント＝トロイデン</b><br><a href="player/%E6%96%B0%E5%B7%9D%E5%BF%97%E9%9F%B3/" style="color: #8b4513;">新川志音</a>、<a href="player/%E6%9D%BE%E6%BE%A4%E6%B5%B7%E6%96%97/" style="color: #8b4513;">松澤海斗</a>、<a href="player/%E8%8D%92%E6%9C%A8%E9%81%BC%E5%A4%AA%E9%83%8E/" style="color: #8b4513;">荒木遼太郎</a>、<a href="player/%E7%9F%B3%E6%B8%A1%E3%83%8D%E3%83%AB%E3%82%BD%E3%83%B3/" style="color: #8b4513;">石渡ネルソン</a>、<a href="player/%E7%95%91%E5%A4%A7%E9%9B%85/" style="color: #8b4513;">畑大雅</a>、<a href="player/%E5%B0%8F%E4%B9%85%E4%BF%9D%E7%8E%B2%E5%A4%AE%E3%83%96%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3/" style="color: #8b4513;">小久保玲央ブライアン</a>、<a href="player/%E8%B0%B7%E5%8F%A3%E5%BD%B0%E6%82%9F/" style="color: #8b4513;">谷口彰悟</a>、<a href="player/%E9%AB%98%E4%BA%95%E5%B9%B8%E5%A4%A7/" style="color: #8b4513;">高井幸大</a></li>
-            <li style="padding: 7px 0; border-top: 1px dashed #d2b48c;"><span style="color: #666;">29:00 ECL</span><br><b>モナコ 対 リンカーン・レッド・インプス</b><br><a href="player/%E5%8D%97%E9%87%8E%E6%8B%93%E5%AE%9F/" style="color: #8b4513;">南野拓実</a></li>
-            <li style="padding: 7px 0; border-top: 1px dashed #d2b48c;"><span style="color: #666;">29:00 ECL</span><br><b>パナシナイコス 対 ブライトン</b><br><a href="player/%E4%B8%89%E7%AC%98%E8%96%AB/" style="color: #8b4513;">三笘薫</a></li>
-            <li style="padding: 7px 0; border-top: 1px dashed #d2b48c;"><span style="color: #666;">29:00 ECL</span><br><b>クラヨーヴァ 対 コペンハーゲン</b><br><a href="player/%E9%88%B4%E6%9C%A8%E6%B7%B3%E4%B9%8B%E4%BB%8B/" style="color: #8b4513;">鈴木淳之介</a></li>
+            <li style="padding: 7px 0; border-top: 1px dashed #d2b48c;"><span style="color: #666;">26:45 KNVBカップ</span><br><b>GVVV 対 フェイエノールト</b><br><a href="player/%E6%B8%A1%E8%BE%BA%E5%89%9B/" style="color: #8b4513;">渡辺剛</a></li>
+            <li style="padding: 7px 0; border-top: 1px dashed #d2b48c;"><span style="color: #666;">27:00 コパ・デル・レイ</span><br><b>レウス 対 レアル・ソシエダ</b><br><a href="player/%E4%B9%85%E4%BF%9D%E5%BB%BA%E8%8B%B1/" style="color: #8b4513;">久保建英</a></li>
+            <li style="padding: 7px 0; border-top: 1px dashed #d2b48c;"><span style="color: #666;">28:00 PLインターナショナルカップ（U21）</span><br><b>ノッティンガム・フォレストU21 対 レアル・ソシエダB</b><br><a href="player/%E5%96%9C%E5%A4%9A%E5%A3%B1%E4%B9%9F/" style="color: #8b4513;">喜多壱也</a></li>
+            <li style="padding: 7px 0; border-top: 1px dashed #d2b48c;"><span style="color: #666;">28:00 KNVBカップ</span><br><b>ホーク 対 AZ</b><br><a href="player/%E6%AF%8E%E7%86%8A%E6%99%9F%E7%9F%A2/" style="color: #8b4513;">毎熊晟矢</a>、<a href="player/%E5%B8%82%E5%8E%9F%E5%90%8F%E9%9F%B3/" style="color: #8b4513;">市原吏音</a></li>
+            <li style="padding: 7px 0; border-top: 1px dashed #d2b48c;"><span style="color: #666;">28:30 リーグカップ</span><br><b>クリスタル・パレス 対 サンダーランド</b><br><a href="player/%E9%8E%8C%E7%94%B0%E5%A4%A7%E5%9C%B0/" style="color: #8b4513;">鎌田大地</a>、<a href="player/%E5%86%A8%E5%AE%89%E5%81%A5%E6%B4%8B/" style="color: #8b4513;">冨安健洋</a></li>
+            <li style="padding: 7px 0; border-top: 1px dashed #d2b48c;"><span style="color: #666;">29:00 リーグカップ</span><br><b>リヴァプール 対 ボーンマス</b><br><a href="player/%E9%81%A0%E8%97%A4%E8%88%AA/" style="color: #8b4513;">遠藤航</a></li>
+            <li style="padding: 7px 0; border-top: 1px dashed #d2b48c;"><span style="color: #666;">29:00 KNVBカップ</span><br><b>PSV 対 フィテッセ</b><br><a href="player/%E4%BD%90%E9%87%8E%E8%88%AA%E5%A4%A7/" style="color: #8b4513;">佐野航大</a></li>
+            <li style="padding: 7px 0; border-top: 1px dashed #d2b48c;"><span style="color: #666;">29:00 コパ・デル・レイ</span><br><b>サン・アンドレウ 対 バレンシア</b><br><a href="player/%E4%BD%90%E8%97%A4%E9%BE%8D%E4%B9%8B%E4%BB%8B/" style="color: #8b4513;">佐藤龍之介</a></li>
         </ul>
-        <div style="margin-bottom: 16px;"></div>
+        <div style="text-align: right; margin: 0 0 16px; font-size: 0.85rem;"><a href="performance.html" style="color: #8b4513; font-weight: bold;">昨日の日本人選手の成績を見る</a></div>
         <h2 style="font-size: 1rem; margin: 0 0 4px; color: #432517;">リーグ別・選手別の試合日程・成績</h2>
         <h3 style="font-size: 0.9rem; margin: 10px 0 2px; color: #432517; border-bottom: 1px dashed #d2b48c; padding-bottom: 2px;"><a href="league/premier-league/" style="color: #432517;">プレミアリーグ（イングランド）</a></h3>
         <div style="font-size: 0.85rem; line-height: 2;">
@@ -525,6 +463,17 @@
             <a href="player/%E3%83%81%E3%82%A7%E3%82%A4%E3%82%B9%E3%83%BB%E3%82%A2%E3%83%B3%E3%83%AA/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">チェイス・アンリ</a>
         </div>
         <div style="text-align: right; margin-top: 8px;"><a href="player/" style="color: #8b4513; font-weight: bold;">海外日本人選手の一覧へ</a></div>
+        
+        <h2 style="font-size: 1rem; margin: 18px 0 6px; color: #432517; border-top: 2px dashed #d2b48c; padding-top: 12px;">しおやフットボールについて</h2>
+        <p style="font-size: 0.85rem; line-height: 1.7; margin: 0 0 8px;">しおやフットボールは、海外のクラブでプレーする日本人サッカー選手（90人）の試合日程・結果・成績をまとめたサイトです。プレミアリーグ・ラ・リーガ・ブンデスリーガなどの欧州5大リーグに加え、ベルギー・オランダ・ポルトガルや2部リーグ、国内カップ戦・欧州カップ戦の試合も日本時間で掲載し、毎朝9時ごろに更新しています。選手ごとの次の試合・今季の成績・経歴、日本での視聴方法、移籍情報も確認できます。</p>
+        <p style="font-size: 0.75rem; color: #666; margin: 0 0 6px;">試合・成績のデータ：API-Football（API-Sports）。配信情報は各サービスの公表内容をもとに掲載しています。</p>
+        <div style="font-size: 0.8rem; line-height: 2;">
+            運営：<a href="https://shioya-soft.com/" style="color: #8b4513;">しおやソフト</a>
+            ／ <a href="https://shioya-soft.com/football/" style="color: #8b4513;">アプリの紹介</a>
+            ／ <a href="https://shioya-soft.com/terms/" style="color: #8b4513;">利用規約</a>
+            ／ <a href="https://shioya-soft.com/privacy/" style="color: #8b4513;">プライバシーポリシー</a>
+            ／ <a href="https://shioya-soft.com/support/" style="color: #8b4513;">お問い合わせ</a>
+        </div>
     </section>
     <div style="height: 160px;"></div>
 
@@ -543,7 +492,7 @@
     <div id="navModal" class="modal-overlay" onclick="closeNavModal()">
         <div class="modal-content" onclick="event.stopPropagation()">
             <button class="modal-close-btn" onclick="closeNavModal()">×</button>
-            <h2 style="color:#432517; font-size: 1.2rem; margin-bottom: 20px; border-bottom: 2px dashed #432517; padding-bottom:10px;">メニュー</h2>
+            <div style="color:#432517; font-size: 1.2rem; font-weight: bold; margin: 0.83em 0 20px; border-bottom: 2px dashed #432517; padding-bottom:10px;">メニュー</div>
             <a href="https://shioya-soft.com/" target="_blank" rel="noopener noreferrer" class="modal-link" style="background: #ff9800;">しおやソフト公式</a>
             <a href="https://shioya-soft.com/terms.html" target="_blank" rel="noopener noreferrer" class="modal-link">利用規約</a>
             <a href="https://shioya-soft.com/privacy.html" target="_blank" rel="noopener noreferrer" class="modal-link">プライバシーポリシー</a>
@@ -552,7 +501,7 @@
 
     <div id="authModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 9999; justify-content: center; align-items: center;">
         <div style="background: #fff8dc; padding: 20px; border: 4px solid #8b4513; border-radius: 10px; text-align: center; width: 320px; max-height: 90vh; overflow-y: auto; box-sizing: border-box;">
-          <h2 id="authTitle" style="margin-top: 0; color: #8b4513; font-size: 1.2rem;">アカウント</h2>
+          <div id="authTitle" style="margin: 0 0 0.83em; color: #8b4513; font-size: 1.2rem; font-weight: bold;">アカウント</div>
           
           <!-- 現在のポイント(Gold)表示エリア（ログイン中のみ表示） -->
           <div id="pointsArea" style="display: none; background: #FFB347; color: #fff; padding: 10px; border-radius: 8px; margin-bottom: 15px; font-weight: bold; text-shadow: 1px 1px 2px #432517;">
@@ -602,7 +551,7 @@
     <!-- 名前入力用モーダル（初回登録時） -->
     <div id="initialNameModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 10000; justify-content: center; align-items: center;">
         <div style="background: #fff8dc; padding: 25px; border: 4px solid #8b4513; border-radius: 10px; text-align: center; width: 300px;">
-          <h3 style="margin-top: 0; color: #8b4513;">登録ありがとうございます！</h3>
+          <div style="margin: 0 0 1em; color: #8b4513; font-size: 1.17em; font-weight: bold;">登録ありがとうございます！</div>
           <p style="font-size: 0.9rem; color: #333; line-height: 1.5; text-align: left;">
             まずはあなたのお名前を入力してください。<br>
             <span style="font-size: 0.8rem; color: #666;">（8文字以内）</span>
@@ -613,6 +562,11 @@
     </div>
 
     <!-- フットボール用 auth.js の読み込み -->
+    <!-- Firebase（ログインなど）：表示を先にするため、ページの最後で読み込む（2026-12-17） -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-functions-compat.js"></script>
     <script src="auth.js"></script>
     <script>
         function showEmailInputs() {

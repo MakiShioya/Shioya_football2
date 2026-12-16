@@ -133,9 +133,6 @@ validDates.forEach((targetDate, index) => {
     
     <title>${currentDisplayDate} 海外日本人選手 試合結果・成績 | しおやフットボール</title>
     
-    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
     
     <script type="application/ld+json">
     ${JSON.stringify(breadcrumbJsonLD)}
@@ -265,6 +262,11 @@ validDates.forEach((targetDate, index) => {
         <a class="menu-btn btn-transfer" href="../../transfer.html">移籍情報</a>
     </div>
 
+    <!-- Firebase（ログインなど）：表示を先にするため、ページの最後で読み込む（2026-12-17） -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="../../auth.js"></script> <!-- Firebase の初期化と、ログイン中の最推しの判定（isFavoritePlayer） -->
     <script>
         document.addEventListener("DOMContentLoaded", () => {
             const savedTheme = localStorage.getItem('shioya_theme');
@@ -344,9 +346,6 @@ let calendarHtmlContent = `<!DOCTYPE html>
     <meta name="description" content="海外で活躍する日本人サッカー選手の過去の試合結果・成績をカレンダーから確認できます。">
     <title>海外サッカー日本人選手の過去の試合結果（日付別） | しおやフットボール</title>
     <link rel="canonical" href="https://football.shioya-soft.com/archive/">
-    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
     <link rel="stylesheet" href="../common.css">
     <style>
         .calendar-container { width: 95%; max-width: 600px; margin: 20px auto 40px; background: rgba(255,255,255,0.8); border: 4px solid #8b4513; border-radius: 12px; padding: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
@@ -388,6 +387,11 @@ let calendarHtmlContent = `<!DOCTYPE html>
         <a class="menu-btn btn-calendar" href="../best11.html">今週の<br>日本代表</a>
         <a class="menu-btn btn-transfer" href="../transfer.html">移籍情報</a>
     </div>
+    <!-- Firebase（ログインなど）：表示を先にするため、ページの最後で読み込む（2026-12-17） -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="../auth.js"></script>
     <script>
         const validDates = ${JSON.stringify(validDates)};
         const playerAppearanceMap = ${JSON.stringify(playerAppearanceMap)};

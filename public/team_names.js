@@ -181,6 +181,11 @@ function hasNamesakeTeam(m) {
     return NAMESAKE_TEAM_IDS.includes(m.homeTeam && m.homeTeam.id) || NAMESAKE_TEAM_IDS.includes(m.awayTeam && m.awayTeam.id);
 }
 
+// チームのページ（public/team/<slug>/）の slug。API のチーム名をローマ字の小文字とハイフンに（generate_player_pages.js・generate_web_index.js・app.js が使う）
+function teamSlug(name) {
+    return String(name).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
 if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { TEAM_NAMES_JA, COMPETITION_LABELS, NAMESAKE_TEAM_IDS, hasNamesakeTeam };
+    module.exports = { TEAM_NAMES_JA, COMPETITION_LABELS, NAMESAKE_TEAM_IDS, hasNamesakeTeam, teamSlug };
 }

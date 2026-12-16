@@ -844,7 +844,7 @@ ${nextWeek}` : ''}
 // ---------- チームごとのページ（public/team/<slug>/） ----------
 // 「クラブ名 日本人」などの検索の入口（2026-12-17〜）。日本人選手のいるチームだけ作る
 const TEAM_DIR = path.join(PUBLIC_DIR, 'team');
-const teamSlug = name => name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const { teamSlug } = require('./public/team_names.js'); // チームのページの slug（画面の app.js と共通）
 const teamsWithPlayers = [...new Set(built.map(p => p.team))];
 const teamUrl = team => `${SITE}/team/${teamSlug(team)}/`;
 const isThinTeam = team => !built.some(p => p.team === team && p.total.apps > 0);
