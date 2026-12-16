@@ -25,7 +25,7 @@ function getJSTDateString(offset) {
 }
 
 // リーグ番号 → リーグコード（league_codes.js の共通の表）
-const { mapLeagueIdToCode } = require('./league_codes');
+const { mapLeagueIdToCode, competitionName } = require('./league_codes');
 
 const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 
@@ -95,7 +95,7 @@ async function fetchDay(date, withStats) {
         dailyMatches.push({
             fixtureId: item.fixture.id,
             utcDate: item.fixture.date,
-            competition: { code: compCode, name: item.league.name },
+            competition: { code: compCode, name: competitionName(item.league) },
             homeTeam: { name: homeName, id: item.teams.home.id },
             awayTeam: { name: awayName, id: item.teams.away.id },
             score: { fullTime: { home: item.goals.home, away: item.goals.away } },

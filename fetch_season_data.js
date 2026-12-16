@@ -165,6 +165,30 @@ async function career() {
     console.log(`[Season] 経歴など：${players.length}人分（シーズンごとの成績 ${seasonsCalls}回を含む）`);
 }
 
+// 昨季（2025-26）の同じ16リーグの選手（国籍つき）。リーグ別ページの「昨季より○人増えた」に使う（2026-12-17〜）。取ったページは取り直さない
+async function lastnationality() {
+    let calls = 0;
+    for (const lid of Object.keys(NATIONALITY_LEAGUES)) {
+        let page = 1, total = 1;
+        while (page <= total) {
+            const rel = `players_league_${LAST_SEASON}/${lid}_${page}.json`;
+            const f = path.join(RAW_DIR, rel);
+            let j;
+            if (fs.existsSync(f)) j = readJson(f);
+            else {
+                if (calls >= 800 || !canSpend(1)) { console.log(`[Season] 昨季の名簿を ${lid} の ${page} ページ目で止めました`); return; }
+                const data = await apiGet(`players?league=${lid}&season=${LAST_SEASON}&page=${page}`);
+                calls++;
+                j = { league: NATIONALITY_LEAGUES[lid], fetchedAt: new Date().toISOString(), paging: data.paging, response: data.response };
+                save(rel, j);
+            }
+            total = (j.paging && j.paging.total) || 1;
+            page++;
+        }
+    }
+    console.log(`[Season] 昨季の16リーグの選手：${calls}回`);
+}
+
 async function nationality() {
     const LIMIT = 800; // 見込み（約600回）を大きく超えそうなら、途中でやめて相談する
     const found = [];
@@ -202,7 +226,7 @@ function report(found) {
 
 async function main() {
     const mode = process.argv[2];
-    const run = { schedule, squads, lastseason, nationality, career }[mode];
+    const run = { schedule, squads, lastseason, nationality, lastnationality, career }[mode];
     if (!run) { console.log('使い方：node fetch_season_data.js schedule|squads|lastseason|nationality|career'); return; }
     if (!API_KEY) { console.log('[Season][Warn] API キーがありません'); return; }
     const sub = await checkStatus();

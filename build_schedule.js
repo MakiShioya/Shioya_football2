@@ -7,7 +7,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { mapLeagueIdToCode } = require('./league_codes');
+const { mapLeagueIdToCode, competitionName } = require('./league_codes');
 const { hasNamesakeTeam } = require('./public/team_names.js');
 
 const RAW_DIR = path.join(__dirname, 'data_raw', 'fixtures_team');
@@ -35,7 +35,7 @@ if (fs.existsSync(RAW_DIR)) {
             const m = {
                 fixtureId: x.fixture.id,
                 utcDate: x.fixture.date,
-                competition: { code: mapLeagueIdToCode(x.league.id), name: x.league.name },
+                competition: { code: mapLeagueIdToCode(x.league.id), name: competitionName(x.league) },
                 round: x.league.round || null,
                 homeTeam: { name: x.teams.home.name, id: x.teams.home.id },
                 awayTeam: { name: x.teams.away.name, id: x.teams.away.id },

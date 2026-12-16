@@ -12,4 +12,6 @@ const LEAGUE_ID_TO_CODE = {
     218: "ABL"  // オーストリア・ブンデスリーガ
 };
 const mapLeagueIdToCode = id => LEAGUE_ID_TO_CODE[id] || "OTHER";
-module.exports = { LEAGUE_ID_TO_CODE, mapLeagueIdToCode };
+// 保存する大会名。API ではスコットランドのカップ戦（181）もイングランドと同じ「FA Cup」なので、名前を分ける（2026-12-17〜）
+const competitionName = league => (league && league.id === 181) ? 'Scottish Cup' : (league && league.name);
+module.exports = { LEAGUE_ID_TO_CODE, mapLeagueIdToCode, competitionName };

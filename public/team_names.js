@@ -158,6 +158,7 @@ var COMPETITION_LABELS = {
     "Coppa Italia": { flag: "🇮🇹", jp: "コッパ・イタリア" },
     "Coupe de France": { flag: "🇫🇷", jp: "クープ・ドゥ・フランス" },
     "FA Cup": { flag: "", jp: "FAカップ" },
+    "Scottish Cup": { flag: "", jp: "スコティッシュ・カップ" },
     "KNVB Beker": { flag: "🇳🇱", jp: "KNVBカップ" },
     "Taça de Portugal": { flag: "🇵🇹", jp: "ポルトガルカップ" },
     // 「League Cup」「Cup」「Super Cup」は複数の国の大会が同じ名前なので、国旗は付けない

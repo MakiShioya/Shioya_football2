@@ -236,7 +236,8 @@ const aboutHtml = `
         <p style="font-size: 0.85rem; line-height: 1.7; margin: 0 0 8px;">しおやフットボールは、海外のクラブでプレーする日本人サッカー選手（${playerCount}人）の試合日程・結果・成績をまとめたサイトです。プレミアリーグ・ラ・リーガ・ブンデスリーガなどの欧州5大リーグに加え、ベルギー・オランダ・ポルトガルや2部リーグ、国内カップ戦・欧州カップ戦の試合も日本時間で掲載し、毎朝9時ごろに更新しています。選手ごとの次の試合・今季の成績・経歴、日本での視聴方法、移籍情報も確認できます。</p>
         <p style="font-size: 0.75rem; color: #666; margin: 0 0 6px;">試合・成績のデータ：API-Football（API-Sports）。配信情報は各サービスの公表内容をもとに掲載しています。</p>
         <div style="font-size: 0.8rem; line-height: 2;">
-            運営：<a href="https://shioya-soft.com/" style="color: #8b4513;">しおやソフト</a>
+            <a href="about/" style="color: #8b4513;">このサイトについて</a>
+            ／ 運営：<a href="https://shioya-soft.com/" style="color: #8b4513;">しおやソフト</a>
             ／ <a href="watch/" style="color: #8b4513;">日本で観る方法</a>
             ／ <a href="https://shioya-soft.com/football/" style="color: #8b4513;">アプリの紹介</a>
             ／ <a href="https://shioya-soft.com/terms/" style="color: #8b4513;">利用規約</a>

@@ -347,6 +347,7 @@ function pageShell({ title, description, canonical, depth, h1, breadcrumbHtml, j
     <main class="pp-wrap">
 ${body}
         <div class="pp-back"><a href="${up}index.html">今日の日本人選手の試合日程を見る</a></div>
+        <div class="pp-note"><a href="${up}about/" style="color:#8b4513;">このサイトについて</a> ／ <a href="${up}watch/" style="color:#8b4513;">日本で観る方法</a> ／ 運営：<a href="https://shioya-soft.com/" style="color:#8b4513;">しおやソフト</a></div>
     </main>
     <!-- 下部メニュー（ほかのページと同じ） -->
     <div class="bottom-menu">
@@ -641,6 +642,49 @@ const isThinLeague = code => !built.some(p => p.league === code && p.total.apps 
 const RECENT_DAYS = 7;
 const LEAGUE_DAYS = 14; // リーグ別ページに出す日程の日数
 
+// API の集計による、リーグごとの日本国籍の選手の数（今季と昨季。fetch_season_data.js nationality / lastnationality で保存した16リーグ）
+const NAT_LEAGUE_CODE = { 39: 'PL', 40: 'ELC', 140: 'PD', 141: 'SD', 78: 'BL1', 79: 'BL2', 135: 'SA1', 61: 'FL1', 62: 'FL2', 88: 'DED', 94: 'PPL', 144: 'BSA', 179: 'SPL', 218: 'ABL', 207: 'SSL', 119: 'DSL' };
+function japaneseCountByLeague(dir) {
+    const full = path.join(__dirname, 'data_raw', dir);
+    if (!fs.existsSync(full)) return null;
+    const ids = {}; let fetched = null;
+    for (const f of fs.readdirSync(full).filter(f => f.endsWith('.json'))) {
+        const lid = f.split('_')[0];
+        const j = JSON.parse(fs.readFileSync(path.join(full, f), 'utf8'));
+        if (!fetched || j.fetchedAt > fetched) fetched = j.fetchedAt;
+        for (const r of j.response || []) if (r.player && r.player.nationality === 'Japan') (ids[lid] = ids[lid] || new Set()).add(r.player.id);
+    }
+    const out = {};
+    for (const lid of Object.keys(NAT_LEAGUE_CODE)) out[NAT_LEAGUE_CODE[lid]] = ids[lid] ? ids[lid].size : 0;
+    return { counts: out, fetched };
+}
+const NAT_NOW = japaneseCountByLeague('players_league');
+const NAT_LAST = japaneseCountByLeague(`players_league_2025`);
+function japaneseRankSentence(code) {
+    if (!NAT_NOW || !(code in NAT_NOW.counts)) return '';
+    const n = NAT_NOW.counts[code];
+    const rank = 1 + Object.values(NAT_NOW.counts).filter(x => x > n).length;
+    const total = Object.keys(NAT_NOW.counts).length;
+    const d = new Date(NAT_NOW.fetched);
+    let t = `API-Football の集計では、今季（${SEASON_LABEL}）このリーグの試合に登録された日本国籍の選手は${n}人で、集計した欧州${total}リーグの中で${rank === 1 ? '最も多い' : `${rank}番目に多い`}リーグです`;
+    // 昨季の数は、昨季の名簿を最後まで取れたリーグだけ比べる（0人は取りこぼしと区別できないので比べない）
+    if (NAT_LAST && NAT_LAST.counts[code] > 0) {
+        const last = NAT_LAST.counts[code], diff = n - last;
+        t += `。昨季（2025-26）の${last}人から${diff > 0 ? `${diff}人増えました` : diff < 0 ? `${-diff}人減りました` : '変わっていません'}`;
+    }
+    return t + `（${d.getUTCFullYear()}年${d.getUTCMonth() + 1}月時点）。`;
+}
+// 今季の開幕日と最終節の予定日（日本人のいるチームのこのリーグの試合から）
+function seasonSpanSentence(code) {
+    const ms = Object.values(matchLookup).concat(upcomingAll)
+        .filter(m => m.utcDate && m.utcDate.substring(0, 10) >= SEASON_START_DATE && leagueKeyOfMatch(m) === code)
+        .map(m => m.utcDate).sort();
+    if (ms.length < 2) return '';
+    const a = jst(ms[0]), b = jst(ms[ms.length - 1]);
+    const md = t => `${t.year}年${t.label.replace(/\(.\)/, '').replace('/', '月')}日`;
+    return `今季は${md(a)}に開幕し、分かっている日程では${md(b)}まで試合があります。`;
+}
+
 function leaguePage(code) {
     const L = LEAGUE_PAGES[code];
     const label = leagueLabel(code); // 例：プレミアリーグ（イングランド）
@@ -703,7 +747,8 @@ function leaguePage(code) {
     const others = leagueCodesWithPlayers.filter(c => c !== code);
     const playing = ps.filter(p => p.total.apps > 0).length;
     const top = ps.find(p => p.total.goals + p.total.assists > 0);
-    const lead = `${label}でプレーする日本人選手は${ps.length}人（${SEASON_LABEL}シーズンに出場したのは${playing}人）です。`
+    const lead = `${label}でプレーする日本人選手は、当サイトの掲載で${ps.length}人（${SEASON_LABEL}シーズンに出場したのは${playing}人、${teams.size}クラブ）です。`
+        + japaneseRankSentence(code) + seasonSpanSentence(code)
         + (top ? `得点関与がいちばん多いのは${top.full}（${top.total.goals}ゴール・${top.total.assists}アシスト）。` : '')
         + (BROADCASTS.byCode[code] ? `日本では${servicesText(BROADCASTS.byCode[code])}で視聴できます。` : '')
         + `今後2週間の試合日程（日本時間）と、各選手の今季成績・直近の結果を毎日更新しています。`;
@@ -885,6 +930,45 @@ ${detailHtml}
                 { '@type': 'ListItem', position: 2, name: '海外サッカーを日本で観る方法', item: canonical }
             ]
         }, { '@context': 'https://schema.org', '@type': 'WebPage', name: '海外サッカーを日本で観る方法', url: canonical, dateModified: BROADCASTS.checked || undefined, inLanguage: 'ja' }],
+        body
+    });
+}
+
+// ---------- このサイトについて（public/about/） ----------
+// サイトの目的・掲載の範囲・更新のしかた・データの出どころ・運営者（2026-12-17〜）
+function aboutPage() {
+    const canonical = `${SITE}/about/`;
+    const leagues = LEAGUE_ORDER.filter(([c]) => built.some(p => p.league === c));
+    const teams = new Set(built.map(p => p.team));
+    const sec = (h, inner) => `
+        <section class="pp-card">
+            <h2>${h}</h2>${inner}
+        </section>`;
+    const p = t => `<p class="pp-lead" style="margin-top:0;">${t}</p>`;
+    const body = `
+        <section class="pp-card pp-profile">
+            <div class="pp-name" style="font-size:1.3rem;">このサイトについて</div>
+            ${p(`しおやフットボールは、海外のクラブでプレーする日本人サッカー選手の試合日程・結果・成績をまとめたサイトです。「推しの選手の次の試合はいつ？」「昨日は何分出た？」にすぐ答えられることを目指して、毎朝自動で更新しています。`)}
+        </section>
+${sec('掲載している範囲', p(`日本人選手${built.length}人（${teams.size}クラブ、${leagues.length}リーグ）の、リーグ戦・国内カップ戦・欧州カップ戦の試合を掲載しています（2026年12月時点）。リーグは${leagues.map(([, l]) => esc(l.replace(/（.*）/, ''))).join('、')}です。選手の一覧は<a href="../player/" style="color:#8b4513;">海外日本人選手一覧</a>で見られます。`))}
+${sec('更新のしかた', p(`毎朝9時ごろに、前日・当日・翌日の試合と、終わった試合の日本人選手の成績（出場時間・ゴール・アシスト・評価点）を取り込み、すべてのページを作り直しています。試合の時刻はすべて日本時間です。数週間より先の試合は、リーグの発表前の仮の時刻のことがあり、その場合は「予定」と書いています。`))}
+${sec('データの出どころと注意点', p(`試合・成績・選手のプロフィール・経歴のデータは、サッカーのデータサービス API-Football（API-Sports）から取得しています。評価点は同サービスの数値です。データの都合で、一部の試合の記録が欠けたり、ほかのサイトと数字が異なったりすることがあります。お気づきの点は下のお問い合わせからお知らせください。`))}
+${sec('移籍情報・配信情報について', p(`<a href="../transfer.html" style="color:#8b4513;">移籍情報</a>は、クラブの公式発表や報道を管理人が確認して、手作業で載せています。<a href="../watch/" style="color:#8b4513;">日本で観る方法</a>の配信情報は、各配信サービスの公表内容をもとに確認した日付とあわせて載せています。放送・配信の予定は変わることがあるため、最新の情報は各サービスでご確認ください。`))}
+${sec('アプリ版', p(`同じ内容を iPhone アプリ「しおやフットボール」でも見られます。アプリでは、お気に入りの選手（最推し）を登録して、その選手の試合を目立たせることもできます。詳しくは<a href="https://shioya-soft.com/football/" style="color:#8b4513;">アプリの紹介ページ</a>をご覧ください。`))}
+${sec('運営者・お問い合わせ', p(`運営：<a href="https://shioya-soft.com/" style="color:#8b4513;">しおやソフト</a>（個人で運営しているサイトです）<br>お問い合わせ：<a href="https://shioya-soft.com/support/" style="color:#8b4513;">サポートページ</a><br><a href="https://shioya-soft.com/terms/" style="color:#8b4513;">利用規約</a> ／ <a href="https://shioya-soft.com/privacy/" style="color:#8b4513;">プライバシーポリシー</a>`))}`;
+    return pageShell({
+        title: 'このサイトについて | しおやフットボール',
+        description: `しおやフットボールは、海外のクラブでプレーする日本人サッカー選手${built.length}人の試合日程（日本時間）・結果・成績を毎朝更新しているサイトです。掲載の範囲、更新のしかた、データの出どころ、運営者について。`,
+        canonical, depth: 1,
+        h1: 'このサイトについて',
+        breadcrumbHtml: `<a href="../index.html">TOP</a> ＞ <span>このサイトについて</span>`,
+        jsonLd: [{
+            '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'しおやフットボール', item: `${SITE}/` },
+                { '@type': 'ListItem', position: 2, name: 'このサイトについて', item: canonical }
+            ]
+        }, { '@context': 'https://schema.org', '@type': 'AboutPage', name: 'このサイトについて', url: canonical, inLanguage: 'ja',
+            publisher: { '@type': 'Organization', name: 'しおやソフト', url: 'https://shioya-soft.com/' } }],
         body
     });
 }
@@ -1154,6 +1238,12 @@ for (const team of teamsWithPlayers) {
         const full = path.join(TEAM_DIR, name);
         if (fs.statSync(full).isDirectory() && !keepTeam.has(name)) fs.rmSync(full, { recursive: true, force: true });
     }
+}
+// このサイトについて
+{
+    const did = writeIfChanged(path.join(PUBLIC_DIR, 'about', 'index.html'), aboutPage());
+    const loc = `${SITE}/about/`;
+    sitemapEntries.push({ loc, lastmod: did || !prevLastmod[loc] ? today : prevLastmod[loc] });
 }
 // 日本で観る方法
 {
