@@ -29,9 +29,18 @@ function broadcastLine(match) {
     if (!BROADCASTS) return '';
     const code = match.competition && match.competition.code;
     let e = (code && code !== 'OTHER') ? BROADCASTS.byCode[code] : null;
-    if (!e) { const b = BROADCASTS.byName[match.competition && match.competition.name]; if (b && !b.englandOnly) e = b; }
-    if (!e) return '';
-    return `<div style="font-size: 0.75em; color: #666; margin-top: 8px; text-align: center;">視聴：${e.services.map(sv => `${sv.name}（${sv.type}）`).join('、')}</div>`;
+    if (!e) {
+        const b = BROADCASTS.byName[match.competition && match.competition.name];
+        if (b && !b.englandOnly) e = b; // League Cup は他国の大会も同じ名前なので、トップでは出さない
+    }
+    // 1試合ごとの配信（無料中継など）：日本時間の日付＋チーム2つ（順不同）
+    const day = new Date(new Date(match.utcDate).getTime() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+    const one = (BROADCASTS.byMatch || []).find(b => b.date === day && b.teams.includes(match.homeTeam.name) && b.teams.includes(match.awayTeam.name));
+    const services = one ? [...one.services] : [];
+    for (const sv of (e ? e.services : [])) if (!services.some(x => x.name === sv.name)) services.push(sv);
+    if (!services.length) return '';
+    const text = services.map(sv => sv.type === '無料' ? `<b style="color:#d32f2f;">${sv.name}（無料）</b>` : `${sv.name}（${sv.type}）`).join('、');
+    return `<div style="font-size: 0.75em; color: #666; margin-top: 8px; text-align: center;">視聴：${text}</div>`;
 }
 
 // 五大リーグ＆日本人所属チームの試合のみに絞り込んでHTMLを組み立てる

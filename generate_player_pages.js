@@ -128,7 +128,7 @@ let BROADCASTS = { byCode: {}, byName: {}, note: '' };
 try { BROADCASTS = JSON.parse(fs.readFileSync(path.join(PUBLIC_DIR, 'data', 'broadcasts.json'), 'utf8')); } catch (e) { console.log('[Player] broadcasts.json を読めませんでした（視聴方法は出しません）'); }
 const ENGLAND = ['PL', 'ELC'];
 // 試合（とその試合の日本人のいるチーム）→ 配信の項目
-function broadcastFor(m, team) {
+function competitionBroadcast(m, team) {
     const code = m.competition?.code;
     if (code && code !== 'OTHER' && BROADCASTS.byCode[code]) return BROADCASTS.byCode[code];
     const e = BROADCASTS.byName[m.competition?.name];
@@ -136,7 +136,22 @@ function broadcastFor(m, team) {
     if (e.englandOnly && !ENGLAND.includes(teamLeague[team])) return null; // League Cup は他国の大会も同じ名前
     return e;
 }
+// 1試合ごとの配信（無料中継など）。日本時間の日付＋チーム2つ（順不同）で探す
+function matchBroadcast(m) {
+    const day = new Date(new Date(m.utcDate).getTime() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+    return (BROADCASTS.byMatch || []).find(b => b.date === day && b.teams.includes(m.homeTeam.name) && b.teams.includes(m.awayTeam.name)) || null;
+}
+// その試合の配信：1試合ごとの分を先に、続けて大会の分（同じサービスは重ねない）
+function broadcastFor(m, team) {
+    const one = matchBroadcast(m), comp = competitionBroadcast(m, team);
+    if (!one && !comp) return null;
+    const services = [...(one ? one.services : [])];
+    for (const sv of (comp ? comp.services : [])) if (!services.some(x => x.name === sv.name)) services.push(sv);
+    return { name: comp ? comp.name : '', services };
+}
 const servicesText = e => e.services.map(sv => `${sv.name}（${sv.type}）`).join('、');
+// 「視聴：」の行用（無料は赤い太字で目立たせる。中で esc 済み）
+const servicesHtml = e => e.services.map(sv => sv.type === '無料' ? `<b style="color:#d32f2f;">${esc(sv.name)}（無料）</b>` : `${esc(sv.name)}（${esc(sv.type)}）`).join('、');
 // 視聴方法の表（大会ごと）
 function broadcastTableHtml(entries) {
     if (!entries.length) return '';
@@ -152,7 +167,7 @@ function teamBroadcasts(team) {
     const seen = new Map();
     const ms = Object.values(matchLookup).filter(m => m.utcDate && m.utcDate.substring(0, 10) >= SEASON_START_DATE && (m.homeTeam.name === team || m.awayTeam.name === team));
     const order = e => (Object.values(BROADCASTS.byCode).indexOf(e) >= 0 ? 0 : 1);
-    for (const m of ms) { const e = broadcastFor(m, team); if (e && !seen.has(e.name)) seen.set(e.name, e); }
+    for (const m of ms) { const e = competitionBroadcast(m, team); if (e && !seen.has(e.name)) seen.set(e.name, e); }
     const lg = teamLeague[team] && BROADCASTS.byCode[teamLeague[team]];
     const list = [...seen.values()].sort((a, b) => order(a) - order(b));
     if (lg) { const i = list.indexOf(lg); if (i > 0) { list.splice(i, 1); list.unshift(lg); } }
@@ -342,7 +357,7 @@ function upcomingRow(m, p) {
             <div class="pp-match">
                 <div class="pp-match-head">${esc(compJP(m.competition?.code, m.competition?.name))}</div>
                 <div class="pp-match-main"><span class="pp-vs">vs ${esc(opp)}（${isHome ? 'ホーム' : 'アウェイ'}）</span><span class="pp-score">${t.label} ${t.time}</span></div>${broadcastFor(m, p.team) ? `
-                <div class="pp-line">視聴：${esc(servicesText(broadcastFor(m, p.team)))}</div>` : ''}
+                <div class="pp-line">視聴：${servicesHtml(broadcastFor(m, p.team))}</div>` : ''}
             </div>`;
 }
 
@@ -498,7 +513,7 @@ function leaguePage(code) {
                 <div class="pp-match-head">${t.label} ${t.time}（日本時間）</div>
                 <div class="pp-match-main"><span class="pp-vs">${esc(teamJP(m.homeTeam.name))} vs ${esc(teamJP(m.awayTeam.name))}</span></div>
                 <div class="pp-line">日本人：${[hn, an].filter(Boolean).join('、')}</div>${broadcastFor(m, teams.has(m.homeTeam.name) ? m.homeTeam.name : m.awayTeam.name) ? `
-                <div class="pp-line">視聴：${esc(servicesText(broadcastFor(m, teams.has(m.homeTeam.name) ? m.homeTeam.name : m.awayTeam.name)))}</div>` : ''}
+                <div class="pp-line">視聴：${servicesHtml(broadcastFor(m, teams.has(m.homeTeam.name) ? m.homeTeam.name : m.awayTeam.name))}</div>` : ''}
             </div>`;
     }).join('') : `<div class="pp-empty">今日・明日、このリーグで日本人選手のいるチームの試合はありません。</div>`;
 
