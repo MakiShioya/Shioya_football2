@@ -4,6 +4,7 @@ const path = require('path');
 
 // --- 1. 基本設定 ---
 const BASE_DIR = path.join(__dirname, 'public'); 
+const { isThinDate, applyArchiveRobots } = require('./archive_quality');
 
 // --- 2. 辞書データ ---
 const LEAGUE_INFO = {
@@ -197,7 +198,7 @@ validDates.forEach((targetDate, index) => {
     <meta property="og:description" content="${currentDisplayDate}に行われた海外日本人サッカー選手の試合結果と個人成績一覧です。">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://football.shioya-soft.com/archive/${targetDate}/index.html">
-    <meta name="robots" content="index, follow">
+    <meta name="robots" content="${isThinDate(targetDate) ? 'noindex, follow' : 'index, follow'}">
     
     <link rel="canonical" href="https://football.shioya-soft.com/archive/${targetDate}/index.html">
     
@@ -550,18 +551,6 @@ let sitemapContent = `<?xml version="1.0" encoding="UTF-8"?>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://football.shioya-soft.com/index.html</loc>
-    <lastmod>${todayFormatted}</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://football.shioya-soft.com/dashboard.html</loc>
-    <lastmod>${todayFormatted}</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
     <loc>https://football.shioya-soft.com/performance.html</loc>
     <lastmod>${todayFormatted}</lastmod>
     <changefreq>daily</changefreq>
@@ -582,7 +571,7 @@ let sitemapContent = `<?xml version="1.0" encoding="UTF-8"?>
 
   <!-- 2. アーカイブのハブ（カレンダーインデックス） -->
   <url>
-    <loc>https://football.shioya-soft.com/archive/index.html</loc>
+    <loc>https://football.shioya-soft.com/archive/</loc>
     <lastmod>${todayFormatted}</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
@@ -590,7 +579,8 @@ let sitemapContent = `<?xml version="1.0" encoding="UTF-8"?>
 `;
 
 // 3. 有効な日別アーカイブページをすべてインジェクション
-validDates.forEach(date => {
+// 出場者のいない日（archive_quality.js）は検索に出さないので載せない
+validDates.filter(date => !isThinDate(date)).forEach(date => {
     sitemapContent += `  <url>
     <loc>https://football.shioya-soft.com/archive/${date}/index.html</loc>
     <lastmod>${todayFormatted}</lastmod>
@@ -603,3 +593,6 @@ sitemapContent += `</urlset>`;
 
 fs.writeFileSync(sitemapPath, sitemapContent, 'utf8');
 console.log(`[成功] 最新の有効なアーカイブ計 ${validDates.length} 件を組み込んだ sitemap.xml を上書き保存しました。`);
+
+// 既存の日別ページの robots を付け直す（薄い日は noindex）
+applyArchiveRobots();

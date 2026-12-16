@@ -117,6 +117,8 @@ function buildPlayer(p) {
 }
 
 const built = players.map(buildPlayer);
+// 今季まだ1分も出ていない選手のページは中身が薄いので、検索に出さない（出場したら自動で戻る）
+const isThin = p => p.total.apps === 0;
 const teammatesOf = p => built.filter(o => o.team === p.team && o.full !== p.full);
 
 // ---------- HTML ----------
@@ -153,7 +155,7 @@ const STYLE = `
         .pp-back { text-align: center; margin: 20px 0; }
         .pp-back a { color: #8b4513; font-weight: bold; text-decoration: underline; }`;
 
-function pageShell({ title, description, canonical, depth, h1, breadcrumbHtml, jsonLd, body }) {
+function pageShell({ title, description, canonical, depth, h1, breadcrumbHtml, jsonLd, body, noindex = false }) {
     const up = '../'.repeat(depth);
     return `<!DOCTYPE html>
 <html lang="ja">
@@ -163,7 +165,7 @@ function pageShell({ title, description, canonical, depth, h1, breadcrumbHtml, j
     <title>${esc(title)}</title>
     <meta name="description" content="${esc(description)}">
     <link rel="canonical" href="${canonical}">
-    <meta name="robots" content="index, follow">
+    <meta name="robots" content="${noindex ? 'noindex, follow' : 'index, follow'}">
     <meta property="og:title" content="${esc(title)}">
     <meta property="og:description" content="${esc(description)}">
     <meta property="og:type" content="website">
@@ -315,7 +317,8 @@ ${matesHtml}${leagueHtml}
         title, description, canonical, depth: 2,
         h1: `${esc(p.full)}<br>試合日程・成績`,
         breadcrumbHtml: `<a href="../../index.html">TOP</a> ＞ <a href="../">海外日本人選手一覧</a> ＞ <span>${esc(p.full)}</span>`,
-        jsonLd, body
+        jsonLd, body,
+        noindex: isThin(p)
     });
 }
 
@@ -368,6 +371,7 @@ for (const p of built) {
     const did = writeIfChanged(file, playerPage(p));
     if (did) changed++;
     const loc = playerUrl(p.full);
+    if (isThin(p)) continue; // 検索に出さないページはサイトマップにも載せない
     sitemapEntries.push({ loc, lastmod: did || !prevLastmod[loc] ? today : prevLastmod[loc] });
 }
 const idxChanged = writeIfChanged(path.join(PLAYER_DIR, 'index.html'), indexPage());

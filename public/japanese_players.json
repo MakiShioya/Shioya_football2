@@ -62,7 +62,7 @@
     "Le Havre": { "Seko": { "full": "瀬古歩夢", "short": "瀬古" },
                   "Nakamura": { "full": "中村草太", "short": "中村草太" },
                   "Mizuta": { "full": "水多海斗", "short": "水多" } },
-    "FC Arouca": { "Fukui": { "full": "福井太智", "short": "福井" } },
+    "Arouca": { "Fukui": { "full": "福井太智", "short": "福井" } },
     "PSV Eindhoven": { 
         "Sano": { "full": "佐野航大", "short": "航大" }
     },
@@ -92,32 +92,32 @@
         "Tsunashima": { "full": "綱島悠斗", "short": "綱島" },
         "Ando": { "full": "安藤晃希", "short": "安藤晃希" }
     },
-    "Oud-Heverlee Leuven": { "Yamada": { "full": "山田新", "short": "山田" },
+    "OH Leuven": { "Yamada": { "full": "山田新", "short": "山田" },
                              "Ogiwara": { "full": "荻原拓也", "short": "荻原" } },
     "KVC Westerlo": { 
         "Sakamoto": { "full": "坂本一彩", "short": "坂本" }, 
         "Sakito": { "full": "齋藤俊輔", "short": "齋藤" },
         "Kimura": { "full": "木村誠二", "short": "木村" }
     },
-    "KV Kortrijk": { "Masui": { "full": "倍井謙", "short": "倍井" } },
+    "Kortrijk": { "Masui": { "full": "倍井謙", "short": "倍井" } },
     "Burnley": { "Hatate": { "full": "旗手怜央", "short": "旗手怜央" } },
     "Holstein Kiel": {  "Sekine": { "full": "関根大輝", "short": "関根" },
                         "Abe": { "full": "安部大晴", "short": "安部" },
                         "Takahashi": { "full": "高橋仁胡", "short": "高橋" } },
-    "Bolton Wanderers": { "Ito": { "full": "伊藤敦樹", "short": "伊藤敦樹" } },
+    "Bolton": { "Ito": { "full": "伊藤敦樹", "short": "伊藤敦樹" } },
     "Charleroi": { "Nawata": { "full": "名和田我空", "short": "名和田" } },
     "Cagliari": { "Sugawara": { "full": "菅原由勢", "short": "菅原" } },
     
-    "Hannover": {
+    "Hannover 96": {
     "Matsuda": { "full": "松田隼風", "short": "松田" }
 },
 
-"Darmstadt 98": {
+"SV Darmstadt 98": {
     "Akiyama": { "full": "秋山裕紀", "short": "秋山" },
     "Furukawa": { "full": "古川陽介", "short": "古川" }
 },
 
-"Greuther Fürth": {
+"SpVgg Greuther Fürth": {
     "Appelkamp": { "full": "アペルカンプ真大", "short": "アペルカンプ" }
 },
 

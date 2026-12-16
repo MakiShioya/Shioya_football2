@@ -95,7 +95,11 @@ const TEAM_DISPLAYS = {
     "Machida Zelvia": "町田", "Nagoya Grampus": "名古屋", "Sagan Tosu": "鳥栖", 
     "Sanfrecce Hiroshima": "広島", "Shonan Bellmare": "湘南", "Tokyo Verdy": "東京V", 
     "Urawa Red Diamonds": "浦和", "Vissel Kobe": "神戸", "Yokohama F. Marinos": "横浜FM", 
-    "Celtic": "セルティック", "Holstein Kiel": "キール", "Bolton Wanderers": "ボルトン", "Charleroi": "シャルルロワ",
+    "Celtic": "セルティック",
+    // API の表記に合わせて追加（2026-12-16）
+    "OH Leuven": "OHルーヴェン", "Kortrijk": "コルトレイク", "Arouca": "アロウカ", "Bolton": "ボルトン",
+    "Hannover 96": "ハノーファー", "SV Darmstadt 98": "ダルムシュタット", "SpVgg Greuther Fürth": "フュルト",
+    "Holstein Kiel": "キール", "Bolton Wanderers": "ボルトン", "Holstein Kiel": "キール", "Bolton Wanderers": "ボルトン", "Charleroi": "シャルルロワ",
     "Hannover": "ハノーファー", "Greuther Fürth": "グロイター・フュルト", "Karlsruher SC" : "カールスルーエ"
 };
 

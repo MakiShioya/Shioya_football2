@@ -9,12 +9,6 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://football.shioya-soft.com/dashboard.html</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
     <loc>https://football.shioya-soft.com/performance.html</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>daily</changefreq>
@@ -185,12 +179,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://football.shioya-soft.com/archive/20250915/index.html</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://football.shioya-soft.com/archive/20250916/index.html</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
@@ -240,12 +228,6 @@
   </url>
   <url>
     <loc>https://football.shioya-soft.com/archive/20250924/index.html</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://football.shioya-soft.com/archive/20250925/index.html</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -497,12 +479,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://football.shioya-soft.com/archive/20251201/index.html</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://football.shioya-soft.com/archive/20251202/index.html</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
@@ -695,12 +671,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://football.shioya-soft.com/archive/20260112/index.html</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://football.shioya-soft.com/archive/20260113/index.html</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
@@ -834,12 +804,6 @@
   </url>
   <url>
     <loc>https://football.shioya-soft.com/archive/20260204/index.html</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://football.shioya-soft.com/archive/20260205/index.html</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -1079,12 +1043,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://football.shioya-soft.com/archive/20260320/index.html</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://football.shioya-soft.com/archive/20260321/index.html</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
@@ -1241,12 +1199,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://football.shioya-soft.com/archive/20260428/index.html</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://football.shioya-soft.com/archive/20260429/index.html</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
@@ -1278,12 +1230,6 @@
   </url>
   <url>
     <loc>https://football.shioya-soft.com/archive/20260504/index.html</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://football.shioya-soft.com/archive/20260506/index.html</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
