@@ -9,7 +9,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { LEAGUE_INFO, TEAM_DISPLAYS, LEAGUE_PAGES } = require('./site_dicts');
+const { LEAGUE_INFO, TEAM_DISPLAYS, LEAGUE_PAGES, COMPETITION_NAME_TO_KEY } = require('./site_dicts');
 
 // ★ シーズン期間（aggregate_season_stats.js の先頭と合わせる。新シーズンは両方を直す）
 const SEASON_START_DATE = '2026-08-01';
@@ -26,7 +26,11 @@ const LEAGUE_ORDER = [
     ['PL', 'プレミアリーグ（イングランド）'], ['PD', 'ラ・リーガ（スペイン）'], ['BL1', 'ブンデスリーガ（ドイツ）'],
     ['SA1', 'セリエA（イタリア）'], ['FL1', 'リーグ・アン（フランス）'], ['ELC', 'チャンピオンシップ（イングランド2部）'],
     ['PPL', 'プリメイラ・リーガ（ポルトガル）'], ['DED', 'エールディヴィジ（オランダ）'], ['BSA', 'ジュピラー・プロ・リーグ（ベルギー）'],
-    ['SPL', 'スコティッシュ・プレミアシップ（スコットランド）'], ['J1', 'Jリーグ']
+    ['SPL', 'スコティッシュ・プレミアシップ（スコットランド）'],
+    // 2部など（API のリーグコードは OTHER。大会名で見分ける）
+    ['BL2', '2. ブンデスリーガ（ドイツ2部）'], ['SD', 'セグンダ・ディビシオン（スペイン2部）'], ['EL1', 'リーグ・ワン（イングランド3部）'],
+    ['SB', 'セリエB（イタリア2部）'], ['FL2', 'リーグ・ドゥ（フランス2部）'], ['BE2', 'チャレンジャー・プロ・リーグ（ベルギー2部）'],
+    ['J1', 'Jリーグ']
 ];
 const MAIN_LEAGUES = LEAGUE_ORDER.map(l => l[0]);
 
@@ -70,7 +74,8 @@ const matchFiles = fs.readdirSync(MATCHES_DIR).filter(f => /^matches_\d{8}\.json
 for (const f of matchFiles) {
     try {
         const ms = JSON.parse(fs.readFileSync(path.join(MATCHES_DIR, f), 'utf8')).response?.matches || [];
-        for (const m of ms) matchLookup[m.fixtureId] = m;
+        const day = f.slice(8, 16);
+        for (const m of ms) matchLookup[m.fixtureId] = { ...m, _day: day }; // _day＝過去の結果ページ（archive/YYYYMMDD）の日付
     } catch (e) { console.log(`[Player] ${f} を読めませんでした（飛ばします）`); }
 }
 
@@ -94,6 +99,29 @@ const upcomingAll = Object.values(matchLookup)
     .filter(m => new Date(m.utcDate).getTime() > nowMs - 2 * 3600 * 1000 && !FINISHED.includes(m.status) && !CANCELLED.includes(m.status))
     .sort((a, b) => a.utcDate.localeCompare(b.utcDate));
 
+// 試合 → リーグ別ページのキー（国内リーグでなければ null）
+const leagueKeyOfMatch = m => {
+    const code = m.competition?.code;
+    if (code && code !== 'OTHER' && MAIN_LEAGUES.includes(code)) return code;
+    return COMPETITION_NAME_TO_KEY[m.competition?.name] || null;
+};
+// チーム → 所属リーグ（今季そのチームがいちばん多く戦っているリーグ）。
+// 選手本人の出場記録ではなくチームの試合で決めるので、けがで出場0の選手も正しいリーグに入る
+const teamLeague = {};
+{
+    const count = {};
+    for (const m of Object.values(matchLookup)) {
+        if (!m.utcDate || m.utcDate.substring(0, 10) < SEASON_START_DATE) continue;
+        const key = leagueKeyOfMatch(m);
+        if (!key) continue;
+        for (const t of [m.homeTeam.name, m.awayTeam.name]) {
+            if (!dict[t]) continue;
+            (count[t] = count[t] || {})[key] = (count[t][key] || 0) + 1;
+        }
+    }
+    for (const [t, c] of Object.entries(count)) teamLeague[t] = Object.entries(c).sort((a, b) => b[1] - a[1])[0][0];
+}
+
 // ---------- 1人分の集計 ----------
 function buildPlayer(p) {
     const recs = Object.values(records[p.full] || {}).sort((a, b) => b.match.utcDate.localeCompare(a.match.utcDate));
@@ -109,8 +137,8 @@ function buildPlayer(p) {
         if (!isNaN(r) && r > 0) { total.ratingSum += r; total.ratingCount++; }
         if (MAIN_LEAGUES.includes(stat.compCode)) leagueCount[stat.compCode] = (leagueCount[stat.compCode] || 0) + 1;
     }
-    // 所属リーグ：今季いちばん多く出ている国内リーグ（記録がなければ今日・明日の試合から）
-    let league = Object.entries(leagueCount).sort((a, b) => b[1] - a[1])[0]?.[0] || null;
+    // 所属リーグ：チームの試合から決めたもの → なければ本人が今季いちばん多く出ている国内リーグ → 今日・明日の試合
+    let league = teamLeague[p.team] || Object.entries(leagueCount).sort((a, b) => b[1] - a[1])[0]?.[0] || null;
     const upcoming = upcomingAll.filter(m => m.homeTeam.name === p.team || m.awayTeam.name === p.team);
     if (!league) league = upcoming.map(m => m.competition.code).find(c => MAIN_LEAGUES.includes(c)) || null;
     const lastDay = recs[0] ? recs[0].match.utcDate.substring(0, 10) : null;
@@ -211,6 +239,32 @@ ${body}
 `;
 }
 
+const archiveLink = day => (day && fs.existsSync(path.join(PUBLIC_DIR, 'archive', day, 'index.html')))
+    ? ` ・ <a href="../../archive/${day}/index.html" style="color:#8b4513;">この日の結果一覧</a>` : '';
+
+// 直近の試合を1文で（「選手名 結果」「選手名 昨日」などの検索向け）
+function latestSentence(p) {
+    const r = p.recs[0];
+    if (!r) return '';
+    const m = r.match, st = r.stat, t = jst(m.utcDate);
+    const isHome = m.homeTeam.name === p.team, isAway = m.awayTeam.name === p.team;
+    const opp = isHome ? teamJP(m.awayTeam.name) : isAway ? teamJP(m.homeTeam.name) : `${teamJP(m.homeTeam.name)}対${teamJP(m.awayTeam.name)}`;
+    const h = m.score?.fullTime?.home, a = m.score?.fullTime?.away;
+    const score = (h === null || h === undefined) ? '' : (isAway ? `${a}-${h}` : `${h}-${a}`);
+    const min = parseInt(st.minutes || 0), g = parseInt(st.goals || 0), as = parseInt(st.assists || 0), rt = parseFloat(st.rating);
+    let what;
+    if (min === 0) what = 'ベンチ入りしましたが、出場はありませんでした';
+    else {
+        const parts = [`${min}分出場`];
+        if (g > 0) parts.push(`${g}ゴール`);
+        if (as > 0) parts.push(`${as}アシスト`);
+        if (!isNaN(rt) && rt > 0) parts.push(`評価点${rt.toFixed(1)}`);
+        what = parts.join('・') + 'でした';
+    }
+    const side = isHome ? 'ホーム' : isAway ? 'アウェイ' : '';
+    return `直近の試合は${t.year}年${t.label.replace('/', '月').replace('(', '日(')}の${compJP(st.compCode, m.competition?.name)}、${opp}戦${side ? `（${side}${score ? '、' + score : ''}）` : ''}で、${what}。`;
+}
+
 function matchRow(rec, p) {
     const { stat, match: m } = rec;
     const t = jst(m.utcDate);
@@ -234,7 +288,7 @@ function matchRow(rec, p) {
     if (!isNaN(r) && r > 0) parts.push(`評価点 ${r.toFixed(1)}`);
     return `
             <div class="pp-match">
-                <div class="pp-match-head">${t.year}/${t.label} ${t.time} ・ ${esc(compJP(stat.compCode, m.competition?.name))}</div>
+                <div class="pp-match-head">${t.year}/${t.label} ${t.time} ・ ${esc(compJP(stat.compCode, m.competition?.name))}${archiveLink(m._day)}</div>
                 <div class="pp-match-main"><span class="pp-vs">${vs}</span><span class="pp-score">${score}</span></div>
                 <div class="pp-line">${parts.join(' ')}</div>
             </div>`;
@@ -257,7 +311,7 @@ function playerPage(p) {
     const T = p.total;
     const avg = T.ratingCount ? (T.ratingSum / T.ratingCount).toFixed(2) : '-';
     const canonical = playerUrl(p.full);
-    const title = `${p.full}の試合日程・成績（${tJP}） | しおやフットボール`;
+    const title = `${p.full}の試合日程・結果・成績（${tJP}） | しおやフットボール`;
     const description = `${p.full}（${tJP}${lgJP ? '・' + lgJP.replace(/（.*）/, '') : ''}）の次の試合日程と、${SEASON_LABEL}シーズンの出場数・ゴール・アシスト・評価点、試合ごとの記録。毎日更新。`;
 
     const lead = T.apps > 0
@@ -290,7 +344,7 @@ function playerPage(p) {
         <section class="pp-card pp-profile">
             <div class="pp-name">${esc(p.full)}</div>
             <div class="pp-sub">${esc(tJP)}${lgJP ? ' ／ ' + (LEAGUE_PAGES[p.league] ? `<a href="../../league/${LEAGUE_PAGES[p.league].slug}/">${esc(lgJP)}</a>` : esc(lgJP)) : ''}</div>
-            <p class="pp-lead">${lead}</p>
+            <p class="pp-lead">${lead}${latestSentence(p) ? ' ' + esc(latestSentence(p)) : ''}</p>
         </section>
 
         <section class="pp-card">
@@ -332,7 +386,7 @@ ${matesHtml}${leagueHtml}
 
     return pageShell({
         title, description, canonical, depth: 2,
-        h1: `${esc(p.full)}<br>試合日程・成績`,
+        h1: `${esc(p.full)}<br>試合日程・結果・成績`,
         breadcrumbHtml: `<a href="../../index.html">TOP</a> ＞ <a href="../">海外日本人選手一覧</a> ＞ <span>${esc(p.full)}</span>`,
         jsonLd, body,
         noindex: isThin(p)
@@ -387,7 +441,7 @@ function leaguePage(code) {
     const teams = new Set(ps.map(p => p.team));
 
     // 今日・明日の、このリーグの日本人所属チームの試合
-    const upcoming = upcomingAll.filter(m => m.competition?.code === code && (teams.has(m.homeTeam.name) || teams.has(m.awayTeam.name)));
+    const upcoming = upcomingAll.filter(m => leagueKeyOfMatch(m) === code && (teams.has(m.homeTeam.name) || teams.has(m.awayTeam.name)));
     const namesOf = team => ps.filter(p => p.team === team).map(p => `<a href="../../player/${encodeURIComponent(p.full)}/">${esc(p.short)}</a>`).join('・');
     const upcomingHtml = upcoming.length ? upcoming.map(m => {
         const t = jst(m.utcDate);
@@ -412,7 +466,7 @@ function leaguePage(code) {
     const cutoff = nowMs - RECENT_DAYS * 24 * 3600 * 1000;
     const byFixture = {};
     for (const p of ps) for (const r of p.recs) {
-        if (r.stat.compCode !== code || new Date(r.match.utcDate).getTime() < cutoff) continue;
+        if (leagueKeyOfMatch(r.match) !== code || new Date(r.match.utcDate).getTime() < cutoff) continue;
         (byFixture[r.match.fixtureId] = byFixture[r.match.fixtureId] || { match: r.match, list: [] }).list.push({ p, stat: r.stat });
     }
     const recent = Object.values(byFixture).sort((a, b) => b.match.utcDate.localeCompare(a.match.utcDate));

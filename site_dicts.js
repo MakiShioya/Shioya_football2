@@ -104,7 +104,20 @@ const LEAGUE_PAGES = {
     PPL: { slug: 'primeira-liga',        name: 'プリメイラ・リーガ' },
     DED: { slug: 'eredivisie',           name: 'エールディヴィジ' },
     BSA: { slug: 'jupiler-pro-league',   name: 'ジュピラー・プロ・リーグ' },
-    SPL: { slug: 'scottish-premiership', name: 'スコティッシュ・プレミアシップ' }
+    SPL: { slug: 'scottish-premiership', name: 'スコティッシュ・プレミアシップ' },
+    // 以下は API のリーグコードが OTHER のリーグ（大会名で見分ける。COMPETITION_NAME_TO_KEY）
+    BL2: { slug: '2-bundesliga',         name: '2. ブンデスリーガ' },
+    SD:  { slug: 'segunda-division',     name: 'セグンダ・ディビシオン' },
+    EL1: { slug: 'league-one',           name: 'リーグ・ワン' },
+    SB:  { slug: 'serie-b',              name: 'セリエB' },
+    FL2: { slug: 'ligue-2',              name: 'リーグ・ドゥ' },
+    BE2: { slug: 'challenger-pro-league', name: 'チャレンジャー・プロ・リーグ' }
 };
 
-module.exports = { LEAGUE_INFO, MAJOR_LEAGUE_CODES, TEAM_DISPLAYS, LEAGUE_PAGES };
+// API のリーグコードが OTHER の大会を、大会名からリーグ別ページのキーに対応させる
+const COMPETITION_NAME_TO_KEY = {
+    '2. Bundesliga': 'BL2', 'Segunda División': 'SD', 'League One': 'EL1',
+    'Serie B': 'SB', 'Ligue 2': 'FL2', 'Challenger Pro League': 'BE2'
+};
+
+module.exports = { LEAGUE_INFO, MAJOR_LEAGUE_CODES, TEAM_DISPLAYS, LEAGUE_PAGES, COMPETITION_NAME_TO_KEY };
