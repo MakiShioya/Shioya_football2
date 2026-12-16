@@ -43,10 +43,11 @@ node fetch_season_data.js schedule || echo "[Warn] 今季の日程の取得に�
 node build_schedule.js || echo "[Warn] 日程のまとめに失敗しました"
 
 # 6. Web版SEO用のHTMLファイルを自動生成
+# 選手ごとのページ（public/player/）・リーグ別ページ（public/league/）・今週の試合日程（public/schedule/）と sitemap_players.xml
+# トップが使う public/data/players_by_league.json もここで作るので、トップより先に実行する
+node generate_player_pages.js || echo "[Warn] 選手ページの生成に失敗しました"
 node generate_web_index.js
 node generate_web_transfer.js
-# 選手ごとのページ（public/player/）・リーグ別ページ（public/league/）と sitemap_players.xml
-node generate_player_pages.js || echo "[Warn] 選手ページの生成に失敗しました"
 # 日別の「過去の試合結果」ページ（public/archive/）・カレンダー・sitemap.xml（中身が変わったものだけ書く）
 node generate_archive.js || echo "[Warn] 過去の結果ページの生成に失敗しました"
 # 軽量フォントに無い文字が出ていないか（見つかったらログに警告。処理は止めない）
@@ -55,7 +56,7 @@ node check_font_chars.js || echo "[Warn] フォントの文字チェックに失
 node check_dictionary.js || echo "[Warn] 選手辞書の点検に失敗しました"
 
 # 7. GitHubへのプッシュ処理 (public/index_web.html を追加)
-git add public/data/matches/ public/data/schedule/ public/schedule/ public/data/transfers.json public/data/broadcasts.json public/index_web.html public/transfer_web.html public/player/ public/league/ public/sitemap_players.xml public/archive/ public/sitemap.xml
+git add public/data/matches/ public/data/schedule/ public/schedule/ public/data/players_by_league.json public/data/transfers.json public/data/broadcasts.json public/index_web.html public/transfer_web.html public/player/ public/league/ public/sitemap_players.xml public/archive/ public/sitemap.xml
 
 # 変更があった場合のみコミットとプッシュを行う
 if ! git diff --staged --quiet; then

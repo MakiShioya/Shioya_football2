@@ -119,7 +119,7 @@
       "name": "UEFAチャンピオンズリーグ",
       "services": [
         {
-          "name": "WOWOW（WOWOWオンデマンド）",
+          "name": "WOWOWオンデマンド",
           "type": "有料",
           "price": "月額2,530円",
           "note": "全試合"
@@ -135,7 +135,7 @@
       "name": "UEFAヨーロッパリーグ",
       "services": [
         {
-          "name": "WOWOW（WOWOWオンデマンド）",
+          "name": "WOWOWオンデマンド",
           "type": "有料",
           "price": "月額2,530円",
           "note": "一部はアーカイブ配信"
@@ -150,7 +150,7 @@
       "name": "UEFAカンファレンスリーグ",
       "services": [
         {
-          "name": "WOWOW（WOWOWオンデマンド）",
+          "name": "WOWOWオンデマンド",
           "type": "有料",
           "note": "注目試合のみ"
         }

@@ -794,6 +794,14 @@ for (const name of fs.readdirSync(LEAGUE_DIR)) {
     if (fs.statSync(full).isDirectory() && !keepLeague.has(name)) fs.rmSync(full, { recursive: true, force: true });
 }
 
+// トップ（generate_web_index.js）の「選手別の試合日程・成績」の欄に使う、リーグ別の選手一覧
+{
+    const groups = LEAGUE_ORDER.map(([code, label]) => ({ code, label, slug: leagueCodesWithPlayers.includes(code) ? LEAGUE_PAGES[code].slug : null, players: built.filter(p => p.league === code) }));
+    groups.push({ code: null, label: 'その他のリーグ', slug: null, players: built.filter(p => !p.league) });
+    const out = groups.filter(g => g.players.length).map(g => ({ ...g, players: g.players.map(p => ({ full: p.full, team: teamJP(p.team) })) }));
+    writeIfChanged(path.join(PUBLIC_DIR, 'data', 'players_by_league.json'), JSON.stringify(out));
+}
+
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${sitemapEntries.map(e => `  <url>

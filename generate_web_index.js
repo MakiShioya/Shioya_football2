@@ -179,12 +179,18 @@ indexHtml = indexHtml.replace(targetTabContainer, injectedButtonHtml);
 
 // 選手別ページ（generate_player_pages.js が作る）への入口を </main> の直後に置く
 // （main の中は app.js が描き直すので、外に置く。Web版だけ）
-const allPlayerNames = [];
-for (const ps of Object.values(JP_TEAM_PLAYERS)) for (const p of Object.values(ps)) allPlayerNames.push(p.full);
-// リーグ別ページ（generate_player_pages.js が作ったものだけ）へのリンク
-const leagueLinks = Object.values(LEAGUE_PAGES)
-    .filter(l => fs.existsSync(path.join(__dirname, 'public', 'league', l.slug, 'index.html')))
-    .map(l => `<a href="league/${l.slug}/" style="color: #8b4513; font-weight: bold; margin-right: 10px;">${l.name}</a>`).join('\n            ');
+// リーグごとの見出しをつけた選手の一覧。所属リーグは generate_player_pages.js が決めて public/data/players_by_league.json に書く
+// （local_update.sh では generate_player_pages.js を先に実行する）。無ければ辞書の順に並べる
+let playerGroups;
+try { playerGroups = JSON.parse(fs.readFileSync(path.join(__dirname, 'public', 'data', 'players_by_league.json'), 'utf8')); }
+catch (e) { playerGroups = [{ label: '海外日本人選手', slug: null, players: Object.values(JP_TEAM_PLAYERS).flatMap(ps => Object.values(ps)).map(p => ({ full: p.full })) }]; }
+// 名前の途中で改行しないように、1人ずつ inline-block にする
+const nameLink = p => `<a href="player/${encodeURIComponent(p.full)}/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">${p.full}</a>`;
+const playerGroupsHtml = playerGroups.map(g => `
+        <h3 style="font-size: 0.9rem; margin: 10px 0 2px; color: #432517; border-bottom: 1px dashed #d2b48c; padding-bottom: 2px;">${g.slug ? `<a href="league/${g.slug}/" style="color: #432517;">${g.label}</a>` : g.label}</h3>
+        <div style="font-size: 0.85rem; line-height: 2;">
+            ${g.players.map(nameLink).join('\n            ')}
+        </div>`).join('');
 // 昨日・明日の試合（画面のタブは JavaScript で切り替わるので、Google にも伝わるように文字でも置く）
 const addDays = (ymd, n) => new Date(Date.UTC(+ymd.slice(0, 4), +ymd.slice(4, 6) - 1, +ymd.slice(6, 8) + n)).toISOString().slice(0, 10).replace(/-/g, '');
 const readDay = ymd => {
@@ -215,15 +221,8 @@ const daysHtml = dayListHtml('明日', tomorrow, '<div style="margin-bottom: 16p
 const playerLinksHtml = `
     <section style="width: 95%; max-width: 500px; margin: -110px auto 0; background: #fff8dc; border: 3px solid #8b4513; border-radius: 12px; padding: 12px 14px; color: #333;">
         <div style="text-align: center; margin: 0 0 14px;"><a href="schedule/" style="display: inline-block; padding: 10px 16px; background: #8b4513; color: #ECDBBF; border-radius: 10px; font-weight: bold; text-decoration: none;">今週・来週の試合日程を見る（全選手）</a></div>${daysHtml}
-        <h2 style="font-size: 1rem; margin: 0 0 8px; color: #432517;">リーグ別の日本人選手</h2>
-        <div style="font-size: 0.85rem; line-height: 2; margin-bottom: 10px;">
-            ${leagueLinks}
-        </div>
-        <h2 style="font-size: 1rem; margin: 0 0 8px; color: #432517;">選手別の試合日程・成績</h2>
-        <div style="font-size: 0.85rem; line-height: 2;">
-            ${allPlayerNames.map(n => `<a href="player/${encodeURIComponent(n)}/" style="color: #8b4513; margin-right: 10px;">${n}</a>`).join('\n            ')}
-        </div>
-        <div style="text-align: right; margin-top: 6px;"><a href="player/" style="color: #8b4513; font-weight: bold;">リーグ別の選手一覧へ</a></div>
+        <h2 style="font-size: 1rem; margin: 0 0 4px; color: #432517;">リーグ別・選手別の試合日程・成績</h2>${playerGroupsHtml}
+        <div style="text-align: right; margin-top: 8px;"><a href="player/" style="color: #8b4513; font-weight: bold;">海外日本人選手の一覧へ</a></div>
     </section>
     <div style="height: 160px;"></div>`;
 indexHtml = indexHtml.replace('</main>', `</main>${playerLinksHtml}`);
