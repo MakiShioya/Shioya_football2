@@ -1,0 +1,71 @@
+// check_font_chars.js
+// 軽量化したフォント（public/font/shioya-hand.woff2）に入っていない文字が、サイトに出ていないかを調べる。
+// 毎朝 local_update.sh が呼び、結果を cron_update.log に1行書く。見つかっても処理は止めない。
+//
+// 警告の対象：元の瀬戸フォントには有るのに、軽量版に無い文字（＝作り直せば瀬戸フォントで出せる字）。
+// 元の瀬戸フォントにも無い字（特殊な漢字・国旗の絵文字など）は、作り直しても変わらないので数えない。
+// 警告が出たら、docs/worklog.md「2026-12-16 表示の改善」の手順でフォントを作り直し、
+// tools/font_chars/subset.txt も作り直す。
+
+const fs = require('fs');
+const path = require('path');
+
+const ROOT = __dirname;
+const PUBLIC_DIR = path.join(ROOT, 'public');
+const subset = new Set(fs.readFileSync(path.join(ROOT, 'tools', 'font_chars', 'subset.txt'), 'utf8'));
+const original = new Set(fs.readFileSync(path.join(ROOT, 'tools', 'font_chars', 'original.txt'), 'utf8'));
+
+const found = new Map(); // 文字 → 最初に見つかった場所
+
+function scanText(text, where) {
+    for (const ch of text) {
+        if (ch.codePointAt(0) < 0x20) continue;
+        if (subset.has(ch) || !original.has(ch)) continue;
+        if (!found.has(ch)) found.set(ch, where);
+    }
+}
+
+function scanFile(file) {
+    try { scanText(fs.readFileSync(file, 'utf8'), path.relative(ROOT, file)); } catch (e) { /* 読めないファイルは飛ばす */ }
+}
+
+function walk(dir, exts) {
+    if (!fs.existsSync(dir)) return;
+    for (const name of fs.readdirSync(dir)) {
+        const full = path.join(dir, name);
+        if (fs.statSync(full).isDirectory()) walk(full, exts);
+        else if (exts.some(e => name.endsWith(e))) scanFile(full);
+    }
+}
+
+// 1. ページとプログラム（public 直下、選手・リーグ別ページ。アーカイブは過去分で変わらないので除く）
+for (const name of fs.readdirSync(PUBLIC_DIR)) {
+    if (/\.(html|js|css)$/.test(name)) scanFile(path.join(PUBLIC_DIR, name));
+}
+walk(path.join(PUBLIC_DIR, 'player'), ['.html']);
+walk(path.join(PUBLIC_DIR, 'league'), ['.html']);
+
+// 2. 手で編集するデータ
+scanFile(path.join(PUBLIC_DIR, 'japanese_players.json'));
+scanFile(path.join(PUBLIC_DIR, 'data', 'transfers.json'));
+
+// 3. 画面にそのまま出る API の名前（日本人選手のいるチームの試合のチーム名・大会名。直近の試合ファイル）
+const dict = JSON.parse(fs.readFileSync(path.join(PUBLIC_DIR, 'japanese_players.json'), 'utf8'));
+const matchesDir = path.join(PUBLIC_DIR, 'data', 'matches');
+const recent = fs.readdirSync(matchesDir).filter(f => /^matches_\d{8}\.json$/.test(f)).sort().slice(-3);
+for (const f of recent) {
+    try {
+        for (const m of JSON.parse(fs.readFileSync(path.join(matchesDir, f), 'utf8')).response?.matches || []) {
+            if (!dict[m.homeTeam.name] && !dict[m.awayTeam.name]) continue;
+            scanText(`${m.homeTeam.name} ${m.awayTeam.name} ${m.competition?.name || ''}`, `data/matches/${f}`);
+        }
+    } catch (e) { /* 読めないファイルは飛ばす */ }
+}
+
+if (found.size === 0) {
+    console.log('[Font] 軽量フォントに無い文字は見つかりませんでした。');
+} else {
+    const list = [...found].slice(0, 20).map(([ch, where]) => `${ch}（${where}）`).join('、');
+    console.log(`[Font][Warn] 軽量フォントに無い文字が ${found.size} 字あります：${list}`);
+    console.log('[Font][Warn] フォントの作り直し手順は docs/worklog.md「2026-12-16 表示の改善」を参照してください。');
+}

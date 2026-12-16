@@ -37,6 +37,8 @@ node generate_web_index.js
 node generate_web_transfer.js
 # 選手ごとのページ（public/player/）・リーグ別ページ（public/league/）と sitemap_players.xml
 node generate_player_pages.js || echo "[Warn] 選手ページの生成に失敗しました"
+# 軽量フォントに無い文字が出ていないか（見つかったらログに警告。処理は止めない）
+node check_font_chars.js || echo "[Warn] フォントの文字チェックに失敗しました"
 
 # 7. GitHubへのプッシュ処理 (public/index_web.html を追加)
 git add public/data/matches/ public/data/transfers.json public/index_web.html public/transfer_web.html public/player/ public/league/ public/sitemap_players.xml
