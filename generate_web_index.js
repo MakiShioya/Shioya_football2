@@ -21,6 +21,7 @@ const allMatches = JSON.parse(fs.readFileSync(matchesPath, 'utf8')).response.mat
 const JP_TEAM_PLAYERS = JSON.parse(fs.readFileSync(playerDictionaryPath, 'utf8'));
 
 const { LEAGUE_INFO, MAJOR_LEAGUE_CODES, TEAM_DISPLAYS, LEAGUE_PAGES } = require('./site_dicts');
+const { sportsEventLd } = require('./seo_ld');
 
 // 五大リーグ＆日本人所属チームの試合のみに絞り込んでHTMLを組み立てる
 const filtered = allMatches.filter(match => {
@@ -138,7 +139,7 @@ indexHtml = indexHtml.replace(regex, `$1${matchHtml}$2`);
 // 改行タグ（<br>）と行高（line-height）を追加
 indexHtml = indexHtml.replace(
     '<h1>予定確認</h1>',
-    '<h1 style="font-size: 1.2rem; line-height: 1.4;">海外日本人サッカー選手<br>試合日程・予定</h1>'
+    '<h1 style="font-size: 1.2rem; line-height: 1.4;">海外サッカー 日本人選手<br>試合日程・結果</h1>'
 );
 
 // タブコンテナの左側に「過去の結果」ボタンをインジェクションする処理
@@ -169,6 +170,16 @@ const playerLinksHtml = `
     </section>
     <div style="height: 160px;"></div>`;
 indexHtml = indexHtml.replace('</main>', `</main>${playerLinksHtml}`);
+
+// これからの試合を Google 向けの構造化データ（SportsEvent）として head に入れる（会場の分かっている試合だけ）
+const FINISHED_CODES = ["FT", "AET", "PEN"];
+const events = filtered
+    .filter(m => !FINISHED_CODES.includes(m.status) && new Date(m.utcDate).getTime() > Date.now() - 2 * 3600 * 1000)
+    .map(m => sportsEventLd(m, 'https://football.shioya-soft.com/', n => TEAM_DISPLAYS[n] || n, (LEAGUE_INFO[m.competition.code] || {}).jp || m.competition.name))
+    .filter(Boolean);
+if (events.length) {
+    indexHtml = indexHtml.replace('</head>', `    <script type="application/ld+json">\n${JSON.stringify(events)}\n    </script>\n</head>`);
+}
 
 fs.writeFileSync(outputPath, indexHtml, 'utf8');
 console.log(`[SEO] Web版専用の index_web.html を同じ階層に生成しました。（過去の結果ボタン追加済）`);

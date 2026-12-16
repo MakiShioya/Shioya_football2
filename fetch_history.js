@@ -73,7 +73,9 @@ async function fetchHistoricalMatches() {
                     homeTeam: { name: homeName, id: item.teams.home.id },
                     awayTeam: { name: awayName, id: item.teams.away.id },
                     score: { fullTime: { home: item.goals.home, away: item.goals.away } },
-                    status: item.fixture.status.short
+                    status: item.fixture.status.short,
+                    // 会場（同じ API の返事に入っている。回数は増えない）。構造化データ（SportsEvent）の location に使う
+                    venue: { name: item.fixture.venue?.name || null, city: item.fixture.venue?.city || null }
                 };
 
                 const isJapaneseMatch = JP_TEAM_PLAYERS[homeName] || JP_TEAM_PLAYERS[awayName];

@@ -10,6 +10,7 @@
 const fs = require('fs');
 const path = require('path');
 const { LEAGUE_INFO, TEAM_DISPLAYS, LEAGUE_PAGES, COMPETITION_NAME_TO_KEY } = require('./site_dicts');
+const { sportsEventLd } = require('./seo_ld');
 
 // ★ シーズン期間（aggregate_season_stats.js の先頭と合わせる。新シーズンは両方を直す）
 const SEASON_START_DATE = '2026-08-01';
@@ -239,6 +240,9 @@ ${body}
 `;
 }
 
+// これからの試合の構造化データ（会場の分かっている試合だけ）
+const eventsLd = (matches, pageUrl) => matches.map(m => sportsEventLd(m, pageUrl, teamJP, compJP(m.competition?.code, m.competition?.name))).filter(Boolean);
+
 const archiveLink = day => (day && fs.existsSync(path.join(PUBLIC_DIR, 'archive', day, 'index.html')))
     ? ` ・ <a href="../../archive/${day}/index.html" style="color:#8b4513;">この日の結果一覧</a>` : '';
 
@@ -381,7 +385,8 @@ ${matesHtml}${leagueHtml}
         {
             '@context': 'https://schema.org', '@type': 'Person', name: p.full, nationality: 'Japan',
             jobTitle: 'サッカー選手', affiliation: { '@type': 'SportsTeam', name: tJP, sport: 'サッカー' }, url: canonical
-        }
+        },
+        ...eventsLd(p.upcoming, canonical)
     ];
 
     return pageShell({
@@ -534,13 +539,13 @@ function leaguePage(code) {
         canonical, depth: 2,
         h1: `${esc(L.name)}の日本人選手<br>試合日程・成績`,
         breadcrumbHtml: `<a href="../../index.html">TOP</a> ＞ <a href="../../player/">海外日本人選手一覧</a> ＞ <span>${esc(L.name)}</span>`,
-        jsonLd: {
+        jsonLd: [{
             '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
                 { '@type': 'ListItem', position: 1, name: 'しおやフットボール', item: `${SITE}/` },
                 { '@type': 'ListItem', position: 2, name: '海外日本人選手一覧', item: `${SITE}/player/` },
                 { '@type': 'ListItem', position: 3, name: `${L.name}の日本人選手`, item: canonical }
             ]
-        },
+        }, ...eventsLd(upcoming, canonical)],
         body,
         noindex: isThinLeague(code)
     });
