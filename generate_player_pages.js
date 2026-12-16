@@ -347,7 +347,7 @@ function pageShell({ title, description, canonical, depth, h1, breadcrumbHtml, j
     <main class="pp-wrap">
 ${body}
         <div class="pp-back"><a href="${up}index.html">今日の日本人選手の試合日程を見る</a></div>
-        <div class="pp-note"><a href="${up}about/" style="color:#8b4513;">このサイトについて</a> ／ <a href="${up}watch/" style="color:#8b4513;">日本で観る方法</a> ／ 運営：<a href="https://shioya-soft.com/" style="color:#8b4513;">しおやソフト</a></div>
+        <div class="pp-note"><a href="${up}ranking/" style="color:#8b4513;">得点ランキング</a> ／ <a href="${up}about/" style="color:#8b4513;">このサイトについて</a> ／ <a href="${up}watch/" style="color:#8b4513;">日本で観る方法</a> ／ 運営：<a href="https://shioya-soft.com/" style="color:#8b4513;">しおやソフト</a></div>
     </main>
     <!-- 下部メニュー（ほかのページと同じ） -->
     <div class="bottom-menu">
@@ -1173,6 +1173,95 @@ ${others.length ? `
     });
 }
 
+// ---------- 得点・アシストランキング（public/ranking/。2026-12-17〜） ----------
+// 「海外組 得点ランキング」「日本人 アシスト ランキング」などの検索の入口。
+// 選手ページと同じ数字（今季の公式戦すべて＝リーグ戦・国内カップ戦・欧州カップ戦の合計）で並べる
+const RANK_MAX = 20;          // 1つの表に出す順位（同じ順位の人はまとめて出す）
+const RATING_MIN_APPS = 5;    // 平均評価点の表に載せる最低の出場試合数（1試合だけの高い点が上に来ないように）
+function rankRows(list, valueOf, fmt = v => v) {
+    // 同じ数字は同じ順位（1, 2, 2, 4…）。同じ数字の中では出場時間の短い順（効率の良い順）
+    const sorted = list.filter(p => valueOf(p) > 0).sort((a, b) => valueOf(b) - valueOf(a) || a.total.minutes - b.total.minutes);
+    const out = [];
+    let rank = 0;
+    sorted.forEach((p, i) => {
+        if (i === 0 || valueOf(p) !== valueOf(sorted[i - 1])) rank = i + 1;
+        if (rank <= RANK_MAX) out.push({ p, rank, value: fmt(valueOf(p)) });
+    });
+    // 最後の順位に同じ数字の選手が大勢いて表が長くなるときは、その順位をまとめて「ほか○人」にする
+    let rest = null;
+    if (out.length > RANK_MAX) {
+        const lastRank = out[out.length - 1].rank;
+        const tail = out.filter(r => r.rank === lastRank);
+        if (lastRank > 1) { rest = { count: tail.length, value: tail[0].value }; out.splice(out.length - tail.length); }
+    }
+    out.rest = rest;
+    return out;
+}
+const avgRating = p => p.total.ratingCount ? p.total.ratingSum / p.total.ratingCount : 0;
+function rankingPage() {
+    const canonical = `${SITE}/ranking/`;
+    const ps = built.filter(p => p.total.apps > 0);
+    const asOf = mdJP(jst(new Date().toISOString()));
+    const lgShort = p => p.league ? leagueLabel(p.league).replace(/（.*）$/, '') : '';
+    const tables = [
+        { id: 'goals', h: 'ゴール数ランキング', col: 'ゴール', unit: 'ゴール', rows: rankRows(ps, p => p.total.goals) },
+        { id: 'assists', h: 'アシスト数ランキング', col: 'アシスト', unit: 'アシスト', rows: rankRows(ps, p => p.total.assists) },
+        { id: 'involve', h: '得点関与（ゴール＋アシスト）ランキング', col: '得点関与', unit: '', pre: '得点関与', rows: rankRows(ps, p => p.total.goals + p.total.assists) },
+        { id: 'minutes', h: '出場時間ランキング', col: '出場(分)', unit: '分', rows: rankRows(ps, p => p.total.minutes) },
+        { id: 'rating', h: `平均評価点ランキング（${RATING_MIN_APPS}試合以上出場）`, col: '平均評価点', unit: '', rows: rankRows(ps.filter(p => p.total.apps >= RATING_MIN_APPS), avgRating, v => v.toFixed(2)) }
+    ];
+    const tableHtml = t => t.rows.length ? `
+            <div class="pp-table-wrap">
+                <table class="pp-table">
+                    <tr><th style="white-space:nowrap;">順位</th><th>選手</th><th style="white-space:nowrap;">${t.col}</th><th style="white-space:nowrap;">試合</th></tr>${t.rows.map(({ p, rank, value }) => `
+                    <tr><td>${rank}</td><td class="pl"><a href="../player/${encodeURIComponent(p.full)}/">${esc(p.full)}</a><br><span><a href="../team/${teamSlug(p.team)}/" style="color:#666;">${esc(teamJP(p.team))}</a>${lgShort(p) ? `（${esc(lgShort(p))}）` : ''}</span></td><td><b>${value}</b></td><td>${p.total.apps}</td></tr>`).join('')}
+                </table>
+            </div>${t.rows.rest ? `
+            <div class="pp-note">ほかに${t.rows.rest.count}人が${t.pre || ''}${t.rows.rest.value}${t.unit}です。</div>` : ''}` : `<div class="pp-empty">まだ記録がありません。</div>`;
+    const top = t => t.rows.filter(r => r.rank === 1);
+    const names = t => top(t).map(r => `${r.p.full}（${teamJP(r.p.team)}）`).join('と');
+    const [G, A, I] = tables;
+    const lead = `海外のクラブでプレーする日本人選手の、${SEASON_LABEL}シーズンの公式戦（リーグ戦・国内カップ戦・欧州カップ戦の合計）の成績ランキングです。`
+        + (top(G).length ? `${asOf}時点で、ゴールがいちばん多いのは${names(G)}の${G.rows[0].value}ゴール` : '')
+        + (top(A).length ? `、アシストは${names(A)}の${A.rows[0].value}` : '')
+        + (top(I).length ? `、得点関与（ゴール＋アシスト）は${names(I)}の${I.rows[0].value}です。` : (top(G).length ? 'です。' : ''))
+        + `今季出場した${ps.length}人を対象に、毎朝更新しています。`;
+    const partialNote = PARTIAL_RECORDS.length ? `<div class="pp-note">${esc(PARTIAL_RECORDS.join('・'))}選手は、データの取り込み中のため、今季の記録の一部がまだ入っていません。</div>` : '';
+    const body = `
+        <section class="pp-card pp-profile">
+            <div class="pp-name" style="font-size:1.3rem;">${SEASON_LABEL}シーズンのランキング</div>
+            <p class="pp-lead">${esc(lead)}</p>
+            <div class="pp-links">${tables.map(t => `<a href="#${t.id}">${esc(t.h.replace(/ランキング.*$/, ''))}</a>`).join('')}</div>
+        </section>
+${tables.map(t => `
+        <section class="pp-card" id="${t.id}">
+            <h2>${esc(t.h)}</h2>${tableHtml(t)}
+        </section>`).join('')}
+        <section class="pp-card">
+            <h2>このランキングについて</h2>
+            <div class="pp-note" style="margin-top:0;">試合の記録は API-Football（API-Sports）のデータで、当サイトに掲載している日本人選手${built.length}人が対象です。同じ数字の選手は同じ順位とし、出場時間の短い順に並べています。評価点は同サービスの数値です。リーグごとの成績は<a href="../player/" style="color:#8b4513;">選手一覧</a>から各リーグのページで、並べ替えのできる表は<a href="../dashboard.html" style="color:#8b4513;">シーズン成績</a>で見られます。</div>${partialNote}
+        </section>`;
+    const itemList = (t, name) => ({
+        '@context': 'https://schema.org', '@type': 'ItemList', name, numberOfItems: t.rows.length,
+        itemListElement: t.rows.map((r, i) => ({ '@type': 'ListItem', position: i + 1, name: r.p.full, url: playerUrl(r.p.full) }))
+    });
+    return pageShell({
+        title: `海外日本人選手 得点・アシストランキング ${SEASON_LABEL} | しおやフットボール`,
+        description: `海外でプレーする日本人サッカー選手の${SEASON_LABEL}シーズンのゴール・アシスト・得点関与・出場時間・平均評価点のランキング。`
+            + (top(G).length ? `${asOf}時点の得点王は${top(G).map(r => r.p.full).join('・')}（${G.rows[0].value}ゴール）。` : '') + '毎朝更新。',
+        canonical, depth: 1,
+        h1: '海外日本人選手<br>得点・アシストランキング',
+        breadcrumbHtml: `<a href="../index.html">TOP</a> ＞ <span>得点・アシストランキング</span>`,
+        jsonLd: [{
+            '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'しおやフットボール', item: `${SITE}/` },
+                { '@type': 'ListItem', position: 2, name: '得点・アシストランキング', item: canonical }
+            ]
+        }, itemList(G, `海外日本人選手 ゴール数ランキング ${SEASON_LABEL}`), itemList(A, `海外日本人選手 アシスト数ランキング ${SEASON_LABEL}`)],
+        body
+    });
+}
+
 // ---------- 書き出し ----------
 fs.mkdirSync(PLAYER_DIR, { recursive: true });
 let changed = 0;
@@ -1244,6 +1333,12 @@ for (const team of teamsWithPlayers) {
     const did = writeIfChanged(path.join(PUBLIC_DIR, 'about', 'index.html'), aboutPage());
     const loc = `${SITE}/about/`;
     sitemapEntries.push({ loc, lastmod: did || !prevLastmod[loc] ? today : prevLastmod[loc] });
+}
+// 得点・アシストランキング
+{
+    const did = writeIfChanged(path.join(PUBLIC_DIR, 'ranking', 'index.html'), rankingPage());
+    const loc = `${SITE}/ranking/`;
+    sitemapEntries.splice(1, 0, { loc, lastmod: did || !prevLastmod[loc] ? today : prevLastmod[loc] });
 }
 // 日本で観る方法
 {
