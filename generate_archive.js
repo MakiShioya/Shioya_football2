@@ -1,4 +1,7 @@
 // generate_archive.js
+// 日別の「過去の試合結果」ページ（public/archive/YYYYMMDD/）、カレンダー（archive/index.html）、sitemap.xml を作る。
+// 2026-12-17〜 毎朝 local_update.sh から実行。全日付を作り直すが、中身が変わったファイルだけ書く。
+// sitemap.xml の lastmod は「中身が本当に変わった日」（前回の値を引き継ぐ）。
 const fs = require('fs');
 const path = require('path');
 
@@ -6,102 +9,32 @@ const path = require('path');
 const BASE_DIR = path.join(__dirname, 'public'); 
 const { isThinDate, applyArchiveRobots } = require('./archive_quality');
 
-// --- 2. 辞書データ ---
-const LEAGUE_INFO = {
-    "PL":  { jp: "プレミア" },
-    "PD":  { jp: "ラ・リーガ" },
-    "BL1": { jp: "ブンデス" },
-    "SA1": { jp: "セリエA" },
-    "FL1": { jp: "リーグアン" },
-    "ELC": { jp: "英2部" },
-    "PPL": { jp: "ポルトガル" },
-    "DED": { jp: "オランダ" },
-    "BSA": { jp: "ベルギー" },
-    "J1":  { jp: "Jリーグ" },
-    "SPL": { jp: "スコットランド" },
-    "CL":  { jp: "CL" },
-    "EL":  { jp: "EL" },
-    "ECL": { jp: "ECL" }
-};
-
-const TEAM_DISPLAYS = {
-    "Arsenal": "アーセナル", "Aston Villa": "アストン・ヴィラ", "Bournemouth": "ボーンマス", 
-    "Brentford": "ブレントフォード", "Brighton": "ブライトン", "Chelsea": "チェルシー", 
-    "Crystal Palace": "クリスタル・パレス", "Everton": "エヴァートン", "Fulham": "フラム", 
-    "Ipswich": "イプスウィッチ", "Leicester": "レスター", "Liverpool": "リヴァプール", 
-    "Manchester City": "マンチェスター・C", "Manchester United": "マンチェスター・U", 
-    "Newcastle": "ニューカッスル", "Nottingham Forest": "N・フォレスト", "Tottenham": "トッテナム", 
-    "West Ham": "ウェストハム", "Wolves": "ウルヴズ", "Blackburn": "ブラックバーン", 
-    "Burnley": "バーンリー", "Coventry": "コヴェントリー", "Derby": "ダービー", 
-    "Leeds": "リーズ", "Luton": "ルートン", "Middlesbrough": "ミドルズブラ", 
-    "Millwall": "ミルウォール", "Norwich": "ノリッジ", "Oxford": "オックスフォード", 
-    "Plymouth": "プリマス", "Portsmouth": "ポーツマス", "Preston": "プレストン", 
-    "QPR": "QPR", "Sheffield Utd": "シェフィールド・U", "Sheffield Wed": "シェフィールド・W", 
-    "Stoke City": "ストーク", "Sunderland": "サンダーランド", "Swansea": "スウォンジー", 
-    "Watford": "ワトフォード", "West Brom": "WBA", "Bristol City": "ブリストル・C", 
-    "Hull City": "ハル・シティ", "Southampton": "サウサンプトン", "Cardiff": "カーディフ", 
-    "Birmingham": "バーミンガム", "Alaves": "アラベス", "Athletic Club": "ビルバオ", 
-    "Atletico Madrid": "アトレティコ", "Barcelona": "バルセロナ", "Celta Vigo": "セルタ", 
-    "Espanyol": "エスパニョール", "Getafe": "ヘタフェ", "Girona": "ジローナ", 
-    "Las Palmas": "ラス・パルマス", "Leganes": "レガネス", "Mallorca": "マジョルカ", 
-    "Osasuna": "オサスナ", "Rayo Vallecano": "ラージョ", "Real Betis": "ベティス", 
-    "Real Madrid": "レアル・マドリード", "Real Sociedad": "レアル・ソシエダ", "Sevilla": "セビージャ", 
-    "Valencia": "バレンシア", "Valladolid": "バジャドリード", "Villarreal": "ビジャレアル", 
-    "oviedo": "オビエド", "Bayern München": "バイエルン", "Borussia Dortmund": "ドルトムント", 
-    "RB Leipzig": "ライプツィヒ", "VfB Stuttgart": "シュトゥットガルト", "1899 Hoffenheim": "ホッフェンハイム", 
-    "Bayer Leverkusen": "レヴァークーゼン", "Eintracht Frankfurt": "フランクフルト", "SC Freiburg": "フライブルク", 
-    "FC Augsburg": "アウクスブルク", "FSV Mainz 05": "マインツ", "Borussia Mönchengladbach": "ボルシアMG", 
-    "Werder Bremen": "ブレーメン", "Union Berlin": "ウニオン・ベルリン", "FC Koln": "ケルン", 
-    "Hamburger SV": "ハンブルガーSV", "FC St. Pauli": "ザンクトパウリ", "VfL Wolfsburg": "ヴォルフスブルク", 
-    "1. FC Heidenheim": "ハイデンハイム", "VfL Bochum": "ボーフム", "Fortuna Dusseldorf": "デュッセルドルフ", 
-    "Darmstadt 98": "ダルムシュタット", "Atalanta": "アタランタ", "Bologna": "ボローニャ", 
-    "Cagliari": "カリアリ", "Como": "コモ", "Empoli": "エンポリ", "Fiorentina": "フィオレンティーナ", 
-    "Genoa": "ジェノア", "Inter": "インテル", "Juventus": "ユヴェントス", "Lazio": "ラツィオ", 
-    "Lecce": "レッチェ", "AC Milan": "ミラン", "Monza": "モンツァ", "Napoli": "ナポリ", 
-    "Parma": "パルマ", "AS Roma": "ローマ", "Torino": "トリノ", "Udinese": "ウディネーゼ", 
-    "Venezia": "ヴェネツィア", "Hellas Verona": "ヴェローナ", "Angers": "アンジェ", "Auxerre": "オセール", 
-    "Stade Brestois 29": "ブレスト", "Le Havre": "ル・アーヴル", "Lens": "ランス", "Lille": "リール", 
-    "Lyon": "リヨン", "Marseille": "マルセイユ", "Monaco": "モナコ", "Montpellier": "モンペリエ", 
-    "Nantes": "ナント", "Nice": "ニース", "Paris Saint Germain": "パリSG", "Reims": "スタッド・ランス", 
-    "Rennes": "レンヌ", "Saint Etienne": "サンテティエンヌ", "Strasbourg": "ストラスブール", 
-    "Toulouse": "トゥールーズ", "Metz": "メス", "SL Benfica": "ベンフィカ", "Boavista FC": "ボアヴィスタ", 
-    "SC Braga": "ブラガ", "Casa Pia": "カーザ・ピア", "Estoril": "エストリル", 
-    "CF Estrela da Amadora": "エストレラ", "FC Famalicão": "ファマリカン", "SC Farense": "ファレンセ", 
-    "FC Porto": "ポルト", "Gil Vicente": "ジル・ヴィセンテ", "Moreirense FC": "モレイレンセ", 
-    "CD Nacional": "ナシオナル", "Rio Ave": "リオ・アヴェ", "CD Santa Clara": "サンタ・クララ", 
-    "Sporting CP": "スポルティング", "Vitória SC": "ヴィトーリア", "AVS Futebol SAD": "AVS", 
-    "FC Arouca": "アロウカ", "AFC Ajax": "アヤックス", "Almere City FC": "アルメレ・シティ", 
-    "AZ Alkmaar": "AZ", "Feyenoord": "フェイエノールト", "Fortuna Sittard": "フォルトゥナ", 
-    "GO Ahead Eagles": "ゴー・アヘッド", "FC Groningen": "フローニンゲン", "Heerenveen": "ヘーレンフェーン", 
-    "Heracles": "ヘラクレス", "NAC Breda": "NAC", "NEC Nijmegen": "NEC", "PEC Zwolle": "ズヴォレ", 
-    "PSV": "PSV", "Waalwijk": "RKC", "Sparta Rotterdam": "スパルタ", "Twente": "トゥウェンテ", 
-    "FC Utrecht": "ユヒト", "Willem II": "ヴィレムII", "Anderlecht": "アンデルレヒト", 
-    "Antwerp": "アントワープ", "Cercle Brugge KSV": "セルクル・ブルッヘ", 
-    "Sporting du Pays de Charleroi": "シャルルロワ", "Club Brugge KV": "クラブ・ブルッヘ", 
-    "Dender": "デンデル", "Genk": "ヘンク", "Gent": "ヘント", 
-    "KV Kortrijk": "コルトレイク", "KV Mechelen": "メヘレン", "Oud-Heverlee Leuven": "OHルーヴェン", 
-    "St. Truiden": "シント＝トロイデン", "Standard de Liège": "S・リエージュ", 
-    "Royale Union Saint-Gilloise": "サン＝ジロワーズ", "KVC Westerlo": "ウェステルロー", 
-    "SV Zulte Waregem": "ズルテ・ワレヘム", "Albirex Niigata": "新潟", "Avispa Fukuoka": "福岡", 
-    "Cerezo Osaka": "C大阪", "Consadole Sapporo": "札幌", "FC Tokyo": "FC東京", 
-    "Gamba Osaka": "G大阪", "Jubilo Iwata": "磐田", "Kashima": "鹿島", 
-    "Kashiwa Reysol": "柏", "Kawasaki Frontale": "川崎F", "Kyoto Sanga": "京都", 
-    "Machida Zelvia": "町田", "Nagoya Grampus": "名古屋", "Sagan Tosu": "鳥栖", 
-    "Sanfrecce Hiroshima": "広島", "Shonan Bellmare": "湘南", "Tokyo Verdy": "東京V", 
-    "Urawa Red Diamonds": "浦和", "Vissel Kobe": "神戸", "Yokohama F. Marinos": "横浜FM", 
-    "Celtic": "セルティック"
-};
+// --- 2. 辞書データ（生成スクリプト共通。site_dicts.js） ---
+const { LEAGUE_INFO, TEAM_DISPLAYS } = require('./site_dicts');
 
 // --- 3. ヘルパー関数 ---
 function formatJST(utcDateString) {
-    const date = new Date(utcDateString);
-    date.setHours(date.getHours() + 9);
-    const yyyy = date.getFullYear();
-    const mm = String(date.getMonth() + 1).padStart(2, '0');
-    const dd = String(date.getDate()).padStart(2, '0');
-    const hh = String(date.getHours()).padStart(2, '0');
-    const min = String(date.getMinutes()).padStart(2, '0');
+    // 9時間足した時刻を UTC の読み方で読む（実行する端末のタイムゾーンに左右されない）
+    const date = new Date(new Date(utcDateString).getTime() + 9 * 3600 * 1000);
+    const yyyy = date.getUTCFullYear();
+    const mm = String(date.getUTCMonth() + 1).padStart(2, '0');
+    const dd = String(date.getUTCDate()).padStart(2, '0');
+    const hh = String(date.getUTCHours()).padStart(2, '0');
+    const min = String(date.getUTCMinutes()).padStart(2, '0');
     return `${yyyy}/${mm}/${dd} ${hh}:${min}`;
+}
+
+function writeIfChanged(file, content) {
+    if (fs.existsSync(file) && fs.readFileSync(file, 'utf8') === content) return false;
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, content, 'utf8');
+    return true;
+}
+
+// 選手ページ（generate_player_pages.js が作る）がある選手は名前をリンクにする
+function playerNameHtml(name) {
+    return fs.existsSync(path.join(BASE_DIR, 'player', name, 'index.html'))
+        ? `<a href="../../player/${encodeURIComponent(name)}/" style="color: inherit;">${name}</a>` : name;
 }
 
 function getTeamName(englishName) {
@@ -138,16 +71,12 @@ if (validDates.length === 0) {
 // --- 5. 全日付のループ処理とHTML生成 ---
 let generatedCount = 0;
 let skippedCount = 0;
+const changedDates = new Set();
 
 validDates.forEach((targetDate, index) => {
     const ARCHIVE_DIR = path.join(BASE_DIR, 'archive', targetDate);
     const OUT_FILE = path.join(ARCHIVE_DIR, 'index.html');
     
-    if (fs.existsSync(OUT_FILE)) {
-        skippedCount++;
-        return; 
-    }
-
     const statsPath = path.join(MATCHES_DIR, `stats_${targetDate}.json`);
     const matchesPath = path.join(MATCHES_DIR, `matches_${targetDate}.json`);
 
@@ -192,7 +121,7 @@ validDates.forEach((targetDate, index) => {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content, viewport-fit=cover">
-    <meta name="description" content="${currentDisplayDate}に行われた海外日本人サッカー選手の試合結果と個人成績（スタメン・出場時間・評価点・得点・アシスト）の一覧です。">
+    <meta name="description" content="${currentDisplayDate}に行われた海外日本人サッカー選手の試合結果と個人成績（出場時間・評価点・得点・アシスト）の一覧です。">
     
     <meta property="og:title" content="${currentDisplayDate} 海外日本人選手 試合結果・成績 | しおやフットボール">
     <meta property="og:description" content="${currentDisplayDate}に行われた海外日本人サッカー選手の試合結果と個人成績一覧です。">
@@ -212,6 +141,7 @@ validDates.forEach((targetDate, index) => {
     ${JSON.stringify(breadcrumbJsonLD)}
     </script>
     
+    <link rel="preload" href="../../font/shioya-hand.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../../common.css">
 
     <style>
@@ -251,7 +181,7 @@ validDates.forEach((targetDate, index) => {
     </header>
 
     <nav class="breadcrumb-nav" aria-label="パンくずリスト">
-        <a href="../../index_web.html">TOP</a> ＞ <a href="../index.html">試合結果アーカイブ</a> ＞ <span>${targetDate}</span>
+        <a href="../../index.html">TOP</a> ＞ <a href="../index.html">試合結果アーカイブ</a> ＞ <span>${targetDate}</span>
     </nav>
 
     <main id="match-list">
@@ -286,15 +216,12 @@ validDates.forEach((targetDate, index) => {
             const pName = player.name;
             matchPlayerIdsStr += pName + ","; 
 
-            let statusText = "途中出場";
-            let badgeClass = "badge-sub";
-            
+            // API の先発フラグ（starter）は当てにならないので、出場したかどうかだけを出す
+            let statusText = "出場";
+            let badgeClass = "badge-starter";
             if (player.minutes === 0) {
                 statusText = "出場なし";
                 badgeClass = "badge-none";
-            } else if (player.starter) {
-                statusText = "スタメン";
-                badgeClass = "badge-starter";
             }
 
             let events = [];
@@ -304,7 +231,7 @@ validDates.forEach((targetDate, index) => {
 
             playersHtml += `
                 <div class="player-row" data-player-name="${pName}">
-                    <div class="player-name-text">${pName} <span class="status-badge ${badgeClass}">${statusText}</span></div>
+                    <div class="player-name-text">${playerNameHtml(pName)} <span class="status-badge ${badgeClass}">${statusText}</span></div>
                     <div>${player.minutes}分 評価:${player.rating} ${eventsHtml}</div>
                 </div>
             `;
@@ -327,16 +254,15 @@ validDates.forEach((targetDate, index) => {
 
     htmlContent += `
         <div class="static-back-link">
-            <a href="../../index_web.html">海外日本人サッカー選手 試合日程予定表トップへ戻る</a>
+            <a href="../../index.html">海外日本人サッカー選手 試合日程予定表トップへ戻る</a>
         </div>
     </main>
 
     <div class="bottom-menu">
-        <button class="menu-btn btn-schedule" onclick="location.href='../../index_web.html'">予定を確認</button>
-        <button class="menu-btn btn-results" onclick="location.href='../../performance.html'">昨日の日本人</button>
-        <button class="menu-btn btn-calendar" onclick="location.href='../../best11.html'">今週の日本代表</button>
-        <button class="menu-btn btn-transfer" onclick="location.href='../../transfer.html'">移籍</button>
-        <button class="menu-btn btn-notes" onclick="location.href='../../dashboard.html'">シーズン</button>
+        <button class="menu-btn btn-schedule" onclick="location.href='../../index.html'">試合日程</button>
+        <button class="menu-btn btn-results" onclick="location.href='../../performance.html'">昨日の<br>日本人</button>
+        <button class="menu-btn btn-calendar" onclick="location.href='../../best11.html'">今週の<br>日本代表</button>
+        <button class="menu-btn btn-transfer" onclick="location.href='../../transfer.html'">移籍情報</button>
     </div>
 
     <script>
@@ -379,14 +305,11 @@ validDates.forEach((targetDate, index) => {
 </html>
 `;
 
-    if (!fs.existsSync(ARCHIVE_DIR)){
-        fs.mkdirSync(ARCHIVE_DIR, { recursive: true });
-    }
-    fs.writeFileSync(OUT_FILE, htmlContent, 'utf8');
-    generatedCount++;
+    if (writeIfChanged(OUT_FILE, htmlContent)) { generatedCount++; changedDates.add(targetDate); }
+    else skippedCount++;
 }); 
 
-console.log(`新規作成: ${generatedCount} 件 / スキップ済: ${skippedCount} 件`);
+console.log(`[Archive] 日別ページ：書き換え ${generatedCount} 件 / 変更なし ${skippedCount} 件`);
 
 // --- 6. カレンダーページ（archive/index.html）の自動生成 ---
 console.log("カレンダー用一覧ページ (archive/index.html) を生成中...");
@@ -448,11 +371,10 @@ let calendarHtmlContent = `<!DOCTYPE html>
         </div>
     </main>
     <div class="bottom-menu">
-        <button class="menu-btn btn-schedule" onclick="location.href='../index_web.html'">予定を確認</button>
-        <button class="menu-btn btn-results" onclick="location.href='../performance.html'">昨日の日本人</button>
-        <button class="menu-btn btn-calendar" onclick="location.href='../best11.html'">今週の日本代表</button>
-        <button class="menu-btn btn-transfer" onclick="location.href='../transfer.html'">移籍</button>
-        <button class="menu-btn btn-notes" onclick="location.href='../dashboard.html'">シーズン</button>
+        <button class="menu-btn btn-schedule" onclick="location.href='../index.html'">試合日程</button>
+        <button class="menu-btn btn-results" onclick="location.href='../performance.html'">昨日の<br>日本人</button>
+        <button class="menu-btn btn-calendar" onclick="location.href='../best11.html'">今週の<br>日本代表</button>
+        <button class="menu-btn btn-transfer" onclick="location.href='../transfer.html'">移籍情報</button>
     </div>
     <script>
         const validDates = ${JSON.stringify(validDates)};
@@ -528,71 +450,67 @@ let calendarHtmlContent = `<!DOCTYPE html>
     </script>
 </body>
 </html>`;
-fs.writeFileSync(calendarHtmlPath, calendarHtmlContent, 'utf8');
-console.log(`[成功] アーカイブカレンダー (public/archive/index.html) の生成が完了しました！`);
+const calendarChanged = writeIfChanged(calendarHtmlPath, calendarHtmlContent);
+console.log(`[Archive] カレンダー（archive/index.html）：${calendarChanged ? '書き換え' : '変更なし'}`);
 
 // --- 7. sitemap.xml の自動同期更新 ---
-console.log("[SEO] sitemap.xml を動的に更新中...");
+// lastmod は「中身が本当に変わった日」にする（毎日すべてを今日にすると Google が日付を信用しなくなる）。
+//   トップ：毎朝の試合で中身が変わるので今日
+//   昨日の日本人：いちばん新しい stats ファイルの日付 ／ 今週の日本代表：いちばん新しい best11 ファイルの日付
+//   移籍情報：transfers.json の最新の lastUpdated ／ アーカイブ：書き換えた日（前回の値を引き継ぐ）
+const SITE = 'https://football.shioya-soft.com';
 const sitemapPath = path.join(BASE_DIR, 'sitemap.xml');
+const jstNow = new Date(Date.now() + 9 * 3600 * 1000);
+const todayFormatted = jstNow.toISOString().split('T')[0];
+const toIso = ymd => `${ymd.slice(0, 4)}-${ymd.slice(4, 6)}-${ymd.slice(6, 8)}`;
 
-// 【修正】エラーの原因だった変数 'd' を、厳密に日本時間(JST)基準で再定義します
-const d = new Date();
-d.setUTCHours(d.getUTCHours() + 9);
-const todayFormatted = d.toISOString().split('T')[0];
+const prevLastmod = {};
+if (fs.existsSync(sitemapPath)) {
+    const re = /<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g;
+    let mm; const xml = fs.readFileSync(sitemapPath, 'utf8');
+    while ((mm = re.exec(xml))) prevLastmod[mm[1]] = mm[2];
+}
+const keepOrToday = (loc, changed) => (changed || !prevLastmod[loc]) ? todayFormatted : prevLastmod[loc];
 
-let sitemapContent = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+const latestFileDate = (dir, re) => {
+    if (!fs.existsSync(dir)) return null;
+    const ds = fs.readdirSync(dir).map(f => (f.match(re) || [])[1]).filter(Boolean).sort();
+    return ds.length ? toIso(ds[ds.length - 1]) : null;
+};
+const statsLatest = latestFileDate(MATCHES_DIR, /^stats_(\d{8})\.json$/);
+const best11Latest = latestFileDate(path.join(BASE_DIR, 'data', 'best11'), /^best11_(\d{8})\.json$/);
+let transferLatest = null;
+try {
+    const ts = JSON.parse(fs.readFileSync(path.join(BASE_DIR, 'data', 'transfers.json'), 'utf8')).transfers || [];
+    const ds = ts.map(t => (t.lastUpdated || '').slice(0, 10).replace(/\//g, '-')).filter(x => /^\d{4}-\d{2}-\d{2}$/.test(x)).sort();
+    transferLatest = ds.length ? ds[ds.length - 1] : null;
+} catch (e) { /* 読めなければ lastmod なし */ }
 
-  <!-- 1. 固定ページ（主要コンテンツ群） -->
-  <url>
-    <loc>https://football.shioya-soft.com/</loc>
-    <lastmod>${todayFormatted}</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://football.shioya-soft.com/performance.html</loc>
-    <lastmod>${todayFormatted}</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://football.shioya-soft.com/best11.html</loc>
-    <lastmod>${todayFormatted}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://football.shioya-soft.com/transfer.html</loc>
-    <lastmod>${todayFormatted}</lastmod>
-    <changefreq>always</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <!-- 2. アーカイブのハブ（カレンダーインデックス） -->
-  <url>
-    <loc>https://football.shioya-soft.com/archive/</loc>
-    <lastmod>${todayFormatted}</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-`;
-
-// 3. 有効な日別アーカイブページをすべてインジェクション
+const entries = [
+    { loc: `${SITE}/`, lastmod: todayFormatted, changefreq: 'daily', priority: '1.0' },
+    { loc: `${SITE}/performance.html`, lastmod: statsLatest, changefreq: 'daily', priority: '0.9' },
+    { loc: `${SITE}/best11.html`, lastmod: best11Latest, changefreq: 'weekly', priority: '0.8' },
+    { loc: `${SITE}/transfer.html`, lastmod: transferLatest, changefreq: 'weekly', priority: '0.8' },
+    { loc: `${SITE}/archive/`, lastmod: keepOrToday(`${SITE}/archive/`, calendarChanged), changefreq: 'daily', priority: '0.8' }
+];
 // 出場者のいない日（archive_quality.js）は検索に出さないので載せない
-validDates.filter(date => !isThinDate(date)).forEach(date => {
-    sitemapContent += `  <url>
-    <loc>https://football.shioya-soft.com/archive/${date}/index.html</loc>
-    <lastmod>${todayFormatted}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>\n`;
-});
+for (const date of validDates.filter(dt => !isThinDate(dt))) {
+    const loc = `${SITE}/archive/${date}/index.html`;
+    entries.push({ loc, lastmod: keepOrToday(loc, changedDates.has(date)), changefreq: 'monthly', priority: '0.5' });
+}
 
-sitemapContent += `</urlset>`;
-
-fs.writeFileSync(sitemapPath, sitemapContent, 'utf8');
-console.log(`[成功] 最新の有効なアーカイブ計 ${validDates.length} 件を組み込んだ sitemap.xml を上書き保存しました。`);
+const sitemapContent = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${entries.map(e => `  <url>
+    <loc>${e.loc}</loc>${e.lastmod ? `
+    <lastmod>${e.lastmod}</lastmod>` : ''}
+    <changefreq>${e.changefreq}</changefreq>
+    <priority>${e.priority}</priority>
+  </url>`).join('\n')}
+</urlset>
+`;
+writeIfChanged(sitemapPath, sitemapContent);
+console.log(`[Archive] sitemap.xml：${entries.length} 件（日別 ${entries.length - 5} 件）`);
 
 // 既存の日別ページの robots を付け直す（薄い日は noindex）
 applyArchiveRobots();
