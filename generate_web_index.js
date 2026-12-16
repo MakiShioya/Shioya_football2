@@ -20,7 +20,7 @@ if (!fs.existsSync(matchesPath) || !fs.existsSync(indexPath)) {
 const allMatches = JSON.parse(fs.readFileSync(matchesPath, 'utf8')).response.matches || [];
 const JP_TEAM_PLAYERS = JSON.parse(fs.readFileSync(playerDictionaryPath, 'utf8'));
 
-const { LEAGUE_INFO, MAJOR_LEAGUE_CODES, TEAM_DISPLAYS } = require('./site_dicts');
+const { LEAGUE_INFO, MAJOR_LEAGUE_CODES, TEAM_DISPLAYS, LEAGUE_PAGES } = require('./site_dicts');
 
 // 五大リーグ＆日本人所属チームの試合のみに絞り込んでHTMLを組み立てる
 const filtered = allMatches.filter(match => {
@@ -151,8 +151,16 @@ indexHtml = indexHtml.replace(targetTabContainer, injectedButtonHtml);
 // （main の中は app.js が描き直すので、外に置く。Web版だけ）
 const allPlayerNames = [];
 for (const ps of Object.values(JP_TEAM_PLAYERS)) for (const p of Object.values(ps)) allPlayerNames.push(p.full);
+// リーグ別ページ（generate_player_pages.js が作ったものだけ）へのリンク
+const leagueLinks = Object.values(LEAGUE_PAGES)
+    .filter(l => fs.existsSync(path.join(__dirname, 'public', 'league', l.slug, 'index.html')))
+    .map(l => `<a href="league/${l.slug}/" style="color: #8b4513; font-weight: bold; margin-right: 10px;">${l.name}</a>`).join('\n            ');
 const playerLinksHtml = `
     <section style="width: 95%; max-width: 500px; margin: -110px auto 0; background: #fff8dc; border: 3px solid #8b4513; border-radius: 12px; padding: 12px 14px; color: #333;">
+        <h2 style="font-size: 1rem; margin: 0 0 8px; color: #432517;">リーグ別の日本人選手</h2>
+        <div style="font-size: 0.85rem; line-height: 2; margin-bottom: 10px;">
+            ${leagueLinks}
+        </div>
         <h2 style="font-size: 1rem; margin: 0 0 8px; color: #432517;">選手別の試合日程・成績</h2>
         <div style="font-size: 0.85rem; line-height: 2;">
             ${allPlayerNames.map(n => `<a href="player/${encodeURIComponent(n)}/" style="color: #8b4513; margin-right: 10px;">${n}</a>`).join('\n            ')}

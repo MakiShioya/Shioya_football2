@@ -93,4 +93,18 @@ const TEAM_DISPLAYS = {
     "Holstein Kiel": "キール", "Bolton Wanderers": "ボルトン"
 };
 
-module.exports = { LEAGUE_INFO, MAJOR_LEAGUE_CODES, TEAM_DISPLAYS };
+// リーグ別ページ（public/league/<slug>/）の URL 用の名前と表示名
+const LEAGUE_PAGES = {
+    PL:  { slug: 'premier-league',       name: 'プレミアリーグ' },
+    PD:  { slug: 'la-liga',              name: 'ラ・リーガ' },
+    BL1: { slug: 'bundesliga',           name: 'ブンデスリーガ' },
+    SA1: { slug: 'serie-a',              name: 'セリエA' },
+    FL1: { slug: 'ligue-1',              name: 'リーグ・アン' },
+    ELC: { slug: 'championship',         name: 'チャンピオンシップ' },
+    PPL: { slug: 'primeira-liga',        name: 'プリメイラ・リーガ' },
+    DED: { slug: 'eredivisie',           name: 'エールディヴィジ' },
+    BSA: { slug: 'jupiler-pro-league',   name: 'ジュピラー・プロ・リーグ' },
+    SPL: { slug: 'scottish-premiership', name: 'スコティッシュ・プレミアシップ' }
+};
+
+module.exports = { LEAGUE_INFO, MAJOR_LEAGUE_CODES, TEAM_DISPLAYS, LEAGUE_PAGES };

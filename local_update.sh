@@ -35,11 +35,11 @@ node fetch_data.js || echo "[Warn] データ取得の一部に失敗しました
 # 6. Web版SEO用のHTMLファイルを自動生成
 node generate_web_index.js
 node generate_web_transfer.js
-# 選手ごとのページ（public/player/）と sitemap_players.xml
+# 選手ごとのページ（public/player/）・リーグ別ページ（public/league/）と sitemap_players.xml
 node generate_player_pages.js || echo "[Warn] 選手ページの生成に失敗しました"
 
 # 7. GitHubへのプッシュ処理 (public/index_web.html を追加)
-git add public/data/matches/ public/data/transfers.json public/index_web.html public/transfer_web.html public/player/ public/sitemap_players.xml
+git add public/data/matches/ public/data/transfers.json public/index_web.html public/transfer_web.html public/player/ public/league/ public/sitemap_players.xml
 
 # 変更があった場合のみコミットとプッシュを行う
 if ! git diff --staged --quiet; then
