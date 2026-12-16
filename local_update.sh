@@ -43,6 +43,8 @@ node generate_web_transfer.js
 node generate_player_pages.js || echo "[Warn] 選手ページの生成に失敗しました"
 # 軽量フォントに無い文字が出ていないか（見つかったらログに警告。処理は止めない）
 node check_font_chars.js || echo "[Warn] フォントの文字チェックに失敗しました"
+# 選手辞書が API のデータとずれていないか（[Dict] の行。朝の見回りが読む）
+node check_dictionary.js || echo "[Warn] 選手辞書の点検に失敗しました"
 
 # 7. GitHubへのプッシュ処理 (public/index_web.html を追加)
 git add public/data/matches/ public/data/transfers.json public/index_web.html public/transfer_web.html public/player/ public/league/ public/sitemap_players.xml
