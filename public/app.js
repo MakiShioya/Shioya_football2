@@ -104,6 +104,20 @@ const TEAM_DISPLAYS = {
 };
 
 let JAPANESE_PLAYERS = {};
+// 日本での配信（data/broadcasts.json）。読めなければ視聴の行は出さない
+let BROADCASTS = null;
+function broadcastLine(match) {
+    if (!BROADCASTS) return '';
+    const code = match.competition && match.competition.code;
+    let e = (code && code !== 'OTHER') ? BROADCASTS.byCode[code] : null;
+    if (!e) {
+        const byName = BROADCASTS.byName[match.competition && match.competition.name];
+        if (byName && !byName.englandOnly) e = byName; // League Cup は他国の大会も同じ名前なので、トップでは出さない
+    }
+    if (!e) return '';
+    const text = e.services.map(sv => `${sv.name}（${sv.type}）`).join('、');
+    return `<div style="font-size: 0.75em; color: #666; margin-top: 8px; text-align: center;">視聴：${text}</div>`;
+}
 let allMatches = [];
 let targetDate = new Date();
 
@@ -321,6 +335,7 @@ function renderMatches() {
                         ${awayBadge}
                     </div>
                 </div>
+                ${broadcastLine(match)}
             </div>
         `;
     }).join('');
@@ -331,6 +346,12 @@ window.addEventListener('DOMContentLoaded', async () => {
     document.getElementById('league-filter').addEventListener('change', renderMatches);
     document.getElementById('japanese-filter').addEventListener('change', renderMatches);
     document.getElementById('major-league-filter').addEventListener('change', renderMatches);
+
+    // 配信の表は待たずに読み込み、届いたら描き直す
+    fetch(`https://football.shioya-soft.com/data/broadcasts.json?t=${new Date().getTime()}`)
+        .then(r => r.ok ? r.json() : null)
+        .then(d => { if (d) { BROADCASTS = d; if (allMatches.length) renderMatches(); } })
+        .catch(() => {});
 
     // 2. 選手辞書を読み込みつつ、即座に試合一覧を描画（ログイン待機ゼロ）
     try {

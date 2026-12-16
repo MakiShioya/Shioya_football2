@@ -1,0 +1,193 @@
+{
+  "_説明": "日本での配信状況（手で編集するデータ。2026-12-16 作成、塩谷さん確認済み）。生成スクリプトと app.js が読む。リーグは competition.code、カップ戦は大会名（byName）で試合に対応させる。League Cup は名前が他国と同じなので、イングランドのチーム（PL・ELC）のときだけ使う（englandOnly）。",
+  "season": "2026-27",
+  "checked": "2026-12-16",
+  "note": "放送・配信の予定は変わることがあります。最新の情報は各サービスでご確認ください。",
+  "byCode": {
+    "PL": {
+      "name": "プレミアリーグ",
+      "services": [
+        {
+          "name": "U-NEXT サッカーパック",
+          "type": "有料",
+          "price": "月額2,600円",
+          "note": "全380試合ライブ・見逃し。独占"
+        }
+      ]
+    },
+    "PD": {
+      "name": "ラ・リーガ",
+      "services": [
+        {
+          "name": "DAZN",
+          "type": "有料"
+        },
+        {
+          "name": "ABEMA de DAZN",
+          "type": "有料"
+        },
+        {
+          "name": "U-NEXT サッカーパック",
+          "type": "有料",
+          "price": "月額2,600円"
+        }
+      ]
+    },
+    "BL1": {
+      "name": "ブンデスリーガ",
+      "services": [
+        {
+          "name": "DAZN",
+          "type": "有料",
+          "note": "全試合"
+        },
+        {
+          "name": "ABEMA de DAZN",
+          "type": "有料"
+        },
+        {
+          "name": "ABEMA",
+          "type": "一部無料",
+          "note": "注目試合を無料配信（対象は番組表で確認）"
+        }
+      ]
+    },
+    "SA1": {
+      "name": "セリエA",
+      "services": [
+        {
+          "name": "DAZN",
+          "type": "有料"
+        },
+        {
+          "name": "ABEMA de DAZN",
+          "type": "有料"
+        }
+      ]
+    },
+    "FL1": {
+      "name": "リーグ・アン",
+      "services": [
+        {
+          "name": "DAZN",
+          "type": "有料"
+        },
+        {
+          "name": "ABEMA de DAZN",
+          "type": "有料"
+        }
+      ]
+    },
+    "DED": {
+      "name": "エールディヴィジ",
+      "services": [
+        {
+          "name": "U-NEXT サッカーパック",
+          "type": "有料",
+          "price": "月額2,600円",
+          "note": "独占"
+        }
+      ]
+    },
+    "BSA": {
+      "name": "ジュピラー・プロ・リーグ（ベルギー）",
+      "services": [
+        {
+          "name": "DAZN",
+          "type": "有料"
+        },
+        {
+          "name": "ABEMA de DAZN",
+          "type": "有料"
+        }
+      ]
+    },
+    "PPL": {
+      "name": "プリメイラ・リーガ（ポルトガル）",
+      "services": [
+        {
+          "name": "DAZN",
+          "type": "有料"
+        },
+        {
+          "name": "ABEMA de DAZN",
+          "type": "有料"
+        }
+      ]
+    },
+    "CL": {
+      "name": "UEFAチャンピオンズリーグ",
+      "services": [
+        {
+          "name": "WOWOW（WOWOWオンデマンド）",
+          "type": "有料",
+          "price": "月額2,530円",
+          "note": "全試合"
+        },
+        {
+          "name": "Lemino プレミアム",
+          "type": "有料",
+          "note": "第2節から決勝まで全試合"
+        }
+      ]
+    },
+    "EL": {
+      "name": "UEFAヨーロッパリーグ",
+      "services": [
+        {
+          "name": "WOWOW（WOWOWオンデマンド）",
+          "type": "有料",
+          "price": "月額2,530円",
+          "note": "一部はアーカイブ配信"
+        },
+        {
+          "name": "Lemino プレミアム",
+          "type": "有料"
+        }
+      ]
+    },
+    "ECL": {
+      "name": "UEFAカンファレンスリーグ",
+      "services": [
+        {
+          "name": "WOWOW（WOWOWオンデマンド）",
+          "type": "有料",
+          "note": "注目試合のみ"
+        }
+      ]
+    }
+  },
+  "byName": {
+    "FA Cup": {
+      "name": "FAカップ",
+      "services": [
+        {
+          "name": "U-NEXT サッカーパック",
+          "type": "有料",
+          "price": "月額2,600円",
+          "note": "独占"
+        }
+      ]
+    },
+    "League Cup": {
+      "name": "カラバオカップ（EFLカップ）",
+      "services": [
+        {
+          "name": "DAZN",
+          "type": "有料"
+        }
+      ],
+      "englandOnly": true
+    },
+    "Copa del Rey": {
+      "name": "コパ・デル・レイ",
+      "services": [
+        {
+          "name": "U-NEXT サッカーパック",
+          "type": "有料",
+          "price": "月額2,600円"
+        }
+      ]
+    }
+  }
+}

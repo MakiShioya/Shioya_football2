@@ -22,6 +22,17 @@ const JP_TEAM_PLAYERS = JSON.parse(fs.readFileSync(playerDictionaryPath, 'utf8')
 
 const { LEAGUE_INFO, MAJOR_LEAGUE_CODES, TEAM_DISPLAYS, LEAGUE_PAGES } = require('./site_dicts');
 const { sportsEventLd } = require('./seo_ld');
+// 日本での配信（app.js の broadcastLine と同じ決まり）
+let BROADCASTS = null;
+try { BROADCASTS = JSON.parse(fs.readFileSync(path.join(__dirname, 'public', 'data', 'broadcasts.json'), 'utf8')); } catch (e) { BROADCASTS = null; }
+function broadcastLine(match) {
+    if (!BROADCASTS) return '';
+    const code = match.competition && match.competition.code;
+    let e = (code && code !== 'OTHER') ? BROADCASTS.byCode[code] : null;
+    if (!e) { const b = BROADCASTS.byName[match.competition && match.competition.name]; if (b && !b.englandOnly) e = b; }
+    if (!e) return '';
+    return `<div style="font-size: 0.75em; color: #666; margin-top: 8px; text-align: center;">視聴：${e.services.map(sv => `${sv.name}（${sv.type}）`).join('、')}</div>`;
+}
 
 // 五大リーグ＆日本人所属チームの試合のみに絞り込んでHTMLを組み立てる
 const filtered = allMatches.filter(match => {
@@ -127,6 +138,7 @@ if (filtered.length === 0) {
                         ${awayBadge}
                     </div>
                 </div>
+                ${broadcastLine(match)}
             </div>`;
     }).join('\n');
 }

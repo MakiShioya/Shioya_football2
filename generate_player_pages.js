@@ -123,6 +123,42 @@ const teamLeague = {};
     for (const [t, c] of Object.entries(count)) teamLeague[t] = Object.entries(c).sort((a, b) => b[1] - a[1])[0][0];
 }
 
+// ---------- 日本での配信（public/data/broadcasts.json。手で編集するデータ） ----------
+let BROADCASTS = { byCode: {}, byName: {}, note: '' };
+try { BROADCASTS = JSON.parse(fs.readFileSync(path.join(PUBLIC_DIR, 'data', 'broadcasts.json'), 'utf8')); } catch (e) { console.log('[Player] broadcasts.json を読めませんでした（視聴方法は出しません）'); }
+const ENGLAND = ['PL', 'ELC'];
+// 試合（とその試合の日本人のいるチーム）→ 配信の項目
+function broadcastFor(m, team) {
+    const code = m.competition?.code;
+    if (code && code !== 'OTHER' && BROADCASTS.byCode[code]) return BROADCASTS.byCode[code];
+    const e = BROADCASTS.byName[m.competition?.name];
+    if (!e) return null;
+    if (e.englandOnly && !ENGLAND.includes(teamLeague[team])) return null; // League Cup は他国の大会も同じ名前
+    return e;
+}
+const servicesText = e => e.services.map(sv => `${sv.name}（${sv.type}）`).join('、');
+// 視聴方法の表（大会ごと）
+function broadcastTableHtml(entries) {
+    if (!entries.length) return '';
+    return entries.map(e => `
+            <div class="pp-match">
+                <div class="pp-match-head">${esc(e.name)}</div>
+                ${e.services.map(sv => `<div class="pp-line"><b>${esc(sv.name)}</b>：${esc(sv.type)}${sv.price ? `（${esc(sv.price)}）` : ''}${sv.note ? ` ・ ${esc(sv.note)}` : ''}</div>`).join('')}
+            </div>`).join('') + `
+            <div class="pp-note">${esc(BROADCASTS.note || '')}（${esc(BROADCASTS.checked || '')} 時点）</div>`;
+}
+// チームが今季戦っている大会の配信の項目（リーグ → 欧州カップ → 国内カップの順。重複なし）
+function teamBroadcasts(team) {
+    const seen = new Map();
+    const ms = Object.values(matchLookup).filter(m => m.utcDate && m.utcDate.substring(0, 10) >= SEASON_START_DATE && (m.homeTeam.name === team || m.awayTeam.name === team));
+    const order = e => (Object.values(BROADCASTS.byCode).indexOf(e) >= 0 ? 0 : 1);
+    for (const m of ms) { const e = broadcastFor(m, team); if (e && !seen.has(e.name)) seen.set(e.name, e); }
+    const lg = teamLeague[team] && BROADCASTS.byCode[teamLeague[team]];
+    const list = [...seen.values()].sort((a, b) => order(a) - order(b));
+    if (lg) { const i = list.indexOf(lg); if (i > 0) { list.splice(i, 1); list.unshift(lg); } }
+    return list;
+}
+
 // ---------- 1人分の集計 ----------
 function buildPlayer(p) {
     const recs = Object.values(records[p.full] || {}).sort((a, b) => b.match.utcDate.localeCompare(a.match.utcDate));
@@ -305,7 +341,8 @@ function upcomingRow(m, p) {
     return `
             <div class="pp-match">
                 <div class="pp-match-head">${esc(compJP(m.competition?.code, m.competition?.name))}</div>
-                <div class="pp-match-main"><span class="pp-vs">vs ${esc(opp)}（${isHome ? 'ホーム' : 'アウェイ'}）</span><span class="pp-score">${t.label} ${t.time}</span></div>
+                <div class="pp-match-main"><span class="pp-vs">vs ${esc(opp)}（${isHome ? 'ホーム' : 'アウェイ'}）</span><span class="pp-score">${t.label} ${t.time}</span></div>${broadcastFor(m, p.team) ? `
+                <div class="pp-line">視聴：${esc(servicesText(broadcastFor(m, p.team)))}</div>` : ''}
             </div>`;
 }
 
@@ -355,6 +392,11 @@ function playerPage(p) {
             <h2>${esc(p.short)}の次の試合（日本時間）</h2>${upcomingHtml}
         </section>
 
+${teamBroadcasts(p.team).length ? `
+        <section class="pp-card">
+            <h2>${esc(p.short)}（${esc(tJP)}）の試合を日本で観るには</h2>${broadcastTableHtml(teamBroadcasts(p.team))}
+        </section>
+` : ''}
         <section class="pp-card">
             <h2>${SEASON_LABEL}シーズンの成績</h2>
             <div class="pp-stats">
@@ -455,7 +497,8 @@ function leaguePage(code) {
             <div class="pp-match">
                 <div class="pp-match-head">${t.label} ${t.time}（日本時間）</div>
                 <div class="pp-match-main"><span class="pp-vs">${esc(teamJP(m.homeTeam.name))} vs ${esc(teamJP(m.awayTeam.name))}</span></div>
-                <div class="pp-line">日本人：${[hn, an].filter(Boolean).join('、')}</div>
+                <div class="pp-line">日本人：${[hn, an].filter(Boolean).join('、')}</div>${broadcastFor(m, teams.has(m.homeTeam.name) ? m.homeTeam.name : m.awayTeam.name) ? `
+                <div class="pp-line">視聴：${esc(servicesText(broadcastFor(m, teams.has(m.homeTeam.name) ? m.homeTeam.name : m.awayTeam.name)))}</div>` : ''}
             </div>`;
     }).join('') : `<div class="pp-empty">今日・明日、このリーグで日本人選手のいるチームの試合はありません。</div>`;
 
@@ -499,6 +542,7 @@ function leaguePage(code) {
     const top = ps.find(p => p.total.goals + p.total.assists > 0);
     const lead = `${label}でプレーする日本人選手は${ps.length}人（${SEASON_LABEL}シーズンに出場したのは${playing}人）です。`
         + (top ? `得点関与がいちばん多いのは${top.full}（${top.total.goals}ゴール・${top.total.assists}アシスト）。` : '')
+        + (BROADCASTS.byCode[code] ? `日本では${servicesText(BROADCASTS.byCode[code])}で視聴できます。` : '')
         + `今日・明日の試合日程（日本時間）と、各選手の今季成績・直近の結果を毎日更新しています。`;
 
     const body = `
@@ -510,6 +554,11 @@ function leaguePage(code) {
         <section class="pp-card">
             <h2>今日・明日の試合（日本時間）</h2>${upcomingHtml}
         </section>
+${BROADCASTS.byCode[code] ? `
+        <section class="pp-card">
+            <h2>${esc(L.name)}を日本で観るには（${esc(BROADCASTS.season || '')}）</h2>${broadcastTableHtml([BROADCASTS.byCode[code]])}
+        </section>
+` : ''}
 
         <section class="pp-card">
             <h2>${SEASON_LABEL}シーズンの成績</h2>
