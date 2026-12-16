@@ -74,3 +74,6 @@ node_modules/
 # 公開のたびに GitHub Actions が作るもの（generate_web_pages.js）
 public/performance_web.html
 public/best11_web.html
+
+# 成績の取り直しの一覧（refetch_stats.js が使う。手元だけ）
+tools/refetch_queue.json

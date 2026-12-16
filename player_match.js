@@ -17,4 +17,31 @@ function matchesPlayer(apiName, engKey, playerObj) {
         new RegExp(`(^|[^A-Za-z])${escapeRe(normalize(key))}($|[^A-Za-z])`).test(name));
 }
 
-module.exports = { matchesPlayer };
+// fixtures/players の応答から、辞書（dict）にいる日本人選手の行だけを取り出す。
+// fetch_data.js（毎朝）と refetch_stats.js（取り直し）が使う
+function extractStats(statsData, fixtureId, compCode, dict) {
+    const result = [];
+    for (const teamStats of (statsData.response || [])) {
+        const targetPlayers = dict[teamStats.team.name];
+        if (!targetPlayers) continue;
+        for (const p of teamStats.players) {
+            for (const [engKey, playerObj] of Object.entries(targetPlayers)) {
+                if (!matchesPlayer(p.player.name, engKey, playerObj)) continue;
+                const s = p.statistics[0];
+                result.push({
+                    fixtureId: fixtureId,
+                    compCode: compCode,
+                    name: playerObj.full,
+                    minutes: s.games.minutes || 0,
+                    rating: s.games.rating || "-",
+                    starter: s.games.substitute === false,
+                    goals: s.goals.total || 0,
+                    assists: s.goals.assists || 0
+                });
+            }
+        }
+    }
+    return result;
+}
+
+module.exports = { matchesPlayer, extractStats };

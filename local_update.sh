@@ -35,6 +35,8 @@ done
 
 # 5. データ取得スクリプトの実行（取りこぼした日の取り直しも含む）
 node fetch_data.js || echo "[Warn] データ取得の一部に失敗しました（翌朝に取り直します）"
+# 欠けている今季の成績を、残りの枠で少しずつ取り直す（一覧 tools/refetch_queue.json が空になったら何もしない。2026-12-16〜）
+node refetch_stats.js || echo "[Warn] 成績の取り直しに失敗しました"
 
 # 6. Web版SEO用のHTMLファイルを自動生成
 node generate_web_index.js

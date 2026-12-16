@@ -200,9 +200,14 @@ function buildPlayer(p) {
 const built = players.map(buildPlayer);
 // 今季まだ1分も出ていない選手のページは中身が薄いので、検索に出さない（出場したら自動で戻る）
 // 英語名の不一致で、2026-12-15 までの出場記録が欠けている選手（名前の照合は 2026-12-16 に修正済み）。
-// 取り直しが済むまでは「記録を取り込み中」と書き、出場0だった3人のページは検索にも出さない。取り直したらこの2行を空にする
-const PARTIAL_RECORDS = ['堂安律', '齋藤俊輔', '伊藤洋輝', '伊東純也'];
-const HIDDEN_UNTIL_REFETCH = ['堂安律', '齋藤俊輔', '伊藤洋輝'];
+// 取り直し（refetch_stats.js）の一覧 tools/refetch_queue.json に、その選手のチームの試合が残っている間は
+// 「記録を取り込み中」と書き、出場0だった3人のページは検索にも出さない。取り直しが終われば自動で外れる
+const PARTIAL_LIST = ['堂安律', '齋藤俊輔', '伊藤洋輝', '伊東純也', '伊藤涼太郎'];
+const HIDDEN_LIST = ['堂安律', '齋藤俊輔', '伊藤洋輝'];
+const pendingTeams = new Set();
+try { for (const q of JSON.parse(fs.readFileSync(path.join(__dirname, 'tools', 'refetch_queue.json'), 'utf8'))) q.teams.forEach(t => pendingTeams.add(t)); } catch (e) { /* 一覧が無い＝取り直しは終わっている */ }
+const PARTIAL_RECORDS = built.filter(p => PARTIAL_LIST.includes(p.full) && pendingTeams.has(p.team)).map(p => p.full);
+const HIDDEN_UNTIL_REFETCH = PARTIAL_RECORDS.filter(n => HIDDEN_LIST.includes(n));
 const isThin = p => p.total.apps === 0 || HIDDEN_UNTIL_REFETCH.includes(p.full);
 const teammatesOf = p => built.filter(o => o.team === p.team && o.full !== p.full);
 

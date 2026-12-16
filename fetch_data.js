@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const { matchesPlayer } = require('./player_match');
+const { extractStats } = require('./player_match');
 const { hasNamesakeTeam } = require('./public/team_names.js');
 
 const API_KEY = process.env.API_SPORTS_KEY;
@@ -74,34 +74,8 @@ function isJapaneseTeamMatch(m) {
     return !hasNamesakeTeam(m) && (isJapaneseTeam(m.homeTeam.name) || isJapaneseTeam(m.awayTeam.name));
 }
 
-// fixtures/players の応答から、日本人選手の行だけを取り出す
-function extractJapaneseStats(statsData, fixtureId, compCode) {
-    const result = [];
-    for (const teamStats of (statsData.response || [])) {
-        const targetPlayers = JP_TEAM_PLAYERS[teamStats.team.name];
-        if (!targetPlayers) continue;
-
-        for (const p of teamStats.players) {
-            const apiName = p.player.name;
-            for (const [engKey, playerObj] of Object.entries(targetPlayers)) {
-                if (matchesPlayer(apiName, engKey, playerObj)) {
-                    const s = p.statistics[0];
-                    result.push({
-                        fixtureId: fixtureId,
-                        compCode: compCode,
-                        name: playerObj.full, // ここはフルネームを維持
-                        minutes: s.games.minutes || 0,
-                        rating: s.games.rating || "-",
-                        starter: s.games.substitute === false,
-                        goals: s.goals.total || 0,
-                        assists: s.goals.assists || 0
-                    });
-                }
-            }
-        }
-    }
-    return result;
-}
+// fixtures/players の応答から、日本人選手の行だけを取り出す（player_match.js の共通部品）
+const extractJapaneseStats = (statsData, fixtureId, compCode) => extractStats(statsData, fixtureId, compCode, JP_TEAM_PLAYERS);
 
 // 1日分の試合一覧を取得して保存する。withStats なら、終わった日本人の試合のスタッツも取る
 // stats ファイルは「スタッツ取得が最後まで成功した日」だけ書く（日本人の試合があれば0人でも空で書く）。
