@@ -1,4 +1,5 @@
 let currentFavoriteId = null; // 現在の最推し選手のIDを保持する変数
+let currentFavoriteName = null; // 最推し選手のフルネーム（判定はこちらを優先。キーが重なる選手がいたため。2026-12-16）
 
 // 1. JSONデータの読み込みと表示
 async function loadPlayers() {
@@ -14,7 +15,7 @@ async function loadPlayers() {
                 const player = data[club][key];
                 
                 // 現在の最推し選手かどうかを判定
-                const isFavorite = (key === currentFavoriteId);
+                const isFavorite = currentFavoriteName ? (player.full === currentFavoriteName) : (key === currentFavoriteId);
                 
                 // カードの作成
                 const card = document.createElement('div');
@@ -59,6 +60,7 @@ async function setFavorite(playerId, playerName) {
             
             // 成功したらIDを更新して、画面を再描画（リロードなしで即座に色が変わる）
             currentFavoriteId = playerId;
+            currentFavoriteName = playerName;
             loadPlayers(); 
         }
     } catch (error) {
@@ -74,6 +76,7 @@ firebase.auth().onAuthStateChanged(async (user) => {
             const doc = await firebase.firestore().collection("users").doc(user.uid).get();
             if (doc.exists && doc.data().mostFavoriteId) {
                 currentFavoriteId = doc.data().mostFavoriteId;
+                currentFavoriteName = doc.data().mostFavoriteName || null;
             }
         } catch (error) {
             console.error("ユーザー情報の取得エラー:", error);

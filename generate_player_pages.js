@@ -11,6 +11,7 @@ const fs = require('fs');
 const path = require('path');
 const { LEAGUE_NAME_BY_ID, LEAGUE_INFO, COMPETITION_LABELS, hasNamesakeTeam, TEAM_DISPLAYS, LEAGUE_PAGES, COMPETITION_NAME_TO_KEY } = require('./site_dicts');
 const { sportsEventLd } = require('./seo_ld');
+const { careerHtml } = require('./player_career');
 
 // ★ シーズン期間（aggregate_season_stats.js の先頭と合わせる。新シーズンは両方を直す）
 const SEASON_START_DATE = '2026-08-01';
@@ -190,12 +191,14 @@ const JAPAN_COMPS = ['J1リーグ', 'J2リーグ', 'ルヴァンカップ', 'ス
 const POSITION_JP = { Goalkeeper: 'GK', Defender: 'DF', Midfielder: 'MF', Attacker: 'FW', Forward: 'FW' };
 function lastSeasonOf(p) {
     if (!p.id) return null;
-    const f = path.join(__dirname, 'data_raw', 'players_2025', `${p.id}.json`);
+    // 昨季のデータが無い選手（今季に入ってから海外へ来た選手など）は、今季のデータからプロフィールだけ作る
+    let f = path.join(__dirname, 'data_raw', 'players_2025', `${p.id}.json`), profileOnly = false;
+    if (!fs.existsSync(f)) { f = path.join(__dirname, 'data_raw', 'players_2026', `${p.id}.json`); profileOnly = true; }
     if (!fs.existsSync(f)) return null;
     const r = (JSON.parse(fs.readFileSync(f, 'utf8')).response || [])[0];
     if (!r) return null;
     const compName = l => LEAGUE_NAME_BY_ID[l.id] || (/E-1/.test(l.name || '') ? 'E-1選手権' : null) || (COMPETITION_LABELS[l.name] || {}).jp || l.name;
-    const rows = (r.statistics || [])
+    const rows = (profileOnly ? [] : (r.statistics || []))
         .filter(s => s.league && s.league.id !== 667 && (s.games.appearences || 0) > 0) // 667＝クラブの親善試合
         .map(s => ({ comp: compName(s.league), team: teamJP(s.team.name), national: /^Japan/.test(s.team.name),
             apps: s.games.appearences || 0, minutes: s.games.minutes || 0, goals: s.goals.total || 0, assists: s.goals.assists || 0, position: s.games.position }))
@@ -213,7 +216,7 @@ function lastSeasonOf(p) {
         const x = sq && sq.players.find(y => y.id === p.id);
         if (x) { number = x.number || null; nowPos = POSITION_JP[x.position] || null; }
     } catch (e) { /* 一覧が無ければ出さない */ }
-    return { rows, club, birth: r.player.birth && r.player.birth.date, height: parseInt(r.player.height, 10) || null, weight: parseInt(r.player.weight, 10) || null,
+    return { profileOnly, rows, club, birth: r.player.birth && r.player.birth.date, height: parseInt(r.player.height, 10) || null, weight: parseInt(r.player.weight, 10) || null,
         number, position: nowPos || (pos ? POSITION_JP[pos[0]] : null) };
 }
 // 生年月日 → 「1998年6月16日」と年齢（年齢は日本時間の今日で数える）
@@ -225,7 +228,6 @@ function birthInfo(date) {
     if (t.getUTCMonth() + 1 < m || (t.getUTCMonth() + 1 === m && t.getUTCDate() < d)) age--;
     return { text: `${y}年${m}月${d}日`, age };
 }
-const POSITION_NAME = { GK: 'ゴールキーパー', DF: 'ディフェンダー', MF: 'ミッドフィールダー', FW: 'フォワード' };
 
 // ---------- 1人分の集計 ----------
 function buildPlayer(p) {
@@ -473,14 +475,14 @@ function playerPage(p) {
     const L = p.last;
     const B = L && birthInfo(L.birth);
     const profItems = L ? [
-        ['生年月日', B && B.text], ['年齢', B && `${B.age}歳`], ['ポジション', L.position, L.position && POSITION_NAME[L.position]],
+        ['生年月日', B && B.text], ['年齢', B && `${B.age}歳`], ['ポジション', L.position],
         ['身長', L.height && `${L.height}cm`], ['体重', L.weight && `${L.weight}kg`], ['背番号', L.number]
     ].filter(x => x[1]) : [];
     const profileHtml = profItems.length ? `
             <div class="pp-prof">${profItems.map(([k, v, sub]) => `<div><span>${k}</span><b>${esc(v)}</b>${sub ? `<span>${esc(sub)}</span>` : ''}</div>`).join('')}</div>
             <div class="pp-note" style="margin:6px 0 0;">プロフィールは API-Sports の登録情報（背番号・ポジションは今季の登録）。</div>` : '';
     const lastSentence = L && L.club.apps > 0 ? `昨シーズン（${LAST_SEASON_LABEL}）は、クラブの公式戦${L.club.apps}試合に出場し、${L.club.goals}ゴール・${L.club.assists}アシストでした。` : '';
-    const lastHtml = L ? `<section class="pp-card">
+    const lastHtml = (L && !L.profileOnly) ? `<section class="pp-card">
             <h2>昨シーズン（${LAST_SEASON_LABEL}）の成績</h2>${L.rows.length ? `
             <div class="pp-table-wrap">
                 <table class="pp-table">
@@ -544,7 +546,7 @@ ${teamBroadcasts(p.team).length ? `
             <div class="pp-note">リーグ戦・カップ戦・欧州大会の合計。評価点は API-Sports の数値。</div>
         </section>
 
-        ${lastHtml}
+        ${lastHtml}${careerHtml(p, { todayYmd: jst(new Date().toISOString()).ymd, lastSeasonYear: 2025, playerName: p.short }).html}
         <section class="pp-card">
             <h2>試合ごとの記録（新しい順）</h2>${recsHtml}
         </section>

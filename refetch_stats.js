@@ -17,6 +17,8 @@ const MATCHES_DIR = path.join(__dirname, 'public', 'data', 'matches');
 // 1日の枠（100回）のうち、取り直しで使わずに残しておく回数（その日のうちに手で何か確かめるときのため）
 const KEEP_REMAINING = 15;
 const FINISHED = ['FT', 'AET', 'PEN'];
+// 1回ごとの待ち時間。無料版は1分10回までなので6.5秒。有料版なら REFETCH_WAIT_MS=300 のように短くできる
+const WAIT_MS = parseInt(process.env.REFETCH_WAIT_MS, 10) || 6500;
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const readJson = f => JSON.parse(fs.readFileSync(f, 'utf8'));
@@ -69,7 +71,7 @@ async function refetchOne(item, dict) {
         match.score = { fullTime: { home: f.goals.home, away: f.goals.away } };
         writeJson(matchesPath, content);
         if (!FINISHED.includes(match.status)) { console.log(`  ${item.fixtureId} は終わっていない（${match.status}）ので飛ばします`); return 'drop'; }
-        await sleep(6500); // 1分10回まで
+        await sleep(WAIT_MS); // 1分10回まで
     }
 
     const statsData = await apiGet(`fixtures/players?fixture=${item.fixtureId}`);
@@ -103,7 +105,7 @@ async function main() {
         const item = queue[0];
         const cost = item.needResult ? 2 : 1;
         if (remaining - cost < KEEP_REMAINING) break;
-        await sleep(6500);
+        await sleep(WAIT_MS);
         let result;
         try {
             result = await refetchOne(item, dict);

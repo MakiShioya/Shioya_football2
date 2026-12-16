@@ -1,3 +1,10 @@
+// 最推しの判定（全ページ共通）
+// 最推しかどうか（2026-12-16〜）。保存してあるフルネーム（mostFavoriteName）で判定し、フルネームの無い古い設定だけキーで判定する。
+// 以前は辞書のキー（例：Sano）で判定していて、同じキーの別の選手（佐野海舟と佐野航大など）も光っていた
+window.isFavoritePlayer = (key, full) => window.currentFavoriteName
+    ? (!!full && full === window.currentFavoriteName)
+    : (!!key && key === window.currentFavoriteId);
+
 // script/auth.js
 
 // ★★★ あなたのFirebase設定 ★★★
@@ -65,6 +72,7 @@ auth.onAuthStateChanged(async (user) => {
         if (userDoc.exists) {
             const data = userDoc.data();
             window.currentFavoriteId = data.mostFavoriteId || null;
+            window.currentFavoriteName = data.mostFavoriteName || null;
             if (!displayName && data.name) displayName = data.name;
             // 将棋用のアイテム救済処理はここでは行いません
             // ポイント（gold）の表示

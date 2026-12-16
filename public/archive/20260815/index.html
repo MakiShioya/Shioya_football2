@@ -212,6 +212,23 @@
                 </div>
             </article>
         
+            <article class="archive-match-card" data-match-players="佐野航大,">
+                <div class="archive-info">オランダ | 2026/08/16 03:00 (日本時間)</div>
+                <div class="archive-score-board">
+                    <div class="archive-team">エクセルシオール</div>
+                    <div class="archive-score">1 - 2</div>
+                    <div class="archive-team">PSV</div>
+                </div>
+                <div class="archive-players">
+                    
+                <div class="player-row" data-player-name="佐野航大">
+                    <div class="player-name-text"><a href="../../player/%E4%BD%90%E9%87%8E%E8%88%AA%E5%A4%A7/" style="color: inherit;">佐野航大</a> <span class="status-badge badge-starter">出場</span></div>
+                    <div>27分 評価:6.7 </div>
+                </div>
+            
+                </div>
+            </article>
+        
             <article class="archive-match-card" data-match-players="伊東純也,横山歩夢,木村誠二,齋藤俊輔,坂本一彩,">
                 <div class="archive-info">ベルギー | 2026/08/16 03:45 (日本時間)</div>
                 <div class="archive-score-board">
@@ -297,8 +314,9 @@
                                 const favId = userDoc.data().mostFavoriteId;
                                 if (!favId) return;
 
-                                let favFullName = "";
-                                for (const team in playerDict) {
+                                // 保存してあるフルネームを優先（キーが重なる選手がいたため。2026-12-16）
+                                let favFullName = userDoc.data().mostFavoriteName || "";
+                                if (!favFullName) for (const team in playerDict) {
                                     if (playerDict[team][favId]) {
                                         favFullName = playerDict[team][favId].full;
                                         break;

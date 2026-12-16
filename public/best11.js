@@ -2,6 +2,8 @@ const container = document.getElementById('formation-nodes');
 const select = document.getElementById('edition-select');
 let currentWeeklyData = []; 
 let NAME_TO_ID_MAP = {}; // 名前からIDを引くための辞書
+// 最推しかどうか（auth.js の共通の判定。フルネームで比べる）
+var isFav = (key, full) => (window.isFavoritePlayer ? window.isFavoritePlayer(key, full) : (!!key && key === window.currentFavoriteId));
 
 function getRankClass(score, isDummy) {
     if (isDummy) return 'rank-grey';
@@ -53,7 +55,7 @@ async function loadBest11(targetFile = null) {
 
             // ★ 最推し判定
             const playerId = NAME_TO_ID_MAP[p.name];
-            const isFavorite = (playerId && playerId === window.currentFavoriteId);
+            const isFavorite = isFav(playerId, p.name);
             const shineClass = isFavorite ? 'favorite-shine' : '';
 
             return `
@@ -78,7 +80,7 @@ async function loadBest11(targetFile = null) {
                             
                             // ★ 控え選手ループ内でも判定を行う
                             const playerId = NAME_TO_ID_MAP[m.name];
-                            const isFavoriteSub = (playerId && playerId === window.currentFavoriteId);
+                            const isFavoriteSub = isFav(playerId, m.name);
                             
                             return `
                                 <div class="sub-item ${isFavoriteSub ? 'favorite-shine' : ''}" onclick="showPlayerDetail(${globalIndex})">

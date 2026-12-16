@@ -7,6 +7,8 @@
 //   node fetch_season_data.js squads       … チームの登録選手 → 選手番号（data_raw/player_ids.json）
 //   node fetch_season_data.js lastseason   … 選手ごとの昨シーズン（2025-26）の成績（squads の後）
 //   node fetch_season_data.js nationality  … 主なリーグの今季の選手を国籍つきで取り、辞書に無い日本人選手を探す
+//   node fetch_season_data.js career       … 選手ごとの移籍の履歴・タイトル・けがの履歴・出場したシーズンの一覧と各シーズンの成績・今季の API 上の合計
+//                                            （2026-12-16。選手ページの「経歴」「シーズンごとの成績」「タイトル」などに使う。取ったものは取り直さない）
 // 無料版に戻ると、シーズン指定は 2022〜2024 年しか取れない。その場合は何もせずに終わる（エラーにしない）。
 
 const fs = require('fs');
@@ -101,7 +103,8 @@ async function squads() {
         save(`squads/${tid}.json`, { team, fetchedAt: new Date().toISOString(), response: data.response });
         const list = (data.response && data.response[0] && data.response[0].players) || [];
         for (const [key, p] of Object.entries(dict[team])) {
-            const hits = list.filter(x => matchesPlayer(x.name, key, p));
+            // 選手番号が分かっている選手は番号で、分からない選手だけ名前で探す（キーは最推しの保存用で、名前と一致しないことがある）
+            const hits = p.id ? list.filter(x => x.id === p.id) : list.filter(x => matchesPlayer(x.name, key, p));
             if (hits.length === 1) result[p.full] = { id: hits[0].id, apiName: hits[0].name, team, teamId: tid };
             else problems.push(`${p.full}（${team}）：${hits.length ? hits.map(h => `${h.name}[${h.id}]`).join('・') : '登録選手に見当たらない'}`);
         }
@@ -122,6 +125,44 @@ async function lastseason() {
         save(`players_${LAST_SEASON}/${v.id}.json`, { full, fetchedAt: new Date().toISOString(), response: data.response });
     }
     console.log(`[Season] 昨季（${LAST_SEASON}-${String(LAST_SEASON + 1).slice(2)}）の成績：${todo.length}人分を保存しました`);
+}
+
+// 選手番号のある選手（辞書の id）。data_raw/player_ids.json に無い選手（藤本寛也など）も含める
+function dictPlayerIds() {
+    const out = [];
+    for (const team of Object.values(dict)) for (const p of Object.values(team)) if (p.id) out.push({ full: p.full, id: p.id });
+    return out;
+}
+const CAREER_FROM = 2015; // 何年のシーズンまでさかのぼるか（それより前は取らない）
+
+async function career() {
+    const players = dictPlayerIds();
+    const one = async (dir, q, full, id) => {
+        const f = path.join(RAW_DIR, dir, `${id}.json`);
+        if (fs.existsSync(f)) return JSON.parse(fs.readFileSync(f, 'utf8'));
+        if (!canSpend(1)) throw new Error('今日の残り回数が少ないので止めます');
+        const data = await apiGet(q);
+        const out = { full, fetchedAt: new Date().toISOString(), response: data.response };
+        save(`${dir}/${id}.json`, out);
+        return out;
+    };
+    let seasonsCalls = 0;
+    for (const { full, id } of players) {
+        await one('transfers', `transfers?player=${id}`, full, id);
+        await one('trophies', `trophies?player=${id}`, full, id);
+        await one('sidelined', `sidelined?player=${id}`, full, id);
+        const seasons = (await one('seasons', `players/seasons?player=${id}`, full, id)).response || [];
+        // 取ってあるシーズンは飛ばす（2025 は lastseason で取った分があればそれを使い、無い選手だけ取る）
+        for (const y of seasons.filter(y => y >= CAREER_FROM).sort()) {
+            const f = path.join(RAW_DIR, `players_${y}`, `${id}.json`);
+            if (fs.existsSync(f)) continue;
+            if (!canSpend(1)) throw new Error('今日の残り回数が少ないので止めます');
+            const data = await apiGet(`players?id=${id}&season=${y}`);
+            save(`players_${y}/${id}.json`, { full, fetchedAt: new Date().toISOString(), response: data.response });
+            seasonsCalls++;
+        }
+    }
+    console.log(`[Season] 経歴など：${players.length}人分（シーズンごとの成績 ${seasonsCalls}回を含む）`);
 }
 
 async function nationality() {
@@ -161,8 +202,8 @@ function report(found) {
 
 async function main() {
     const mode = process.argv[2];
-    const run = { schedule, squads, lastseason, nationality }[mode];
-    if (!run) { console.log('使い方：node fetch_season_data.js schedule|squads|lastseason|nationality'); return; }
+    const run = { schedule, squads, lastseason, nationality, career }[mode];
+    if (!run) { console.log('使い方：node fetch_season_data.js schedule|squads|lastseason|nationality|career'); return; }
     if (!API_KEY) { console.log('[Season][Warn] API キーがありません'); return; }
     const sub = await checkStatus();
     if (!sub || sub.plan === 'Free' || !sub.active) { console.log(`[Season] 有料版ではない（${sub && sub.plan}）ので、何もしません`); return; }

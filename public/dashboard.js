@@ -4,6 +4,8 @@ let currentStats = [];
 let sortCol = 'goals';  
 let sortAsc = false;    
 let NAME_TO_ID_MAP = {}; // 名前からIDを引くための辞書を追加
+// 最推しかどうか（auth.js の共通の判定。フルネームで比べる）
+var isFav = (key, full) => (window.isFavoritePlayer ? window.isFavoritePlayer(key, full) : (!!key && key === window.currentFavoriteId));
 
 // 1. 初回読み込み処理
 async function loadDashboard() {
@@ -77,7 +79,7 @@ function renderLeaders() {
     // 判定用関数
     const getShineClass = (name) => {
         const pId = NAME_TO_ID_MAP[name];
-        return (pId && pId === window.currentFavoriteId) ? 'favorite-shine' : '';
+        return isFav(pId, name) ? 'favorite-shine' : '';
     };
 
     container.innerHTML = `
@@ -150,10 +152,10 @@ function renderTable() {
 
     tbody.innerHTML = currentStats.map(p => {
         const pId = NAME_TO_ID_MAP[p.name];
-        const isFav = (pId && pId === window.currentFavoriteId);
+        const isFavRow = isFav(pId, p.name);
         
         // ★ ここを修正: テーブル行専用の安全なクラスにする
-        const rowClass = isFav ? 'favorite-row' : '';
+        const rowClass = isFavRow ? 'favorite-row' : '';
 
         return `
             <tr class="${rowClass}">

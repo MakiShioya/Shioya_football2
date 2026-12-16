@@ -1,4 +1,6 @@
 let NAME_TO_ID_MAP = {}; // 名前からIDを引くための辞書
+// 最推しかどうか（auth.js の共通の判定。フルネームで比べる）
+var isFav = (key, full) => (window.isFavoritePlayer ? window.isFavoritePlayer(key, full) : (!!key && key === window.currentFavoriteId));
 
 // チーム名の日本語表記（team_names.js）。載っていない名前は API の表記のまま
 const teamJP = name => (window.TEAM_NAMES_JA || {})[name] || name;
@@ -109,7 +111,7 @@ async function loadPerformance() {
             // 判定：この試合に最推し選手が含まれているか？
             const hasFavorite = item.players.some(s => {
                 const pId = NAME_TO_ID_MAP[s.name];
-                return pId && pId === window.currentFavoriteId;
+                return isFav(pId, s.name);
             });
             
             const matchHeader = match ? `
@@ -126,8 +128,7 @@ async function loadPerformance() {
                 
                 // 個別の選手行の判定
                 const pId = NAME_TO_ID_MAP[s.name];
-                const isFav = pId && pId === window.currentFavoriteId;
-                const shineClass = isFav ? 'favorite-shine' : '';
+                const shineClass = isFav(pId, s.name) ? 'favorite-shine' : '';
 
                 return `
                     <div class="player-row ${shineClass}">

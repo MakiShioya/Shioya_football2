@@ -279,8 +279,9 @@ validDates.forEach((targetDate, index) => {
                                 const favId = userDoc.data().mostFavoriteId;
                                 if (!favId) return;
 
-                                let favFullName = "";
-                                for (const team in playerDict) {
+                                // 保存してあるフルネームを優先（キーが重なる選手がいたため。2026-12-16）
+                                let favFullName = userDoc.data().mostFavoriteName || "";
+                                if (!favFullName) for (const team in playerDict) {
                                     if (playerDict[team][favId]) {
                                         favFullName = playerDict[team][favId].full;
                                         break;
@@ -410,7 +411,8 @@ let calendarHtmlContent = `<!DOCTYPE html>
                             const userDoc = await firebase.firestore().collection("users").doc(user.uid).get();
                             if (userDoc.exists) {
                                 const favId = userDoc.data().mostFavoriteId;
-                                if (favId) {
+                                favoritePlayerName = userDoc.data().mostFavoriteName || "";
+                                if (favId && !favoritePlayerName) {
                                     for (const team in playerDict) {
                                         if (playerDict[team][favId]) {
                                             favoritePlayerName = playerDict[team][favId].full; break;

@@ -3,17 +3,17 @@
         "Kamada": { "full": "鎌田大地", "short": "鎌田", "id": 2601 }, 
         "Tomiyasu": { "full": "冨安健洋", "short": "冨安", "id": 2597 } 
     },
-    "Aston Villa": { "Suzuki": { "full": "鈴木彩艶", "short": "彩艶", "id": 199578 } },
+    "Aston Villa": { "Suzuki Zion": { "full": "鈴木彩艶", "short": "彩艶", "id": 199578 } },
     "Liverpool": { "Endo": { "full": "遠藤航", "short": "遠藤", "id": 8500 } },
 
-    "Brighton": { "Mitoma": { "full": "三笘薫", "short": "三笘" } },
-    "Coventry": { "Sakamoto": { "full": "坂元達裕", "short": "坂元", "id": 33462 } },
+    "Brighton": { "Mitoma": { "full": "三笘薫", "short": "三笘", "id": 106835 } },
+    "Coventry": { "Sakamoto Tatsuhiro": { "full": "坂元達裕", "short": "坂元", "id": 33462 } },
     "Hull City": { "Morita": { "full": "守田英正", "short": "守田", "id": 32960 } },
     "Ipswich": { "Maeda": { "full": "前田大然", "short": "前田", "id": 33224 } }, 
     "Southampton": { "Matsuki": { "full": "松木玖生", "short": "松木", "id": 351013 }
                     },
     "Bristol City": { "Hirakawa": { "full": "平河悠", "short": "平河", "id": 348800 } }, 
-    "Leeds": { "Tanaka": { "full": "田中碧", "short": "田中碧", "id": 32966 } },
+    "Leeds": { "Tanaka Ao": { "full": "田中碧", "short": "田中碧", "id": 32966 } },
     "Blackburn": { 
         "Ohashi": { "full": "大橋祐紀", "short": "大橋", "id": 33147 }, 
         "Morishita": { "full": "森下龍矢", "short": "森下", "id": 199150 } 
@@ -26,10 +26,10 @@
     "Real Sociedad": { "Kubo": { "full": "久保建英", "short": "タケ", "id": 32862 }
     },
     "Valencia": { "Sato": { "full": "佐藤龍之介", "short": "佐藤", "id": 410840 } },
-    "Valladolid": { "Ito": { "full": "伊藤涼太郎", "short": "伊藤涼太郎", "id": 32923 } },
+    "Valladolid": { "Ito Ryotaro": { "full": "伊藤涼太郎", "short": "伊藤涼太郎", "id": 32923 } },
     "Las Palmas": { "Miyashiro": { "full": "宮代大聖", "short": "宮代", "id": 32972 } },
     "Bayern München": { "Itō": { "full": "伊藤洋輝", "short": "伊藤洋", "id": 32893 } },
-    "SC Freiburg": { "Suzuki": { "full": "鈴木唯人", "short": "唯人", "id": 199143 },
+    "SC Freiburg": { "Suzuki Yuito": { "full": "鈴木唯人", "short": "唯人", "id": 199143 },
                      "Goto": { "full": "後藤啓介", "short": "後藤", "id": 375930 } ,
                      "Yamamoto": { "full": "山本理仁", "short": "山本", "id": 33805 } },
     "Eintracht Frankfurt": { 
@@ -39,7 +39,7 @@
     "1899 Hoffenheim": { "Machida": { "full": "町田浩樹", "short": "町田", "id": 33067 } },
     "FSV Mainz 05": { 
         "Kawasaki": { "full": "川崎颯太", "short": "川崎", "id": 199897 }, 
-        "Sano": { "full": "佐野海舟", "short": "海舟", "id": 33889 } 
+        "Sano Kaishu": { "full": "佐野海舟", "short": "海舟", "id": 33889 } 
     },
     "Borussia Mönchengladbach": { 
         "Machino": { "full": "町野修斗", "short": "町野", "id": 106851 },
@@ -47,10 +47,10 @@
         "Itakura": { "full": "板倉滉", "short": "板倉", "id": 38114 },
         "Hashioka": { "full": "橋岡太樹", "short": "橋岡", "id": 33095 } 
     },
-    "FC Schalke 04": { "Tanaka": { "full": "田中聡", "short": "田中聡", "id": 33142 } },
+    "FC Schalke 04": { "Tanaka Satoshi": { "full": "田中聡", "short": "田中聡", "id": 33142 } },
     "FC St. Pauli": { 
         "Schmidt": { "full": "ニック・シュミット", "short": "ニック", "id": 469579 }, 
-        "Ando": { "full": "安藤智哉", "short": "安藤", "id": 307929 }, 
+        "Ando Tomoya": { "full": "安藤智哉", "short": "安藤", "id": 307929 }, 
         "Hara": { "full": "原大智", "short": "原", "id": 32871 }, 
         "Fujita": { "full": "藤田譲瑠チマ", "short": "藤田", "id": 146586 } 
     },
@@ -58,13 +58,13 @@
     "VfL Bochum": { "Miyoshi": { "full": "三好康児", "short": "三好", "id": 33019 } },
     "Monaco": { "Minamino": { "full": "南野拓実", "short": "南野", "id": 1101 } },
     "Lille": {"Ueda": { "full": "上田綺世", "short": "上田", "id": 72155 }}, 
-    "Lyon": {"Nakamura": { "full": "中村敬斗", "short": "中村", "id": 33321 }}, 
-    "Le Havre": { "Seko": { "full": "瀬古歩夢", "short": "瀬古", "id": 33165 },
-                  "Nakamura": { "full": "中村草太", "short": "中村草太", "id": 508070 },
+    "Lyon": {"Nakamura Keito": { "full": "中村敬斗", "short": "中村", "id": 33321 }}, 
+    "Le Havre": { "Seko Ayumu": { "full": "瀬古歩夢", "short": "瀬古", "id": 33165 },
+                  "Nakamura Sota": { "full": "中村草太", "short": "中村草太", "id": 508070 },
                   "Mizuta": { "full": "水多海斗", "short": "水多", "id": 273142 } },
     "Arouca": { "Fukui": { "full": "福井太智", "short": "福井", "id": 306615 } },
     "PSV Eindhoven": { 
-        "Sano": { "full": "佐野航大", "short": "航大", "id": 354506 }
+        "Sano Kodai": { "full": "佐野航大", "short": "航大", "id": 354506 }
     },
     "Feyenoord": { 
         "Watanabe": { "full": "渡辺剛", "short": "渡辺", "id": 32858 } 
@@ -89,12 +89,12 @@
     "Antwerp": { 
         "Nozawa": { "full": "野澤大志ブランドン", "short": "野澤", "id": 109381 }, 
         "Tsunashima": { "full": "綱島悠斗", "short": "綱島", "id": 404352 },
-        "Ando": { "full": "安藤晃希", "short": "安藤晃希" }
+        "Ando Koki": { "full": "安藤晃希", "short": "安藤晃希", "id": 639509, "apiNames": ["Ando"] }
     },
     "OH Leuven": { "Yamada": { "full": "山田新", "short": "山田", "id": 371510 },
                              "Ogiwara": { "full": "荻原拓也", "short": "荻原", "id": 33101 } },
     "KVC Westerlo": { 
-        "Sakamoto": { "full": "坂本一彩", "short": "坂本", "id": 278950 }, 
+        "Sakamoto Isa": { "full": "坂本一彩", "short": "坂本", "id": 278950 }, 
         "Sakito": { "full": "齋藤俊輔", "short": "齋藤", "id": 457169, "apiNames": ["Saito"] },
         "Kimura": { "full": "木村誠二", "short": "木村", "id": 109271 }
     },
@@ -103,7 +103,7 @@
     "Holstein Kiel": {  "Sekine": { "full": "関根大輝", "short": "関根", "id": 420292 },
                         "Abe": { "full": "安部大晴", "short": "安部" },
                         "Takahashi": { "full": "高橋仁胡", "short": "高橋", "id": 369478 } },
-    "Bolton": { "Ito": { "full": "伊藤敦樹", "short": "伊藤敦樹", "id": 266927 } },
+    "Bolton": { "Ito Atsuki": { "full": "伊藤敦樹", "short": "伊藤敦樹", "id": 266927 } },
     "Charleroi": { "Nawata": { "full": "名和田我空", "short": "名和田", "id": 423802 } },
     "Cagliari": { "Sugawara": { "full": "菅原由勢", "short": "菅原", "id": 32887 } },
     
@@ -121,10 +121,10 @@
 },
 
 "Karlsruher SC": {
-    "Fukuda": { "full": "福田師王", "short": "福田", "id": 405112 }
+    "Fukuda Shio": { "full": "福田師王", "short": "福田", "id": 405112 }
 },
-"Brondby": { "Fukuda": { "full": "福田翔生", "short": "福田翔生", "id": 206937 } },
-"FC Copenhagen": { "Suzuki": { "full": "鈴木淳之介", "short": "淳之介", "id": 351014 } },
+"Brondby": { "Fukuda Sho": { "full": "福田翔生", "short": "福田翔生", "id": 206937 } },
+"FC Copenhagen": { "Suzuki Junnosuke": { "full": "鈴木淳之介", "short": "淳之介", "id": 351014 } },
 "Real Sociedad II": { "Kita": { "full": "喜多壱也", "short": "喜多", "id": 410841 } },
 "Rangers": { "Yokota": { "full": "横田大祐", "short": "横田", "id": 260798 } },
 "FC Basel 1893": { "Tsunemoto": { "full": "常本佳吾", "short": "常本", "id": 225104 } },

@@ -146,6 +146,23 @@
                 </div>
             </article>
         
+            <article class="archive-match-card" data-match-players="守田英正,">
+                <div class="archive-info">リーグカップ | 2026/08/26 03:45 (日本時間)</div>
+                <div class="archive-score-board">
+                    <div class="archive-team">ストーク</div>
+                    <div class="archive-score">1 - 1</div>
+                    <div class="archive-team">ハル・シティ</div>
+                </div>
+                <div class="archive-players">
+                    
+                <div class="player-row" data-player-name="守田英正">
+                    <div class="player-name-text"><a href="../../player/%E5%AE%88%E7%94%B0%E8%8B%B1%E6%AD%A3/" style="color: inherit;">守田英正</a> <span class="status-badge badge-starter">出場</span></div>
+                    <div>31分 評価:6.51 </div>
+                </div>
+            
+                </div>
+            </article>
+        
             <article class="archive-match-card" data-match-players="佐藤龍之介,">
                 <div class="archive-info">ラ・リーガ | 2026/08/26 04:00 (日本時間)</div>
                 <div class="archive-score-board">
@@ -245,8 +262,9 @@
                                 const favId = userDoc.data().mostFavoriteId;
                                 if (!favId) return;
 
-                                let favFullName = "";
-                                for (const team in playerDict) {
+                                // 保存してあるフルネームを優先（キーが重なる選手がいたため。2026-12-16）
+                                let favFullName = userDoc.data().mostFavoriteName || "";
+                                if (!favFullName) for (const team in playerDict) {
                                     if (playerDict[team][favId]) {
                                         favFullName = playerDict[team][favId].full;
                                         break;

@@ -43,6 +43,9 @@ function competitionInfo(match) {
     return LEAGUE_INFO[c.code] || OTHER_COMPETITIONS[c.name] || { flag: "", jp: c.name || "" };
 }
 
+// 最推しかどうか（auth.js の共通の判定。フルネームで比べる）
+var isFav = (key, full) => (window.isFavoritePlayer ? window.isFavoritePlayer(key, full) : (!!key && key === window.currentFavoriteId));
+
 let JAPANESE_PLAYERS = {};
 // 日本人選手のいるチームの試合か（同じ名前の別の国のチームは除く）
 function isJapaneseTeamMatch(match) {
@@ -221,11 +224,11 @@ function renderMatches() {
         const homeNameRaw = match.homeTeam.name;
         const awayNameRaw = match.awayTeam.name;
 
-        const homeData = JAPANESE_PLAYERS[homeNameRaw] || { ids: [], names: [] };
-        const awayData = JAPANESE_PLAYERS[awayNameRaw] || { ids: [], names: [] };
+        const homeData = JAPANESE_PLAYERS[homeNameRaw] || { ids: [], names: [], fulls: [] };
+        const awayData = JAPANESE_PLAYERS[awayNameRaw] || { ids: [], names: [], fulls: [] };
 
-        const isFavInHome = homeData.ids.includes(window.currentFavoriteId);
-        const isFavInAway = awayData.ids.includes(window.currentFavoriteId);
+        const isFavInHome = homeData.ids.some((k, i) => isFav(k, homeData.fulls[i]));
+        const isFavInAway = awayData.ids.some((k, i) => isFav(k, awayData.fulls[i]));
         const isFavoriteMatch = isFavInHome || isFavInAway;
 
         let cardClasses = ['match-card'];
@@ -315,7 +318,8 @@ window.addEventListener('DOMContentLoaded', async () => {
             for (const [team, playersObj] of Object.entries(rawData)) {
                 JAPANESE_PLAYERS[team] = {
                     ids: Object.keys(playersObj),
-                    names: Object.values(playersObj).map(p => p.short)
+                    names: Object.values(playersObj).map(p => p.short),
+                    fulls: Object.values(playersObj).map(p => p.full)
                 };
             }
         }
@@ -334,6 +338,7 @@ window.addEventListener('DOMContentLoaded', async () => {
                 const userDoc = await firebase.firestore().collection("users").doc(user.uid).get();
                 if (userDoc.exists) {
                     window.currentFavoriteId = userDoc.data().mostFavoriteId;
+                    window.currentFavoriteName = userDoc.data().mostFavoriteName || null;
                     // ★ 最推しIDが取れたら、既に表示されている試合一覧に推しエフェクトを即反映
                     renderMatches();
                 }
