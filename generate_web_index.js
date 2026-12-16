@@ -237,6 +237,7 @@ const aboutHtml = `
         <p style="font-size: 0.75rem; color: #666; margin: 0 0 6px;">試合・成績のデータ：API-Football（API-Sports）。配信情報は各サービスの公表内容をもとに掲載しています。</p>
         <div style="font-size: 0.8rem; line-height: 2;">
             運営：<a href="https://shioya-soft.com/" style="color: #8b4513;">しおやソフト</a>
+            ／ <a href="watch/" style="color: #8b4513;">日本で観る方法</a>
             ／ <a href="https://shioya-soft.com/football/" style="color: #8b4513;">アプリの紹介</a>
             ／ <a href="https://shioya-soft.com/terms/" style="color: #8b4513;">利用規約</a>
             ／ <a href="https://shioya-soft.com/privacy/" style="color: #8b4513;">プライバシーポリシー</a>
@@ -245,7 +246,8 @@ const aboutHtml = `
 
 const playerLinksHtml = `
     <section style="width: 95%; max-width: 500px; margin: -110px auto 0; background: #fff8dc; border: 3px solid #8b4513; border-radius: 12px; padding: 12px 14px; color: #333;">
-        <div style="text-align: center; margin: 0 0 14px;"><a href="schedule/" style="display: inline-block; padding: 10px 16px; background: #8b4513; color: #ECDBBF; border-radius: 10px; font-weight: bold; text-decoration: none;">今週・来週の試合日程を見る（全選手）</a></div>${daysHtml}
+        <div style="text-align: center; margin: 0 0 14px;"><a href="schedule/" style="display: inline-block; padding: 10px 16px; background: #8b4513; color: #ECDBBF; border-radius: 10px; font-weight: bold; text-decoration: none;">今週・来週の試合日程を見る（全選手）</a>
+            <div style="margin-top: 8px; font-size: 0.85rem;"><a href="watch/" style="color: #8b4513; font-weight: bold;">海外サッカーを日本で観る方法（配信サービスまとめ）</a></div></div>${daysHtml}
         <h2 style="font-size: 1rem; margin: 0 0 4px; color: #432517;">リーグ別・選手別の試合日程・成績</h2>${playerGroupsHtml}
         <div style="text-align: right; margin-top: 8px;"><a href="player/" style="color: #8b4513; font-weight: bold;">海外日本人選手の一覧へ</a></div>
         ${aboutHtml}

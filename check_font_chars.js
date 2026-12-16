@@ -52,6 +52,7 @@ walk(path.join(PUBLIC_DIR, 'player'), ['.html']);
 walk(path.join(PUBLIC_DIR, 'league'), ['.html']);
 walk(path.join(PUBLIC_DIR, 'schedule'), ['.html']);
 walk(path.join(PUBLIC_DIR, 'team'), ['.html']);
+walk(path.join(PUBLIC_DIR, 'watch'), ['.html']);
 
 // チーム名・大会名の表は、画面に出る日本語の側だけ
 const { TEAM_NAMES_JA, COMPETITION_LABELS } = require('./public/team_names.js');

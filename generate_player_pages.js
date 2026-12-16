@@ -169,7 +169,8 @@ function broadcastTableHtml(entries) {
                 <div class="pp-match-head">${esc(e.name)}</div>
                 ${e.services.map(sv => `<div class="pp-line"><b>${esc(sv.name)}</b>：${esc(sv.type)}${sv.price ? `（${esc(sv.price)}）` : ''}${sv.note ? ` ・ ${esc(sv.note)}` : ''}</div>`).join('')}
             </div>`).join('') + `
-            <div class="pp-note">${esc(BROADCASTS.note || '')}（${esc(BROADCASTS.checked || '')} 時点）</div>`;
+            <div class="pp-note">${esc(BROADCASTS.note || '')}（${esc(BROADCASTS.checked || '')} 時点）</div>
+            <div class="pp-note"><a href="../../watch/" style="color:#8b4513;">ほかのリーグ・大会も含めた「海外サッカーを日本で観る方法」</a></div>`;
 }
 // チームが今季戦っている大会の配信の項目（リーグ → 欧州カップ → 国内カップの順。重複なし）
 function teamBroadcasts(team) {
@@ -768,6 +769,126 @@ ${BROADCASTS.byCode[code] ? `
     });
 }
 
+// ---------- 海外サッカーを日本で観る方法（public/watch/） ----------
+// 「プレミアリーグ 見る方法」「ブンデス 配信」などの検索の入口（2026-12-17〜）。データは public/data/broadcasts.json（手で編集・確認済み）
+function watchPage() {
+    // 表示名：五大リーグは国名を外し、それ以外は国名つき（オーストリアのブンデスリーガなど、同じ名前があるため）
+    const short = r => ['PL', 'PD', 'BL1', 'SA1', 'FL1'].includes(r.key) ? r.label.replace(/（.*）/, '') : r.label;
+    const canonical = `${SITE}/watch/`;
+    const playerLinks = ps => ps.map(p => `<a href="../player/${encodeURIComponent(p.full)}/">${esc(p.full)}</a>`).join('');
+    // 対象の大会：日本人のいるリーグ（並び順は LEAGUE_ORDER）、欧州カップ、国内カップ
+    const rows = [];
+    for (const [code, label] of LEAGUE_ORDER) {
+        const ps = built.filter(p => p.league === code);
+        if (!ps.length) continue;
+        rows.push({ key: code, label, entry: BROADCASTS.byCode[code] || null, players: ps, leaguePage: leagueCodesWithPlayers.includes(code) ? LEAGUE_PAGES[code].slug : null });
+    }
+    const teamsIn = test => new Set(Object.values(matchLookup).concat(upcomingAll)
+        .filter(m => m.utcDate && m.utcDate.substring(0, 10) >= SEASON_START_DATE && test(m))
+        .flatMap(m => [m.homeTeam.name, m.awayTeam.name]).filter(t => dict[t]));
+    for (const [code, label] of [['CL', 'UEFAチャンピオンズリーグ'], ['EL', 'UEFAヨーロッパリーグ'], ['ECL', 'UEFAカンファレンスリーグ']]) {
+        const ts = teamsIn(m => m.competition?.code === code);
+        const ps = built.filter(p => ts.has(p.team));
+        if (ps.length) rows.push({ key: code, label, entry: BROADCASTS.byCode[code] || null, players: ps });
+    }
+    for (const [name, e] of Object.entries(BROADCASTS.byName || {})) {
+        const ts = teamsIn(m => m.competition?.name === name && (!e.englandOnly || ENGLAND.includes(teamLeague[dict[m.homeTeam.name] ? m.homeTeam.name : m.awayTeam.name])));
+        const ps = built.filter(p => ts.has(p.team) && (!e.englandOnly || ENGLAND.includes(p.league)));
+        if (ps.length) rows.push({ key: name, label: e.name, entry: e, players: ps });
+    }
+    const svcText = e => e ? e.services.map(sv => `${esc(sv.name)}（${esc(sv.type)}）`).join('<br>') : '<span style="color:#888;">確認できていません</span>';
+    const tableHtml = `
+            <div class="pp-table-wrap">
+                <table class="pp-table">
+                    <thead><tr><th class="pl">リーグ・大会</th><th class="pl">観られるサービス</th><th style="white-space:nowrap;">日本人</th></tr></thead>
+                    <tbody>${rows.map(r => `
+                    <tr><td class="pl"><a href="#w-${encodeURIComponent(r.key)}">${esc(short(r))}</a></td><td class="pl" style="font-size:0.8rem;">${svcText(r.entry)}</td><td style="white-space:nowrap;">${r.players.length}人</td></tr>`).join('')}
+                    </tbody>
+                </table>
+            </div>`;
+
+    // サービス別
+    const bySvc = new Map();
+    for (const r of rows) for (const sv of (r.entry ? r.entry.services : [])) {
+        const x = bySvc.get(sv.name) || { name: sv.name, price: null, comps: [], free: sv.type !== '有料' };
+        if (sv.price && !x.price) x.price = sv.price;
+        if (!x.comps.includes(short(r))) x.comps.push(short(r));
+        bySvc.set(sv.name, x);
+    }
+    const svcHtml = [...bySvc.values()].sort((a, b) => b.comps.length - a.comps.length).map(x => `
+            <div class="pp-match">
+                <div class="pp-match-head">${x.price ? esc(x.price) : (x.free ? '一部の試合は無料' : '料金は各サービスでご確認ください')}</div>
+                <div class="pp-match-main"><span class="pp-vs">${esc(x.name)}</span></div>
+                <div class="pp-line">観られる大会：${x.comps.map(esc).join('、')}</div>
+            </div>`).join('');
+
+    // これからの無料中継（1試合ごとの配信）
+    const todayYmd = jst(new Date().toISOString()).ymd;
+    const freeMatches = (BROADCASTS.byMatch || []).filter(b => b.date >= todayYmd && b.services.some(sv => sv.type === '無料'));
+    const freeHtml = freeMatches.length ? freeMatches.map(b => {
+        const m = upcomingAll.find(x => b.teams.includes(x.homeTeam.name) && b.teams.includes(x.awayTeam.name));
+        const ps = built.filter(p => b.teams.includes(p.team));
+        const [y, mo, d] = b.date.split('-').map(Number);
+        return `
+            <div class="pp-match">
+                <div class="pp-match-head">${mo}月${d}日${m ? ` ${jst(m.utcDate).time}${m.tentative ? '（予定）' : ''}` : ''}（日本時間） ・ ${b.services.filter(sv => sv.type === '無料').map(sv => `<b style="color:#d32f2f;">${esc(sv.name)}（無料）</b>`).join('、')}</div>
+                <div class="pp-match-main"><span class="pp-vs">${esc(teamJP(m ? m.homeTeam.name : b.teams[0]))} vs ${esc(teamJP(m ? m.awayTeam.name : b.teams[1]))}</span></div>
+                ${ps.length ? `<div class="pp-line">日本人選手：${playerLinks(ps).replace(/<\/a><a/g, '</a>、<a')}</div>` : ''}
+            </div>`;
+    }).join('') : `<div class="pp-empty">今のところ、分かっている無料中継はありません。</div>`;
+
+    // 大会ごとの詳しい説明
+    const detailHtml = rows.map(r => `
+        <section class="pp-card" id="w-${esc(r.key)}">
+            <h2>${esc(short(r))}を日本で観るには</h2>
+            ${r.entry ? broadcastTableHtml([r.entry]).replace(/<div class="pp-note">[\s\S]*?<\/div>\s*$/, '') : `<div class="pp-empty">日本での配信は確認できていません。配信が分かりしだい載せます。</div>`}
+            <div class="pp-line" style="margin-top:8px;">${esc(short(r))}でプレーする日本人選手（${r.players.length}人）：</div>
+            <div class="pp-links">${playerLinks(r.players)}</div>${r.leaguePage ? `
+            <div class="pp-note"><a href="../league/${r.leaguePage}/" style="color:#8b4513;">${esc(short(r))}の日本人選手の試合日程・成績</a></div>` : ''}
+        </section>`).join('');
+
+    const nCovered = rows.filter(r => r.entry).length;
+    const body = `
+        <section class="pp-card pp-profile">
+            <div class="pp-name" style="font-size:1.3rem;">海外サッカーを日本で観る方法</div>
+            <p class="pp-lead">日本人選手が所属するチームの試合を、日本で観られる配信サービスをリーグ・大会ごとにまとめました（${esc(BROADCASTS.season || '')}シーズン、${esc(BROADCASTS.checked || '')} 時点）。プレミアリーグとエールディヴィジは U-NEXT、ラ・リーガ・ブンデスリーガ・セリエA・リーグ・アンなどは DAZN（ABEMA de DAZN）、チャンピオンズリーグとヨーロッパリーグは WOWOW と Lemino で配信されています。ブンデスリーガは ABEMA で注目試合の無料中継があります。</p>
+            <div class="pp-note">${esc(BROADCASTS.note || '')}</div>
+        </section>
+
+        <section class="pp-card">
+            <h2>リーグ・大会ごとの配信サービス一覧</h2>${tableHtml}
+            <div class="pp-note">「日本人」は、そのリーグ・大会でプレーする（今季その大会に出ているチームに所属する）日本人選手の人数。${rows.length}の大会のうち${nCovered}で配信を確認しています。</div>
+        </section>
+
+        <section class="pp-card">
+            <h2>これからの無料中継</h2>${freeHtml}
+        </section>
+
+        <section class="pp-card">
+            <h2>配信サービスごとに観られる大会</h2>${svcHtml}
+        </section>
+${detailHtml}
+        <section class="pp-card">
+            <h2>試合日程もあわせて</h2>
+            <div class="pp-links"><a href="../schedule/">今週の試合日程（全選手）</a><a href="../player/">海外日本人選手一覧</a><a href="../index.html">今日の試合</a></div>
+        </section>`;
+
+    return pageShell({
+        title: `海外サッカーを日本で観る方法｜リーグ別の配信サービスまとめ（${BROADCASTS.season || ''}） | しおやフットボール`,
+        description: `プレミアリーグ・ラ・リーガ・ブンデスリーガ・チャンピオンズリーグなど、日本人選手がプレーする海外サッカーのリーグ・大会を日本で観られる配信サービス（U-NEXT・DAZN・WOWOW・ABEMA など）と無料中継をまとめました。${BROADCASTS.checked || ''} 時点。`,
+        canonical, depth: 1,
+        h1: '海外サッカーを<br>日本で観る方法',
+        breadcrumbHtml: `<a href="../index.html">TOP</a> ＞ <span>日本で観る方法</span>`,
+        jsonLd: [{
+            '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'しおやフットボール', item: `${SITE}/` },
+                { '@type': 'ListItem', position: 2, name: '海外サッカーを日本で観る方法', item: canonical }
+            ]
+        }, { '@context': 'https://schema.org', '@type': 'WebPage', name: '海外サッカーを日本で観る方法', url: canonical, dateModified: BROADCASTS.checked || undefined, inLanguage: 'ja' }],
+        body
+    });
+}
+
 // ---------- 今週の試合日程（public/schedule/） ----------
 // 「海外 日本人 今週の試合」などの検索の入口。今日から2週間の、日本人選手のいるチームの試合を日ごとに並べる
 const SCHEDULE_DAYS = 14;
@@ -1033,6 +1154,12 @@ for (const team of teamsWithPlayers) {
         const full = path.join(TEAM_DIR, name);
         if (fs.statSync(full).isDirectory() && !keepTeam.has(name)) fs.rmSync(full, { recursive: true, force: true });
     }
+}
+// 日本で観る方法
+{
+    const did = writeIfChanged(path.join(PUBLIC_DIR, 'watch', 'index.html'), watchPage());
+    const loc = `${SITE}/watch/`;
+    sitemapEntries.splice(1, 0, { loc, lastmod: did || !prevLastmod[loc] ? today : prevLastmod[loc] });
 }
 // 今週の試合日程
 {
