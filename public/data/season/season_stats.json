@@ -1,6 +1,39 @@
 {
-  "updated": "2026-12-15T19:31:42.380Z",
+  "updated": "2026-12-16T11:44:25.110Z",
   "players": [
+    {
+      "name": "平河悠",
+      "team": "Bristol City",
+      "league": "Championship",
+      "leagueCode": "ELC",
+      "goals": 1,
+      "assists": 0,
+      "rating": "6.38",
+      "minutes": 936,
+      "appearances": 20
+    },
+    {
+      "name": "三好康児",
+      "team": "VfL Bochum",
+      "league": "2. Bundesliga",
+      "leagueCode": "OTHER",
+      "goals": 3,
+      "assists": 1,
+      "rating": "6.57",
+      "minutes": 1199,
+      "appearances": 17
+    },
+    {
+      "name": "倍井謙",
+      "team": "Kortrijk",
+      "league": "Jupiler Pro League",
+      "leagueCode": "BSA",
+      "goals": 0,
+      "assists": 0,
+      "rating": "6.70",
+      "minutes": 73,
+      "appearances": 1
+    },
     {
       "name": "斉藤光毅",
       "team": "QPR",
@@ -19,9 +52,9 @@
       "leagueCode": "ELC",
       "goals": 2,
       "assists": 3,
-      "rating": "6.48",
-      "minutes": 1163,
-      "appearances": 18
+      "rating": "6.45",
+      "minutes": 1253,
+      "appearances": 19
     },
     {
       "name": "大橋祐紀",
@@ -42,8 +75,8 @@
       "goals": 0,
       "assists": 2,
       "rating": "6.51",
-      "minutes": 1756,
-      "appearances": 21
+      "minutes": 1846,
+      "appearances": 22
     },
     {
       "name": "松木玖生",
@@ -53,8 +86,8 @@
       "goals": 4,
       "assists": 1,
       "rating": "6.62",
-      "minutes": 1460,
-      "appearances": 20
+      "minutes": 1489,
+      "appearances": 21
     },
     {
       "name": "塩貝健人",
@@ -74,9 +107,9 @@
       "leagueCode": "BSA",
       "goals": 0,
       "assists": 0,
-      "rating": "6.74",
-      "minutes": 1545,
-      "appearances": 17
+      "rating": "6.66",
+      "minutes": 1635,
+      "appearances": 18
     },
     {
       "name": "畑大雅",
@@ -85,9 +118,9 @@
       "leagueCode": "BSA",
       "goals": 0,
       "assists": 0,
-      "rating": "6.48",
-      "minutes": 964,
-      "appearances": 17
+      "rating": "6.56",
+      "minutes": 973,
+      "appearances": 18
     },
     {
       "name": "石渡ネルソン",
@@ -96,9 +129,9 @@
       "leagueCode": "BSA",
       "goals": 2,
       "assists": 3,
-      "rating": "7.02",
-      "minutes": 1028,
-      "appearances": 16
+      "rating": "7.08",
+      "minutes": 1118,
+      "appearances": 17
     },
     {
       "name": "松澤海斗",
@@ -107,9 +140,9 @@
       "leagueCode": "BSA",
       "goals": 2,
       "assists": 2,
-      "rating": "6.84",
-      "minutes": 619,
-      "appearances": 17
+      "rating": "6.96",
+      "minutes": 638,
+      "appearances": 18
     },
     {
       "name": "新川志音",
@@ -118,9 +151,9 @@
       "leagueCode": "BSA",
       "goals": 2,
       "assists": 0,
-      "rating": "6.47",
+      "rating": "6.53",
       "minutes": 403,
-      "appearances": 16
+      "appearances": 17
     },
     {
       "name": "谷口彰悟",
@@ -129,9 +162,9 @@
       "leagueCode": "BSA",
       "goals": 1,
       "assists": 0,
-      "rating": "6.83",
-      "minutes": 991,
-      "appearances": 16
+      "rating": "6.80",
+      "minutes": 1081,
+      "appearances": 17
     },
     {
       "name": "荒木遼太郎",
@@ -140,9 +173,9 @@
       "leagueCode": "BSA",
       "goals": 1,
       "assists": 0,
-      "rating": "6.62",
-      "minutes": 385,
-      "appearances": 17
+      "rating": "6.72",
+      "minutes": 404,
+      "appearances": 18
     },
     {
       "name": "木村誠二",
@@ -151,9 +184,9 @@
       "leagueCode": "BSA",
       "goals": 0,
       "assists": 0,
-      "rating": "6.58",
-      "minutes": 1163,
-      "appearances": 13
+      "rating": "6.62",
+      "minutes": 1253,
+      "appearances": 14
     },
     {
       "name": "坂本一彩",
@@ -162,9 +195,31 @@
       "leagueCode": "BSA",
       "goals": 1,
       "assists": 4,
-      "rating": "6.68",
-      "minutes": 919,
-      "appearances": 13
+      "rating": "6.52",
+      "minutes": 1008,
+      "appearances": 14
+    },
+    {
+      "name": "齋藤俊輔",
+      "team": "KVC Westerlo",
+      "league": "Jupiler Pro League",
+      "leagueCode": "BSA",
+      "goals": 5,
+      "assists": 2,
+      "rating": "7.15",
+      "minutes": 1038,
+      "appearances": 14
+    },
+    {
+      "name": "ハーフナー・ニッキ",
+      "team": "Union St. Gilloise",
+      "league": "Jupiler Pro League",
+      "leagueCode": "BSA",
+      "goals": 0,
+      "assists": 1,
+      "rating": "7.11",
+      "minutes": 625,
+      "appearances": 11
     },
     {
       "name": "市原吏音",
@@ -206,7 +261,7 @@
       "leagueCode": "DED",
       "goals": 10,
       "assists": 1,
-      "rating": "7.13",
+      "rating": "7.09",
       "minutes": 1110,
       "appearances": 15
     },
@@ -260,10 +315,10 @@
       "league": "Jupiler Pro League",
       "leagueCode": "BSA",
       "goals": 2,
-      "assists": 1,
-      "rating": "7.26",
-      "minutes": 496,
-      "appearances": 7
+      "assists": 4,
+      "rating": "7.14",
+      "minutes": 980,
+      "appearances": 13
     },
     {
       "name": "野澤大志ブランドン",
@@ -272,7 +327,7 @@
       "leagueCode": "BSA",
       "goals": 0,
       "assists": 1,
-      "rating": "6.95",
+      "rating": "6.97",
       "minutes": 1069,
       "appearances": 12
     },
@@ -288,28 +343,6 @@
       "appearances": 12
     },
     {
-      "name": "三好康児",
-      "team": "VfL Bochum",
-      "league": "2. Bundesliga",
-      "leagueCode": "OTHER",
-      "goals": 3,
-      "assists": 1,
-      "rating": "6.57",
-      "minutes": 1123,
-      "appearances": 16
-    },
-    {
-      "name": "平河悠",
-      "team": "Bristol City",
-      "league": "Championship",
-      "leagueCode": "ELC",
-      "goals": 1,
-      "assists": 0,
-      "rating": "6.33",
-      "minutes": 839,
-      "appearances": 18
-    },
-    {
       "name": "藤本寛也",
       "team": "Birmingham",
       "league": "Championship",
@@ -318,7 +351,18 @@
       "assists": 0,
       "rating": "6.30",
       "minutes": 61,
-      "appearances": 6
+      "appearances": 7
+    },
+    {
+      "name": "横山歩夢",
+      "team": "Genk",
+      "league": "Jupiler Pro League",
+      "leagueCode": "BSA",
+      "goals": 0,
+      "assists": 1,
+      "rating": "6.58",
+      "minutes": 275,
+      "appearances": 10
     },
     {
       "name": "渡辺剛",
@@ -327,9 +371,9 @@
       "leagueCode": "DED",
       "goals": 0,
       "assists": 0,
-      "rating": "6.64",
-      "minutes": 1122,
-      "appearances": 18
+      "rating": "6.67",
+      "minutes": 1133,
+      "appearances": 19
     },
     {
       "name": "板倉滉",
@@ -349,7 +393,7 @@
       "leagueCode": "OTHER",
       "goals": 5,
       "assists": 2,
-      "rating": "6.75",
+      "rating": "6.79",
       "minutes": 1307,
       "appearances": 16
     },
@@ -360,20 +404,20 @@
       "leagueCode": "BL1",
       "goals": 7,
       "assists": 1,
-      "rating": "6.91",
-      "minutes": 1446,
-      "appearances": 19
+      "rating": "6.90",
+      "minutes": 1539,
+      "appearances": 21
     },
     {
       "name": "後藤啓介",
       "team": "SC Freiburg",
       "league": "Bundesliga",
       "leagueCode": "BL1",
-      "goals": 4,
+      "goals": 5,
       "assists": 0,
-      "rating": "6.77",
-      "minutes": 277,
-      "appearances": 20
+      "rating": "6.78",
+      "minutes": 363,
+      "appearances": 22
     },
     {
       "name": "坂元達裕",
@@ -393,20 +437,20 @@
       "leagueCode": "PD",
       "goals": 3,
       "assists": 2,
-      "rating": "6.81",
+      "rating": "6.82",
       "minutes": 738,
-      "appearances": 22
+      "appearances": 23
     },
     {
       "name": "鎌田大地",
       "team": "Crystal Palace",
       "league": "Premier League",
       "leagueCode": "PL",
-      "goals": 3,
+      "goals": 4,
       "assists": 3,
-      "rating": "6.63",
-      "minutes": 1587,
-      "appearances": 21
+      "rating": "6.69",
+      "minutes": 1677,
+      "appearances": 22
     },
     {
       "name": "冨安健洋",
@@ -459,9 +503,9 @@
       "leagueCode": "BL1",
       "goals": 0,
       "assists": 0,
-      "rating": "0.00",
-      "minutes": 0,
-      "appearances": 2
+      "rating": "6.31",
+      "minutes": 166,
+      "appearances": 8
     },
     {
       "name": "橋岡太樹",
@@ -536,7 +580,7 @@
       "leagueCode": "BL1",
       "goals": 0,
       "assists": 0,
-      "rating": "6.36",
+      "rating": "6.44",
       "minutes": 787,
       "appearances": 12
     },
@@ -547,7 +591,7 @@
       "leagueCode": "BL1",
       "goals": 0,
       "assists": 2,
-      "rating": "6.45",
+      "rating": "6.55",
       "minutes": 1235,
       "appearances": 14
     },
@@ -569,7 +613,7 @@
       "leagueCode": "BL1",
       "goals": 0,
       "assists": 0,
-      "rating": "6.31",
+      "rating": "6.54",
       "minutes": 580,
       "appearances": 12
     },
@@ -580,9 +624,9 @@
       "leagueCode": "PL",
       "goals": 0,
       "assists": 0,
-      "rating": "6.83",
-      "minutes": 1675,
-      "appearances": 20
+      "rating": "6.80",
+      "minutes": 1765,
+      "appearances": 21
     },
     {
       "name": "関根大輝",
@@ -613,8 +657,8 @@
       "leagueCode": "BSA",
       "goals": 0,
       "assists": 0,
-      "rating": "6.18",
-      "minutes": 150,
+      "rating": "6.24",
+      "minutes": 155,
       "appearances": 9
     },
     {
@@ -629,15 +673,15 @@
       "appearances": 17
     },
     {
-      "name": "横山歩夢",
-      "team": "Genk",
-      "league": "Jupiler Pro League",
-      "leagueCode": "BSA",
+      "name": "堂安律",
+      "team": "Eintracht Frankfurt",
+      "league": "Bundesliga",
+      "leagueCode": "BL1",
       "goals": 0,
-      "assists": 0,
-      "rating": "6.67",
-      "minutes": 185,
-      "appearances": 9
+      "assists": 1,
+      "rating": "6.85",
+      "minutes": 761,
+      "appearances": 10
     },
     {
       "name": "町田浩樹",
@@ -646,9 +690,9 @@
       "leagueCode": "BL1",
       "goals": 1,
       "assists": 0,
-      "rating": "6.61",
-      "minutes": 1246,
-      "appearances": 16
+      "rating": "6.62",
+      "minutes": 1336,
+      "appearances": 17
     },
     {
       "name": "高井幸大",
@@ -657,7 +701,7 @@
       "leagueCode": "BSA",
       "goals": 0,
       "assists": 0,
-      "rating": "6.27",
+      "rating": "6.38",
       "minutes": 348,
       "appearances": 12
     },
@@ -679,9 +723,9 @@
       "leagueCode": "FL1",
       "goals": 2,
       "assists": 3,
-      "rating": "6.91",
-      "minutes": 848,
-      "appearances": 14
+      "rating": "6.94",
+      "minutes": 915,
+      "appearances": 15
     },
     {
       "name": "福田師王",
@@ -728,26 +772,37 @@
       "appearances": 10
     },
     {
-      "name": "ハーフナー・ニッキ",
-      "team": "Union St. Gilloise",
-      "league": "Jupiler Pro League",
-      "leagueCode": "BSA",
-      "goals": 0,
-      "assists": 1,
-      "rating": "7.10",
-      "minutes": 315,
-      "appearances": 4
-    },
-    {
       "name": "山本理仁",
       "team": "SC Freiburg",
       "league": "Bundesliga",
       "leagueCode": "BL1",
       "goals": 0,
       "assists": 0,
-      "rating": "6.13",
+      "rating": "6.30",
       "minutes": 96,
-      "appearances": 11
+      "appearances": 12
+    },
+    {
+      "name": "山田新",
+      "team": "OH Leuven",
+      "league": "Jupiler Pro League",
+      "leagueCode": "BSA",
+      "goals": 0,
+      "assists": 0,
+      "rating": "0.00",
+      "minutes": 0,
+      "appearances": 1
+    },
+    {
+      "name": "荻原拓也",
+      "team": "OH Leuven",
+      "league": "Jupiler Pro League",
+      "leagueCode": "BSA",
+      "goals": 0,
+      "assists": 0,
+      "rating": "6.49",
+      "minutes": 24,
+      "appearances": 1
     }
   ]
 }
