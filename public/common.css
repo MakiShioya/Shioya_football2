@@ -2,7 +2,8 @@
 /* common.css */
 @font-face {
     font-family: 'SetoFont';
-    src: url('font/setofont.ttf') format('truetype');
+    /* 瀬戸フォントをサイトで使う文字（約7,500字）だけに絞った軽量版（13MB→1.5MB）。作り方は docs/worklog.md 2026-12-16。ライセンスは font/OFL.txt */
+    src: url('font/shioya-hand.woff2') format('woff2');
     font-display: block;
 }
 
@@ -71,7 +72,7 @@ body.theme-midnight {
     font-size: 1.5rem; cursor: pointer; padding: 5px;
 }
 
-.top-bar h1 { margin: 0; font-size: 1.5rem; text-shadow: 1px 1px 2px #000; }
+.top-bar h1 { margin: 0; font-size: 1.5rem; text-shadow: 1px 1px 2px #000; text-align: center; line-height: 1.35; padding: 0 44px; } /* 左右のメニュー・アイコンと重ならないよう余白 */
 
 /* 広告と下部メニューの余白確保 */
 main { padding-bottom: 140px; }

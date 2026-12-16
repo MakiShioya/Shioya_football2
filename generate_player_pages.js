@@ -185,6 +185,7 @@ function pageShell({ title, description, canonical, depth, h1, breadcrumbHtml, j
     <script type="application/ld+json">
     ${JSON.stringify(jsonLd)}
     </script>
+    <link rel="preload" href="${up}font/shioya-hand.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="${up}common.css">
     <style>${STYLE}
     </style>
@@ -198,6 +199,13 @@ function pageShell({ title, description, canonical, depth, h1, breadcrumbHtml, j
 ${body}
         <div class="pp-back"><a href="${up}index.html">今日の日本人選手の試合日程を見る</a></div>
     </main>
+    <!-- 下部メニュー（ほかのページと同じ） -->
+    <div class="bottom-menu">
+        <button class="menu-btn btn-schedule" onclick="location.href='${up}index.html'">試合日程</button>
+        <button class="menu-btn btn-results" onclick="location.href='${up}performance.html'">昨日の<br>日本人</button>
+        <button class="menu-btn btn-calendar" onclick="location.href='${up}best11.html'">今週の<br>日本代表</button>
+        <button class="menu-btn btn-transfer" onclick="location.href='${up}transfer.html'">移籍情報</button>
+    </div>
 </body>
 </html>
 `;

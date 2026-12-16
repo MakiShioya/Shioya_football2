@@ -44,7 +44,7 @@ async function loadBest11(targetFile = null) {
         currentWeeklyData = [...data.list, ...subMembers];
 
         // 1. ピッチ（スタメン）の描画
-        document.querySelector('.top-bar h1').innerText = `今週の日本代表 (${data.formation})`;
+        document.querySelector('.top-bar h1').innerHTML = `今週の日本代表<br><span style="font-size: 0.7em;">フォーメーション ${data.formation}</span>`;
         container.innerHTML = data.list.map((p, index) => {
             const score = p.finalScore || 0;
             const displayScore = p.isDummy ? 0 : score * (p.suit || 1.0);

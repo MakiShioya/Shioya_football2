@@ -17,6 +17,7 @@
     <script type="application/ld+json">
     [{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"しおやフットボール","item":"https://football.shioya-soft.com/"},{"@type":"ListItem","position":2,"name":"海外日本人選手一覧","item":"https://football.shioya-soft.com/player/"},{"@type":"ListItem","position":3,"name":"関根大輝","item":"https://football.shioya-soft.com/player/%E9%96%A2%E6%A0%B9%E5%A4%A7%E8%BC%9D/"}]},{"@context":"https://schema.org","@type":"Person","name":"関根大輝","nationality":"Japan","jobTitle":"サッカー選手","affiliation":{"@type":"SportsTeam","name":"キール","sport":"サッカー"},"url":"https://football.shioya-soft.com/player/%E9%96%A2%E6%A0%B9%E5%A4%A7%E8%BC%9D/"}]
     </script>
+    <link rel="preload" href="../../font/shioya-hand.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../../common.css">
     <style>
         body { padding-bottom: 40px; }
@@ -119,7 +120,7 @@
             </div>
             <div class="pp-match">
                 <div class="pp-match-head">2026/11/1(日) 21:30 ・ 2. Bundesliga</div>
-                <div class="pp-match-main"><span class="pp-vs">vs フュルト（アウェイ）</span><span class="pp-score">1 - 0</span></div>
+                <div class="pp-match-main"><span class="pp-vs">vs グロイター・フュルト（アウェイ）</span><span class="pp-score">1 - 0</span></div>
                 <div class="pp-line"><span class="badge b-start">出場</span> 90分 評価点 6.7</div>
             </div>
             <div class="pp-match">
@@ -166,5 +167,12 @@
         <div class="pp-back"><a href="../">海外日本人選手の一覧へ</a></div>
         <div class="pp-back"><a href="../../index.html">今日の日本人選手の試合日程を見る</a></div>
     </main>
+    <!-- 下部メニュー（ほかのページと同じ） -->
+    <div class="bottom-menu">
+        <button class="menu-btn btn-schedule" onclick="location.href='../../index.html'">試合日程</button>
+        <button class="menu-btn btn-results" onclick="location.href='../../performance.html'">昨日の<br>日本人</button>
+        <button class="menu-btn btn-calendar" onclick="location.href='../../best11.html'">今週の<br>日本代表</button>
+        <button class="menu-btn btn-transfer" onclick="location.href='../../transfer.html'">移籍情報</button>
+    </div>
 </body>
 </html>

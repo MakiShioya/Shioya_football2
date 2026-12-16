@@ -17,6 +17,7 @@
     <script type="application/ld+json">
     [{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"しおやフットボール","item":"https://football.shioya-soft.com/"},{"@type":"ListItem","position":2,"name":"海外日本人選手一覧","item":"https://football.shioya-soft.com/player/"},{"@type":"ListItem","position":3,"name":"小杉啓太","item":"https://football.shioya-soft.com/player/%E5%B0%8F%E6%9D%89%E5%95%93%E5%A4%AA/"}]},{"@context":"https://schema.org","@type":"Person","name":"小杉啓太","nationality":"Japan","jobTitle":"サッカー選手","affiliation":{"@type":"SportsTeam","name":"フランクフルト","sport":"サッカー"},"url":"https://football.shioya-soft.com/player/%E5%B0%8F%E6%9D%89%E5%95%93%E5%A4%AA/"}]
     </script>
+    <link rel="preload" href="../../font/shioya-hand.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../../common.css">
     <style>
         body { padding-bottom: 40px; }
@@ -165,5 +166,12 @@
         <div class="pp-back"><a href="../">海外日本人選手の一覧へ</a></div>
         <div class="pp-back"><a href="../../index.html">今日の日本人選手の試合日程を見る</a></div>
     </main>
+    <!-- 下部メニュー（ほかのページと同じ） -->
+    <div class="bottom-menu">
+        <button class="menu-btn btn-schedule" onclick="location.href='../../index.html'">試合日程</button>
+        <button class="menu-btn btn-results" onclick="location.href='../../performance.html'">昨日の<br>日本人</button>
+        <button class="menu-btn btn-calendar" onclick="location.href='../../best11.html'">今週の<br>日本代表</button>
+        <button class="menu-btn btn-transfer" onclick="location.href='../../transfer.html'">移籍情報</button>
+    </div>
 </body>
 </html>

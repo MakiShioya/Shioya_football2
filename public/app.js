@@ -98,8 +98,8 @@ const TEAM_DISPLAYS = {
     "Celtic": "セルティック",
     // API の表記に合わせて追加（2026-12-16）
     "OH Leuven": "OHルーヴェン", "Kortrijk": "コルトレイク", "Arouca": "アロウカ", "Bolton": "ボルトン",
-    "Hannover 96": "ハノーファー", "SV Darmstadt 98": "ダルムシュタット", "SpVgg Greuther Fürth": "フュルト",
-    "Holstein Kiel": "キール", "Bolton Wanderers": "ボルトン", "Holstein Kiel": "キール", "Bolton Wanderers": "ボルトン", "Charleroi": "シャルルロワ",
+    "Hannover 96": "ハノーファー", "SV Darmstadt 98": "ダルムシュタット", "SpVgg Greuther Fürth": "グロイター・フュルト",
+    "Holstein Kiel": "キール", "Bolton Wanderers": "ボルトン", "Charleroi": "シャルルロワ",
     "Hannover": "ハノーファー", "Greuther Fürth": "グロイター・フュルト", "Karlsruher SC" : "カールスルーエ"
 };
 
@@ -196,7 +196,24 @@ function renderMatches() {
     });
 
     if (filtered.length === 0) {
-        container.innerHTML = '<p style="text-align:center; padding: 40px; color: #888;">該当する試合予定はありません。</p>';
+        // 空のときは、理由と次の行き先を出す（「五大」で隠れている日本人の試合があれば数を出す）
+        const isJpMatch = m => JAPANESE_PLAYERS[m.homeTeam.name] !== undefined || JAPANESE_PLAYERS[m.awayTeam.name] !== undefined;
+        const hiddenJp = (isMajorLeagueOnly && selectedLeague === "all") ? allMatches.filter(isJpMatch).length : 0;
+        const btn = 'display:inline-block; margin-top:14px; padding:10px 18px; border:none; border-radius:10px; background:#8b4513; color:#ECDBBF; font-weight:bold; font-size:0.95rem; cursor:pointer; font-family:inherit;';
+        const activeTab = document.querySelector('.tab-btn.active');
+        const nextTab = activeTab && activeTab.id === 'tab-yesterday' ? ['tab-today', 0, '今日'] : ['tab-tomorrow', 1, '明日'];
+        let html = '<div style="text-align:center; padding: 30px 16px; color: #888;">';
+        if (hiddenJp > 0) {
+            html += `<p style="margin:0;">五大リーグ・欧州大会の日本人選手の試合はありません。</p>`
+                 + `<p style="margin:6px 0 0;">ほかのリーグに日本人選手の試合が${hiddenJp}試合あります。</p>`
+                 + `<button style="${btn}" onclick="document.getElementById('major-league-filter').checked=false; renderMatches();">ほかのリーグも表示する</button>`;
+        } else {
+            html += `<p style="margin:0;">この日は、条件に合う試合はありません。</p>`;
+            if (!activeTab || activeTab.id !== 'tab-tomorrow') {
+                html += `<button style="${btn}" onclick="selectTab(${nextTab[1]}, '${nextTab[0]}')">${nextTab[2]}の試合を見る</button>`;
+            }
+        }
+        container.innerHTML = html + '</div>';
         return;
     }
 

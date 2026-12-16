@@ -89,7 +89,7 @@ const TEAM_DISPLAYS = {
     "Celtic": "セルティック",
     // API の表記に合わせて追加（2026-12-16）
     "OH Leuven": "OHルーヴェン", "Kortrijk": "コルトレイク", "Arouca": "アロウカ", "Bolton": "ボルトン",
-    "Hannover 96": "ハノーファー", "SV Darmstadt 98": "ダルムシュタット", "SpVgg Greuther Fürth": "フュルト",
+    "Hannover 96": "ハノーファー", "SV Darmstadt 98": "ダルムシュタット", "SpVgg Greuther Fürth": "グロイター・フュルト",
     "Holstein Kiel": "キール", "Bolton Wanderers": "ボルトン"
 };
 

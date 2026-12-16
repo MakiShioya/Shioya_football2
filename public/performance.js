@@ -1,5 +1,25 @@
 let NAME_TO_ID_MAP = {}; // 名前からIDを引くための辞書
 
+// データが無いときに、理由が分かる文を返す
+async function emptyMessage(matchesRes, rawDict, statsExists) {
+    const p = text => `<p style="text-align:center; padding: 40px 20px; line-height: 1.7;">${text}</p>`;
+    const jstHour = (new Date().getUTCHours() + 9) % 24;
+    if (!statsExists && jstHour >= 6 && jstHour < 9) {
+        return p('昨日の試合のデータは、毎朝9時ごろに更新します。<br>しばらくしてからもう一度ご覧ください。');
+    }
+    let jpMatches = null;
+    if (matchesRes.ok) {
+        try {
+            const data = await matchesRes.json();
+            const list = data.response?.matches || [];
+            jpMatches = list.filter(m => rawDict[m.homeTeam?.name] || rawDict[m.awayTeam?.name]).length;
+        } catch (e) { jpMatches = null; }
+    }
+    if (jpMatches === 0) return p('昨日は、日本人選手が所属するチームの試合はありませんでした。');
+    if (statsExists) return p('昨日の試合に出場した日本人選手はいませんでした。');
+    return p('昨日の試合のデータを準備中です。<br>取得できなかった場合は、翌朝の更新で取り直します。');
+}
+
 async function loadPerformance() {
     const container = document.getElementById('performance-list');
     
@@ -23,8 +43,9 @@ async function loadPerformance() {
         ]);
 
         // 【修正ポイント】辞書の作成（変数のタイポを修正しました）
+        let rawDict = {};
         if (dictRes.ok) {
-            const rawDict = await dictRes.json();
+            rawDict = await dictRes.json();
             for (const team in rawDict) {
                 // ここが rawDict になっている必要があります
                 for (const [id, pInfo] of Object.entries(rawDict[team])) {
@@ -35,7 +56,7 @@ async function loadPerformance() {
         }
         
         if (!statsRes.ok) {
-            container.innerHTML = '<p style="text-align:center; padding: 40px;">昨日は日本人の出場データがなかったか、定期メンテナンス中です。（6:00~9:00）毎日朝9時に更新されます。</p>';
+            container.innerHTML = await emptyMessage(matchesRes, rawDict, false);
             return;
         }
 
@@ -43,7 +64,7 @@ async function loadPerformance() {
         const statsList = statsData.stats || [];
 
         if (statsList.length === 0) {
-            container.innerHTML = '<p style="text-align:center; padding: 40px;">昨日は日本人の出場データがなかったか、定期メンテナンス中です。（6:00~9:00）毎日朝9時に更新されます。</p>';
+            container.innerHTML = await emptyMessage(matchesRes, rawDict, true);
             return;
         }
 
