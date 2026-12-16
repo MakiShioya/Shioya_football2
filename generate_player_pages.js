@@ -31,6 +31,7 @@ const LEAGUE_ORDER = [
     // 2部など（API のリーグコードは OTHER。大会名で見分ける）
     ['BL2', '2. ブンデスリーガ（ドイツ2部）'], ['SD', 'セグンダ・ディビシオン（スペイン2部）'], ['EL1', 'リーグ・ワン（イングランド3部）'],
     ['SB', 'セリエB（イタリア2部）'], ['FL2', 'リーグ・ドゥ（フランス2部）'], ['BE2', 'チャレンジャー・プロ・リーグ（ベルギー2部）'],
+    ['DSL', 'スーペルリーガ（デンマーク）'], ['SSL', 'スーパーリーグ（スイス）'], ['ABL', 'ブンデスリーガ（オーストリア）'],
     ['J1', 'Jリーグ']
 ];
 const MAIN_LEAGUES = LEAGUE_ORDER.map(l => l[0]);
@@ -42,7 +43,8 @@ const WEEKDAYS = ['日', '月', '火', '水', '木', '金', '土'];
 // ---------- 小さな道具 ----------
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const teamJP = name => TEAM_DISPLAYS[name] || name;
-const compJP = (code, name) => (code && code !== 'OTHER' && LEAGUE_INFO[code]) ? LEAGUE_INFO[code].jp : ((COMPETITION_LABELS[name] || {}).jp || name || '');
+const compJP = (code, name) => (code && code !== 'OTHER' && LEAGUE_INFO[code]) ? LEAGUE_INFO[code].jp
+    : ((COMPETITION_LABELS[name] || {}).jp || (LEAGUE_INFO[COMPETITION_NAME_TO_KEY[name]] || {}).jp || name || ''); // 大会名→リーグキー（日本人チームの試合だけなので、同じ名前の他国のリーグとは混ざらない）
 const playerUrl = full => `${SITE}/player/${encodeURIComponent(full)}/`;
 
 function jst(utc) {

@@ -6,7 +6,10 @@ const LEAGUE_ID_TO_CODE = {
     61: "FL1", 94: "PPL", 88: "DED", 144: "BSA", 98: "J1", 179: "SPL",
     2: "CL",  // Champions League
     3: "EL",  // Europa League
-    848: "ECL" // Conference League
+    848: "ECL", // Conference League
+    119: "DSL", // デンマーク・スーペルリーガ（2026-12-16 追加）
+    207: "SSL", // スイス・スーパーリーグ
+    218: "ABL"  // オーストリア・ブンデスリーガ
 };
 const mapLeagueIdToCode = id => LEAGUE_ID_TO_CODE[id] || "OTHER";
 module.exports = { LEAGUE_ID_TO_CODE, mapLeagueIdToCode };

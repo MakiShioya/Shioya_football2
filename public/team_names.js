@@ -93,7 +93,20 @@ var TEAM_NAMES_JA = {
     "CF Os Belenenses": "ベレネンセス", "Mafra": "マフラ", "Torreense": "トレエンセ",
     // 国内カップの対戦相手（2026-12-16 追加）
     "GVVV Veenendaal": "GVVV", "Hoek": "ホーク", "Racing Colombes 92": "ラシン・コロンブ", "Nancy": "ナンシー",
-    "Valenciennes": "ヴァランシエンヌ", "Blackpool": "ブラックプール", "Barrow": "バロー", "Shrewsbury": "シュルーズベリー",
+    "Valenciennes": "ヴァランシエンヌ", "Brondby": "ブレンビー", "FC Basel 1893": "バーゼル", "Blackpool": "ブラックプール", "Barrow": "バロー", "Shrewsbury": "シュルーズベリー",
+    // デンマーク・スイス・オーストリアなど、新しく加えた選手の対戦相手（2026-12-16 追加）
+    "Viborg": "ヴィボー", "Lyngby": "リンビー", "Randers FC": "ラナース", "Silkeborg": "シルケボー",
+    "AC Horsens": "ホーセンス", "Sonderjyske": "セナーユスク", "Odense": "オーデンセ", "Vejle": "ヴァイレ",
+    "AB Copenhagen": "AB", "Aarhus Fremad": "オーフス・フレマド", "Nykobing FC": "ニュークビン",
+    "FC Zurich": "チューリッヒ", "FC Vaduz": "ファドゥーツ", "Lausanne": "ローザンヌ", "BSC Young Boys": "ヤングボーイズ",
+    "FC Luzern": "ルツェルン", "Grasshoppers": "グラスホッパー", "Servette FC": "セルヴェット", "Stade Nyonnais": "スタッド・ニヨネ",
+    "Courtételle": "クルテテル", "Austria Lustenau": "オーストリア・ルステナウ", "Ried": "リート", "TSV Hartberg": "ハルトベルク",
+    "WSG Wattens": "WSGチロル", "Grazer AK": "グラーツァーAK", "Wolfsberger AC": "ヴォルフスベルガー", "SKN ST. Polten": "ザンクト・ペルテン",
+    "SCR Altach": "アルタッハ", "Schwarz-Weiß Bregenz": "ブレゲンツ", "Ross County": "ロス・カウンティ",
+    "Universitatea Craiova": "クラヨーヴァ", "Debreceni VSC": "デブレツェン", "Inter Turku": "インテル・トゥルク", "Mjallby AIF": "ミェルビー",
+    "FC Iberia 1999": "イベリア1999", "Ararat-Armenia": "アララト・アルメニア", "Inter Club d'Escaldes": "インテル・エスカルデス",
+    "Nottingham Forest U21": "ノッティンガム・フォレストU21", "Fulham U21": "フラムU21", "Aston Villa U21": "アストン・ヴィラU21",
+    "Leicester City U21": "レスター・シティU21",
     // スコットランド（2026-12-16 追加）
     "Rangers": "レンジャーズ", "Heart Of Midlothian": "ハーツ", "Hibernian": "ハイバーニアン", "Motherwell": "マザーウェル",
     "Dundee": "ダンディー", "Dundee Utd": "ダンディー・U", "Aberdeen": "アバディーン", "ST Mirren": "セント・ミレン",
@@ -132,12 +145,18 @@ var COMPETITION_LABELS = {
     "Cup": { flag: "", jp: "国内カップ" },
     "Super Cup": { flag: "", jp: "スーパーカップ" },
     "UEFA Super Cup": { flag: "🇪🇺", jp: "UEFAスーパーカップ" },
+    // 2026-12-16 までに保存した試合では、次の2つのリーグもコードが OTHER（ドイツのブンデスリーガは BL1 なので、ここには来ない）
+    "Superliga": { flag: "🇩🇰", jp: "デンマーク" },
+    "DBU Pokalen": { flag: "🇩🇰", jp: "デンマークカップ" },
+    "Schweizer Cup": { flag: "🇨🇭", jp: "スイスカップ" },
+    "Premier League International Cup": { flag: "", jp: "PLインターナショナルカップ（U21）" },
+    "Bundesliga": { flag: "🇦🇹", jp: "オーストリア" },
     "Friendlies Clubs": { flag: "", jp: "親善試合" }
 };
 
 // 日本人のいるクラブと同じ名前の、別の国のチーム（API のチーム番号）。日本人の試合として扱わない
-//   22805＝アンティグアの Aston Villa、22895＝オーストラリアの Ipswich（2026-12-16）
-var NAMESAKE_TEAM_IDS = [22805, 22895];
+//   22805＝アンティグアの Aston Villa、22895＝オーストラリアの Ipswich、10007＝別の国の Ligue 1 の Rangers（2026-12-16）
+var NAMESAKE_TEAM_IDS = [22805, 22895, 10007];
 function hasNamesakeTeam(m) {
     return NAMESAKE_TEAM_IDS.includes(m.homeTeam && m.homeTeam.id) || NAMESAKE_TEAM_IDS.includes(m.awayTeam && m.awayTeam.id);
 }

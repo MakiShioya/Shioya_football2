@@ -71,6 +71,9 @@ function teamIds() {
             for (const t of [m.homeTeam, m.awayTeam]) if (dict[t.name] && t.id && !NAMESAKE_TEAM_IDS.includes(t.id)) ids[t.name] = t.id;
         }
     }
+    // 試合がまだ保存されていない新しいチームは、名簿の漏れ探し（nationality）で分かった番号を使う
+    const extra = path.join(RAW_DIR, 'japanese_by_league.json');
+    if (fs.existsSync(extra)) for (const p of readJson(extra)) if (p.team && p.teamId && dict[p.team] && !ids[p.team]) ids[p.team] = p.teamId;
     return ids;
 }
 

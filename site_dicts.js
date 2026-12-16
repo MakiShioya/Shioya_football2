@@ -16,7 +16,10 @@ const LEAGUE_INFO = {
     "SPL": { flag: "🏴󠁧󠁢󠁳󠁣󠁴󠁿", jp: "スコットランド" },
     "CL":  { flag: "🇪🇺", jp: "CL" },
     "EL":  { flag: "🇪🇺", jp: "EL" },
-    "ECL": { flag: "🇪🇺", jp: "ECL" }
+    "ECL": { flag: "🇪🇺", jp: "ECL" },
+    "DSL": { flag: "🇩🇰", jp: "デンマーク" },
+    "SSL": { flag: "🇨🇭", jp: "スイス" },
+    "ABL": { flag: "🇦🇹", jp: "オーストリア" }
 };
 
 const MAJOR_LEAGUE_CODES = ["PL", "PD", "BL1", "SA1", "FL1", "CL", "EL", "ECL"]; 
@@ -48,7 +51,9 @@ const LEAGUE_PAGES = {
 // API のリーグコードが OTHER の大会を、大会名からリーグ別ページのキーに対応させる
 const COMPETITION_NAME_TO_KEY = {
     '2. Bundesliga': 'BL2', 'Segunda División': 'SD', 'League One': 'EL1',
-    'Serie B': 'SB', 'Ligue 2': 'FL2', 'Challenger Pro League': 'BE2'
+    'Serie B': 'SB', 'Ligue 2': 'FL2', 'Challenger Pro League': 'BE2',
+    // 2026-12-16 までに保存した試合は、デンマーク・スイス・オーストリアのリーグもコードが OTHER（日本人のいるチームの試合だけで使うので、同じ名前の他国のリーグとは混ざらない）
+    'Superliga': 'DSL', 'Super League': 'SSL', 'Bundesliga': 'ABL'
 };
 
 module.exports = { COMPETITION_LABELS, hasNamesakeTeam, LEAGUE_INFO, MAJOR_LEAGUE_CODES, TEAM_DISPLAYS, LEAGUE_PAGES, COMPETITION_NAME_TO_KEY };

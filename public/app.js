@@ -12,7 +12,10 @@ const LEAGUE_INFO = {
     "SPL": { flag: "🏴󠁧󠁢󠁳󠁣󠁴󠁿", jp: "スコットランド" },
     "CL":  { flag: "🇪🇺", jp: "CL" },
     "EL":  { flag: "🇪🇺", jp: "EL" },
-    "ECL": { flag: "🇪🇺", jp: "ECL" }
+    "ECL": { flag: "🇪🇺", jp: "ECL" },
+    "DSL": { flag: "🇩🇰", jp: "デンマーク" },
+    "SSL": { flag: "🇨🇭", jp: "スイス" },
+    "ABL": { flag: "🇦🇹", jp: "オーストリア" }
 };
 
 const COMPETITION_CODES = {

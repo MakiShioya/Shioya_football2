@@ -19,7 +19,6 @@
         "Morishita": { "full": "森下龍矢", "short": "森下" } 
     },
     "QPR": { "Saito": { "full": "斉藤光毅", "short": "斉藤" } },
-    "Stoke City": { "Seko": { "full": "瀬古樹", "short": "瀬古樹" } },
     "Birmingham": { 
         "Iwata": { "full": "岩田智輝", "short": "岩田" }, 
         "Fujimoto": { "full": "藤本寛也", "short": "藤本" }
@@ -124,6 +123,13 @@
 "Karlsruher SC": {
     "Fukuda": { "full": "福田師王", "short": "福田" }
 },
+"Brondby": { "Fukuda": { "full": "福田翔生", "short": "福田翔生" } },
+"FC Copenhagen": { "Suzuki": { "full": "鈴木淳之介", "short": "淳之介" } },
+"Real Sociedad II": { "Kita": { "full": "喜多壱也", "short": "喜多" } },
+"Rangers": { "Yokota": { "full": "横田大祐", "short": "横田" } },
+"FC Basel 1893": { "Tsunemoto": { "full": "常本佳吾", "short": "常本" } },
+"Red Bull Salzburg": { "Kitano": { "full": "北野颯太", "short": "北野" },
+                       "Chase": { "full": "チェイス・アンリ", "short": "チェイス" } },
 "Union St. Gilloise":{
     "Nikki": { "full": "ハーフナー・ニッキ", "short": "ハーフナー", "apiNames": ["Havenaar"] }
 }
