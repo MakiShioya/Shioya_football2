@@ -9,7 +9,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { LEAGUE_INFO, COMPETITION_LABELS, hasNamesakeTeam, TEAM_DISPLAYS, LEAGUE_PAGES, COMPETITION_NAME_TO_KEY } = require('./site_dicts');
+const { LEAGUE_NAME_BY_ID, LEAGUE_INFO, COMPETITION_LABELS, hasNamesakeTeam, TEAM_DISPLAYS, LEAGUE_PAGES, COMPETITION_NAME_TO_KEY } = require('./site_dicts');
 const { sportsEventLd } = require('./seo_ld');
 
 // ★ シーズン期間（aggregate_season_stats.js の先頭と合わせる。新シーズンは両方を直す）
@@ -69,7 +69,7 @@ function writeIfChanged(file, content) {
 const dict = JSON.parse(fs.readFileSync(path.join(PUBLIC_DIR, 'japanese_players.json'), 'utf8'));
 const players = []; // { full, short, team }
 for (const [team, ps] of Object.entries(dict)) {
-    for (const p of Object.values(ps)) players.push({ full: p.full, short: p.short, team });
+    for (const p of Object.values(ps)) players.push({ full: p.full, short: p.short, team, id: p.id || null });
 }
 
 const matchLookup = {};
@@ -182,6 +182,51 @@ function teamBroadcasts(team) {
     return list;
 }
 
+// ---------- 昨シーズン（2025-26）の成績とプロフィール ----------
+// data_raw/players_2025/<選手番号>.json（fetch_season_data.js lastseason が有料版の期間に保存。非公開）から作る。無ければ出さない
+const LAST_SEASON_LABEL = '2025-26';
+// 暦年（2月〜12月）で行う日本の大会。API の「2025年シーズン」は 2025-26 ではなく 2025年の1年分になる
+const JAPAN_COMPS = ['J1リーグ', 'J2リーグ', 'ルヴァンカップ', 'スーパーカップ（日本）'];
+const POSITION_JP = { Goalkeeper: 'GK', Defender: 'DF', Midfielder: 'MF', Attacker: 'FW', Forward: 'FW' };
+function lastSeasonOf(p) {
+    if (!p.id) return null;
+    const f = path.join(__dirname, 'data_raw', 'players_2025', `${p.id}.json`);
+    if (!fs.existsSync(f)) return null;
+    const r = (JSON.parse(fs.readFileSync(f, 'utf8')).response || [])[0];
+    if (!r) return null;
+    const compName = l => LEAGUE_NAME_BY_ID[l.id] || (/E-1/.test(l.name || '') ? 'E-1選手権' : null) || (COMPETITION_LABELS[l.name] || {}).jp || l.name;
+    const rows = (r.statistics || [])
+        .filter(s => s.league && s.league.id !== 667 && (s.games.appearences || 0) > 0) // 667＝クラブの親善試合
+        .map(s => ({ comp: compName(s.league), team: teamJP(s.team.name), national: /^Japan/.test(s.team.name),
+            apps: s.games.appearences || 0, minutes: s.games.minutes || 0, goals: s.goals.total || 0, assists: s.goals.assists || 0, position: s.games.position }))
+        .sort((a, b) => (a.national - b.national) || b.apps - a.apps);
+    const club = rows.filter(x => !x.national).reduce((t, x) => ({ apps: t.apps + x.apps, goals: t.goals + x.goals, assists: t.assists + x.assists, minutes: t.minutes + x.minutes }), { apps: 0, goals: 0, assists: 0, minutes: 0 });
+    const posCount = {};
+    for (const s of r.statistics || []) if (s.games.position) posCount[s.games.position] = (posCount[s.games.position] || 0) + (s.games.appearences || 0) + 0.1;
+    const pos = Object.entries(posCount).sort((a, b) => b[1] - a[1])[0];
+    // 背番号と今のポジションは、今季の登録選手の一覧（data_raw/squads/<チーム番号>.json）から
+    let number = null, nowPos = null;
+    try {
+        const ids = JSON.parse(fs.readFileSync(path.join(__dirname, 'data_raw', 'player_ids.json'), 'utf8'));
+        const me = Object.values(ids).find(v => v.id === p.id);
+        const sq = me && JSON.parse(fs.readFileSync(path.join(__dirname, 'data_raw', 'squads', `${me.teamId}.json`), 'utf8')).response[0];
+        const x = sq && sq.players.find(y => y.id === p.id);
+        if (x) { number = x.number || null; nowPos = POSITION_JP[x.position] || null; }
+    } catch (e) { /* 一覧が無ければ出さない */ }
+    return { rows, club, birth: r.player.birth && r.player.birth.date, height: parseInt(r.player.height, 10) || null, weight: parseInt(r.player.weight, 10) || null,
+        number, position: nowPos || (pos ? POSITION_JP[pos[0]] : null) };
+}
+// 生年月日 → 「1998年6月16日」と年齢（年齢は日本時間の今日で数える）
+function birthInfo(date) {
+    if (!date) return null;
+    const [y, m, d] = date.split('-').map(Number);
+    const t = new Date(Date.now() + 9 * 3600 * 1000);
+    let age = t.getUTCFullYear() - y;
+    if (t.getUTCMonth() + 1 < m || (t.getUTCMonth() + 1 === m && t.getUTCDate() < d)) age--;
+    return { text: `${y}年${m}月${d}日`, age };
+}
+const POSITION_NAME = { GK: 'ゴールキーパー', DF: 'ディフェンダー', MF: 'ミッドフィールダー', FW: 'フォワード' };
+
 // ---------- 1人分の集計 ----------
 function buildPlayer(p) {
     const recs = Object.values(records[p.full] || {}).sort((a, b) => b.match.utcDate.localeCompare(a.match.utcDate));
@@ -202,7 +247,7 @@ function buildPlayer(p) {
     const upcoming = upcomingAll.filter(m => m.homeTeam.name === p.team || m.awayTeam.name === p.team);
     if (!league) league = upcoming.map(m => m.competition.code).find(c => MAIN_LEAGUES.includes(c)) || null;
     const lastDay = recs[0] ? recs[0].match.utcDate.substring(0, 10) : null;
-    return { ...p, recs, total, league, upcoming, lastDay };
+    return { ...p, recs, total, league, upcoming, lastDay, last: lastSeasonOf(p) };
 }
 
 const built = players.map(buildPlayer);
@@ -259,7 +304,11 @@ const STYLE = `
         .pp-table .pl { text-align: left; }
         .pp-table td.pl a { color: #8b4513; font-weight: bold; }
         .pp-table td.pl span { font-size: 0.75rem; color: #666; }
-        .pp-sub a, .pp-league h3 a { color: inherit; }`;
+        .pp-sub a, .pp-league h3 a { color: inherit; }
+        .pp-prof { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; text-align: center; }
+        .pp-prof div { background: #fffdf3; border: 1px solid #d2b48c; border-radius: 8px; padding: 6px 2px; }
+        .pp-prof span { display: block; font-size: 0.7rem; color: #666; }
+        .pp-prof b { font-size: 0.85rem; color: #432517; }`;
 
 function pageShell({ title, description, canonical, depth, h1, breadcrumbHtml, jsonLd, body, noindex = false }) {
     const up = '../'.repeat(depth);
@@ -420,6 +469,32 @@ function playerPage(p) {
             <div class="pp-note">日本時間。${rest.some(m => m.tentative) ? TENTATIVE_NOTE : ''}</div>
         </section>` : '';
 
+    // プロフィール・昨シーズンの成績（data_raw にある選手だけ）
+    const L = p.last;
+    const B = L && birthInfo(L.birth);
+    const profItems = L ? [
+        ['生年月日', B && B.text], ['年齢', B && `${B.age}歳`], ['ポジション', L.position, L.position && POSITION_NAME[L.position]],
+        ['身長', L.height && `${L.height}cm`], ['体重', L.weight && `${L.weight}kg`], ['背番号', L.number]
+    ].filter(x => x[1]) : [];
+    const profileHtml = profItems.length ? `
+            <div class="pp-prof">${profItems.map(([k, v, sub]) => `<div><span>${k}</span><b>${esc(v)}</b>${sub ? `<span>${esc(sub)}</span>` : ''}</div>`).join('')}</div>
+            <div class="pp-note" style="margin:6px 0 0;">プロフィールは API-Sports の登録情報（背番号・ポジションは今季の登録）。</div>` : '';
+    const lastSentence = L && L.club.apps > 0 ? `昨シーズン（${LAST_SEASON_LABEL}）は、クラブの公式戦${L.club.apps}試合に出場し、${L.club.goals}ゴール・${L.club.assists}アシストでした。` : '';
+    const lastHtml = L ? `<section class="pp-card">
+            <h2>昨シーズン（${LAST_SEASON_LABEL}）の成績</h2>${L.rows.length ? `
+            <div class="pp-table-wrap">
+                <table class="pp-table">
+                    <thead><tr><th class="pl">大会</th><th>出場</th><th>G</th><th>A</th><th>分</th></tr></thead>
+                    <tbody>${L.rows.map(x => `
+                    <tr><td class="pl">${esc(x.comp)}<br><span>${esc(x.team)}</span></td><td>${x.apps}</td><td>${x.goals}</td><td>${x.assists}</td><td>${x.minutes}</td></tr>`).join('')}${L.club.apps > 0 ? `
+                    <tr><td class="pl"><b>クラブの合計</b></td><td><b>${L.club.apps}</b></td><td><b>${L.club.goals}</b></td><td><b>${L.club.assists}</b></td><td><b>${L.club.minutes}</b></td></tr>` : ''}
+                    </tbody>
+                </table>
+            </div>
+            <div class="pp-note">クラブの親善試合を除く公式戦。日本代表の試合は合計に含めていません。${L.rows.some(x => JAPAN_COMPS.includes(x.comp)) ? 'Jリーグの大会は2025年シーズン（1年分）の数字です。' : ''}API-Sports の数値。</div>` : `
+            <div class="pp-empty">昨シーズンの公式戦の出場記録はありません。</div>`}
+        </section>` : '';
+
     const recsHtml = p.recs.length
         ? p.recs.map(r => matchRow(r, p)).join('')
         : `<div class="pp-empty">今季の記録はまだありません。</div>`;
@@ -441,8 +516,8 @@ function playerPage(p) {
     const body = `
         <section class="pp-card pp-profile">
             <div class="pp-name">${esc(p.full)}</div>
-            <div class="pp-sub">${esc(tJP)}${lgJP ? ' ／ ' + (LEAGUE_PAGES[p.league] ? `<a href="../../league/${LEAGUE_PAGES[p.league].slug}/">${esc(lgJP)}</a>` : esc(lgJP)) : ''}</div>
-            <p class="pp-lead">${PARTIAL_RECORDS.includes(p.full) ? `${SEASON_LABEL}シーズンの途中までの出場記録を取り込み中です。下の成績は一部の試合だけの合計です。` : lead}${latestSentence(p) ? ' ' + esc(latestSentence(p)) : ''}${nextSentence(p) ? ' ' + esc(nextSentence(p)) : ''}</p>
+            <div class="pp-sub">${esc(tJP)}${lgJP ? ' ／ ' + (LEAGUE_PAGES[p.league] ? `<a href="../../league/${LEAGUE_PAGES[p.league].slug}/">${esc(lgJP)}</a>` : esc(lgJP)) : ''}</div>${profileHtml}
+            <p class="pp-lead">${PARTIAL_RECORDS.includes(p.full) ? `${SEASON_LABEL}シーズンの途中までの出場記録を取り込み中です。下の成績は一部の試合だけの合計です。` : lead}${latestSentence(p) ? ' ' + esc(latestSentence(p)) : ''}${nextSentence(p) ? ' ' + esc(nextSentence(p)) : ''}${lastSentence ? ' ' + esc(lastSentence) : ''}</p>
         </section>
 
         <section class="pp-card">
@@ -469,6 +544,7 @@ ${teamBroadcasts(p.team).length ? `
             <div class="pp-note">リーグ戦・カップ戦・欧州大会の合計。評価点は API-Sports の数値。</div>
         </section>
 
+        ${lastHtml}
         <section class="pp-card">
             <h2>試合ごとの記録（新しい順）</h2>${recsHtml}
         </section>
@@ -485,6 +561,8 @@ ${matesHtml}${leagueHtml}
         },
         {
             '@context': 'https://schema.org', '@type': 'Person', name: p.full, nationality: 'Japan',
+            ...(p.last && p.last.birth ? { birthDate: p.last.birth } : {}),
+            ...(p.last && p.last.height ? { height: { '@type': 'QuantitativeValue', value: p.last.height, unitCode: 'CMT' } } : {}),
             jobTitle: 'サッカー選手', affiliation: { '@type': 'SportsTeam', name: tJP, sport: 'サッカー' }, url: canonical
         },
         ...eventsLd(p.upcoming.slice(0, LD_EVENTS), canonical)

@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const { matchesPlayer } = require('./player_match');
+const { extractStats } = require('./player_match');
 const { hasNamesakeTeam } = require('./public/team_names.js');
 
 // GitHub ActionsのSecretsからAPIキーを取得
@@ -84,32 +84,8 @@ async function fetchHistoricalMatches() {
                     const statsRes = await fetch(statsUrl, { headers: { 'x-apisports-key': API_KEY } });
                     const statsData = await statsRes.json();
 
-                    if (statsData.response) {
-                        for (const teamStats of statsData.response) {
-                            const teamName = teamStats.team.name;
-                            const targetPlayers = JP_TEAM_PLAYERS[teamName];
-                            if (!targetPlayers) continue;
-
-                            for (const p of teamStats.players) {
-                                const apiName = p.player.name;
-                                for (const [engKey, playerObj] of Object.entries(targetPlayers)) {
-                                    if (matchesPlayer(apiName, engKey, playerObj)) {
-                                        const s = p.statistics[0];
-                                        dailyStats.push({
-                                            fixtureId: item.fixture.id,
-                                            compCode: compCode,
-                                            name: playerObj.full,
-                                            minutes: s.games.minutes || 0,
-                                            rating: s.games.rating || "-",
-                                            starter: s.games.substitute === false,
-                                            goals: s.goals.total || 0,
-                                            assists: s.goals.assists || 0
-                                        });
-                                    }
-                                }
-                            }
-                        }
-                    }
+                    // 日本人選手の行の取り出し（選手番号→名前の順に照合。player_match.js の共通部品）
+                    dailyStats.push(...extractStats(statsData, item.fixture.id, compCode, JP_TEAM_PLAYERS));
                 }
                 dailyMatches.push(matchData);
             }

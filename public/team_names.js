@@ -107,6 +107,10 @@ var TEAM_NAMES_JA = {
     "FC Iberia 1999": "イベリア1999", "Ararat-Armenia": "アララト・アルメニア", "Inter Club d'Escaldes": "インテル・エスカルデス",
     "Nottingham Forest U21": "ノッティンガム・フォレストU21", "Fulham U21": "フラムU21", "Aston Villa U21": "アストン・ヴィラU21",
     "Leicester City U21": "レスター・シティU21",
+    // 昨シーズン（2025-26）の成績に出てくるチーム（2026-12-16 追加）
+    "Japan": "日本代表", "Japan U20": "U-20日本代表", "Mito Hollyhock": "水戸ホーリーホック", "Fagiano Okayama": "ファジアーノ岡山",
+    "Omiya Ardija": "RB大宮アルディージャ", "Urawa": "浦和レッズ", "V-varen Nagasaki": "V・ファーレン長崎", "Iwaki": "いわきFC",
+    "Legia Warszawa": "レギア・ワルシャワ", "Djurgardens IF": "ユールゴーデン", "KRC Genk II": "ヘンクU23", "Jong AZ": "ヨングAZ",
     // スコットランド（2026-12-16 追加）
     "Rangers": "レンジャーズ", "Heart Of Midlothian": "ハーツ", "Hibernian": "ハイバーニアン", "Motherwell": "マザーウェル",
     "Dundee": "ダンディー", "Dundee Utd": "ダンディー・U", "Aberdeen": "アバディーン", "ST Mirren": "セント・ミレン",

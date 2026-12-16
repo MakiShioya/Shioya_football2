@@ -59,6 +59,10 @@
         .pp-table td.pl a { color: #8b4513; font-weight: bold; }
         .pp-table td.pl span { font-size: 0.75rem; color: #666; }
         .pp-sub a, .pp-league h3 a { color: inherit; }
+        .pp-prof { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; text-align: center; }
+        .pp-prof div { background: #fffdf3; border: 1px solid #d2b48c; border-radius: 8px; padding: 6px 2px; }
+        .pp-prof span { display: block; font-size: 0.7rem; color: #666; }
+        .pp-prof b { font-size: 0.85rem; color: #432517; }
     </style>
 </head>
 <body class="theme-default">
@@ -134,6 +138,7 @@
             <div class="pp-note">リーグ戦・カップ戦・欧州大会の合計。評価点は API-Sports の数値。</div>
         </section>
 
+        
         <section class="pp-card">
             <h2>試合ごとの記録（新しい順）</h2><div class="pp-empty">今季の記録はまだありません。</div>
         </section>
