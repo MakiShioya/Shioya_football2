@@ -333,7 +333,7 @@ function pageShell({ title, description, canonical, depth, h1, breadcrumbHtml, j
     <script type="application/ld+json">
     ${JSON.stringify(jsonLd)}
     </script>
-    <link rel="preload" href="${up}font/shioya-hand.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="${up}font/split/shioya-hand.0.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="${up}common.css">
     <style>${STYLE}
     </style>

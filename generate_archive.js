@@ -141,7 +141,7 @@ validDates.forEach((targetDate, index) => {
     ${JSON.stringify(breadcrumbJsonLD)}
     </script>
     
-    <link rel="preload" href="../../font/shioya-hand.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../../font/split/shioya-hand.0.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../../common.css">
 
     <style>
