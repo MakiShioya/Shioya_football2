@@ -36,6 +36,14 @@ jobs:
       - name: Copy transfer_web.html to transfer.html for Web SEO # 👈 【追記】
         run: cp public/transfer_web.html public/transfer.html
 
+      # 「昨日の日本人」「今週の日本代表」に中身を埋め込む。失敗しても元のページのまま公開を続ける
+      - name: Embed latest stats and best 11 for Web SEO
+        run: |
+          node generate_web_pages.js || echo "::warning::generate_web_pages.js が失敗しました"
+          for p in performance best11; do
+            if [ -f "public/${p}_web.html" ]; then mv "public/${p}_web.html" "public/${p}.html"; fi
+          done
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

@@ -10,7 +10,7 @@ const BASE_DIR = path.join(__dirname, 'public');
 const { isThinDate, applyArchiveRobots } = require('./archive_quality');
 
 // --- 2. 辞書データ（生成スクリプト共通。site_dicts.js） ---
-const { LEAGUE_INFO, TEAM_DISPLAYS } = require('./site_dicts');
+const { LEAGUE_INFO, COMPETITION_LABELS, TEAM_DISPLAYS } = require('./site_dicts');
 
 // --- 3. ヘルパー関数 ---
 function formatJST(utcDateString) {
@@ -197,7 +197,7 @@ validDates.forEach((targetDate, index) => {
         if (japanesePlayersInThisMatch.length === 0) return;
 
         const compCode = match.competition.code || "OTHER";
-        const leagueName = LEAGUE_INFO[compCode] ? LEAGUE_INFO[compCode].jp : match.competition.name;
+        const leagueName = LEAGUE_INFO[compCode] ? LEAGUE_INFO[compCode].jp : ((COMPETITION_LABELS[match.competition.name] || {}).jp || match.competition.name);
         const jstTime = formatJST(match.utcDate);
         const homeName = getTeamName(match.homeTeam.name);
         const awayName = getTeamName(match.awayTeam.name);
@@ -259,10 +259,10 @@ validDates.forEach((targetDate, index) => {
     </main>
 
     <div class="bottom-menu">
-        <button class="menu-btn btn-schedule" onclick="location.href='../../index.html'">試合日程</button>
-        <button class="menu-btn btn-results" onclick="location.href='../../performance.html'">昨日の<br>日本人</button>
-        <button class="menu-btn btn-calendar" onclick="location.href='../../best11.html'">今週の<br>日本代表</button>
-        <button class="menu-btn btn-transfer" onclick="location.href='../../transfer.html'">移籍情報</button>
+        <a class="menu-btn btn-schedule" href="../../index.html">試合日程</a>
+        <a class="menu-btn btn-results" href="../../performance.html">昨日の<br>日本人</a>
+        <a class="menu-btn btn-calendar" href="../../best11.html">今週の<br>日本代表</a>
+        <a class="menu-btn btn-transfer" href="../../transfer.html">移籍情報</a>
     </div>
 
     <script>
@@ -328,13 +328,20 @@ validDates.forEach(dateStr => {
 });
 
 const calendarHtmlPath = path.join(BASE_DIR, 'archive', 'index.html');
+// 月ごとの日付リンク（カレンダーは JavaScript で描くので、Google が各日のページへたどれるように文字でも置く）
+const datesByMonth = {};
+[...validDates].reverse().forEach(d => (datesByMonth[d.slice(0, 6)] = datesByMonth[d.slice(0, 6)] || []).push(d));
+const monthLinksHtml = Object.entries(datesByMonth).sort((a, b) => b[0].localeCompare(a[0])).map(([ym, ds]) => `
+            <h3 style="font-size: 0.95rem; margin: 12px 0 2px; color: #432517;">${ym.slice(0, 4)}年${+ym.slice(4)}月</h3>
+            <div style="font-size: 0.85rem; line-height: 2;">${ds.reverse().map(d => `<a href="${d}/index.html" style="color: #8b4513; margin-right: 10px; white-space: nowrap;">${+d.slice(4, 6)}/${+d.slice(6)}</a>`).join(' ')}</div>`).join('');
 let calendarHtmlContent = `<!DOCTYPE html>
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content, viewport-fit=cover">
     <meta name="description" content="海外で活躍する日本人サッカー選手の過去の試合結果・成績をカレンダーから確認できます。">
-    <title>試合結果アーカイブカレンダー | しおやフットボール</title>
+    <title>海外サッカー日本人選手の過去の試合結果（日付別） | しおやフットボール</title>
+    <link rel="canonical" href="https://football.shioya-soft.com/archive/">
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
@@ -369,12 +376,15 @@ let calendarHtmlContent = `<!DOCTYPE html>
             </div>
             <div class="calendar-grid" id="calendarGrid"></div>
         </div>
+        <div class="calendar-container" style="color: #333;">
+            <h2 style="font-size: 1rem; margin: 0; color: #432517;">日付から探す</h2>${monthLinksHtml}
+        </div>
     </main>
     <div class="bottom-menu">
-        <button class="menu-btn btn-schedule" onclick="location.href='../index.html'">試合日程</button>
-        <button class="menu-btn btn-results" onclick="location.href='../performance.html'">昨日の<br>日本人</button>
-        <button class="menu-btn btn-calendar" onclick="location.href='../best11.html'">今週の<br>日本代表</button>
-        <button class="menu-btn btn-transfer" onclick="location.href='../transfer.html'">移籍情報</button>
+        <a class="menu-btn btn-schedule" href="../index.html">試合日程</a>
+        <a class="menu-btn btn-results" href="../performance.html">昨日の<br>日本人</a>
+        <a class="menu-btn btn-calendar" href="../best11.html">今週の<br>日本代表</a>
+        <a class="menu-btn btn-transfer" href="../transfer.html">移籍情報</a>
     </div>
     <script>
         const validDates = ${JSON.stringify(validDates)};

@@ -30,80 +30,22 @@ const COMPETITION_CODES = {
 
 const MAJOR_LEAGUE_CODES = ["PL", "PD", "BL1", "SA1", "FL1", "CL", "EL", "ECL"]; 
 
-const TEAM_DISPLAYS = {
-    "Arsenal": "アーセナル", "Aston Villa": "アストン・ヴィラ", "Bournemouth": "ボーンマス", 
-    "Brentford": "ブレントフォード", "Brighton": "ブライトン", "Chelsea": "チェルシー", 
-    "Crystal Palace": "クリスタル・パレス", "Everton": "エヴァートン", "Fulham": "フラム", 
-    "Ipswich": "イプスウィッチ", "Leicester": "レスター", "Liverpool": "リヴァプール", 
-    "Manchester City": "マンチェスター・C", "Manchester United": "マンチェスター・U", 
-    "Newcastle": "ニューカッスル", "Nottingham Forest": "N・フォレスト", "Tottenham": "トッテナム", 
-    "West Ham": "ウェストハム", "Wolves": "ウルヴズ", "Blackburn": "ブラックバーン", 
-    "Burnley": "バーンリー", "Coventry": "コヴェントリー", "Derby": "ダービー", 
-    "Leeds": "リーズ", "Luton": "ルートン", "Middlesbrough": "ミドルズブラ", 
-    "Millwall": "ミルウォール", "Norwich": "ノリッジ", "Oxford": "オックスフォード", 
-    "Plymouth": "プリマス", "Portsmouth": "ポーツマス", "Preston": "プレストン", 
-    "QPR": "QPR", "Sheffield Utd": "シェフィールド・U", "Sheffield Wed": "シェフィールド・W", 
-    "Stoke City": "ストーク", "Sunderland": "サンダーランド", "Swansea": "スウォンジー", 
-    "Watford": "ワトフォード", "West Brom": "WBA", "Bristol City": "ブリストル・C", 
-    "Hull City": "ハル・シティ", "Southampton": "サウサンプトン", "Cardiff": "カーディフ", 
-    "Birmingham": "バーミンガム", "Alaves": "アラベス", "Athletic Club": "ビルバオ", 
-    "Atletico Madrid": "アトレティコ", "Barcelona": "バルセロナ", "Celta Vigo": "セルタ", 
-    "Espanyol": "エスパニョール", "Getafe": "ヘタフェ", "Girona": "ジローナ", 
-    "Las Palmas": "ラス・パルマス", "Leganes": "レガネス", "Mallorca": "マジョルカ", 
-    "Osasuna": "オサスナ", "Rayo Vallecano": "ラージョ", "Real Betis": "ベティス", 
-    "Real Madrid": "レアル・マドリード", "Real Sociedad": "レアル・ソシエダ", "Sevilla": "セビージャ", 
-    "Valencia": "バレンシア", "Valladolid": "バジャドリード", "Villarreal": "ビジャレアル", 
-    "oviedo": "オビエド", "Bayern München": "バイエルン", "Borussia Dortmund": "ドルトムント", "FC Schalke 04": "シャルケ",
-    "RB Leipzig": "ライプツィヒ", "VfB Stuttgart": "シュトゥットガルト", "1899 Hoffenheim": "ホッフェンハイム", 
-    "Bayer Leverkusen": "レヴァークーゼン", "Eintracht Frankfurt": "フランクフルト", "SC Freiburg": "フライブルク", 
-    "FC Augsburg": "アウクスブルク", "FSV Mainz 05": "マインツ", "Borussia Mönchengladbach": "ボルシアMG", 
-    "Werder Bremen": "ブレーメン", "Union Berlin": "ウニオン・ベルリン", "FC Koln": "ケルン", 
-    "Hamburger SV": "ハンブルガーSV", "FC St. Pauli": "ザンクトパウリ", "VfL Wolfsburg": "ヴォルフスブルク", 
-    "1. FC Heidenheim": "ハイデンハイム", "VfL Bochum": "ボーフム", "Fortuna Dusseldorf": "デュッセルドルフ", 
-    "Darmstadt 98": "ダルムシュタット", "Atalanta": "アタランタ", "Bologna": "ボローニャ", 
-    "Cagliari": "カリアリ", "Como": "コモ", "Empoli": "エンポリ", "Fiorentina": "フィオレンティーナ", 
-    "Genoa": "ジェノア", "Inter": "インテル", "Juventus": "ユヴェントス", "Lazio": "ラツィオ", 
-    "Lecce": "レッチェ", "AC Milan": "ミラン", "Monza": "モンツァ", "Napoli": "ナポリ", 
-    "Parma": "パルマ", "AS Roma": "ローマ", "Torino": "トリノ", "Udinese": "ウディネーゼ", 
-    "Venezia": "ヴェネツィア", "Hellas Verona": "ヴェローナ", "Angers": "アンジェ", "Auxerre": "オセール", 
-    "Stade Brestois 29": "ブレスト", "Le Havre": "ル・アーヴル", "Lens": "ランス", "Lille": "リール", 
-    "Lyon": "リヨン", "Marseille": "マルセイユ", "Monaco": "モナコ", "Montpellier": "モンペリエ", 
-    "Nantes": "ナント", "Nice": "ニース", "Paris Saint Germain": "パリSG", "Reims": "スタッド・ランス", 
-    "Rennes": "レンヌ", "Saint Etienne": "サンテティエンヌ", "Strasbourg": "ストラスブール", 
-    "Toulouse": "トゥールーズ", "Metz": "メス", "SL Benfica": "ベンフィカ", "Boavista FC": "ボアヴィスタ", 
-    "SC Braga": "ブラガ", "Casa Pia": "カーザ・ピア", "Estoril": "エストリル", 
-    "CF Estrela da Amadora": "エストレラ", "FC Famalicão": "ファマリカン", "SC Farense": "ファレンセ", 
-    "FC Porto": "ポルト", "Gil Vicente": "ジル・ヴィセンテ", "Moreirense FC": "モレイレンセ", 
-    "CD Nacional": "ナシオナル", "Rio Ave": "リオ・アヴェ", "CD Santa Clara": "サンタ・クララ", 
-    "Sporting CP": "スポルティング", "Vitória SC": "ヴィトーリア", "AVS Futebol SAD": "AVS", 
-    "FC Arouca": "アロウカ", "AFC Ajax": "アヤックス", "Almere City FC": "アルメレ・シティ", 
-    "AZ Alkmaar": "AZ", "Feyenoord": "フェイエノールト", "Fortuna Sittard": "フォルトゥナ", 
-    "GO Ahead Eagles": "ゴー・アヘッド", "FC Groningen": "フローニンゲン", "Heerenveen": "ヘーレンフェーン", 
-    "Heracles": "ヘラクレス", "NAC Breda": "NAC", "NEC Nijmegen": "NEC", "PEC Zwolle": "ズヴォレ", 
-    "PSV Eindhoven": "PSV", "Waalwijk": "RKC", "Sparta Rotterdam": "スパルタ", "Twente": "トゥウェンテ", 
-    "FC Utrecht": "ユヒト", "Willem II": "ヴィレムII", "Anderlecht": "アンデルレヒト", 
-    "Antwerp": "アントワープ", "Cercle Brugge KSV": "セルクル・ブルッヘ", 
-    "Sporting du Pays de Charleroi": "シャルルロワ", "Club Brugge KV": "クラブ・ブルッヘ", 
-    "Dender": "デンデル", "Genk": "ヘンク", "Gent": "ヘント", 
-    "KV Kortrijk": "コルトレイク", "KV Mechelen": "メヘレン", "Oud-Heverlee Leuven": "OHルーヴェン", 
-    "St. Truiden": "シント＝トロイデン", "Standard de Liège": "S・リエージュ", 
-    "Union St. Gilloise": "サン＝ジロワーズ", "KVC Westerlo": "ウェステルロー", 
-    "SV Zulte Waregem": "ズルテ・ワレヘム", "Albirex Niigata": "新潟", "Avispa Fukuoka": "福岡", 
-    "Cerezo Osaka": "C大阪", "Consadole Sapporo": "札幌", "FC Tokyo": "FC東京", 
-    "Gamba Osaka": "G大阪", "Jubilo Iwata": "磐田", "Kashima": "鹿島", 
-    "Kashiwa Reysol": "柏", "Kawasaki Frontale": "川崎F", "Kyoto Sanga": "京都", 
-    "Machida Zelvia": "町田", "Nagoya Grampus": "名古屋", "Sagan Tosu": "鳥栖", 
-    "Sanfrecce Hiroshima": "広島", "Shonan Bellmare": "湘南", "Tokyo Verdy": "東京V", 
-    "Urawa Red Diamonds": "浦和", "Vissel Kobe": "神戸", "Yokohama F. Marinos": "横浜FM", 
-    "Celtic": "セルティック", "1. FC Köln": "ケルン",
-    // API の表記に合わせて追加（2026-12-16）
-    "OH Leuven": "OHルーヴェン", "Kortrijk": "コルトレイク", "Arouca": "アロウカ", "Bolton": "ボルトン",
-    "Hannover 96": "ハノーファー", "SV Darmstadt 98": "ダルムシュタット", "SpVgg Greuther Fürth": "グロイター・フュルト",
-    "Holstein Kiel": "キール", "Bolton Wanderers": "ボルトン", "Charleroi": "シャルルロワ",
-    "Hannover": "ハノーファー", "Greuther Fürth": "グロイター・フュルト", "Karlsruher SC" : "カールスルーエ"
-};
+// チーム名・大会名の日本語表記は team_names.js（app.js より前に読み込む）
+const TEAM_DISPLAYS = window.TEAM_NAMES_JA || {};
+const OTHER_COMPETITIONS = window.COMPETITION_LABELS || {};
+
+// 大会の旗と名前（国内カップ・2部などは team_names.js の表から。どちらにも無ければ API の大会名）
+function competitionInfo(match) {
+    const c = match.competition || {};
+    return LEAGUE_INFO[c.code] || OTHER_COMPETITIONS[c.name] || { flag: "", jp: c.name || "" };
+}
 
 let JAPANESE_PLAYERS = {};
+// 日本人選手のいるチームの試合か（同じ名前の別の国のチームは除く）
+function isJapaneseTeamMatch(match) {
+    if (window.hasNamesakeTeam && window.hasNamesakeTeam(match)) return false;
+    return JAPANESE_PLAYERS[match.homeTeam.name] !== undefined || JAPANESE_PLAYERS[match.awayTeam.name] !== undefined;
+}
 // 日本での配信（data/broadcasts.json）。読めなければ視聴の行は出さない
 let BROADCASTS = null;
 function broadcastLine(match) {
@@ -159,7 +101,11 @@ function selectTab(offset, tabId) {
 
 async function loadMatches() {
     const container = document.getElementById('match-list');
-    container.innerHTML = '<p style="text-align: center; color: #ECDBBF; margin-top: 40px; font-size: 1.1rem; font-weight: bold;">試合情報を読み込み中...</p>';
+    // Web版で最初から入っている「今日の試合」が同じ日のものなら、読み込み中も消さずに見せておく
+    const embedded = container.querySelector('[data-match-date]');
+    if (!embedded || embedded.dataset.matchDate !== getFormattedDateForAPI()) {
+        container.innerHTML = '<p style="text-align: center; color: #ECDBBF; margin-top: 40px; font-size: 1.1rem; font-weight: bold;">試合情報を読み込み中...</p>';
+    }
     
     try {
         const dateStr = getFormattedDateForAPI();
@@ -193,8 +139,6 @@ function renderMatches() {
     const isMajorLeagueOnly = document.getElementById('major-league-filter').checked;
     
     const filtered = allMatches.filter(match => {
-        const homeName = match.homeTeam.name;
-        const awayName = match.awayTeam.name;
         const matchCompCode = match.competition.code; 
 
         if (selectedLeague !== "all") {
@@ -206,18 +150,12 @@ function renderMatches() {
             if (!MAJOR_LEAGUE_CODES.includes(matchCompCode)) return false;
         }
 
-        if (isJapaneseOnly) {
-            const hasJapaneseHome = JAPANESE_PLAYERS[homeName] !== undefined;
-            const hasJapaneseAway = JAPANESE_PLAYERS[awayName] !== undefined;
-            return hasJapaneseHome || hasJapaneseAway;
-        }
-        return true;
+        return isJapaneseOnly ? isJapaneseTeamMatch(match) : true;
     });
 
     if (filtered.length === 0) {
         // 空のときは、理由と次の行き先を出す（「五大」で隠れている日本人の試合があれば数を出す）
-        const isJpMatch = m => JAPANESE_PLAYERS[m.homeTeam.name] !== undefined || JAPANESE_PLAYERS[m.awayTeam.name] !== undefined;
-        const hiddenJp = (isMajorLeagueOnly && selectedLeague === "all") ? allMatches.filter(isJpMatch).length : 0;
+        const hiddenJp = (isMajorLeagueOnly && selectedLeague === "all") ? allMatches.filter(isJapaneseTeamMatch).length : 0;
         const btn = 'display:inline-block; margin-top:14px; padding:10px 18px; border:none; border-radius:10px; background:#8b4513; color:#ECDBBF; font-weight:bold; font-size:0.95rem; cursor:pointer; font-family:inherit;';
         const activeTab = document.querySelector('.tab-btn.active');
         const nextTab = activeTab && activeTab.id === 'tab-yesterday' ? ['tab-today', 0, '今日'] : ['tab-tomorrow', 1, '明日'];
@@ -238,9 +176,12 @@ function renderMatches() {
 
     const nowTime = new Date().getTime();
 
-    container.innerHTML = filtered.map(match => {
-        const compCode = match.competition.code;
-        const info = LEAGUE_INFO[compCode] || { flag: "🏳️" };
+    // 見出し（Web版に最初から入っている見出しと同じ形）
+    const dayWord = { 'tab-yesterday': '昨日', 'tab-today': '今日', 'tab-tomorrow': '明日' }[(document.querySelector('.tab-btn.active') || {}).id] || '';
+    const heading = `<h2 data-match-date="${getFormattedDateForAPI()}" style="font-size: 1.1rem; text-align: center;">${dayWord} ${targetDate.getMonth() + 1}月${targetDate.getDate()}日（${'日月火水木金土'[targetDate.getDay()]}）の${isJapaneseOnly ? '日本人選手の' : ''}試合</h2>`;
+
+    container.innerHTML = heading + filtered.map(match => {
+        const info = competitionInfo(match);
 
         const dateObj = new Date(match.utcDate);
         const matchStartTime = dateObj.getTime();
@@ -326,6 +267,7 @@ function renderMatches() {
                 <div style="position: relative; margin-bottom: 10px; text-align: center;">
                     <span style="position: absolute; left: 0; top: 50%; transform: translateY(-50%); font-size: 1.1rem;">${info.flag}</span>
                     <span style="font-size: 0.85em; color: #666; font-weight: bold;">${timeDisplayStr}</span>
+                    <div style="font-size: 0.72em; color: #666;">${info.jp}</div>
                 </div>
                 <div style="display: flex; justify-content: space-between; align-items: flex-start;">
                     <div style="width: 38%; text-align: center;">

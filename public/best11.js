@@ -147,12 +147,11 @@ window.addEventListener('DOMContentLoaded', async () => {
         console.error("選手辞書の読み込みに失敗しました", e);
     }
     
-    // ★ ここが重要：ログイン状態（Auth）の変化を監視して、準備が整ってから描画する
+    // ログインの確認を待たずに表示し、ログイン中なら最推しが分かったあとに描き直す（選んでいる号はそのまま）
+    await loadBest11();
     firebase.auth().onAuthStateChanged((user) => {
         // auth.js の処理（FirestoreからのID取得）が終わるのを少しだけ待つ
-        setTimeout(() => {
-            loadBest11();
-        }, 500); 
+        if (user) setTimeout(() => loadBest11(select.value || null), 500);
     });
 });
 // --- ここまで ---

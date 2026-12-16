@@ -12,6 +12,9 @@
 <meta name="robots" content="index, follow">
 <meta name="twitter:card" content="summary_large_image">
     <link rel="canonical" href="https://football.shioya-soft.com/">
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" href="/favicon-192.png" sizes="192x192">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <title>海外サッカー 日本人選手の試合日程・結果（日本時間） | しおやフットボール</title>
     <script type="application/ld+json">
 {
@@ -189,7 +192,7 @@
             </label>
 
             <label class="filter-toggle">
-                <input type="checkbox" id="major-league-filter" checked>
+                <input type="checkbox" id="major-league-filter">
                 五大
             </label>
         </div>
@@ -201,11 +204,11 @@
 
     <!-- 下部メニュー -->
     <div class="bottom-menu">
-        <button class="menu-btn btn-schedule" onclick="location.href='index.html'">試合日程</button>
-        <button class="menu-btn btn-results" onclick="location.href='performance.html'">昨日の<br>日本人</button>
-        <button class="menu-btn btn-calendar" onclick="location.href='best11.html'">今週の<br>日本代表</button>
-        <button class="menu-btn btn-transfer" onclick="location.href='transfer.html'">移籍情報</button>
-        <!--<button class="menu-btn btn-notes" onclick="location.href='dashboard.html'">シーズン</button>-->
+        <a class="menu-btn btn-schedule" href="index.html">試合日程</a>
+        <a class="menu-btn btn-results" href="performance.html">昨日の<br>日本人</a>
+        <a class="menu-btn btn-calendar" href="best11.html">今週の<br>日本代表</a>
+        <a class="menu-btn btn-transfer" href="transfer.html">移籍情報</a>
+        <!--<a class="menu-btn btn-notes" href="dashboard.html">シーズン</a>-->
     </div>
 
 
@@ -301,6 +304,7 @@
         function closeNavModal() { document.getElementById('navModal').style.display = 'none'; }
     </script>
 
+    <script src="team_names.js"></script>
     <script src="app.js"></script>
 </body>
 </html>

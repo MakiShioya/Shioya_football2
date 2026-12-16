@@ -94,6 +94,9 @@ main { padding-bottom: 140px; }
     cursor: pointer; display: flex; justify-content: center; align-items: center;
     box-shadow: 0 4px 6px rgba(0,0,0,0.3);
     text-shadow: 1px 1px 2px #432517;
+    /* リンク（a）でも、これまでのボタンと同じ見た目・さわり心地にする */
+    text-align: center; text-decoration: none; line-height: normal; box-sizing: border-box;
+    -webkit-touch-callout: none; -webkit-user-select: none; user-select: none;
 }
 .menu-btn:active { transform: scale(0.95); }
 

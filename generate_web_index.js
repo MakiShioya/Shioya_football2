@@ -20,7 +20,12 @@ if (!fs.existsSync(matchesPath) || !fs.existsSync(indexPath)) {
 const allMatches = JSON.parse(fs.readFileSync(matchesPath, 'utf8')).response.matches || [];
 const JP_TEAM_PLAYERS = JSON.parse(fs.readFileSync(playerDictionaryPath, 'utf8'));
 
-const { LEAGUE_INFO, MAJOR_LEAGUE_CODES, TEAM_DISPLAYS, LEAGUE_PAGES } = require('./site_dicts');
+const { LEAGUE_INFO, COMPETITION_LABELS, hasNamesakeTeam, TEAM_DISPLAYS, LEAGUE_PAGES } = require('./site_dicts');
+const teamJP = name => TEAM_DISPLAYS[name] || name;
+// 大会の旗と名前（app.js の competitionInfo と同じ決まり）
+const competitionInfo = m => LEAGUE_INFO[m.competition.code] || COMPETITION_LABELS[m.competition.name] || { flag: '', jp: m.competition.name || '' };
+// 日本人選手のいるチームの試合か（同じ名前の別の国のチームは除く。app.js の isJapaneseTeamMatch と同じ）
+const isJapaneseTeamMatch = m => !hasNamesakeTeam(m) && (JP_TEAM_PLAYERS[m.homeTeam.name] !== undefined || JP_TEAM_PLAYERS[m.awayTeam.name] !== undefined);
 const { sportsEventLd } = require('./seo_ld');
 // 日本での配信（app.js の broadcastLine と同じ決まり）
 let BROADCASTS = null;
@@ -43,20 +48,22 @@ function broadcastLine(match) {
     return `<div style="font-size: 0.75em; color: #666; margin-top: 8px; text-align: center;">視聴：${text}</div>`;
 }
 
-// 五大リーグ＆日本人所属チームの試合のみに絞り込んでHTMLを組み立てる
-const filtered = allMatches.filter(match => {
-    if (!MAJOR_LEAGUE_CODES.includes(match.competition.code)) return false;
-    return JP_TEAM_PLAYERS[match.homeTeam.name] !== undefined || JP_TEAM_PLAYERS[match.awayTeam.name] !== undefined;
-});
+// 日本人所属チームの試合（全リーグ・カップ戦）でHTMLを組み立てる。画面の最初の表示（app.js）と同じ絞り込み
+const filtered = allMatches.filter(isJapaneseTeamMatch);
 
 const nowTime = new Date().getTime();
 
-let matchHtml = '\n <h2>今日の試合一覧</h2>\n';
+const jpDate = ymd => {
+    const d = new Date(Date.UTC(+ymd.slice(0, 4), +ymd.slice(4, 6) - 1, +ymd.slice(6, 8)));
+    return `${d.getUTCMonth() + 1}月${d.getUTCDate()}日（${'日月火水木金土'[d.getUTCDay()]}）`;
+};
+// data-match-date：app.js が「同じ日の中身がもう入っている」と見分けるための目印
+let matchHtml = `\n <h2 data-match-date="${dateStr}" style="font-size: 1.1rem; text-align: center;">今日 ${jpDate(dateStr)}の日本人選手の試合</h2>\n`;
 if (filtered.length === 0) {
-    matchHtml += '<p style="text-align:center; padding: 40px; color: #888;">該当する試合予定はありません。</p>\n';
+    matchHtml += '<p style="text-align:center; padding: 30px 16px; color: #888;">今日は、日本人選手のいるチームの試合はありません。</p>\n';
 } else {
     matchHtml += filtered.map(match => {
-        const info = LEAGUE_INFO[match.competition.code] || { flag: "🏳️" };
+        const info = competitionInfo(match);
         
         // タイムゾーン（JST）の計算
         const dateObj = new Date(match.utcDate);
@@ -133,6 +140,7 @@ if (filtered.length === 0) {
                 <div style="position: relative; margin-bottom: 10px; text-align: center;">
                     <span style="position: absolute; left: 0; top: 50%; transform: translateY(-50%); font-size: 1.1rem;">${info.flag}</span>
                     <span style="font-size: 0.85em; color: #666; font-weight: bold;">${timeStr}</span>
+                    <div style="font-size: 0.72em; color: #666;">${info.jp}</div>
                 </div>
                 <div style="display: flex; justify-content: space-between; align-items: flex-start;">
                     <div style="width: 38%; text-align: center;">
@@ -165,7 +173,7 @@ indexHtml = indexHtml.replace(
 
 // タブコンテナの左側に「過去の結果」ボタンをインジェクションする処理
 const targetTabContainer = '<div class="tab-container" style="margin-bottom: 12px;">';
-const injectedButtonHtml = `${targetTabContainer}\n            <button class="tab-btn" onclick="location.href='archive/index.html'" style="background: #8b4513; color: #ECDBBF;">過去</button>`;
+const injectedButtonHtml = `${targetTabContainer}\n            <a class="tab-btn" href="archive/index.html" style="background: #8b4513; color: #ECDBBF; text-align: center; text-decoration: none;">過去</a>`;
 
 indexHtml = indexHtml.replace(targetTabContainer, injectedButtonHtml);
 
@@ -177,8 +185,35 @@ for (const ps of Object.values(JP_TEAM_PLAYERS)) for (const p of Object.values(p
 const leagueLinks = Object.values(LEAGUE_PAGES)
     .filter(l => fs.existsSync(path.join(__dirname, 'public', 'league', l.slug, 'index.html')))
     .map(l => `<a href="league/${l.slug}/" style="color: #8b4513; font-weight: bold; margin-right: 10px;">${l.name}</a>`).join('\n            ');
+// 昨日・明日の試合（画面のタブは JavaScript で切り替わるので、Google にも伝わるように文字でも置く）
+const addDays = (ymd, n) => new Date(Date.UTC(+ymd.slice(0, 4), +ymd.slice(4, 6) - 1, +ymd.slice(6, 8) + n)).toISOString().slice(0, 10).replace(/-/g, '');
+const readDay = ymd => {
+    try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'public', 'data', 'matches', `matches_${ymd}.json`), 'utf8')).response.matches.filter(isJapaneseTeamMatch); } catch (e) { return []; }
+};
+const playerLink = p => `<a href="player/${encodeURIComponent(p.full)}/" style="color: #8b4513;">${p.full}</a>`;
+function dayListHtml(title, ymd, moreHtml) {
+    const ms = readDay(ymd).sort((a, b) => a.utcDate.localeCompare(b.utcDate));
+    if (!ms.length) return '';
+    const rows = ms.map(m => {
+        const t = new Date(new Date(m.utcDate).getTime() + 9 * 3600 * 1000);
+        const hour = t.toISOString().slice(0, 10).replace(/-/g, '') > ymd ? t.getUTCHours() + 24 : t.getUTCHours();
+        const ps = [m.homeTeam.name, m.awayTeam.name].flatMap(n => Object.values(JP_TEAM_PLAYERS[n] || {}));
+        return `<li style="padding: 7px 0; border-top: 1px dashed #d2b48c;"><span style="color: #666;">${hour}:${String(t.getUTCMinutes()).padStart(2, '0')} ${competitionInfo(m).jp}</span><br><b>${teamJP(m.homeTeam.name)} 対 ${teamJP(m.awayTeam.name)}</b><br>${ps.map(playerLink).join('、')}</li>`;
+    }).join('\n            ');
+    return `
+        <h2 style="font-size: 1rem; margin: 0 0 8px; color: #432517;">${title} ${jpDate(ymd)}の日本人選手の試合</h2>
+        <ul style="list-style: none; margin: 0 0 8px; padding: 0; font-size: 0.85rem; line-height: 1.6;">
+            ${rows}
+        </ul>
+        ${moreHtml}`;
+}
+const yesterday = addDays(dateStr, -1), tomorrow = addDays(dateStr, 1);
+const more = (href, text) => `<div style="text-align: right; margin: 0 0 16px; font-size: 0.85rem;"><a href="${href}" style="color: #8b4513; font-weight: bold;">${text}</a></div>`;
+const daysHtml = dayListHtml('明日', tomorrow, '<div style="margin-bottom: 16px;"></div>')
+    + dayListHtml('昨日', yesterday, more('performance.html', '昨日の日本人選手の成績を見る'));
+
 const playerLinksHtml = `
-    <section style="width: 95%; max-width: 500px; margin: -110px auto 0; background: #fff8dc; border: 3px solid #8b4513; border-radius: 12px; padding: 12px 14px; color: #333;">
+    <section style="width: 95%; max-width: 500px; margin: -110px auto 0; background: #fff8dc; border: 3px solid #8b4513; border-radius: 12px; padding: 12px 14px; color: #333;">${daysHtml}
         <h2 style="font-size: 1rem; margin: 0 0 8px; color: #432517;">リーグ別の日本人選手</h2>
         <div style="font-size: 0.85rem; line-height: 2; margin-bottom: 10px;">
             ${leagueLinks}
@@ -196,7 +231,7 @@ indexHtml = indexHtml.replace('</main>', `</main>${playerLinksHtml}`);
 const FINISHED_CODES = ["FT", "AET", "PEN"];
 const events = filtered
     .filter(m => !FINISHED_CODES.includes(m.status) && new Date(m.utcDate).getTime() > Date.now() - 2 * 3600 * 1000)
-    .map(m => sportsEventLd(m, 'https://football.shioya-soft.com/', n => TEAM_DISPLAYS[n] || n, (LEAGUE_INFO[m.competition.code] || {}).jp || m.competition.name))
+    .map(m => sportsEventLd(m, 'https://football.shioya-soft.com/', teamJP, competitionInfo(m).jp))
     .filter(Boolean);
 if (events.length) {
     indexHtml = indexHtml.replace('</head>', `    <script type="application/ld+json">\n${JSON.stringify(events)}\n    </script>\n</head>`);

@@ -40,10 +40,15 @@ function walk(dir, exts) {
 
 // 1. ページとプログラム（public 直下、選手・リーグ別ページ。アーカイブは過去分で変わらないので除く）
 for (const name of fs.readdirSync(PUBLIC_DIR)) {
+    if (name === 'team_names.js') continue; // 左側（API の表記）は画面に出ないので、下で日本語の側だけ調べる
     if (/\.(html|js|css)$/.test(name)) scanFile(path.join(PUBLIC_DIR, name));
 }
 walk(path.join(PUBLIC_DIR, 'player'), ['.html']);
 walk(path.join(PUBLIC_DIR, 'league'), ['.html']);
+
+// チーム名・大会名の表は、画面に出る日本語の側だけ
+const { TEAM_NAMES_JA, COMPETITION_LABELS } = require('./public/team_names.js');
+scanText(Object.values(TEAM_NAMES_JA).join('') + Object.values(COMPETITION_LABELS).map(c => c.jp).join(''), 'public/team_names.js');
 
 // 2. 手で編集するデータ
 scanFile(path.join(PUBLIC_DIR, 'japanese_players.json'));
@@ -57,7 +62,7 @@ for (const f of recent) {
     try {
         for (const m of JSON.parse(fs.readFileSync(path.join(matchesDir, f), 'utf8')).response?.matches || []) {
             if (!dict[m.homeTeam.name] && !dict[m.awayTeam.name]) continue;
-            scanText(`${m.homeTeam.name} ${m.awayTeam.name} ${m.competition?.name || ''}`, `data/matches/${f}`);
+            scanText([TEAM_NAMES_JA[m.homeTeam.name] || m.homeTeam.name, TEAM_NAMES_JA[m.awayTeam.name] || m.awayTeam.name, (COMPETITION_LABELS[m.competition?.name] || {}).jp || m.competition?.name || ''].join(' '), `data/matches/${f}`);
         }
     } catch (e) { /* 読めないファイルは飛ばす */ }
 }

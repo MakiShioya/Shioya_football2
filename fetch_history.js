@@ -1,5 +1,7 @@
 const fs = require('fs');
 const path = require('path');
+const { matchesPlayer } = require('./player_match');
+const { hasNamesakeTeam } = require('./public/team_names.js');
 
 // GitHub ActionsのSecretsからAPIキーを取得
 const API_KEY = process.env.API_SPORTS_KEY;
@@ -78,7 +80,7 @@ async function fetchHistoricalMatches() {
                     venue: { name: item.fixture.venue?.name || null, city: item.fixture.venue?.city || null }
                 };
 
-                const isJapaneseMatch = JP_TEAM_PLAYERS[homeName] || JP_TEAM_PLAYERS[awayName];
+                const isJapaneseMatch = !hasNamesakeTeam(matchData) && (JP_TEAM_PLAYERS[homeName] || JP_TEAM_PLAYERS[awayName]);
                 const isFinished = ["FT", "AET", "PEN"].includes(item.fixture.status.short);
 
                 if (isFinished && isJapaneseMatch) {
@@ -97,7 +99,7 @@ async function fetchHistoricalMatches() {
                             for (const p of teamStats.players) {
                                 const apiName = p.player.name;
                                 for (const [engKey, playerObj] of Object.entries(targetPlayers)) {
-                                    if (apiName.includes(engKey)) {
+                                    if (matchesPlayer(apiName, engKey, playerObj)) {
                                         const s = p.statistics[0];
                                         dailyStats.push({
                                             fixtureId: item.fixture.id,

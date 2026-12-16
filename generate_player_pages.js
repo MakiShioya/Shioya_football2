@@ -9,7 +9,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { LEAGUE_INFO, TEAM_DISPLAYS, LEAGUE_PAGES, COMPETITION_NAME_TO_KEY } = require('./site_dicts');
+const { LEAGUE_INFO, COMPETITION_LABELS, hasNamesakeTeam, TEAM_DISPLAYS, LEAGUE_PAGES, COMPETITION_NAME_TO_KEY } = require('./site_dicts');
 const { sportsEventLd } = require('./seo_ld');
 
 // ★ シーズン期間（aggregate_season_stats.js の先頭と合わせる。新シーズンは両方を直す）
@@ -42,7 +42,7 @@ const WEEKDAYS = ['日', '月', '火', '水', '木', '金', '土'];
 // ---------- 小さな道具 ----------
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const teamJP = name => TEAM_DISPLAYS[name] || name;
-const compJP = (code, name) => (code && code !== 'OTHER' && LEAGUE_INFO[code]) ? LEAGUE_INFO[code].jp : (name || '');
+const compJP = (code, name) => (code && code !== 'OTHER' && LEAGUE_INFO[code]) ? LEAGUE_INFO[code].jp : ((COMPETITION_LABELS[name] || {}).jp || name || '');
 const playerUrl = full => `${SITE}/player/${encodeURIComponent(full)}/`;
 
 function jst(utc) {
@@ -76,7 +76,7 @@ for (const f of matchFiles) {
     try {
         const ms = JSON.parse(fs.readFileSync(path.join(MATCHES_DIR, f), 'utf8')).response?.matches || [];
         const day = f.slice(8, 16);
-        for (const m of ms) matchLookup[m.fixtureId] = { ...m, _day: day }; // _day＝過去の結果ページ（archive/YYYYMMDD）の日付
+        for (const m of ms) if (!hasNamesakeTeam(m)) matchLookup[m.fixtureId] = { ...m, _day: day }; // _day＝過去の結果ページ（archive/YYYYMMDD）の日付
     } catch (e) { console.log(`[Player] ${f} を読めませんでした（飛ばします）`); }
 }
 
@@ -199,7 +199,11 @@ function buildPlayer(p) {
 
 const built = players.map(buildPlayer);
 // 今季まだ1分も出ていない選手のページは中身が薄いので、検索に出さない（出場したら自動で戻る）
-const isThin = p => p.total.apps === 0;
+// 英語名の不一致で、2026-12-15 までの出場記録が欠けている選手（名前の照合は 2026-12-16 に修正済み）。
+// 取り直しが済むまでは「記録を取り込み中」と書き、出場0だった3人のページは検索にも出さない。取り直したらこの2行を空にする
+const PARTIAL_RECORDS = ['堂安律', '齋藤俊輔', '伊藤洋輝', '伊東純也'];
+const HIDDEN_UNTIL_REFETCH = ['堂安律', '齋藤俊輔', '伊藤洋輝'];
+const isThin = p => p.total.apps === 0 || HIDDEN_UNTIL_REFETCH.includes(p.full);
 const teammatesOf = p => built.filter(o => o.team === p.team && o.full !== p.full);
 
 // ---------- HTML ----------
@@ -281,10 +285,10 @@ ${body}
     </main>
     <!-- 下部メニュー（ほかのページと同じ） -->
     <div class="bottom-menu">
-        <button class="menu-btn btn-schedule" onclick="location.href='${up}index.html'">試合日程</button>
-        <button class="menu-btn btn-results" onclick="location.href='${up}performance.html'">昨日の<br>日本人</button>
-        <button class="menu-btn btn-calendar" onclick="location.href='${up}best11.html'">今週の<br>日本代表</button>
-        <button class="menu-btn btn-transfer" onclick="location.href='${up}transfer.html'">移籍情報</button>
+        <a class="menu-btn btn-schedule" href="${up}index.html">試合日程</a>
+        <a class="menu-btn btn-results" href="${up}performance.html">昨日の<br>日本人</a>
+        <a class="menu-btn btn-calendar" href="${up}best11.html">今週の<br>日本代表</a>
+        <a class="menu-btn btn-transfer" href="${up}transfer.html">移籍情報</a>
     </div>
 </body>
 </html>
@@ -400,7 +404,7 @@ function playerPage(p) {
         <section class="pp-card pp-profile">
             <div class="pp-name">${esc(p.full)}</div>
             <div class="pp-sub">${esc(tJP)}${lgJP ? ' ／ ' + (LEAGUE_PAGES[p.league] ? `<a href="../../league/${LEAGUE_PAGES[p.league].slug}/">${esc(lgJP)}</a>` : esc(lgJP)) : ''}</div>
-            <p class="pp-lead">${lead}${latestSentence(p) ? ' ' + esc(latestSentence(p)) : ''}</p>
+            <p class="pp-lead">${PARTIAL_RECORDS.includes(p.full) ? `${SEASON_LABEL}シーズンの途中までの出場記録を取り込み中です。下の成績は一部の試合だけの合計です。` : lead}${latestSentence(p) ? ' ' + esc(latestSentence(p)) : ''}</p>
         </section>
 
         <section class="pp-card">

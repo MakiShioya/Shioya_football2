@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="robots" content="noindex, follow">
     <title>欧州日本人ダッシュボード | しおやフットボール</title>
     
     <!-- ▼ Firebaseの読み込みを追加 ▼ -->
@@ -117,11 +118,11 @@
     <!-- 不要な余白150pxと、旧広告バナー枠は削除しました -->
 
     <div class="bottom-menu">
-        <button class="menu-btn btn-schedule" onclick="location.href='index.html'">試合日程</button>
-        <button class="menu-btn btn-results" onclick="location.href='performance.html'">昨日の<br>日本人</button>
-        <button class="menu-btn btn-calendar" onclick="location.href='best11.html'">今週の<br>日本代表</button>
-        <button class="menu-btn btn-transfer" onclick="location.href='transfer.html'">移籍情報</button>
-        <!--<button class="menu-btn btn-notes" onclick="location.href='dashboard.html'">シーズン</button>-->
+        <a class="menu-btn btn-schedule" href="index.html">試合日程</a>
+        <a class="menu-btn btn-results" href="performance.html">昨日の<br>日本人</a>
+        <a class="menu-btn btn-calendar" href="best11.html">今週の<br>日本代表</a>
+        <a class="menu-btn btn-transfer" href="transfer.html">移籍情報</a>
+        <!--<a class="menu-btn btn-notes" href="dashboard.html">シーズン</a>-->
     </div>
     <div id="navModal" class="modal-overlay" onclick="closeNavModal()">
         <div class="modal-content" onclick="event.stopPropagation()">
@@ -212,6 +213,7 @@
     <!-- ▼ 既存・認証・広告用スクリプト ▼ -->
     <script src="dashboard.js"></script>
     <script src="auth.js"></script>
+    <script src="team_names.js"></script>
     <script src="app.js"></script>
 </body>
 </html>

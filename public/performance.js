@@ -1,8 +1,21 @@
 let NAME_TO_ID_MAP = {}; // 名前からIDを引くための辞書
 
+// チーム名の日本語表記（team_names.js）。載っていない名前は API の表記のまま
+const teamJP = name => (window.TEAM_NAMES_JA || {})[name] || name;
+// 選手ページへのリンク（Web版だけ。アプリの中では名前だけ）
+const IS_APP = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+const playerNameHtml = name => (!IS_APP && NAME_TO_ID_MAP[name]) ? `<a href="player/${encodeURIComponent(name)}/" style="color: inherit;">${name}</a>` : name;
+
+// Web版に最初から入っている「直近の成績」（generate_web_pages.js）。昨日の分が無い日は、案内の下に残しておく
+let EMBEDDED_RECENT = '';
+window.addEventListener('DOMContentLoaded', () => {
+    const el = document.querySelector('#performance-list [data-stats-date]');
+    if (el) EMBEDDED_RECENT = el.outerHTML;
+});
+
 // データが無いときに、理由が分かる文を返す
 async function emptyMessage(matchesRes, rawDict, statsExists) {
-    const p = text => `<p style="text-align:center; padding: 40px 20px; line-height: 1.7;">${text}</p>`;
+    const p = text => `<p style="text-align:center; padding: ${EMBEDDED_RECENT ? '15px 20px' : '40px 20px'}; line-height: 1.7;">${text}</p>${EMBEDDED_RECENT}`;
     const jstHour = (new Date().getUTCHours() + 9) % 24;
     if (!statsExists && jstHour >= 6 && jstHour < 9) {
         return p('昨日の試合のデータは、毎朝9時ごろに更新します。<br>しばらくしてからもう一度ご覧ください。');
@@ -12,7 +25,7 @@ async function emptyMessage(matchesRes, rawDict, statsExists) {
         try {
             const data = await matchesRes.json();
             const list = data.response?.matches || [];
-            jpMatches = list.filter(m => rawDict[m.homeTeam?.name] || rawDict[m.awayTeam?.name]).length;
+            jpMatches = list.filter(m => !(window.hasNamesakeTeam && window.hasNamesakeTeam(m))).filter(m => rawDict[m.homeTeam?.name] || rawDict[m.awayTeam?.name]).length;
         } catch (e) { jpMatches = null; }
     }
     if (jpMatches === 0) return p('昨日は、日本人選手が所属するチームの試合はありませんでした。');
@@ -88,7 +101,8 @@ async function loadPerformance() {
             reportByMatch[s.fixtureId].players.push(s);
         });
 
-        container.innerHTML = Object.keys(reportByMatch).map(fId => {
+        const heading = `<h2 style="font-size: 1.1rem; text-align: center;">${targetDate.getMonth() + 1}月${targetDate.getDate()}日（${'日月火水木金土'[targetDate.getDay()]}）の日本人選手の成績</h2>`;
+        container.innerHTML = heading + Object.keys(reportByMatch).map(fId => {
             const item = reportByMatch[fId];
             const match = item.info;
 
@@ -100,7 +114,7 @@ async function loadPerformance() {
             
             const matchHeader = match ? `
                 <div class="match-info">
-                    <span>${match.homeTeam?.name || match.teams?.home?.name || 'Home'} vs ${match.awayTeam?.name || match.teams?.away?.name || 'Away'}</span>
+                    <span>${teamJP(match.homeTeam?.name || match.teams?.home?.name || 'Home')} vs ${teamJP(match.awayTeam?.name || match.teams?.away?.name || 'Away')}</span>
                     <span>スコア: ${match.score?.fullTime?.home ?? '-'} - ${match.score?.fullTime?.away ?? '-'}</span>
                 </div>
             ` : `<div class="match-info">試合情報取得中 (ID: ${fId})</div>`;
@@ -118,8 +132,8 @@ async function loadPerformance() {
                 return `
                     <div class="player-row ${shineClass}">
                         <div class="player-header">
-                            <span class="player-name">🇯🇵 ${s.name}</span>
-                            <span class="rating-badge">評点: ${s.rating}</span>
+                            <span class="player-name">🇯🇵 ${playerNameHtml(s.name)}</span>
+                            <span class="rating-badge">評点: ${Number(s.rating) > 0 ? s.rating : '-'}</span>
                         </div>
                         <div class="stat-details">
                             ${s.minutes > 0 ? `${s.minutes}分出場` : '出場なし'} ${events.join(' ')}
@@ -144,9 +158,9 @@ async function loadPerformance() {
 
 // 起動処理
 window.addEventListener('DOMContentLoaded', () => {
+    // ログインの確認を待たずに表示し、ログイン中なら最推しが分かったあとに描き直す
+    loadPerformance();
     firebase.auth().onAuthStateChanged((user) => {
-        setTimeout(() => {
-            loadPerformance();
-        }, 500);
+        if (user) setTimeout(loadPerformance, 500);
     });
 });

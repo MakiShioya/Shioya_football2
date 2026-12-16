@@ -1,5 +1,7 @@
 const fs = require('fs');
 const path = require('path');
+const { matchesPlayer } = require('./player_match');
+const { hasNamesakeTeam } = require('./public/team_names.js');
 
 const API_KEY = process.env.API_SPORTS_KEY;
 const API_BASE = 'https://v3.football.api-sports.io';
@@ -67,6 +69,10 @@ async function apiGet(pathAndQuery) {
 function isJapaneseTeam(name) {
     return JP_TEAM_PLAYERS[name] !== undefined;
 }
+// 日本人選手のいるチームの試合か（同じ名前の別の国のチームは除く。スタッツ取得の回数も減る）
+function isJapaneseTeamMatch(m) {
+    return !hasNamesakeTeam(m) && (isJapaneseTeam(m.homeTeam.name) || isJapaneseTeam(m.awayTeam.name));
+}
 
 // fixtures/players の応答から、日本人選手の行だけを取り出す
 function extractJapaneseStats(statsData, fixtureId, compCode) {
@@ -78,7 +84,7 @@ function extractJapaneseStats(statsData, fixtureId, compCode) {
         for (const p of teamStats.players) {
             const apiName = p.player.name;
             for (const [engKey, playerObj] of Object.entries(targetPlayers)) {
-                if (apiName.includes(engKey)) {
+                if (matchesPlayer(apiName, engKey, playerObj)) {
                     const s = p.statistics[0];
                     result.push({
                         fixtureId: fixtureId,
@@ -132,7 +138,7 @@ async function fetchDay(date, withStats) {
             venue: { name: item.fixture.venue?.name || null, city: item.fixture.venue?.city || null }
         });
 
-        const isJapaneseMatch = isJapaneseTeam(homeName) || isJapaneseTeam(awayName);
+        const isJapaneseMatch = isJapaneseTeamMatch({ homeTeam: { name: homeName, id: item.teams.home.id }, awayTeam: { name: awayName, id: item.teams.away.id } });
         if (!isJapaneseMatch) continue;
         japaneseMatchCount++;
 
@@ -191,7 +197,7 @@ function findMissingStatsDays() {
             continue;
         }
         const matches = JSON.parse(fs.readFileSync(matchesPath, 'utf8')).response.matches || [];
-        const japaneseCount = matches.filter(m => isJapaneseTeam(m.homeTeam.name) || isJapaneseTeam(m.awayTeam.name)).length;
+        const japaneseCount = matches.filter(isJapaneseTeamMatch).length;
         // 1試合につき「結果」と「選手スタッツ」の2回
         if (japaneseCount > 0) days.push({ date, estimatedCalls: japaneseCount * 2 });
     }
@@ -210,7 +216,7 @@ async function catchUpDay(date) {
     let failed = false;
 
     for (const match of matches) {
-        if (!isJapaneseTeam(match.homeTeam.name) && !isJapaneseTeam(match.awayTeam.name)) continue;
+        if (!isJapaneseTeamMatch(match)) continue;
 
         // 1. 試合の結果（保存してある一覧は「試合前」の状態のことがあるので、最新に直す）
         await sleep(6500); // 無料プランは1分10回まで

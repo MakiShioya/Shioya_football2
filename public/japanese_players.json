@@ -27,6 +27,7 @@
     "Real Sociedad": { "Kubo": { "full": "久保建英", "short": "タケ" }
     },
     "Valencia": { "Sato": { "full": "佐藤龍之介", "short": "佐藤" } },
+    "Valladolid": { "Ito": { "full": "伊藤涼太郎", "short": "伊藤涼太郎" } },
     "Las Palmas": { "Miyashiro": { "full": "宮代大聖", "short": "宮代" } },
     "Bayern München": { "Itō": { "full": "伊藤洋輝", "short": "伊藤洋" } },
     "SC Freiburg": { "Suzuki": { "full": "鈴木唯人", "short": "唯人" },
@@ -82,10 +83,9 @@
         "Hata": { "full": "畑大雅", "short": "畑" }, 
         "Kokubo": { "full": "小久保玲央ブライアン", "short": "小久保" }, 
         "Taniguchi": { "full": "谷口彰悟", "short": "谷口" }, 
-        "Ito": { "full": "伊藤涼太郎", "short": "伊藤涼太郎" },
         "Takai": { "full": "高井幸大", "short": "高井" }
     },
-    "Genk": { "Junya": { "full": "伊東純也", "short": "伊東" },
+    "Genk": { "Junya": { "full": "伊東純也", "short": "伊東", "apiNames": ["Ito"] },
               "Yokoyama": { "full": "横山歩夢", "short": "横山" } },
     "Antwerp": { 
         "Nozawa": { "full": "野澤大志ブランドン", "short": "野澤" }, 
@@ -96,7 +96,7 @@
                              "Ogiwara": { "full": "荻原拓也", "short": "荻原" } },
     "KVC Westerlo": { 
         "Sakamoto": { "full": "坂本一彩", "short": "坂本" }, 
-        "Sakito": { "full": "齋藤俊輔", "short": "齋藤" },
+        "Sakito": { "full": "齋藤俊輔", "short": "齋藤", "apiNames": ["Saito"] },
         "Kimura": { "full": "木村誠二", "short": "木村" }
     },
     "Kortrijk": { "Masui": { "full": "倍井謙", "short": "倍井" } },
@@ -125,6 +125,6 @@
     "Fukuda": { "full": "福田師王", "short": "福田" }
 },
 "Union St. Gilloise":{
-    "Nikki": { "full": "ハーフナー・ニッキ", "short": "ハーフナー" }
+    "Nikki": { "full": "ハーフナー・ニッキ", "short": "ハーフナー", "apiNames": ["Havenaar"] }
 }
 }

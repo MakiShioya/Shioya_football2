@@ -70,3 +70,7 @@ node_modules/
 
 # macOS
 .DS_Store
+
+# 公開のたびに GitHub Actions が作るもの（generate_web_pages.js）
+public/performance_web.html
+public/best11_web.html

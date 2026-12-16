@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content, viewport-fit=cover">
     <title>昨日の海外日本人選手の成績・スタッツ | しおやフットボール</title>
+    <link rel="canonical" href="https://football.shioya-soft.com/performance.html">
     <meta name="description" content="昨日行われた試合での、海外日本人サッカー選手の出場時間・ゴール・アシスト・評価点を試合ごとにまとめています。毎朝更新。">
     
     <!-- ▼ Firebaseの読み込みを追加 ▼ -->
@@ -122,11 +123,11 @@
 
     <!-- ③ 下部メニュー（全ページ共通：5ボタン） -->
     <div class="bottom-menu">
-        <button class="menu-btn btn-schedule" onclick="location.href='index.html'">試合日程</button>
-        <button class="menu-btn btn-results" onclick="location.href='performance.html'">昨日の<br>日本人</button>
-        <button class="menu-btn btn-calendar" onclick="location.href='best11.html'">今週の<br>日本代表</button>
-        <button class="menu-btn btn-transfer" onclick="location.href='transfer.html'">移籍情報</button>
-        <!--<button class="menu-btn btn-notes" onclick="location.href='dashboard.html'">シーズン</button>-->
+        <a class="menu-btn btn-schedule" href="index.html">試合日程</a>
+        <a class="menu-btn btn-results" href="performance.html">昨日の<br>日本人</a>
+        <a class="menu-btn btn-calendar" href="best11.html">今週の<br>日本代表</a>
+        <a class="menu-btn btn-transfer" href="transfer.html">移籍情報</a>
+        <!--<a class="menu-btn btn-notes" href="dashboard.html">シーズン</a>-->
     </div>
 
     <!-- ⑤ ナビゲーションモーダル -->
@@ -231,6 +232,7 @@
         // ▲▲▲ ここまで ▲▲▲
     </script>
     
+    <script src="team_names.js"></script>
     <script src="performance.js"></script>
     <script src="auth.js"></script>
     <script src="app.js"></script>
