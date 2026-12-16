@@ -213,7 +213,8 @@ const daysHtml = dayListHtml('明日', tomorrow, '<div style="margin-bottom: 16p
     + dayListHtml('昨日', yesterday, more('performance.html', '昨日の日本人選手の成績を見る'));
 
 const playerLinksHtml = `
-    <section style="width: 95%; max-width: 500px; margin: -110px auto 0; background: #fff8dc; border: 3px solid #8b4513; border-radius: 12px; padding: 12px 14px; color: #333;">${daysHtml}
+    <section style="width: 95%; max-width: 500px; margin: -110px auto 0; background: #fff8dc; border: 3px solid #8b4513; border-radius: 12px; padding: 12px 14px; color: #333;">
+        <div style="text-align: center; margin: 0 0 14px;"><a href="schedule/" style="display: inline-block; padding: 10px 16px; background: #8b4513; color: #ECDBBF; border-radius: 10px; font-weight: bold; text-decoration: none;">今週・来週の試合日程を見る（全選手）</a></div>${daysHtml}
         <h2 style="font-size: 1rem; margin: 0 0 8px; color: #432517;">リーグ別の日本人選手</h2>
         <div style="font-size: 0.85rem; line-height: 2; margin-bottom: 10px;">
             ${leagueLinks}

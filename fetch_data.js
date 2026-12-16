@@ -24,16 +24,8 @@ function getJSTDateString(offset) {
     return d.toISOString().split('T')[0];
 }
 
-function mapLeagueIdToCode(id) {
-    const mapping = {
-        39: "PL", 40: "ELC", 140: "PD", 78: "BL1", 135: "SA1",
-        61: "FL1", 94: "PPL", 88: "DED", 144: "BSA", 98: "J1", 179: "SPL",
-        2: "CL",  // Champions League
-        3: "EL",  // Europa League
-        848: "ECL" // Conference League
-    };
-    return mapping[id] || "OTHER";
-}
+// リーグ番号 → リーグコード（league_codes.js の共通の表）
+const { mapLeagueIdToCode } = require('./league_codes');
 
 const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 

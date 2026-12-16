@@ -37,6 +37,10 @@ done
 node fetch_data.js || echo "[Warn] データ取得の一部に失敗しました（翌朝に取り直します）"
 # 欠けている今季の成績を、残りの枠で少しずつ取り直す（一覧 tools/refetch_queue.json が空になったら何もしない。2026-12-16〜）
 node refetch_stats.js || echo "[Warn] 成績の取り直しに失敗しました"
+# 今季残りの日程：有料版の期間（〜2027-01-16）は、日本人のいるチームごとの全試合を毎朝取り直す（約55回。無料版に戻ると何もしない）
+node fetch_season_data.js schedule || echo "[Warn] 今季の日程の取得に失敗しました"
+# 取った日程と前日〜翌日の試合から、これからの日程 public/data/schedule/upcoming.json を作る（API は使わない）
+node build_schedule.js || echo "[Warn] 日程のまとめに失敗しました"
 
 # 6. Web版SEO用のHTMLファイルを自動生成
 node generate_web_index.js
@@ -51,7 +55,7 @@ node check_font_chars.js || echo "[Warn] フォントの文字チェックに失
 node check_dictionary.js || echo "[Warn] 選手辞書の点検に失敗しました"
 
 # 7. GitHubへのプッシュ処理 (public/index_web.html を追加)
-git add public/data/matches/ public/data/transfers.json public/data/broadcasts.json public/index_web.html public/transfer_web.html public/player/ public/league/ public/sitemap_players.xml public/archive/ public/sitemap.xml
+git add public/data/matches/ public/data/schedule/ public/schedule/ public/data/transfers.json public/data/broadcasts.json public/index_web.html public/transfer_web.html public/player/ public/league/ public/sitemap_players.xml public/archive/ public/sitemap.xml
 
 # 変更があった場合のみコミットとプッシュを行う
 if ! git diff --staged --quiet; then

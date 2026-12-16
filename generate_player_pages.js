@@ -94,11 +94,17 @@ for (const f of fs.readdirSync(MATCHES_DIR).filter(f => /^stats_\d{8}\.json$/.te
     }
 }
 
-// 今から先の試合（今日・明日の分。データは翌日分まで）
+// 今から先の試合。public/data/schedule/upcoming.json（build_schedule.js が作る今季残りの日程）があればそれを、
+// 無ければ保存してある前日〜翌日の試合を使う。tentative＝開始時刻がまだ仮（表示に「予定」と添える）
 const nowMs = Date.now();
-const upcomingAll = Object.values(matchLookup)
-    .filter(m => new Date(m.utcDate).getTime() > nowMs - 2 * 3600 * 1000 && !FINISHED.includes(m.status) && !CANCELLED.includes(m.status))
+const SCHEDULE_FILE = path.join(PUBLIC_DIR, 'data', 'schedule', 'upcoming.json');
+const upcomingAll = (fs.existsSync(SCHEDULE_FILE) ? JSON.parse(fs.readFileSync(SCHEDULE_FILE, 'utf8')).matches : Object.values(matchLookup))
+    .filter(m => new Date(m.utcDate).getTime() > nowMs - 2 * 3600 * 1000 && !FINISHED.includes(m.status) && !CANCELLED.includes(m.status) && !hasNamesakeTeam(m))
     .sort((a, b) => a.utcDate.localeCompare(b.utcDate));
+const NEXT_DETAIL = 3;   // 選手ページで詳しく出す試合の数（残りは「今後の日程」の表）
+const LD_EVENTS = 5;     // 構造化データにする試合の数（ページが重くならないように）
+const timeText = m => `${jst(m.utcDate).time}${m.tentative ? '（予定）' : ''}`;
+const TENTATIVE_NOTE = '「予定」の時刻は仮のもので、リーグの発表で変わることがあります。';
 
 // 試合 → リーグ別ページのキー（国内リーグでなければ null）
 const leagueKeyOfMatch = m => {
@@ -329,6 +335,14 @@ function latestSentence(p) {
     return `直近の試合は${t.year}年${t.label.replace('/', '月').replace('(', '日(')}の${compJP(st.compCode, m.competition?.name)}、${opp}戦${side ? `（${side}${score ? '、' + score : ''}）` : ''}で、${what}。`;
 }
 
+// 次の試合を1文で（「選手名 次の試合」などの検索向け）
+function nextSentence(p) {
+    const m = p.upcoming[0];
+    if (!m) return '';
+    const t = jst(m.utcDate), home = m.homeTeam.name === p.team;
+    return `次の試合は${t.label.replace('/', '月').replace('(', '日(')}の${compJP(m.competition?.code, m.competition?.name)}、${teamJP(home ? m.awayTeam.name : m.homeTeam.name)}戦（${home ? 'ホーム' : 'アウェイ'}）で、日本時間${t.time}キックオフ${m.tentative ? '予定' : ''}です。`;
+}
+
 function matchRow(rec, p) {
     const { stat, match: m } = rec;
     const t = jst(m.utcDate);
@@ -365,7 +379,7 @@ function upcomingRow(m, p) {
     return `
             <div class="pp-match">
                 <div class="pp-match-head">${esc(compJP(m.competition?.code, m.competition?.name))}</div>
-                <div class="pp-match-main"><span class="pp-vs">vs ${esc(opp)}（${isHome ? 'ホーム' : 'アウェイ'}）</span><span class="pp-score">${t.label} ${t.time}</span></div>${broadcastFor(m, p.team) ? `
+                <div class="pp-match-main"><span class="pp-vs">vs ${esc(opp)}（${isHome ? 'ホーム' : 'アウェイ'}）</span><span class="pp-score">${t.label} ${timeText(m)}</span></div>${broadcastFor(m, p.team) ? `
                 <div class="pp-line">視聴：${servicesHtml(broadcastFor(m, p.team))}</div>` : ''}
             </div>`;
 }
@@ -384,8 +398,25 @@ function playerPage(p) {
         : `${SEASON_LABEL}シーズンの出場記録はまだありません。`;
 
     const upcomingHtml = p.upcoming.length
-        ? p.upcoming.map(m => upcomingRow(m, p)).join('')
-        : `<div class="pp-empty">今日・明日の試合予定はありません。</div>`;
+        ? p.upcoming.slice(0, NEXT_DETAIL).map(m => upcomingRow(m, p)).join('')
+        : `<div class="pp-empty">今季の残りの試合予定は、まだ分かっていません。</div>`;
+    const rest = p.upcoming.slice(NEXT_DETAIL);
+    const restHtml = rest.length ? `
+        <section class="pp-card">
+            <h2>${esc(p.short)}（${esc(tJP)}）の今後の日程</h2>
+            <div class="pp-table-wrap">
+                <table class="pp-table">
+                    <thead><tr><th>日付</th><th>時刻</th><th class="pl">対戦相手</th><th>大会</th></tr></thead>
+                    <tbody>${rest.map(m => {
+                        const t = jst(m.utcDate), home = m.homeTeam.name === p.team;
+                        return `
+                    <tr><td>${t.label}</td><td>${t.time}${m.tentative ? '<br><span style="font-size:0.75rem; color:#666;">予定</span>' : ''}</td><td class="pl">${esc(teamJP(home ? m.awayTeam.name : m.homeTeam.name))}<br><span>${home ? 'ホーム' : 'アウェイ'}</span></td><td>${esc(compJP(m.competition?.code, m.competition?.name))}</td></tr>`;
+                    }).join('')}
+                    </tbody>
+                </table>
+            </div>
+            <div class="pp-note">日本時間。${rest.some(m => m.tentative) ? TENTATIVE_NOTE : ''}</div>
+        </section>` : '';
 
     const recsHtml = p.recs.length
         ? p.recs.map(r => matchRow(r, p)).join('')
@@ -409,13 +440,15 @@ function playerPage(p) {
         <section class="pp-card pp-profile">
             <div class="pp-name">${esc(p.full)}</div>
             <div class="pp-sub">${esc(tJP)}${lgJP ? ' ／ ' + (LEAGUE_PAGES[p.league] ? `<a href="../../league/${LEAGUE_PAGES[p.league].slug}/">${esc(lgJP)}</a>` : esc(lgJP)) : ''}</div>
-            <p class="pp-lead">${PARTIAL_RECORDS.includes(p.full) ? `${SEASON_LABEL}シーズンの途中までの出場記録を取り込み中です。下の成績は一部の試合だけの合計です。` : lead}${latestSentence(p) ? ' ' + esc(latestSentence(p)) : ''}</p>
+            <p class="pp-lead">${PARTIAL_RECORDS.includes(p.full) ? `${SEASON_LABEL}シーズンの途中までの出場記録を取り込み中です。下の成績は一部の試合だけの合計です。` : lead}${latestSentence(p) ? ' ' + esc(latestSentence(p)) : ''}${nextSentence(p) ? ' ' + esc(nextSentence(p)) : ''}</p>
         </section>
 
         <section class="pp-card">
-            <h2>${esc(p.short)}の次の試合（日本時間）</h2>${upcomingHtml}
+            <h2>${esc(p.short)}の次の試合（日本時間）</h2>${upcomingHtml}${p.upcoming.slice(0, NEXT_DETAIL).some(m => m.tentative) ? `
+            <div class="pp-note">${TENTATIVE_NOTE}</div>` : ''}
+            <div class="pp-note"><a href="../../schedule/" style="color:#8b4513;">海外日本人選手の今週の試合日程（全選手）</a></div>
         </section>
-
+${restHtml}
 ${teamBroadcasts(p.team).length ? `
         <section class="pp-card">
             <h2>${esc(p.short)}（${esc(tJP)}）の試合を日本で観るには</h2>${broadcastTableHtml(teamBroadcasts(p.team))}
@@ -452,7 +485,7 @@ ${matesHtml}${leagueHtml}
             '@context': 'https://schema.org', '@type': 'Person', name: p.full, nationality: 'Japan',
             jobTitle: 'サッカー選手', affiliation: { '@type': 'SportsTeam', name: tJP, sport: 'サッカー' }, url: canonical
         },
-        ...eventsLd(p.upcoming, canonical)
+        ...eventsLd(p.upcoming.slice(0, LD_EVENTS), canonical)
     ];
 
     return pageShell({
@@ -469,7 +502,7 @@ function indexPage() {
     groups.push(['その他のリーグ', built.filter(p => !p.league)]);
     const body = `
         <section class="pp-card">
-            <p class="pp-lead" style="margin-top:0;">海外のクラブでプレーする日本人サッカー選手${built.length}人の一覧です。選手名を選ぶと、その選手の次の試合日程（日本時間）と、${SEASON_LABEL}シーズンの出場・ゴール・アシスト・評価点を見られます。毎日更新しています。</p>
+            <p class="pp-lead" style="margin-top:0;">海外のクラブでプレーする日本人サッカー選手${built.length}人の一覧です。選手名を選ぶと、その選手の次の試合日程（日本時間）と、${SEASON_LABEL}シーズンの出場・ゴール・アシスト・評価点を見られます。毎日更新しています。全選手の日程をまとめた<a href="../schedule/" style="color:#8b4513; font-weight:bold;">今週の試合日程</a>もあります。</p>
             ${groups.filter(g => g[1].length).map(([label, ps]) => `
             <div class="pp-league">
                 <h3>${label}</h3>
@@ -502,6 +535,7 @@ const leagueCodesWithPlayers = Object.keys(LEAGUE_PAGES).filter(c => built.some(
 const leagueLabel = code => LEAGUE_ORDER.find(l => l[0] === code)?.[1] || LEAGUE_PAGES[code]?.name || '';
 const isThinLeague = code => !built.some(p => p.league === code && p.total.apps > 0);
 const RECENT_DAYS = 7;
+const LEAGUE_DAYS = 14; // リーグ別ページに出す日程の日数
 
 function leaguePage(code) {
     const L = LEAGUE_PAGES[code];
@@ -511,20 +545,21 @@ function leaguePage(code) {
     const canonical = leagueUrl(code);
     const teams = new Set(ps.map(p => p.team));
 
-    // 今日・明日の、このリーグの日本人所属チームの試合
-    const upcoming = upcomingAll.filter(m => leagueKeyOfMatch(m) === code && (teams.has(m.homeTeam.name) || teams.has(m.awayTeam.name)));
+    // 今後2週間の、このリーグの日本人所属チームの試合
+    const upcoming = upcomingAll.filter(m => leagueKeyOfMatch(m) === code && (teams.has(m.homeTeam.name) || teams.has(m.awayTeam.name))
+        && new Date(m.utcDate).getTime() < nowMs + LEAGUE_DAYS * 24 * 3600 * 1000);
     const namesOf = team => ps.filter(p => p.team === team).map(p => `<a href="../../player/${encodeURIComponent(p.full)}/">${esc(p.short)}</a>`).join('・');
     const upcomingHtml = upcoming.length ? upcoming.map(m => {
         const t = jst(m.utcDate);
         const hn = namesOf(m.homeTeam.name), an = namesOf(m.awayTeam.name);
         return `
             <div class="pp-match">
-                <div class="pp-match-head">${t.label} ${t.time}（日本時間）</div>
+                <div class="pp-match-head">${t.label} ${timeText(m)}（日本時間）</div>
                 <div class="pp-match-main"><span class="pp-vs">${esc(teamJP(m.homeTeam.name))} vs ${esc(teamJP(m.awayTeam.name))}</span></div>
                 <div class="pp-line">日本人：${[hn, an].filter(Boolean).join('、')}</div>${broadcastFor(m, teams.has(m.homeTeam.name) ? m.homeTeam.name : m.awayTeam.name) ? `
                 <div class="pp-line">視聴：${servicesHtml(broadcastFor(m, teams.has(m.homeTeam.name) ? m.homeTeam.name : m.awayTeam.name))}</div>` : ''}
             </div>`;
-    }).join('') : `<div class="pp-empty">今日・明日、このリーグで日本人選手のいるチームの試合はありません。</div>`;
+    }).join('') + (upcoming.some(m => m.tentative) ? `<div class="pp-note">${TENTATIVE_NOTE}</div>` : '') : `<div class="pp-empty">今後2週間、このリーグで日本人選手のいるチームの試合はありません。</div>`;
 
     // 今季成績の表（全大会の合計。選手ページと同じ数字）
     const rows = ps.map(p => {
@@ -567,7 +602,7 @@ function leaguePage(code) {
     const lead = `${label}でプレーする日本人選手は${ps.length}人（${SEASON_LABEL}シーズンに出場したのは${playing}人）です。`
         + (top ? `得点関与がいちばん多いのは${top.full}（${top.total.goals}ゴール・${top.total.assists}アシスト）。` : '')
         + (BROADCASTS.byCode[code] ? `日本では${servicesText(BROADCASTS.byCode[code])}で視聴できます。` : '')
-        + `今日・明日の試合日程（日本時間）と、各選手の今季成績・直近の結果を毎日更新しています。`;
+        + `今後2週間の試合日程（日本時間）と、各選手の今季成績・直近の結果を毎日更新しています。`;
 
     const body = `
         <section class="pp-card pp-profile">
@@ -576,7 +611,8 @@ function leaguePage(code) {
         </section>
 
         <section class="pp-card">
-            <h2>今日・明日の試合（日本時間）</h2>${upcomingHtml}
+            <h2>今後2週間の試合（日本時間）</h2>${upcomingHtml}
+            <div class="pp-note"><a href="../../schedule/" style="color:#8b4513;">海外日本人選手の今週の試合日程（全リーグ）</a></div>
         </section>
 ${BROADCASTS.byCode[code] ? `
         <section class="pp-card">
@@ -618,9 +654,82 @@ ${BROADCASTS.byCode[code] ? `
                 { '@type': 'ListItem', position: 2, name: '海外日本人選手一覧', item: `${SITE}/player/` },
                 { '@type': 'ListItem', position: 3, name: `${L.name}の日本人選手`, item: canonical }
             ]
-        }, ...eventsLd(upcoming, canonical)],
+        }, ...eventsLd(upcoming.slice(0, 10), canonical)],
         body,
         noindex: isThinLeague(code)
+    });
+}
+
+// ---------- 今週の試合日程（public/schedule/） ----------
+// 「海外 日本人 今週の試合」などの検索の入口。今日から2週間の、日本人選手のいるチームの試合を日ごとに並べる
+const SCHEDULE_DAYS = 14;
+// 日本時間の朝6時より前の試合は、前の日の夜の試合として扱い、時刻は「26:30」のように書く（トップと同じ）
+function eveOf(utc) {
+    const real = new Date(new Date(utc).getTime() + 9 * 3600 * 1000);
+    const key = new Date(real.getTime() - 6 * 3600 * 1000);
+    const ymd = key.toISOString().slice(0, 10);
+    let h = real.getUTCHours();
+    if (real.toISOString().slice(0, 10) !== ymd) h += 24;
+    return { ymd, time: `${h}:${String(real.getUTCMinutes()).padStart(2, '0')}`, label: `${key.getUTCMonth() + 1}月${key.getUTCDate()}日（${WEEKDAYS[key.getUTCDay()]}）` };
+}
+function schedulePage() {
+    const todayKey = eveOf(new Date().toISOString()).ymd;
+    const endKey = new Date(Date.parse(todayKey) + SCHEDULE_DAYS * 24 * 3600 * 1000).toISOString().slice(0, 10);
+    const ms = upcomingAll.filter(m => { const k = eveOf(m.utcDate).ymd; return k >= todayKey && k < endKey; });
+    const byDay = {};
+    for (const m of ms) (byDay[eveOf(m.utcDate).ymd] = byDay[eveOf(m.utcDate).ymd] || []).push(m);
+    const weekEnd = new Date(Date.parse(todayKey) + 7 * 24 * 3600 * 1000).toISOString().slice(0, 10);
+    const playersOf = team => built.filter(p => p.team === team);
+    const card = m => {
+        const e = eveOf(m.utcDate);
+        const jp = [...playersOf(m.homeTeam.name), ...playersOf(m.awayTeam.name)];
+        const bTeam = dict[m.homeTeam.name] ? m.homeTeam.name : m.awayTeam.name;
+        const b = broadcastFor(m, bTeam);
+        return `
+            <div class="pp-match">
+                <div class="pp-match-head">${e.time}${m.tentative ? '（予定）' : ''} ・ ${esc(compJP(m.competition?.code, m.competition?.name))}</div>
+                <div class="pp-match-main"><span class="pp-vs">${esc(teamJP(m.homeTeam.name))} vs ${esc(teamJP(m.awayTeam.name))}</span></div>
+                <div class="pp-line">日本人選手：${jp.map(p => `<a href="../player/${encodeURIComponent(p.full)}/" style="color:#8b4513;">${esc(p.full)}</a>`).join('、')}</div>${b ? `
+                <div class="pp-line">視聴：${servicesHtml(b)}</div>` : ''}
+            </div>`;
+    };
+    const daySections = (from, to) => Object.keys(byDay).filter(k => k >= from && k < to).sort().map(k => `
+        <section class="pp-card">
+            <h2>${eveOf(byDay[k][0].utcDate).label}</h2>${byDay[k].map(card).join('')}
+        </section>`).join('');
+    const thisWeek = daySections(todayKey, weekEnd), nextWeek = daySections(weekEnd, endKey);
+    const label = k => `${+k.slice(5, 7)}月${+k.slice(8, 10)}日`;
+    const lastDay = new Date(Date.parse(weekEnd) - 24 * 3600 * 1000).toISOString().slice(0, 10);
+    const weekCount = ms.filter(m => eveOf(m.utcDate).ymd < weekEnd).length;
+    const canonical = `${SITE}/schedule/`;
+    const body = `
+        <section class="pp-card pp-profile">
+            <div class="pp-name" style="font-size:1.3rem;">今週の試合日程</div>
+            <p class="pp-lead">海外のクラブでプレーする日本人選手（${built.length}人）が所属するチームの、今週（${label(todayKey)}〜${label(lastDay)}）の試合は${weekCount}試合です。リーグ戦・国内カップ戦・欧州大会の試合を、日本時間で日ごとにまとめています。深夜の試合は前の日の夜の試合として「26:30」のように書いています。毎朝更新。</p>
+            ${ms.some(m => m.tentative) ? `<div class="pp-note">${TENTATIVE_NOTE}</div>` : ''}
+        </section>
+${thisWeek || '<section class="pp-card"><div class="pp-empty">今週の試合予定はありません。</div></section>'}
+${nextWeek ? `
+        <section class="pp-card pp-profile"><div class="pp-name" style="font-size:1.15rem;">来週の試合日程</div></section>
+${nextWeek}` : ''}
+        <section class="pp-card">
+            <h2>リーグ別・選手別の日程</h2>
+            <div class="pp-links">${leagueCodesWithPlayers.map(c => `<a href="../league/${LEAGUE_PAGES[c].slug}/">${esc(LEAGUE_PAGES[c].name)}</a>`).join('')}<a href="../player/">海外日本人選手一覧</a></div>
+        </section>`;
+    return pageShell({
+        title: '海外日本人選手の今週の試合日程（日本時間） | しおやフットボール',
+        description: `海外サッカーでプレーする日本人選手の今週・来週の試合日程（日本時間）。リーグ戦・カップ戦・欧州大会の対戦カード、キックオフ時刻、所属する日本人選手、日本での視聴方法を毎朝更新。`,
+        canonical, depth: 1,
+        h1: '海外日本人選手<br>今週の試合日程',
+        breadcrumbHtml: `<a href="../index.html">TOP</a> ＞ <span>今週の試合日程</span>`,
+        jsonLd: [{
+            '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'しおやフットボール', item: `${SITE}/` },
+                { '@type': 'ListItem', position: 2, name: '今週の試合日程', item: canonical }
+            ]
+        }, ...eventsLd(ms.slice(0, 10), canonical)],
+        body,
+        noindex: ms.length === 0
     });
 }
 
@@ -671,6 +780,12 @@ for (const code of leagueCodesWithPlayers) {
     if (isThinLeague(code)) continue;
     const loc = leagueUrl(code);
     sitemapEntries.push({ loc, lastmod: did || !prevLastmod[loc] ? today : prevLastmod[loc] });
+}
+// 今週の試合日程
+{
+    const did = writeIfChanged(path.join(PUBLIC_DIR, 'schedule', 'index.html'), schedulePage());
+    const loc = `${SITE}/schedule/`;
+    sitemapEntries.splice(1, 0, { loc, lastmod: did || !prevLastmod[loc] ? today : prevLastmod[loc] });
 }
 // 日本人選手がいなくなったリーグのページを消す
 const keepLeague = new Set(leagueCodesWithPlayers.map(c => LEAGUE_PAGES[c].slug));

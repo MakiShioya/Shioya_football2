@@ -16,14 +16,8 @@ const END_DATE_STR = new Date().toISOString().split('T')[0];
 // ★ 追加：強制上書きモード（true にすると既存ファイルを無視して再取得します）
 const FORCE_UPDATE = true;
 
-function mapLeagueIdToCode(id) {
-    const mapping = {
-        39: "PL", 40: "ELC", 140: "PD", 78: "BL1", 135: "SA1",
-        61: "FL1", 94: "PPL", 88: "DED", 144: "BSA", 98: "J1", 179: "SPL",
-        2: "CL", 3: "EL", 848: "ECL"
-    };
-    return mapping[id] || "OTHER";
-}
+// リーグ番号 → リーグコード（league_codes.js の共通の表）
+const { mapLeagueIdToCode } = require('./league_codes');
 
 const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 

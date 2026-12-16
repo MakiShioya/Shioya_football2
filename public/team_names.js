@@ -91,6 +91,9 @@ var TEAM_NAMES_JA = {
     "Guimaraes": "ヴィトーリア", "Estrela": "エストレラ", "Alverca": "アルヴェルカ", "Academico Viseu": "アカデミコ・ヴィゼウ",
     "GIL Vicente": "ジル・ヴィセンテ", "Moreirense": "モレイレンセ", "Santa Clara": "サンタ・クララ", "Nacional": "ナシオナル",
     "CF Os Belenenses": "ベレネンセス", "Mafra": "マフラ", "Torreense": "トレエンセ",
+    // 国内カップの対戦相手（2026-12-16 追加）
+    "GVVV Veenendaal": "GVVV", "Hoek": "ホーク", "Racing Colombes 92": "ラシン・コロンブ", "Nancy": "ナンシー",
+    "Valenciennes": "ヴァランシエンヌ", "Blackpool": "ブラックプール", "Barrow": "バロー", "Shrewsbury": "シュルーズベリー",
     // スコットランド（2026-12-16 追加）
     "Rangers": "レンジャーズ", "Heart Of Midlothian": "ハーツ", "Hibernian": "ハイバーニアン", "Motherwell": "マザーウェル",
     "Dundee": "ダンディー", "Dundee Utd": "ダンディー・U", "Aberdeen": "アバディーン", "ST Mirren": "セント・ミレン",

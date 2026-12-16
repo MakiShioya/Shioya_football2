@@ -36,13 +36,13 @@ async function emptyMessage(matchesRes, rawDict, statsExists) {
 async function loadPerformance() {
     const container = document.getElementById('performance-list');
     
-    const targetDate = new Date();
-    targetDate.setHours(targetDate.getHours() - 6); 
-    targetDate.setDate(targetDate.getDate() - 1);   
-    
-    const y = targetDate.getFullYear();
-    const m = String(targetDate.getMonth() + 1).padStart(2, '0');
-    const d = String(targetDate.getDate()).padStart(2, '0');
+    // 日本時間で計算する（端末の時間帯に左右されないように）。朝6時に切り替わる「今日」の前日
+    const targetDate = new Date(Date.now() + 9 * 3600 * 1000 - 6 * 3600 * 1000);
+    targetDate.setUTCDate(targetDate.getUTCDate() - 1);
+
+    const y = targetDate.getUTCFullYear();
+    const m = String(targetDate.getUTCMonth() + 1).padStart(2, '0');
+    const d = String(targetDate.getUTCDate()).padStart(2, '0');
     const dateStr = `${y}${m}${d}`;
 
     try {
@@ -101,7 +101,7 @@ async function loadPerformance() {
             reportByMatch[s.fixtureId].players.push(s);
         });
 
-        const heading = `<h2 style="font-size: 1.1rem; text-align: center;">${targetDate.getMonth() + 1}月${targetDate.getDate()}日（${'日月火水木金土'[targetDate.getDay()]}）の日本人選手の成績</h2>`;
+        const heading = `<h2 style="font-size: 1.1rem; text-align: center;">${targetDate.getUTCMonth() + 1}月${targetDate.getUTCDate()}日（${'日月火水木金土'[targetDate.getUTCDay()]}）の日本人選手の成績</h2>`;
         container.innerHTML = heading + Object.keys(reportByMatch).map(fId => {
             const item = reportByMatch[fId];
             const match = item.info;

@@ -26,7 +26,12 @@ function scanText(text, where) {
 }
 
 function scanFile(file) {
-    try { scanText(fs.readFileSync(file, 'utf8'), path.relative(ROOT, file)); } catch (e) { /* 読めないファイルは飛ばす */ }
+    try {
+        let text = fs.readFileSync(file, 'utf8');
+        // HTML の構造化データ（JSON-LD）は画面に出ないので調べない（会場名などに特殊な文字が入る）
+        if (file.endsWith('.html')) text = text.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '');
+        scanText(text, path.relative(ROOT, file));
+    } catch (e) { /* 読めないファイルは飛ばす */ }
 }
 
 function walk(dir, exts) {
@@ -45,6 +50,7 @@ for (const name of fs.readdirSync(PUBLIC_DIR)) {
 }
 walk(path.join(PUBLIC_DIR, 'player'), ['.html']);
 walk(path.join(PUBLIC_DIR, 'league'), ['.html']);
+walk(path.join(PUBLIC_DIR, 'schedule'), ['.html']);
 
 // チーム名・大会名の表は、画面に出る日本語の側だけ
 const { TEAM_NAMES_JA, COMPETITION_LABELS } = require('./public/team_names.js');

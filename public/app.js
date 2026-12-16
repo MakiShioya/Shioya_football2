@@ -66,15 +66,18 @@ function broadcastLine(match) {
     return `<div style="font-size: 0.75em; color: #666; margin-top: 8px; text-align: center;">視聴：${text}</div>`;
 }
 let allMatches = [];
-let targetDate = new Date();
-
-const TODAY = new Date();
-TODAY.setHours(TODAY.getHours() - 6); 
+// 日付と時刻は、見ている端末の時間帯ではなく、いつも日本時間で計算する（海外の端末や Google の読み取りでもずれないように）。
+// 「日本時間の値を UTC の欄に入れた Date」を使い、読むときは getUTC〜 で読む。
+const JST_MS = 9 * 3600 * 1000;
+const toJst = d => new Date(d.getTime() + JST_MS);
+// 「今日」は日本時間の朝6時に切り替える（深夜の試合を前の日の扱いにするため）
+const TODAY = new Date(Date.now() + JST_MS - 6 * 3600 * 1000);
+let targetDate = new Date(Date.UTC(TODAY.getUTCFullYear(), TODAY.getUTCMonth(), TODAY.getUTCDate()));
 
 function updateDateUI() {
-    const y = targetDate.getFullYear();
-    const m = targetDate.getMonth() + 1;
-    const d = targetDate.getDate();
+    const y = targetDate.getUTCFullYear();
+    const m = targetDate.getUTCMonth() + 1;
+    const d = targetDate.getUTCDate();
     const displayEl = document.getElementById('date-display');
     if (displayEl) {
         displayEl.innerText = `${y}年${m}月${d}日`;
@@ -82,9 +85,9 @@ function updateDateUI() {
 }
 
 function getFormattedDateForAPI() {
-    const y = targetDate.getFullYear();
-    const m = String(targetDate.getMonth() + 1).padStart(2, '0');
-    const d = String(targetDate.getDate()).padStart(2, '0');
+    const y = targetDate.getUTCFullYear();
+    const m = String(targetDate.getUTCMonth() + 1).padStart(2, '0');
+    const d = String(targetDate.getUTCDate()).padStart(2, '0');
     return `${y}${m}${d}`;
 }
 
@@ -92,8 +95,7 @@ function selectTab(offset, tabId) {
     document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
     document.getElementById(tabId).classList.add('active');
     
-    targetDate = new Date(TODAY);
-    targetDate.setDate(TODAY.getDate() + offset);
+    targetDate = new Date(Date.UTC(TODAY.getUTCFullYear(), TODAY.getUTCMonth(), TODAY.getUTCDate() + offset));
     
     updateDateUI();
     loadMatches();
@@ -178,7 +180,7 @@ function renderMatches() {
 
     // 見出し（Web版に最初から入っている見出しと同じ形）
     const dayWord = { 'tab-yesterday': '昨日', 'tab-today': '今日', 'tab-tomorrow': '明日' }[(document.querySelector('.tab-btn.active') || {}).id] || '';
-    const heading = `<h2 data-match-date="${getFormattedDateForAPI()}" style="font-size: 1.1rem; text-align: center;">${dayWord} ${targetDate.getMonth() + 1}月${targetDate.getDate()}日（${'日月火水木金土'[targetDate.getDay()]}）の${isJapaneseOnly ? '日本人選手の' : ''}試合</h2>`;
+    const heading = `<h2 data-match-date="${getFormattedDateForAPI()}" style="font-size: 1.1rem; text-align: center;">${dayWord} ${targetDate.getUTCMonth() + 1}月${targetDate.getUTCDate()}日（${'日月火水木金土'[targetDate.getUTCDay()]}）の${isJapaneseOnly ? '日本人選手の' : ''}試合</h2>`;
 
     container.innerHTML = heading + filtered.map(match => {
         const info = competitionInfo(match);
@@ -187,10 +189,11 @@ function renderMatches() {
         const matchStartTime = dateObj.getTime();
         const elapsedMinutes = (nowTime - matchStartTime) / (1000 * 60);
 
-        let displayHour = dateObj.getHours();
-        const displayMinute = String(dateObj.getMinutes()).padStart(2, '0');
-        
-        if (dateObj.getDate() !== targetDate.getDate() && dateObj.getTime() > targetDate.getTime()) {
+        const kickoff = toJst(dateObj); // 日本時間
+        let displayHour = kickoff.getUTCHours();
+        const displayMinute = String(kickoff.getUTCMinutes()).padStart(2, '0');
+        // 日本時間で次の日にまたぐ試合は「26:00」のように書く
+        if (Date.UTC(kickoff.getUTCFullYear(), kickoff.getUTCMonth(), kickoff.getUTCDate()) > targetDate.getTime()) {
             displayHour += 24;
         }
         let timeDisplayStr = `${displayHour}:${displayMinute} (日本時間)`;
