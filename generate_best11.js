@@ -7,8 +7,11 @@ const { FORMATIONS } = require('./public/formations.js');
 
 const LEAGUE_MULTIPLIER = {
     "PL": 1.10, "PD": 1.09, "BL1": 1.08, "SA1": 1.07, "FL1": 1.06, 
-    "ELC": 1.04, "BSA": 1.03, "PPL": 1.02, "DED": 1.01, "SPL": 1.00, "J1": 1.00
+    "ELC": 1.04, "BSA": 1.03, "PPL": 1.02, "DED": 1.01, "SPL": 1.00, "J1": 1.00,
+    // 欧州カップ（league_codes.js の CL・EL・ECL）。韓国版の活躍ランキングと同じ値（2026-12-17〜）
+    "CL": 1.10, "EL": 1.05, "ECL": 1.02
 };
+// 表に無いコード（OTHER＝2部・国内カップ戦など）は 0.95
 
 // --- ハンガリアン法（最大重みマッチング）の実装 ---
 function solveAssignment(players, positions) {
