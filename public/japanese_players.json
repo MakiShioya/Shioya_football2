@@ -20,8 +20,7 @@
     },
     "QPR": { "Saito": { "full": "斉藤光毅", "short": "斉藤", "id": 33838 } },
     "Birmingham": { 
-        "Iwata": { "full": "岩田智輝", "short": "岩田", "id": 32938 }, 
-        "Fujimoto": { "full": "藤本寛也", "short": "藤本", "id": 33794 }
+        "Iwata": { "full": "岩田智輝", "short": "岩田", "id": 32938 }
     },
     "Real Sociedad": { "Kubo": { "full": "久保建英", "short": "タケ", "id": 32862 }
     },
@@ -45,7 +44,7 @@
         "Machino": { "full": "町野修斗", "short": "町野", "id": 106851 },
         "Uno": { "full": "宇野禅斗", "short": "宇野", "id": 351084 },
         "Itakura": { "full": "板倉滉", "short": "板倉", "id": 38114 },
-        "Hashioka": { "full": "橋岡太樹", "short": "橋岡", "id": 33095 } 
+        "Hashioka": { "full": "橋岡大樹", "short": "橋岡", "id": 33095 } 
     },
     "FC Schalke 04": { "Tanaka Satoshi": { "full": "田中聡", "short": "田中聡", "id": 33142 } },
     "FC St. Pauli": { 

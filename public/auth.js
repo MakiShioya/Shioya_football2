@@ -1,8 +1,10 @@
 // 最推しの判定（全ページ共通）
 // 最推しかどうか（2026-12-16〜）。保存してあるフルネーム（mostFavoriteName）で判定し、フルネームの無い古い設定だけキーで判定する。
 // 以前は辞書のキー（例：Sano）で判定していて、同じキーの別の選手（佐野海舟と佐野航大など）も光っていた
+// 辞書の名前を直したときの読み替え（古い名前で保存された最推しも光るように）。2026-12-17：橋岡太樹→橋岡大樹
+window.FAVORITE_NAME_FIX = { '橋岡太樹': '橋岡大樹' };
 window.isFavoritePlayer = (key, full) => window.currentFavoriteName
-    ? (!!full && full === window.currentFavoriteName)
+    ? (!!full && full === (window.FAVORITE_NAME_FIX[window.currentFavoriteName] || window.currentFavoriteName))
     : (!!key && key === window.currentFavoriteId);
 
 // script/auth.js

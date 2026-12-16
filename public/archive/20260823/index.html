@@ -163,7 +163,7 @@
                 </div>
             </article>
         
-            <article class="archive-match-card" data-match-players="橋岡太樹,町野修斗,">
+            <article class="archive-match-card" data-match-players="橋岡大樹,町野修斗,">
                 <div class="archive-info">DFBポカール | 2026/08/23 22:30 (日本時間)</div>
                 <div class="archive-score-board">
                     <div class="archive-team">Schott Mainz</div>
@@ -172,8 +172,8 @@
                 </div>
                 <div class="archive-players">
                     
-                <div class="player-row" data-player-name="橋岡太樹">
-                    <div class="player-name-text"><a href="../../player/%E6%A9%8B%E5%B2%A1%E5%A4%AA%E6%A8%B9/" style="color: inherit;">橋岡太樹</a> <span class="status-badge badge-starter">出場</span></div>
+                <div class="player-row" data-player-name="橋岡大樹">
+                    <div class="player-name-text"><a href="../../player/%E6%A9%8B%E5%B2%A1%E5%A4%A7%E6%A8%B9/" style="color: inherit;">橋岡大樹</a> <span class="status-badge badge-starter">出場</span></div>
                     <div>90分 評価:7.9  <span style="color:#d9534f; font-weight:bold;">1G</span></div>
                 </div>
             
@@ -389,6 +389,7 @@
 
                                 // 保存してあるフルネームを優先（キーが重なる選手がいたため。2026-12-16）
                                 let favFullName = userDoc.data().mostFavoriteName || "";
+                                if (favFullName === '橋岡太樹') favFullName = '橋岡大樹'; // 辞書の名前を直した分の読み替え
                                 if (!favFullName) for (const team in playerDict) {
                                     if (playerDict[team][favId]) {
                                         favFullName = playerDict[team][favId].full;

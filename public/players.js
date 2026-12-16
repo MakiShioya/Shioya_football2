@@ -15,7 +15,8 @@ async function loadPlayers() {
                 const player = data[club][key];
                 
                 // 現在の最推し選手かどうかを判定
-                const isFavorite = currentFavoriteName ? (player.full === currentFavoriteName) : (key === currentFavoriteId);
+                const favName = currentFavoriteName && ((window.FAVORITE_NAME_FIX || {})[currentFavoriteName] || currentFavoriteName);
+                const isFavorite = favName ? (player.full === favName) : (key === currentFavoriteId);
                 
                 // カードの作成
                 const card = document.createElement('div');

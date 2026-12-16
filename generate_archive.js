@@ -281,6 +281,7 @@ validDates.forEach((targetDate, index) => {
 
                                 // 保存してあるフルネームを優先（キーが重なる選手がいたため。2026-12-16）
                                 let favFullName = userDoc.data().mostFavoriteName || "";
+                                if (favFullName === '橋岡太樹') favFullName = '橋岡大樹'; // 辞書の名前を直した分の読み替え
                                 if (!favFullName) for (const team in playerDict) {
                                     if (playerDict[team][favId]) {
                                         favFullName = playerDict[team][favId].full;
@@ -412,6 +413,7 @@ let calendarHtmlContent = `<!DOCTYPE html>
                             if (userDoc.exists) {
                                 const favId = userDoc.data().mostFavoriteId;
                                 favoritePlayerName = userDoc.data().mostFavoriteName || "";
+                                if (favoritePlayerName === '橋岡太樹') favoritePlayerName = '橋岡大樹';
                                 if (favId && !favoritePlayerName) {
                                     for (const team in playerDict) {
                                         if (playerDict[team][favId]) {
