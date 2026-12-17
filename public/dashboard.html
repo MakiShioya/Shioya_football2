@@ -12,8 +12,8 @@
     <link rel="preload" href="font/split/shioya-hand.0.woff2" as="font" type="font/woff2" crossorigin>
     
     <!-- 共通設定 -->
-    <script src="theme.js?v=2026121704"></script>
-    <link rel="stylesheet" href="common.css?v=2026121704">
+    <script src="theme.js?v=2026121705"></script>
+    <link rel="stylesheet" href="common.css?v=2026121705">
 
     <style>
         /* dashboard.html だけのスタイル（2026-12-17 作り直し：箱をやめ、線で区切る） */
@@ -26,16 +26,17 @@
 
         /* リーグの絞り込み（トップの「昨日・今日・明日」と同じ形） */
         .filter-area {
-            display: flex; overflow-x: auto; border-bottom: 1px solid var(--line); padding: 0 6px;
+            display: flex; gap: 5px; overflow-x: auto; padding: 8px 10px 6px;
             -ms-overflow-style: none; scrollbar-width: none;
         }
         .filter-area::-webkit-scrollbar { display: none; }
+        /* リーグの切り替え：枠のボタン、選んでいる物は塗る（トップの日付のタブと同じ形。2026-12-17） */
         .filter-btn {
-            flex: 1; padding: 10px 8px 9px; border: none; border-bottom: 3px solid transparent;
-            background: none; color: var(--sub); font-size: 0.95rem; cursor: pointer;
+            flex: 1 0 auto; padding: 4px 10px; border: 2px solid var(--frame); border-radius: 6px;
+            background: none; color: var(--text); font-size: 0.85rem; cursor: pointer;
             white-space: nowrap; font-family: inherit;
         }
-        .filter-btn.active { color: var(--text); border-bottom-color: var(--mark); }
+        .filter-btn.active { background: var(--chip-bg); color: var(--chip-text); }
 
         /* 部門ごとのトップ（得点王など）：1行ずつ線で区切る */
         .leader-row {
@@ -206,9 +207,9 @@
     </script>
 
     <!-- ▼ 既存・認証・広告用スクリプト ▼ -->
-    <script src="dashboard.js?v=2026121704"></script>
-    <script src="auth.js?v=2026121704"></script>
+    <script src="dashboard.js?v=2026121705"></script>
+    <script src="auth.js?v=2026121705"></script>
     <script src="team_names.js"></script>
-    <script src="app.js?v=2026121704"></script>
+    <script src="app.js?v=2026121705"></script>
 </body>
 </html>

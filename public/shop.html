@@ -8,8 +8,8 @@
     
     <!-- Firebase SDK -->
     
-    <script src="theme.js?v=2026121704"></script>
-    <link rel="stylesheet" href="common.css?v=2026121704">
+    <script src="theme.js?v=2026121705"></script>
+    <link rel="stylesheet" href="common.css?v=2026121705">
 
     <style>
         /* shop.html だけのスタイル（2026-12-17 作り直し：箱をやめ、線で区切る。色は19色だけ） */
@@ -30,12 +30,12 @@
         .gold-display-card .amount span { font-size: 1.5rem; font-weight: bold; color: var(--text); margin-right: 2px; }
 
         /* 売り場の切り替え（トップの「昨日・今日・明日」と同じ形） */
-        .shop-tabs { display: flex; border-bottom: 1px solid var(--line); padding: 0 6px; }
+        .shop-tabs { display: flex; gap: 5px; padding: 8px 10px 6px; }
         .tab-btn {
-            flex: 1; padding: 10px 0 9px; border: none; border-bottom: 3px solid transparent;
-            background: none; color: var(--sub); font-size: 0.95rem; cursor: pointer; font-family: inherit;
+            flex: 1; padding: 4px 0; border: 2px solid var(--frame); border-radius: 6px;
+            background: none; color: var(--text); font-size: 0.875rem; cursor: pointer; font-family: inherit;
         }
-        .tab-btn.active { color: var(--text); border-bottom-color: var(--mark); }
+        .tab-btn.active { background: var(--chip-bg); color: var(--chip-text); }
         .tab-content { display: none; }
         .tab-content.active { display: block; }
 
@@ -195,7 +195,7 @@
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-functions-compat.js"></script>
-    <script src="auth.js?v=2026121704"></script>
+    <script src="auth.js?v=2026121705"></script>
     <script>
         let currentUser = null;
         let userData = null;

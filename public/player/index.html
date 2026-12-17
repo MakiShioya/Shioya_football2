@@ -24,8 +24,8 @@
     <meta name="theme-color" content="#D5CBB7">
     <link rel="alternate" type="application/rss+xml" title="しおやフットボール｜海外日本人選手のゴール・アシスト" href="https://football.shioya-soft.com/feed.xml">
     <link rel="preload" href="../font/split/shioya-hand.0.woff2" as="font" type="font/woff2" crossorigin>
-    <script src="../theme.js?v=2026121704"></script>
-    <link rel="stylesheet" href="../common.css?v=2026121704">
+    <script src="../theme.js?v=2026121705"></script>
+    <link rel="stylesheet" href="../common.css?v=2026121705">
     <style>
         body { padding-bottom: 40px; }
         .breadcrumb-nav { max-width: 560px; margin: 10px auto 0; padding: 0 16px; font-size: 0.8rem; color: var(--sub); }
@@ -72,10 +72,11 @@
         .pp-wrap .free { color: var(--good); }
         /* 並べ替え・絞り込み・リーグの切り替え（選手一覧・今週の試合日程・順位表の一覧） */
         .pl-sort button, .sf-bar button, .st-bar a {
-            font: inherit; font-size: 0.8rem; padding: 4px 10px; border-radius: 16px; cursor: pointer; text-decoration: none;
-            border: 1px solid var(--line); background: none; color: var(--sub);
+            font: inherit; font-size: 0.8rem; padding: 3px 9px; border-radius: 6px; cursor: pointer; text-decoration: none;
+            border: 2px solid var(--frame); background: none; color: var(--text);
         }
-        .pl-sort button.on, .sf-bar button.on, .st-bar a.on { background: var(--btn-bg); color: var(--btn-text); border-color: var(--btn-bg); }
+        /* 選んでいる物は塗る（トップの日付のタブと同じ形。2026-12-17） */
+        .pl-sort button.on, .sf-bar button.on, .st-bar a.on { background: var(--chip-bg); color: var(--chip-text); border-color: var(--frame); }
     </style>
     <script src="/ga.js" defer></script>
 </head>
@@ -91,7 +92,7 @@
         </section>
 
         <style>
-            .pl-tools input { width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--text); }
+            .pl-tools input { width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; padding: 8px 10px; border: 2px solid var(--frame); border-radius: 6px; background: var(--bg); color: var(--text); }
             .pl-sort { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; font-size: 0.8rem; align-items: center; color: var(--sub); }
             .pl-row[hidden], #pl-empty[hidden] { display: none !important; }
             .pl-table td, .pl-table th { padding: 6px 3px; }
