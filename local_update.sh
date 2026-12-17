@@ -42,6 +42,9 @@ node fetch_season_data.js schedule || echo "[Warn] 今季の日程の取得に�
 # 取った日程と前日〜翌日の試合から、これからの日程 public/data/schedule/upcoming.json を作る（API は使わない）
 node build_schedule.js || echo "[Warn] 日程のまとめに失敗しました"
 
+# 順位表の計算（public/data/standings/）。有料版の間は全試合と公式の順位を取り直して照合（44回）、無料版では抜けた試合だけ試合番号で取り直す（2026-12-17〜）
+node update_standings.js || echo "[Warn] 順位表の計算に失敗しました"
+
 # 6. Web版SEO用のHTMLファイルを自動生成
 # 選手ごとのページ（public/player/）・リーグ別ページ（public/league/）・今週の試合日程（public/schedule/）と sitemap_players.xml
 # トップが使う public/data/players_by_league.json もここで作るので、トップより先に実行する
@@ -56,7 +59,7 @@ node check_font_chars.js || echo "[Warn] フォントの文字チェックに失
 node check_dictionary.js || echo "[Warn] 選手辞書の点検に失敗しました"
 
 # 7. GitHubへのプッシュ処理 (public/index_web.html を追加)
-git add public/data/matches/ public/data/schedule/ public/schedule/ public/team/ public/watch/ public/about/ public/ranking/ public/europe/ public/results/ public/data/players_by_league.json public/data/transfers.json public/data/broadcasts.json public/index_web.html public/transfer_web.html public/player/ public/league/ public/sitemap_players.xml public/archive/ public/sitemap.xml
+git add public/data/matches/ public/data/schedule/ public/schedule/ public/team/ public/watch/ public/about/ public/ranking/ public/europe/ public/results/ public/standings/ public/data/standings/ public/data/players_by_league.json public/data/transfers.json public/data/broadcasts.json public/index_web.html public/transfer_web.html public/player/ public/league/ public/sitemap_players.xml public/archive/ public/sitemap.xml
 
 # 変更があった場合のみコミットとプッシュを行う
 if ! git diff --staged --quiet; then

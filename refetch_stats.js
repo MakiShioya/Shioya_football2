@@ -14,8 +14,8 @@ const API_KEY = process.env.API_SPORTS_KEY;
 const API_BASE = 'https://v3.football.api-sports.io';
 const QUEUE_FILE = path.join(__dirname, 'tools', 'refetch_queue.json');
 const MATCHES_DIR = path.join(__dirname, 'public', 'data', 'matches');
-// 1日の枠（100回）のうち、取り直しで使わずに残しておく回数（その日のうちに手で何か確かめるときのため）
-const KEEP_REMAINING = 15;
+// 1日の枠（100回）のうち、取り直しで使わずに残しておく回数（韓国版の分と、手で確かめる分。api_budget.js）
+const { KEEP_FOR_OTHERS: KEEP_REMAINING } = require('./api_budget');
 const FINISHED = ['FT', 'AET', 'PEN'];
 // 1回ごとの待ち時間。無料版は1分10回までなので6.5秒。有料版なら REFETCH_WAIT_MS=300 のように短くできる
 const WAIT_MS = parseInt(process.env.REFETCH_WAIT_MS, 10) || 6500;

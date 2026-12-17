@@ -146,7 +146,20 @@ var TEAM_NAMES_JA = {
     "FC ST. Gallen": "ザンクト・ガレン", "FC Thun": "トゥーン", "Omonia Nicosia": "オモニア", "Pafos": "パフォス",
     "Hapoel Beer Sheva": "ハポエル・ベエルシェバ", "Maccabi Tel Aviv": "マッカビ・テルアビブ", "Hapoel Tel Aviv": "ハポエル・テルアビブ", "Qarabag": "カラバフ",
     "Levski Sofia": "レフスキ・ソフィア", "CSKA Sofia": "CSKAソフィア", "Celje": "ツェリェ", "CFR 1907 Cluj": "クルージュ",
-    "Shamrock Rovers": "シャムロック・ローヴァーズ", "Lincoln Red Imps FC": "リンカーン・レッド・インプス", "Kauno Žalgiris": "カウノ・ジャルギリス", "Kairat Almaty": "カイラト・アルマトイ"
+    "Shamrock Rovers": "シャムロック・ローヴァーズ", "Lincoln Red Imps FC": "リンカーン・レッド・インプス", "Kauno Žalgiris": "カウノ・ジャルギリス", "Kairat Almaty": "カイラト・アルマトイ",
+    // 順位表に出るクラブ（2026-12-17）
+    "Sabah FA": "サバフ", "Egnatia Rrogozhinë": "エグナティア", "Borac Banja Luka": "ボラツ・バニャ・ルカ", "Riga": "リガ", "KuPS": "KuPS",
+    "OFI": "OFI", "AS Eupen": "オイペン", "Sporting Hasselt": "ハッセルト", "Lokeren-Temse": "ロケレン＝テムセ", "Excelsior Virton": "ヴィルトン",
+    "KAA Gent II": "ヘントB", "Liège": "RFCリエージュ", "K. Lierse S.K.": "リールセ", "Seraing United": "スラン", "Huddersfield": "ハダースフィールド",
+    "Oxford United": "オックスフォード", "Stockport County": "ストックポート", "Reading": "レディング", "Milton Keynes Dons": "MKドンズ", "Cambridge United": "ケンブリッジ",
+    "Leyton Orient": "レイトン・オリエント", "Wycombe": "ウィコム", "Stevenage": "スティーヴネイジ", "Wigan": "ウィガン", "Mansfield Town": "マンスフィールド",
+    "Doncaster": "ドンカスター", "AFC Wimbledon": "AFCウィンブルドン", "Peterborough": "ピーターバラ", "Bromley": "ブロムリー", "Barnsley": "バーンズリー",
+    "Dunkerque": "ダンケルク", "RED Star FC 93": "レッドスター", "Dijon": "ディジョン", "PAU": "ポー", "Annecy": "アヌシー",
+    "Boulogne": "ブローニュ", "Guingamp": "ギャンガン", "Rodez": "ロデーズ", "Sochaux": "ソショー", "Laval": "ラヴァル",
+    "Clermont Foot": "クレルモン", "Grenoble": "グルノーブル", "Palermo": "パレルモ", "Modena": "モデナ", "Mantova": "マントヴァ",
+    "Ascoli": "アスコリ", "Avellino": "アヴェッリーノ", "Carrarese": "カッラレーゼ", "Sudtirol": "ズュートティロール", "Pisa": "ピサ",
+    "Sampdoria": "サンプドリア", "Benevento": "ベネヴェント", "Cesena": "チェゼーナ", "Cremonese": "クレモネーゼ", "Catanzaro": "カタンツァーロ",
+    "Juve Stabia": "ユヴェ・スタビア", "Padova": "パドヴァ", "Virtus Entella": "ヴィルトゥス・エンテッラ", "Vicenza Virtus": "ヴィチェンツァ"
 };
 
 // リーグコードが OTHER の大会（国内カップ・2部など）の表示。左は API の大会名

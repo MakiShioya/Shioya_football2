@@ -56,6 +56,7 @@ walk(path.join(PUBLIC_DIR, 'watch'), ['.html']);
 walk(path.join(PUBLIC_DIR, 'about'), ['.html']);
 walk(path.join(PUBLIC_DIR, 'ranking'), ['.html']);
 walk(path.join(PUBLIC_DIR, 'europe'), ['.html']);
+walk(path.join(PUBLIC_DIR, 'standings'), ['.html']);
 walk(path.join(PUBLIC_DIR, 'results'), ['.html']);
 
 // チーム名・大会名の表は、画面に出る日本語の側だけ

@@ -5,6 +5,7 @@
 //   public/league/<slug>/index.html   … リーグ別ページ（今日・明日の試合、今季成績の表、直近7日の結果）
 //   public/europe/index.html          … 欧州カップ戦（CL・EL・ECL）の日本人選手
 //   public/results/index.html         … 直近1週間の試合結果
+//   public/standings/                … 順位表（一覧と大会ごと。数字は update_standings.js）
 //   public/sitemap_players.xml        … 上のページのサイトマップ（robots.txt から参照）
 // 対象は public/japanese_players.json に載っている選手。辞書から外れた選手のページは消す。
 // データは public/data/matches/ の matches_*.json / stats_*.json だけを使う（API は使わない）。
@@ -38,6 +39,17 @@ const LEAGUE_ORDER = [
     ['J1', 'Jリーグ']
 ];
 const MAIN_LEAGUES = LEAGUE_ORDER.map(l => l[0]);
+
+// 順位表（update_standings.js が作る。まだ無ければ、順位の欄とページを出さない）
+const { STANDINGS, POINT_ADJUST, STANDINGS_PAGES } = require('./standings_config');
+const STND_FILE = path.join(__dirname, 'public', 'data', 'standings', 'standings.json');
+const STND = fs.existsSync(STND_FILE) ? JSON.parse(fs.readFileSync(STND_FILE, 'utf8')) : {};
+const standingsInfo = code => STANDINGS_PAGES[code] || LEAGUE_PAGES[code];
+const standingsUrl = code => `https://football.shioya-soft.com/standings/${standingsInfo(code).slug}/`;
+// そのチームの、国内リーグでの今の順位（{ code, row }）。分からなければ null
+const leagueRankOf = (team, code) => { const row = code && STND[code] && STND[code].rows.find(r => r.team === team); return row && row.p > 0 ? { code, row } : null; };
+// 選手・チームのページに出す1行（どちらも depth 2）
+const rankLineHtml = (team, code) => { const r = leagueRankOf(team, code); return r ? `<div class="pp-sub">いまの順位：<a href="../../standings/${standingsInfo(code).slug}/">${standingsInfo(code).name} ${r.row.rank}位</a>（${r.row.p}試合・勝点${r.row.pts}）</div>` : ''; };
 
 const FINISHED = ['FT', 'AET', 'PEN'];
 const CANCELLED = ['PST', 'CANC', 'ABD', 'AWD', 'WO'];
@@ -349,7 +361,7 @@ function pageShell({ title, description, canonical, depth, h1, breadcrumbHtml, j
     <main class="pp-wrap">
 ${body}
         <div class="pp-back"><a href="${up}index.html">今日の日本人選手の試合日程を見る</a></div>
-        <div class="pp-note"><a href="${up}results/" style="color:#8b4513;">直近1週間の結果</a> ／ <a href="${up}europe/" style="color:#8b4513;">CL・ELの日本人</a> ／ <a href="${up}ranking/" style="color:#8b4513;">得点ランキング</a> ／ <a href="${up}about/" style="color:#8b4513;">このサイトについて</a> ／ <a href="${up}watch/" style="color:#8b4513;">日本で観る方法</a> ／ 運営：<a href="https://shioya-soft.com/" style="color:#8b4513;">しおやソフト</a></div>
+        <div class="pp-note"><a href="${up}results/" style="color:#8b4513;">直近1週間の結果</a> ／ <a href="${up}standings/" style="color:#8b4513;">順位表</a> ／ <a href="${up}europe/" style="color:#8b4513;">CL・ELの日本人</a> ／ <a href="${up}ranking/" style="color:#8b4513;">得点ランキング</a> ／ <a href="${up}about/" style="color:#8b4513;">このサイトについて</a> ／ <a href="${up}watch/" style="color:#8b4513;">日本で観る方法</a> ／ 運営：<a href="https://shioya-soft.com/" style="color:#8b4513;">しおやソフト</a></div>
     </main>
     <!-- 下部メニュー（ほかのページと同じ） -->
     <div class="bottom-menu">
@@ -579,7 +591,7 @@ function playerPage(p) {
     const body = `
         <section class="pp-card pp-profile">
             <div class="pp-name">${esc(p.full)}</div>
-            <div class="pp-sub"><a href="../../team/${teamSlug(p.team)}/">${esc(tJP)}</a>${lgJP ? ' ／ ' + (LEAGUE_PAGES[p.league] ? `<a href="../../league/${LEAGUE_PAGES[p.league].slug}/">${esc(lgJP)}</a>` : esc(lgJP)) : ''}</div>${profileHtml}
+            <div class="pp-sub"><a href="../../team/${teamSlug(p.team)}/">${esc(tJP)}</a>${lgJP ? ' ／ ' + (LEAGUE_PAGES[p.league] ? `<a href="../../league/${LEAGUE_PAGES[p.league].slug}/">${esc(lgJP)}</a>` : esc(lgJP)) : ''}</div>${rankLineHtml(p.team, p.league)}${profileHtml}
             <p class="pp-lead">${PARTIAL_RECORDS.includes(p.full) ? `${SEASON_LABEL}シーズンの途中までの出場記録を取り込み中です。下の成績は一部の試合だけの合計です。` : lead}${latestSentence(p) ? ' ' + esc(latestSentence(p)) : ''}${nextSentence(p) ? ' ' + esc(nextSentence(p)) : ''}${lastSentence ? ' ' + esc(lastSentence) : ''}</p>
         </section>
 
@@ -796,7 +808,13 @@ function leaguePage(code) {
             <div class="pp-name" style="font-size:1.3rem;">${esc(L.name)}の日本人選手</div>
             <p class="pp-lead">${esc(lead)}</p>
         </section>
-
+${STND[code] ? `
+        <section class="pp-card">
+            <h2>日本人所属クラブのいまの順位</h2>
+            ${STND[code].rows.filter(r => teams.has(r.team)).map(r => `<div class="pp-match"><div class="pp-match-main"><span class="pp-vs">${r.rank}位 <a href="../../team/${teamSlug(r.team)}/" style="color:#8b4513;">${esc(teamJP(r.team))}</a></span><span class="pp-score">勝点${r.pts}</span></div></div>`).join('')}
+            <div class="pp-note"><a href="../../standings/${standingsInfo(code).slug}/" style="color:#8b4513;">${esc(L.name)}の順位表（全${STND[code].rows.length}クラブ）</a></div>
+        </section>
+` : ''}
         <section class="pp-card">
             <h2>今後2週間の試合（日本時間）</h2>${upcomingHtml}
             <div class="pp-note"><a href="../../schedule/" style="color:#8b4513;">海外日本人選手の今週の試合日程（全リーグ）</a></div>
@@ -1154,7 +1172,7 @@ function teamPage(team) {
     const body = `
         <section class="pp-card pp-profile">
             <div class="pp-name" style="font-size:1.3rem;">${esc(tJP)}の日本人選手</div>
-            ${code && LEAGUE_PAGES[code] && leagueCodesWithPlayers.includes(code) ? `<div class="pp-sub"><a href="../../league/${LEAGUE_PAGES[code].slug}/">${esc(lgLabel)}</a></div>` : (lgLabel ? `<div class="pp-sub">${esc(lgLabel)}</div>` : '')}
+            ${code && LEAGUE_PAGES[code] && leagueCodesWithPlayers.includes(code) ? `<div class="pp-sub"><a href="../../league/${LEAGUE_PAGES[code].slug}/">${esc(lgLabel)}</a></div>` : (lgLabel ? `<div class="pp-sub">${esc(lgLabel)}</div>` : '')}${rankLineHtml(team, code)}
             <p class="pp-lead">${esc(lead)}</p>
         </section>
 
@@ -1302,6 +1320,158 @@ ${tables.map(t => `
     });
 }
 
+// ---------- 順位表（public/standings/。2026-12-17〜。数字は update_standings.js が全試合の結果から計算したもの） ----------
+const standingsCodes = [...LEAGUE_ORDER.map(l => l[0]), 'CL', 'EL', 'ECL'].filter(c => STND[c] && STND[c].rows.some(r => built.some(p => p.team === r.team)));
+const STANDINGS_DAYS = 14; // 順位表のページに出す「これからの試合」の範囲
+const formHtml = form => form.map(x => x === 'W' ? '<b class="fw">○</b>' : x === 'D' ? '<b class="fd">△</b>' : '<b class="fl">●</b>').join('');
+const signed = n => n > 0 ? `+${n}` : `${n}`;
+const moveHtml = r => !r.prev || r.prev === r.rank ? '' : r.prev > r.rank ? `<span class="mu">↑${r.prev - r.rank}</span>` : `<span class="md">↓${r.rank - r.prev}</span>`;
+const zoneOf = (code, rank) => (STANDINGS[code].zones || []).find(z => rank >= z[0] && rank <= z[1]);
+const playersOf = team => built.filter(p => p.team === team);
+const matchKey = m => m.competition?.code && m.competition.code !== 'OTHER' ? m.competition.code : leagueKeyOfMatch(m);
+const STANDINGS_STYLE = `<style>
+        .st-table td, .st-table th { padding: 6px 2px; white-space: nowrap; }
+        .st-table td.pl { white-space: normal; min-width: 5.5em; }
+        .st-table tr.jp td { background: #ffe8b0; }
+        .st-table .rk { border-left: 5px solid transparent; font-weight: bold; }
+        .st-table .pt { font-weight: bold; }
+        .st-table .fw { color: #2e7d32; } .st-table .fd { color: #777; } .st-table .fl { color: #b03a2e; }
+        .st-table .mu, .st-table .md { display: block; font-size: 0.65rem; font-weight: normal; } .st-table .mu { color: #2e7d32; } .st-table .md { color: #b03a2e; }
+        .st-table .st-plain { color: #432517; }
+        .z-cl { border-left-color: #1f5fa8 !important; } .z-cl2 { border-left-color: #6ea3d8 !important; } .z-el { border-left-color: #e08a1e !important; } .z-ecl { border-left-color: #3f9b54 !important; }
+        .z-up { border-left-color: #1f5fa8 !important; } .z-po { border-left-color: #e08a1e !important; } .z-low { border-left-color: #a58a6a !important; } .z-downpo { border-left-color: #d98c86 !important; } .z-down { border-left-color: #b03a2e !important; }
+        .st-key { display: inline-block; border-left: 5px solid; padding-left: 5px; margin: 0 10px 4px 0; font-size: 0.75rem; color: #555; }
+        .st-scroll a { scroll-margin-top: 80px; }
+    </style>`;
+const jpClubSentence = (code, list) => list.map(r => `${teamJP(r.team)}（${playersOf(r.team).map(p => p.full).join('・')}）が${r.rank}位`).join('、');
+
+function standingsPage(code) {
+    const S = STND[code], info = standingsInfo(code), euro = ['CL', 'EL', 'ECL'].includes(code);
+    const label = euro ? info.name : leagueLabel(code) || info.name;
+    const canonical = standingsUrl(code);
+    const jpRows = S.rows.filter(r => playersOf(r.team).length);
+    const rankBy = new Map(S.rows.map(r => [r.team, r.rank]));
+    const lastDay = mdJP(jst(S.last)), top = S.rows[0];
+    const jpCount = jpRows.reduce((n, r) => n + playersOf(r.team).length, 0);
+    const lead = `${SEASON_LABEL}シーズンの${label}${euro ? 'のリーグフェーズ' : ''}の順位表です（日本時間${lastDay}までの試合の結果）。首位は${teamJP(top.team)}（勝点${top.pts}）。`
+        + `日本人選手の所属クラブは${jpRows.length}つで、${jpClubSentence(code, jpRows.slice(0, 5))}${jpRows.length > 5 ? 'など' : ''}です。`
+        + (euro ? '8位までがベスト16に進み、9位から24位はプレーオフを戦います。' : '') + '毎朝更新。';
+    const rows = S.rows.map(r => {
+        const z = zoneOf(code, r.rank), ps = playersOf(r.team);
+        const name = ps.length ? `<a href="../../team/${teamSlug(r.team)}/">${esc(teamJP(r.team))}</a><br><span>${ps.map(p => `<a href="../../player/${encodeURIComponent(p.full)}/" style="font-weight:normal;">${esc(p.full)}</a>`).join('・')}</span>` : `<b class="st-plain" style="font-weight:normal;">${esc(teamJP(r.team))}</b>`;
+        return `
+                    <tr${ps.length ? ' class="jp"' : ''}><td class="rk${z ? ` z-${z[2]}` : ''}">${r.rank}${moveHtml(r)}</td><td class="pl">${name}</td><td>${r.p}</td><td class="pt">${r.pts}${r.adjust ? '※' : ''}</td><td>${r.w}-${r.d}-${r.l}</td><td>${signed(r.gf - r.ga)}</td><td>${formHtml(r.form)}</td></tr>`;
+    }).join('');
+    const zones = [...new Map((STANDINGS[code].zones || []).map(z => [z[2], z])).values()];
+    const adjusts = Object.entries(POINT_ADJUST[code] || {}).filter(([id]) => S.rows.some(r => r.id === +id)).map(([, j]) => j.note);
+    const next = upcomingAll.filter(m => matchKey(m) === code && rankBy.has(m.homeTeam.name) && rankBy.has(m.awayTeam.name) && (playersOf(m.homeTeam.name).length || playersOf(m.awayTeam.name).length)
+        && new Date(m.utcDate).getTime() < nowMs + STANDINGS_DAYS * 86400000);
+    const withRank = t => `${esc(teamJP(t))}（${rankBy.get(t)}位）`;
+    const body = `${STANDINGS_STYLE}
+        <section class="pp-card pp-profile">
+            <div class="pp-name" style="font-size:1.3rem;">${esc(info.name)}の順位表</div>
+            <p class="pp-lead">${esc(lead)}</p>
+        </section>
+
+        <section class="pp-card">
+            <h2>${esc(info.name)} 順位表（${SEASON_LABEL}）</h2>
+            <div class="pp-table-wrap">
+                <table class="pp-table st-table">
+                    <thead><tr><th>順</th><th class="pl">クラブ</th><th>試</th><th>点</th><th>勝-分-敗</th><th>差</th><th>直近5試合</th></tr></thead>
+                    <tbody>${rows}
+                    </tbody>
+                </table>
+            </div>
+            <div style="margin-top:10px;">${zones.map(z => `<span class="st-key z-${z[2]}">${esc(z[3])}</span>`).join('')}</div>
+            <div class="pp-note" style="text-align:left;">色の付いた行が日本人選手の所属クラブ。点＝勝点、差＝得失点差。直近5試合は右がいちばん新しい結果（○勝ち・△引き分け・●負け）。↑↓は1週間前の順位との差。${euro || !zones.length ? '' : '出場枠や昇降格の範囲は目安で、カップ戦の結果などで変わることがあります。'}${adjusts.length ? `<br>※ ${adjusts.map(esc).join('。')}。` : ''}${S.missing ? `<br>結果を取り込み中の試合が${S.missing}試合あります。` : ''}</div>
+        </section>
+${next.length ? `
+        <section class="pp-card">
+            <h2>日本人所属クラブのこれからの試合（日本時間）</h2>${next.slice(0, 10).map(m => `
+            <div class="pp-match">
+                <div class="pp-match-head">${jst(m.utcDate).label} ${timeText(m)}</div>
+                <div class="pp-match-main"><span class="pp-vs">${withRank(m.homeTeam.name)} vs ${withRank(m.awayTeam.name)}</span></div>
+                <div class="pp-line">日本人選手：${[...playersOf(m.homeTeam.name), ...playersOf(m.awayTeam.name)].map(p => `<a href="../../player/${encodeURIComponent(p.full)}/" style="color:#8b4513;">${esc(p.full)}</a>`).join('、')}</div>
+            </div>`).join('')}${next.slice(0, 10).some(m => m.tentative) ? `
+            <div class="pp-note">${TENTATIVE_NOTE}</div>` : ''}${BROADCASTS.byCode[code] ? `
+            <div class="pp-line">視聴：${servicesHtml(BROADCASTS.byCode[code])}</div>` : ''}
+        </section>` : ''}
+        <section class="pp-card">
+            <h2>ほかの順位表・関連ページ</h2>
+            <div class="pp-links">${euro ? '<a href="../../europe/">CL・EL・ECLの日本人選手</a>' : leagueCodesWithPlayers.includes(code) ? `<a href="../../league/${LEAGUE_PAGES[code].slug}/">${esc(info.name)}の日本人選手</a>` : ''}${standingsCodes.filter(c => c !== code).map(c => `<a href="../${standingsInfo(c).slug}/">${esc(standingsInfo(c).name)}</a>`).join('')}</div>
+        </section>
+        <div class="pp-back"><a href="../">順位表の一覧へ</a></div>`;
+    return pageShell({
+        title: `${info.name}順位表 ${SEASON_LABEL}｜日本人選手の所属クラブの順位 | しおやフットボール`,
+        description: `${label}の${SEASON_LABEL}シーズンの順位表（${lastDay}までの結果）。日本人選手${jpCount}人の所属クラブに印を付け、${jpRows.slice(0, 3).map(r => `${teamJP(r.team)}${r.rank}位`).join('、')}など、勝点・得失点差・直近5試合・先週からの動きを毎朝更新。`,
+        canonical, depth: 2,
+        h1: `${esc(info.name)}<br>順位表 ${SEASON_LABEL}`,
+        breadcrumbHtml: `<a href="../../index.html">TOP</a> ＞ <a href="../">順位表</a> ＞ <span>${esc(info.name)}</span>`,
+        jsonLd: [{
+            '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'しおやフットボール', item: `${SITE}/` },
+                { '@type': 'ListItem', position: 2, name: '順位表', item: `${SITE}/standings/` },
+                { '@type': 'ListItem', position: 3, name: `${info.name}の順位表`, item: canonical }
+            ]
+        }, ...eventsLd(next.slice(0, 10), canonical)],
+        body
+    });
+}
+
+// 順位表の一覧：日本人選手の所属クラブだけを、リーグごとに並べる
+function standingsIndexPage() {
+    const canonical = `${SITE}/standings/`;
+    const domestic = standingsCodes.filter(c => !['CL', 'EL', 'ECL'].includes(c));
+    const clubs = domestic.flatMap(c => STND[c].rows.filter(r => playersOf(r.team).length).map(r => ({ ...r, code: c })));
+    const firsts = clubs.filter(r => r.rank === 1);
+    const last = domestic.map(c => STND[c].last).sort().pop();
+    const card = c => {
+        const S = STND[c], info = standingsInfo(c), jp = S.rows.filter(r => playersOf(r.team).length);
+        return `
+        <section class="pp-card">
+            <h2><a href="${info.slug}/" style="color:#8b4513;">${esc(info.name)}</a></h2>
+            <div class="pp-table-wrap">
+                <table class="pp-table st-table">
+                    <thead><tr><th>順</th><th class="pl">クラブ</th><th>試</th><th>点</th><th>差</th><th>直近5試合</th></tr></thead>
+                    <tbody>${jp.map(r => { const z = zoneOf(c, r.rank); return `
+                    <tr><td class="rk${z ? ` z-${z[2]}` : ''}">${r.rank}${moveHtml(r)}</td><td class="pl"><a href="../team/${teamSlug(r.team)}/">${esc(teamJP(r.team))}</a><br><span>${playersOf(r.team).map(p => esc(p.full)).join('・')}</span></td><td>${r.p}</td><td class="pt">${r.pts}${r.adjust ? '※' : ''}</td><td>${signed(r.gf - r.ga)}</td><td>${formHtml(r.form)}</td></tr>`; }).join('')}
+                    </tbody>
+                </table>
+            </div>
+            <div class="pp-note"><a href="${info.slug}/" style="color:#8b4513;">${esc(info.name)}の全${S.rows.length}クラブの順位表を見る</a></div>
+        </section>`;
+    };
+    const lead = `海外でプレーする日本人選手の所属クラブが、いま何位かをリーグごとにまとめました（日本時間${mdJP(jst(last))}までの試合の結果）。${domestic.length}リーグの${clubs.length}クラブのうち、首位に立っているのは${firsts.length ? firsts.map(r => `${teamJP(r.team)}（${playersOf(r.team).map(p => p.full).join('・')}）`).join('、') + 'です。' : 'まだありません。'}リーグ名から、全クラブの順位表を見られます。毎朝更新。`;
+    const body = `${STANDINGS_STYLE}
+        <section class="pp-card pp-profile">
+            <div class="pp-name" style="font-size:1.3rem;">海外サッカーの順位表</div>
+            <p class="pp-lead">${esc(lead)}</p>
+            <div class="pp-links">${standingsCodes.map(c => `<a href="${standingsInfo(c).slug}/">${esc(standingsInfo(c).name)}</a>`).join('')}</div>
+        </section>
+${standingsCodes.map(card).join('')}
+        <section class="pp-card">
+            <h2>このページについて</h2>
+            <div class="pp-note" style="margin-top:0; text-align:left;">点＝勝点、差＝得失点差。直近5試合は右がいちばん新しい結果（○勝ち・△引き分け・●負け）。↑↓は1週間前の順位との差。※は、処分などで勝点が変わっているクラブ（理由は各リーグの順位表に書いています）。順位は、API-Football（API-Sports）の試合結果から当サイトが計算しています。</div>
+        </section>`;
+    return pageShell({
+        title: `海外サッカー順位表 ${SEASON_LABEL}｜日本人選手の所属クラブは何位？ | しおやフットボール`,
+        description: `海外サッカー${standingsCodes.length}大会の${SEASON_LABEL}シーズンの順位表。日本人選手の所属クラブ（${clubs.length}クラブ）の順位・勝点・直近5試合・先週からの動きをリーグごとにまとめて毎朝更新。プレミアリーグ、ラ・リーガ、ブンデスリーガ、ベルギー、オランダ、CL・EL・ECLなど。`,
+        canonical, depth: 1,
+        h1: '海外サッカー順位表<br>日本人選手の所属クラブ',
+        breadcrumbHtml: '<a href="../index.html">TOP</a> ＞ <span>順位表</span>',
+        jsonLd: [{
+            '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'しおやフットボール', item: `${SITE}/` },
+                { '@type': 'ListItem', position: 2, name: '順位表', item: canonical }
+            ]
+        }, {
+            '@context': 'https://schema.org', '@type': 'ItemList', name: '海外サッカーの順位表', numberOfItems: standingsCodes.length,
+            itemListElement: standingsCodes.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: `${standingsInfo(c).name}の順位表`, url: standingsUrl(c) }))
+        }],
+        body
+    });
+}
+
 // ---------- 試合ごとの日本人選手の記録（欧州カップのページと、直近の試合結果のページで使う） ----------
 // 試合番号 → [{ p, stat }]（出場時間の長い順）
 const statsByFixture = {};
@@ -1378,7 +1548,8 @@ function europePage() {
                     <tr><td class="pl"><a href="../player/${encodeURIComponent(r.p.full)}/">${esc(r.p.full)}</a><br><span>${esc(teamJP(r.p.team))}</span></td><td>${r.apps}</td><td>${r.goals}</td><td>${r.assists}</td><td>${r.minutes}</td><td>${r.n ? (r.sum / r.n).toFixed(2) : '-'}</td></tr>`).join('')}
                     </tbody>
                 </table>
-            </div>
+            </div>${STND[c.code] ? `
+            <div class="pp-note"><a href="../standings/${standingsInfo(c.code).slug}/" style="color:#8b4513;">${esc(c.label)}の順位表</a></div>` : ''}
         </section>
         <section class="pp-card">
             <h2>${c.code}の次の試合（日本時間）</h2>${nx.map(m => `
@@ -1575,6 +1746,15 @@ for (const [dir, make] of [['europe', europePage], ['results', resultsPage]]) {
     const did = writeIfChanged(path.join(PUBLIC_DIR, dir, 'index.html'), make());
     const loc = `${SITE}/${dir}/`;
     sitemapEntries.splice(1, 0, { loc, lastmod: did || !prevLastmod[loc] ? today : prevLastmod[loc] });
+}
+// 順位表（一覧と、大会ごと）。日本人選手がいなくなった大会のページは消す
+if (standingsCodes.length) {
+    const ST_DIR = path.join(PUBLIC_DIR, 'standings');
+    const put = (file, html, loc, at) => { const did = writeIfChanged(file, html); const e = { loc, lastmod: did || !prevLastmod[loc] ? today : prevLastmod[loc] }; if (at) sitemapEntries.splice(at, 0, e); else sitemapEntries.push(e); };
+    put(path.join(ST_DIR, 'index.html'), standingsIndexPage(), `${SITE}/standings/`, 1);
+    for (const c of standingsCodes) put(path.join(ST_DIR, standingsInfo(c).slug, 'index.html'), standingsPage(c), standingsUrl(c));
+    const keep = new Set(standingsCodes.map(c => standingsInfo(c).slug));
+    for (const name of fs.readdirSync(ST_DIR)) { const full = path.join(ST_DIR, name); if (fs.statSync(full).isDirectory() && !keep.has(name)) fs.rmSync(full, { recursive: true, force: true }); }
 }
 // 日本で観る方法
 {

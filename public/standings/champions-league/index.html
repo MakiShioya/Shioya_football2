@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>チャンピオンズリーグ順位表 2026-27｜日本人選手の所属クラブの順位 | しおやフットボール</title>
+    <meta name="description" content="チャンピオンズリーグの2026-27シーズンの順位表（12月10日までの結果）。日本人選手6人の所属クラブに印を付け、リヴァプール7位、アストン・ヴィラ10位、バイエルン18位など、勝点・得失点差・直近5試合・先週からの動きを毎朝更新。">
+    <link rel="canonical" href="https://football.shioya-soft.com/standings/champions-league/">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="チャンピオンズリーグ順位表 2026-27｜日本人選手の所属クラブの順位 | しおやフットボール">
+    <meta property="og:description" content="チャンピオンズリーグの2026-27シーズンの順位表（12月10日までの結果）。日本人選手6人の所属クラブに印を付け、リヴァプール7位、アストン・ヴィラ10位、バイエルン18位など、勝点・得失点差・直近5試合・先週からの動きを毎朝更新。">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://football.shioya-soft.com/standings/champions-league/">
+    <meta property="og:image" content="https://football.shioya-soft.com/ogp.png">
+    <meta property="og:site_name" content="しおやフットボール">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">
+    [{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"しおやフットボール","item":"https://football.shioya-soft.com/"},{"@type":"ListItem","position":2,"name":"順位表","item":"https://football.shioya-soft.com/standings/"},{"@type":"ListItem","position":3,"name":"チャンピオンズリーグの順位表","item":"https://football.shioya-soft.com/standings/champions-league/"}]}]
+    </script>
+    <link rel="preload" href="../../font/split/shioya-hand.0.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../common.css">
+    <style>
+        body { padding-bottom: 40px; }
+        .breadcrumb-nav { width: 95%; max-width: 560px; margin: 10px auto 0; font-size: 0.8rem; color: #666; }
+        .breadcrumb-nav a { color: #8b4513; text-decoration: underline; }
+        .pp-wrap { width: 95%; max-width: 560px; margin: 0 auto; color: #333; }
+        .pp-card { background: #fff8dc; border: 3px solid #8b4513; border-radius: 12px; margin: 15px 0; padding: 14px 16px; box-shadow: 0 4px 6px rgba(0,0,0,0.3); }
+        .pp-card h2 { font-size: 1.05rem; margin: 0 0 10px; color: #432517; border-bottom: 2px solid #d2b48c; padding-bottom: 6px; }
+        .pp-profile { text-align: center; }
+        .pp-name { font-size: 1.5rem; font-weight: 900; color: #432517; margin: 4px 0; }
+        .pp-sub { font-size: 0.95rem; color: #555; font-weight: bold; }
+        .pp-lead { font-size: 0.85rem; color: #555; margin: 10px 0 0; line-height: 1.6; text-align: left; }
+        .pp-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
+        .pp-stat { background: #fffdf3; border: 1px solid #d2b48c; border-radius: 8px; padding: 8px 4px; }
+        .pp-stat b { display: block; font-size: 1.35rem; color: #432517; }
+        .pp-stat span { font-size: 0.75rem; color: #666; }
+        .pp-match { border-top: 1px dashed #ccc; padding: 9px 0; font-size: 0.9rem; }
+        .pp-match:first-of-type { border-top: none; }
+        .pp-match-head { font-size: 0.78rem; color: #666; font-weight: bold; }
+        .pp-match-main { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 3px; }
+        .pp-vs { font-weight: bold; }
+        .pp-score { font-weight: 900; color: #432517; white-space: nowrap; }
+        .pp-line { font-size: 0.82rem; color: #444; margin-top: 3px; }
+        .badge { font-size: 0.7em; color: #ECDBBF; padding: 2px 5px; border-radius: 4px; margin-right: 4px; }
+        .b-start { background: #8b4513; } .b-sub { background: #4facfe; } .b-none { background: #6c757d; }
+        .b-goal { background: #d32f2f; } .b-ast { background: #2e7d32; }
+        .pp-empty { color: #888; font-size: 0.9rem; text-align: center; padding: 10px 0; }
+        .pp-links a { display: inline-block; margin: 4px 6px 4px 0; color: #8b4513; font-weight: bold; text-decoration: underline; }
+        .pp-league { margin-top: 12px; }
+        .pp-league h3 { font-size: 0.95rem; margin: 0 0 4px; color: #432517; }
+        .pp-note { font-size: 0.75rem; color: #777; text-align: center; margin: 10px 0; }
+        .pp-back { text-align: center; margin: 20px 0; }
+        .pp-back a { color: #8b4513; font-weight: bold; text-decoration: underline; }
+        .pp-table-wrap { overflow-x: auto; }
+        .pp-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+        .pp-table th { background: #8b4513; color: #ECDBBF; padding: 6px 4px; font-weight: bold; }
+        .pp-table td { padding: 6px 4px; text-align: center; border-bottom: 1px dashed #d2b48c; }
+        .pp-table .pl { text-align: left; }
+        .pp-table td.pl a { color: #8b4513; font-weight: bold; }
+        .pp-table td.pl span { font-size: 0.75rem; color: #666; }
+        .pp-sub a, .pp-league h3 a { color: inherit; }
+        .pp-prof { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; text-align: center; }
+        .pp-prof div { background: #fffdf3; border: 1px solid #d2b48c; border-radius: 8px; padding: 6px 2px; }
+        .pp-prof span { display: block; font-size: 0.7rem; color: #666; }
+        .pp-prof b { font-size: 0.85rem; color: #432517; }
+    </style>
+</head>
+<body class="theme-default">
+    <header class="top-bar">
+        <h1 style="font-size: 1.1rem; line-height: 1.4;">チャンピオンズリーグ<br>順位表 2026-27</h1>
+    </header>
+    <nav class="breadcrumb-nav" aria-label="パンくずリスト"><a href="../../index.html">TOP</a> ＞ <a href="../">順位表</a> ＞ <span>チャンピオンズリーグ</span></nav>
+    <main class="pp-wrap">
+<style>
+        .st-table td, .st-table th { padding: 6px 2px; white-space: nowrap; }
+        .st-table td.pl { white-space: normal; min-width: 5.5em; }
+        .st-table tr.jp td { background: #ffe8b0; }
+        .st-table .rk { border-left: 5px solid transparent; font-weight: bold; }
+        .st-table .pt { font-weight: bold; }
+        .st-table .fw { color: #2e7d32; } .st-table .fd { color: #777; } .st-table .fl { color: #b03a2e; }
+        .st-table .mu, .st-table .md { display: block; font-size: 0.65rem; font-weight: normal; } .st-table .mu { color: #2e7d32; } .st-table .md { color: #b03a2e; }
+        .st-table .st-plain { color: #432517; }
+        .z-cl { border-left-color: #1f5fa8 !important; } .z-cl2 { border-left-color: #6ea3d8 !important; } .z-el { border-left-color: #e08a1e !important; } .z-ecl { border-left-color: #3f9b54 !important; }
+        .z-up { border-left-color: #1f5fa8 !important; } .z-po { border-left-color: #e08a1e !important; } .z-low { border-left-color: #a58a6a !important; } .z-downpo { border-left-color: #d98c86 !important; } .z-down { border-left-color: #b03a2e !important; }
+        .st-key { display: inline-block; border-left: 5px solid; padding-left: 5px; margin: 0 10px 4px 0; font-size: 0.75rem; color: #555; }
+        .st-scroll a { scroll-margin-top: 80px; }
+    </style>
+        <section class="pp-card pp-profile">
+            <div class="pp-name" style="font-size:1.3rem;">チャンピオンズリーグの順位表</div>
+            <p class="pp-lead">2026-27シーズンのチャンピオンズリーグのリーグフェーズの順位表です（日本時間12月10日までの試合の結果）。首位はレアル・マドリード（勝点18）。日本人選手の所属クラブは6つで、リヴァプール（遠藤航）が7位、アストン・ヴィラ（鈴木彩艶）が10位、バイエルン（伊藤洋輝）が18位、リール（上田綺世）が27位、PSV（佐野航大）が31位などです。8位までがベスト16に進み、9位から24位はプレーオフを戦います。毎朝更新。</p>
+        </section>
+
+        <section class="pp-card">
+            <h2>チャンピオンズリーグ 順位表（2026-27）</h2>
+            <div class="pp-table-wrap">
+                <table class="pp-table st-table">
+                    <thead><tr><th>順</th><th class="pl">クラブ</th><th>試</th><th>点</th><th>勝-分-敗</th><th>差</th><th>直近5試合</th></tr></thead>
+                    <tbody>
+                    <tr><td class="rk z-up">1</td><td class="pl"><b class="st-plain" style="font-weight:normal;">レアル・マドリード</b></td><td>6</td><td class="pt">18</td><td>6-0-0</td><td>+12</td><td><b class="fw">○</b><b class="fw">○</b><b class="fw">○</b><b class="fw">○</b><b class="fw">○</b></td></tr>
+                    <tr><td class="rk z-up">2</td><td class="pl"><b class="st-plain" style="font-weight:normal;">バルセロナ</b></td><td>6</td><td class="pt">15</td><td>5-0-1</td><td>+12</td><td><b class="fw">○</b><b class="fl">●</b><b class="fw">○</b><b class="fw">○</b><b class="fw">○</b></td></tr>
+                    <tr><td class="rk z-up">3</td><td class="pl"><b class="st-plain" style="font-weight:normal;">パリSG</b></td><td>6</td><td class="pt">14</td><td>4-2-0</td><td>+15</td><td><b class="fw">○</b><b class="fw">○</b><b class="fw">○</b><b class="fd">△</b><b class="fd">△</b></td></tr>
+                    <tr><td class="rk z-up">4</td><td class="pl"><b class="st-plain" style="font-weight:normal;">コモ</b></td><td>6</td><td class="pt">13</td><td>4-1-1</td><td>+14</td><td><b class="fl">●</b><b class="fw">○</b><b class="fw">○</b><b class="fw">○</b><b class="fd">△</b></td></tr>
+                    <tr><td class="rk z-up">5</td><td class="pl"><b class="st-plain" style="font-weight:normal;">ベティス</b></td><td>6</td><td class="pt">13</td><td>4-1-1</td><td>+4</td><td><b class="fw">○</b><b class="fw">○</b><b class="fl">●</b><b class="fw">○</b><b class="fd">△</b></td></tr>
+                    <tr><td class="rk z-up">6</td><td class="pl"><b class="st-plain" style="font-weight:normal;">ドルトムント</b></td><td>6</td><td class="pt">13</td><td>4-1-1</td><td>+3</td><td><b class="fl">●</b><b class="fw">○</b><b class="fw">○</b><b class="fd">△</b><b class="fw">○</b></td></tr>
+                    <tr class="jp"><td class="rk z-up">7</td><td class="pl"><a href="../../team/liverpool/">リヴァプール</a><br><span><a href="../../player/%E9%81%A0%E8%97%A4%E8%88%AA/" style="font-weight:normal;">遠藤航</a></span></td><td>6</td><td class="pt">12</td><td>4-0-2</td><td>+6</td><td><b class="fw">○</b><b class="fw">○</b><b class="fl">●</b><b class="fw">○</b><b class="fl">●</b></td></tr>
+                    <tr><td class="rk z-up">8</td><td class="pl"><b class="st-plain" style="font-weight:normal;">スポルティング</b></td><td>6</td><td class="pt">11</td><td>3-2-1</td><td>+4</td><td><b class="fw">○</b><b class="fl">●</b><b class="fw">○</b><b class="fd">△</b><b class="fd">△</b></td></tr>
+                    <tr><td class="rk z-po">9</td><td class="pl"><b class="st-plain" style="font-weight:normal;">アーセナル</b></td><td>6</td><td class="pt">11</td><td>3-2-1</td><td>+3</td><td><b class="fw">○</b><b class="fd">△</b><b class="fw">○</b><b class="fd">△</b><b class="fl">●</b></td></tr>
+                    <tr class="jp"><td class="rk z-po">10</td><td class="pl"><a href="../../team/aston-villa/">アストン・ヴィラ</a><br><span><a href="../../player/%E9%88%B4%E6%9C%A8%E5%BD%A9%E8%89%B6/" style="font-weight:normal;">鈴木彩艶</a></span></td><td>6</td><td class="pt">10</td><td>3-1-2</td><td>+5</td><td><b class="fw">○</b><b class="fw">○</b><b class="fl">●</b><b class="fl">●</b><b class="fd">△</b></td></tr>
+                    <tr><td class="rk z-po">11</td><td class="pl"><b class="st-plain" style="font-weight:normal;">マンチェスター・C</b></td><td>6</td><td class="pt">10</td><td>3-1-2</td><td>+4</td><td><b class="fl">●</b><b class="fw">○</b><b class="fw">○</b><b class="fd">△</b><b class="fl">●</b></td></tr>
+                    <tr><td class="rk z-po">12</td><td class="pl"><b class="st-plain" style="font-weight:normal;">ガラタサライ</b></td><td>6</td><td class="pt">10</td><td>3-1-2</td><td>0</td><td><b class="fl">●</b><b class="fw">○</b><b class="fw">○</b><b class="fw">○</b><b class="fd">△</b></td></tr>
+                    <tr><td class="rk z-po">13</td><td class="pl"><b class="st-plain" style="font-weight:normal;">インテル</b></td><td>6</td><td class="pt">9</td><td>3-0-3</td><td>+3</td><td><b class="fl">●</b><b class="fw">○</b><b class="fw">○</b><b class="fw">○</b><b class="fl">●</b></td></tr>
+                    <tr><td class="rk z-po">14</td><td class="pl"><b class="st-plain" style="font-weight:normal;">ポルト</b></td><td>6</td><td class="pt">9</td><td>3-0-3</td><td>+1</td><td><b class="fl">●</b><b class="fl">●</b><b class="fw">○</b><b class="fw">○</b><b class="fw">○</b></td></tr>
+                    <tr><td class="rk z-po">15</td><td class="pl"><b class="st-plain" style="font-weight:normal;">クラブ・ブルッヘ</b></td><td>6</td><td class="pt">9</td><td>3-0-3</td><td>0</td><td><b class="fw">○</b><b class="fw">○</b><b class="fw">○</b><b class="fl">●</b><b class="fl">●</b></td></tr>
+                    <tr><td class="rk z-po">16</td><td class="pl"><b class="st-plain" style="font-weight:normal;">ビジャレアル</b></td><td>6</td><td class="pt">9</td><td>3-0-3</td><td>-3</td><td><b class="fw">○</b><b class="fl">●</b><b class="fl">●</b><b class="fw">○</b><b class="fw">○</b></td></tr>
+                    <tr><td class="rk z-po">17</td><td class="pl"><b class="st-plain" style="font-weight:normal;">フェネルバフチェ</b></td><td>6</td><td class="pt">9</td><td>2-3-1</td><td>-4</td><td><b class="fl">●</b><b class="fd">△</b><b class="fw">○</b><b class="fw">○</b><b class="fd">△</b></td></tr>
+                    <tr class="jp"><td class="rk z-po">18</td><td class="pl"><a href="../../team/bayern-munchen/">バイエルン</a><br><span><a href="../../player/%E4%BC%8A%E8%97%A4%E6%B4%8B%E8%BC%9D/" style="font-weight:normal;">伊藤洋輝</a></span></td><td>6</td><td class="pt">8</td><td>2-2-2</td><td>+4</td><td><b class="fd">△</b><b class="fd">△</b><b class="fw">○</b><b class="fl">●</b><b class="fl">●</b></td></tr>
+                    <tr><td class="rk z-po">19</td><td class="pl"><b class="st-plain" style="font-weight:normal;">アトレティコ</b></td><td>6</td><td class="pt">8</td><td>2-2-2</td><td>+1</td><td><b class="fw">○</b><b class="fd">△</b><b class="fl">●</b><b class="fw">○</b><b class="fd">△</b></td></tr>
+                    <tr><td class="rk z-po">20</td><td class="pl"><b class="st-plain" style="font-weight:normal;">マンチェスター・U</b></td><td>6</td><td class="pt">8</td><td>2-2-2</td><td>0</td><td><b class="fl">●</b><b class="fl">●</b><b class="fw">○</b><b class="fd">△</b><b class="fd">△</b></td></tr>
+                    <tr><td class="rk z-po">21</td><td class="pl"><b class="st-plain" style="font-weight:normal;">シャフタール</b></td><td>6</td><td class="pt">7</td><td>2-1-3</td><td>+2</td><td><b class="fw">○</b><b class="fl">●</b><b class="fl">●</b><b class="fl">●</b><b class="fw">○</b></td></tr>
+                    <tr><td class="rk z-po">22</td><td class="pl"><b class="st-plain" style="font-weight:normal;">LASKリンツ</b></td><td>6</td><td class="pt">7</td><td>2-1-3</td><td>0</td><td><b class="fl">●</b><b class="fw">○</b><b class="fw">○</b><b class="fl">●</b><b class="fd">△</b></td></tr>
+                    <tr><td class="rk z-po">23</td><td class="pl"><b class="st-plain" style="font-weight:normal;">シュトゥットガルト</b></td><td>6</td><td class="pt">7</td><td>2-1-3</td><td>0</td><td><b class="fw">○</b><b class="fd">△</b><b class="fl">●</b><b class="fl">●</b><b class="fl">●</b></td></tr>
+                    <tr><td class="rk z-po">24</td><td class="pl"><b class="st-plain" style="font-weight:normal;">ヴァイキング</b></td><td>6</td><td class="pt">7</td><td>2-1-3</td><td>-2</td><td><b class="fd">△</b><b class="fl">●</b><b class="fw">○</b><b class="fl">●</b><b class="fw">○</b></td></tr>
+                    <tr><td class="rk">25</td><td class="pl"><b class="st-plain" style="font-weight:normal;">ナポリ</b></td><td>6</td><td class="pt">7</td><td>2-1-3</td><td>-4</td><td><b class="fl">●</b><b class="fw">○</b><b class="fl">●</b><b class="fd">△</b><b class="fw">○</b></td></tr>
+                    <tr><td class="rk">26</td><td class="pl"><b class="st-plain" style="font-weight:normal;">ライプツィヒ</b></td><td>6</td><td class="pt">7</td><td>2-1-3</td><td>-4</td><td><b class="fw">○</b><b class="fl">●</b><b class="fl">●</b><b class="fw">○</b><b class="fd">△</b></td></tr>
+                    <tr class="jp"><td class="rk">27</td><td class="pl"><a href="../../team/lille/">リール</a><br><span><a href="../../player/%E4%B8%8A%E7%94%B0%E7%B6%BA%E4%B8%96/" style="font-weight:normal;">上田綺世</a></span></td><td>6</td><td class="pt">7</td><td>2-1-3</td><td>-4</td><td><b class="fl">●</b><b class="fl">●</b><b class="fd">△</b><b class="fw">○</b><b class="fw">○</b></td></tr>
+                    <tr><td class="rk">28</td><td class="pl"><b class="st-plain" style="font-weight:normal;">ボーデ／グリムト</b></td><td>6</td><td class="pt">7</td><td>2-1-3</td><td>-8</td><td><b class="fw">○</b><b class="fl">●</b><b class="fd">△</b><b class="fw">○</b><b class="fl">●</b></td></tr>
+                    <tr><td class="rk">29</td><td class="pl"><b class="st-plain" style="font-weight:normal;">ローマ</b></td><td>6</td><td class="pt">6</td><td>1-3-2</td><td>+2</td><td><b class="fl">●</b><b class="fw">○</b><b class="fl">●</b><b class="fd">△</b><b class="fd">△</b></td></tr>
+                    <tr><td class="rk">30</td><td class="pl"><b class="st-plain" style="font-weight:normal;">ランス</b></td><td>6</td><td class="pt">6</td><td>2-0-4</td><td>-10</td><td><b class="fl">●</b><b class="fl">●</b><b class="fl">●</b><b class="fl">●</b><b class="fw">○</b></td></tr>
+                    <tr class="jp"><td class="rk">31</td><td class="pl"><a href="../../team/psv-eindhoven/">PSV</a><br><span><a href="../../player/%E4%BD%90%E9%87%8E%E8%88%AA%E5%A4%A7/" style="font-weight:normal;">佐野航大</a></span></td><td>6</td><td class="pt">5</td><td>1-2-3</td><td>-5</td><td><b class="fl">●</b><b class="fw">○</b><b class="fl">●</b><b class="fl">●</b><b class="fd">△</b></td></tr>
+                    <tr><td class="rk">32</td><td class="pl"><b class="st-plain" style="font-weight:normal;">スラヴィア・プラハ</b></td><td>6</td><td class="pt">4</td><td>1-1-4</td><td>-3</td><td><b class="fl">●</b><b class="fd">△</b><b class="fl">●</b><b class="fl">●</b><b class="fw">○</b></td></tr>
+                    <tr><td class="rk">33</td><td class="pl"><b class="st-plain" style="font-weight:normal;">AEKアテネ</b></td><td>6</td><td class="pt">4</td><td>1-1-4</td><td>-7</td><td><b class="fl">●</b><b class="fl">●</b><b class="fl">●</b><b class="fl">●</b><b class="fd">△</b></td></tr>
+                    <tr class="jp"><td class="rk">34</td><td class="pl"><a href="../../team/feyenoord/">フェイエノールト</a><br><span><a href="../../player/%E6%B8%A1%E8%BE%BA%E5%89%9B/" style="font-weight:normal;">渡辺剛</a></span></td><td>6</td><td class="pt">3</td><td>1-0-5</td><td>-9</td><td><b class="fw">○</b><b class="fl">●</b><b class="fl">●</b><b class="fl">●</b><b class="fl">●</b></td></tr>
+                    <tr><td class="rk">35</td><td class="pl"><b class="st-plain" style="font-weight:normal;">サバフ</b></td><td>6</td><td class="pt">3</td><td>1-0-5</td><td>-11</td><td><b class="fw">○</b><b class="fl">●</b><b class="fl">●</b><b class="fl">●</b><b class="fl">●</b></td></tr>
+                    <tr><td class="rk">36</td><td class="pl"><b class="st-plain" style="font-weight:normal;">スロヴァン・ブラチスラヴァ</b></td><td>6</td><td class="pt">0</td><td>0-0-6</td><td>-21</td><td><b class="fl">●</b><b class="fl">●</b><b class="fl">●</b><b class="fl">●</b><b class="fl">●</b></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div style="margin-top:10px;"><span class="st-key z-up">ベスト16に進む</span><span class="st-key z-po">プレーオフに進む</span></div>
+            <div class="pp-note" style="text-align:left;">色の付いた行が日本人選手の所属クラブ。点＝勝点、差＝得失点差。直近5試合は右がいちばん新しい結果（○勝ち・△引き分け・●負け）。↑↓は1週間前の順位との差。</div>
+        </section>
+
+        <section class="pp-card">
+            <h2>ほかの順位表・関連ページ</h2>
+            <div class="pp-links"><a href="../../europe/">CL・EL・ECLの日本人選手</a><a href="../premier-league/">プレミアリーグ</a><a href="../la-liga/">ラ・リーガ</a><a href="../bundesliga/">ブンデスリーガ</a><a href="../serie-a/">セリエA</a><a href="../ligue-1/">リーグ・アン</a><a href="../championship/">チャンピオンシップ</a><a href="../primeira-liga/">プリメイラ・リーガ</a><a href="../eredivisie/">エールディヴィジ</a><a href="../jupiler-pro-league/">ジュピラー・プロ・リーグ</a><a href="../scottish-premiership/">スコティッシュ・プレミアシップ</a><a href="../2-bundesliga/">2. ブンデスリーガ</a><a href="../segunda-division/">セグンダ・ディビシオン</a><a href="../danish-superliga/">デンマーク・スーペルリーガ</a><a href="../swiss-super-league/">スイス・スーパーリーグ</a><a href="../austrian-bundesliga/">オーストリア・ブンデスリーガ</a><a href="../europa-league/">ヨーロッパリーグ</a><a href="../conference-league/">カンファレンスリーグ</a></div>
+        </section>
+        <div class="pp-back"><a href="../">順位表の一覧へ</a></div>
+        <div class="pp-back"><a href="../../index.html">今日の日本人選手の試合日程を見る</a></div>
+        <div class="pp-note"><a href="../../results/" style="color:#8b4513;">直近1週間の結果</a> ／ <a href="../../standings/" style="color:#8b4513;">順位表</a> ／ <a href="../../europe/" style="color:#8b4513;">CL・ELの日本人</a> ／ <a href="../../ranking/" style="color:#8b4513;">得点ランキング</a> ／ <a href="../../about/" style="color:#8b4513;">このサイトについて</a> ／ <a href="../../watch/" style="color:#8b4513;">日本で観る方法</a> ／ 運営：<a href="https://shioya-soft.com/" style="color:#8b4513;">しおやソフト</a></div>
+    </main>
+    <!-- 下部メニュー（ほかのページと同じ） -->
+    <div class="bottom-menu">
+        <a class="menu-btn btn-schedule" href="../../index.html">試合日程</a>
+        <a class="menu-btn btn-results" href="../../performance.html">昨日の<br>日本人</a>
+        <a class="menu-btn btn-calendar" href="../../best11.html">今週の<br>日本代表</a>
+        <a class="menu-btn btn-transfer" href="../../transfer.html">移籍情報</a>
+    </div>
+</body>
+</html>
