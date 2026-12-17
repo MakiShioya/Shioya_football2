@@ -4,7 +4,9 @@
   "description": "",
   "main": "aggregate_season_stats.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "capacitor:copy:after": "node tools/build_app_bundle.js",
+    "capacitor:sync:after": "node tools/build_app_bundle.js"
   },
   "keywords": [],
   "author": "",
