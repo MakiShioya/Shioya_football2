@@ -54,6 +54,13 @@ class ViewController: CAPBridgeViewController {
                 
         self.webView?.configuration.userContentController.addUserScript(userScript)
 
+        // App Store 用のスクリーンショットを撮るとき（起動の引数 -screenshotMode。ふつうの起動では付かない）は、
+        // 広告の場所を空けず、下のメニューを一番下に（common.css の html[data-shot]）。2026-12-18
+        if ProcessInfo.processInfo.arguments.contains("-screenshotMode") {
+            let shot = WKUserScript(source: "document.documentElement.setAttribute('data-shot', '1');", injectionTime: .atDocumentStart, forMainFrameOnly: true)
+            self.webView?.configuration.userContentController.addUserScript(shot)
+        }
+
         // 起動の絵（Splash）と同じ茶色を、画面が描かれる前の地の色に（白い一瞬を出さない。2026-12-18）
         let splashColor = UIColor(red: 0x42 / 255.0, green: 0x24 / 255.0, blue: 0x15 / 255.0, alpha: 1)
         self.view.backgroundColor = splashColor

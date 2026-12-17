@@ -1,6 +1,61 @@
 {
-  "updated": "2026-12-17T05:52:46.068Z",
+  "updated": "2026-12-17T17:41:25.082Z",
   "players": [
+    {
+      "name": "常本佳吾",
+      "team": "FC Basel 1893",
+      "league": "Super League",
+      "leagueCode": "SSL",
+      "goals": 0,
+      "assists": 0,
+      "rating": "6.88",
+      "minutes": 763,
+      "appearances": 13
+    },
+    {
+      "name": "福田翔生",
+      "team": "Brondby",
+      "league": "Superliga",
+      "leagueCode": "DSL",
+      "goals": 0,
+      "assists": 2,
+      "rating": "6.64",
+      "minutes": 382,
+      "appearances": 14
+    },
+    {
+      "name": "鈴木淳之介",
+      "team": "FC Copenhagen",
+      "league": "Superliga",
+      "leagueCode": "DSL",
+      "goals": 0,
+      "assists": 2,
+      "rating": "6.86",
+      "minutes": 1427,
+      "appearances": 23
+    },
+    {
+      "name": "毎熊晟矢",
+      "team": "AZ Alkmaar",
+      "league": "Eredivisie",
+      "leagueCode": "DED",
+      "goals": 1,
+      "assists": 1,
+      "rating": "6.62",
+      "minutes": 270,
+      "appearances": 24
+    },
+    {
+      "name": "市原吏音",
+      "team": "AZ Alkmaar",
+      "league": "Eredivisie",
+      "leagueCode": "DED",
+      "goals": 0,
+      "assists": 0,
+      "rating": "6.71",
+      "minutes": 117,
+      "appearances": 22
+    },
     {
       "name": "平河悠",
       "team": "Bristol City",
@@ -222,28 +277,6 @@
       "appearances": 18
     },
     {
-      "name": "市原吏音",
-      "team": "AZ Alkmaar",
-      "league": "Eredivisie",
-      "leagueCode": "DED",
-      "goals": 0,
-      "assists": 0,
-      "rating": "6.71",
-      "minutes": 117,
-      "appearances": 21
-    },
-    {
-      "name": "毎熊晟矢",
-      "team": "AZ Alkmaar",
-      "league": "Eredivisie",
-      "leagueCode": "DED",
-      "goals": 1,
-      "assists": 1,
-      "rating": "6.65",
-      "minutes": 248,
-      "appearances": 23
-    },
-    {
       "name": "秋山裕紀",
       "team": "SV Darmstadt 98",
       "league": "2. Bundesliga",
@@ -301,8 +334,8 @@
     {
       "name": "上田綺世",
       "team": "Lille",
-      "league": "Eredivisie",
-      "leagueCode": "DED",
+      "league": "Ligue 1",
+      "leagueCode": "FL1",
       "goals": 10,
       "assists": 1,
       "rating": "7.07",
@@ -345,8 +378,8 @@
     {
       "name": "旗手怜央",
       "team": "Burnley",
-      "league": "Premiership",
-      "leagueCode": "SPL",
+      "league": "Championship",
+      "leagueCode": "ELC",
       "goals": 2,
       "assists": 3,
       "rating": "6.41",
@@ -420,17 +453,6 @@
       "appearances": 12
     },
     {
-      "name": "常本佳吾",
-      "team": "FC Basel 1893",
-      "league": "Super League",
-      "leagueCode": "OTHER",
-      "goals": 0,
-      "assists": 0,
-      "rating": "6.82",
-      "minutes": 673,
-      "appearances": 12
-    },
-    {
       "name": "横田大祐",
       "team": "Rangers",
       "league": "Premiership",
@@ -451,28 +473,6 @@
       "rating": "6.61",
       "minutes": 721,
       "appearances": 13
-    },
-    {
-      "name": "福田翔生",
-      "team": "Brondby",
-      "league": "Superliga",
-      "leagueCode": "OTHER",
-      "goals": 0,
-      "assists": 1,
-      "rating": "6.64",
-      "minutes": 367,
-      "appearances": 13
-    },
-    {
-      "name": "鈴木淳之介",
-      "team": "FC Copenhagen",
-      "league": "UEFA Europa Conference League",
-      "leagueCode": "ECL",
-      "goals": 0,
-      "assists": 2,
-      "rating": "6.86",
-      "minutes": 1337,
-      "appearances": 22
     },
     {
       "name": "喜多壱也",
@@ -543,8 +543,8 @@
     {
       "name": "板倉滉",
       "team": "Borussia Mönchengladbach",
-      "league": "Eredivisie",
-      "leagueCode": "DED",
+      "league": "Bundesliga",
+      "leagueCode": "BL1",
       "goals": 1,
       "assists": 0,
       "rating": "6.28",

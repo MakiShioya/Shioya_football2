@@ -4,6 +4,9 @@ let currentStats = [];
 let sortCol = 'goals';  
 let sortAsc = false;    
 let NAME_TO_ID_MAP = {}; // 名前からIDを引くための辞書を追加
+// 選手ごとの日本語のクラブ名・いまのリーグ（generate_player_pages.js が毎朝書く players_index.json。2026-12-18〜）
+// season_stats.json のリーグは途中で移籍した選手で前のクラブのリーグになることがあり、2部などは OTHER のため、表示と絞り込みはこちらを使う
+let PLAYER_INFO = {};
 // 最推しかどうか（auth.js の共通の判定。フルネームで比べる）
 var isFav = (key, full) => (window.isFavoritePlayer ? window.isFavoritePlayer(key, full) : (!!key && key === window.currentFavoriteId));
 
@@ -23,6 +26,15 @@ async function loadDashboard() {
             }
         }
 
+        try {
+            const resIdx = await fetch(`https://football.shioya-soft.com/data/players_index.json?t=${cacheBuster}`);
+            if (resIdx.ok) {
+                const idx = await resIdx.json();
+                const lgName = {};
+                (idx.leagues || []).forEach(([code, name]) => { lgName[code] = name; });
+                (idx.players || []).forEach(p => { PLAYER_INFO[p.full] = { teamJP: p.teamJP, lg: p.lg, lgName: lgName[p.lg] || '' }; });
+            }
+        } catch (e) { /* 読めなければ、season_stats.json の英語の名前のまま */ }
         const response = await fetch('https://football.shioya-soft.com/data/season/season_stats.json');
         if (!response.ok) throw new Error('データが見つかりません');
         
@@ -52,12 +64,20 @@ function setupFilters() {
             if (targetLeague === 'ALL') {
                 currentStats = [...allStats];
             } else {
-                currentStats = allStats.filter(p => p.league === targetLeague);
+                currentStats = allStats.filter(p => leagueOf(p) === targetLeague);
             }
             renderDashboard();
         });
     });
 }
+
+// 選手のいまのリーグ（記号）と、画面に出す「クラブ・リーグ」
+const leagueOf = p => (PLAYER_INFO[p.name] && PLAYER_INFO[p.name].lg) || p.leagueCode;
+const clubOf = p => {
+    const i = PLAYER_INFO[p.name];
+    if (i) return [i.teamJP, i.lgName].filter(Boolean).join('・');
+    return (window.TEAM_NAMES_JA && TEAM_NAMES_JA[p.team]) || p.team;
+};
 
 // 3. 画面全体の再描画（変更なし）
 function renderDashboard() {
@@ -90,7 +110,7 @@ function renderLeaders() {
             <div class="leader-title">${title}</div>
             <div class="leader-main">
                 <span class="leader-name player-name">${p.name}</span>
-                <span class="leader-sub">${p.team}</span>
+                <span class="leader-sub">${clubOf(p)}</span>
             </div>
             <div class="leader-stat">${stat}${unit ? `<span class="leader-unit">${unit}</span>` : ''}</div>
         </div>`;
@@ -160,7 +180,7 @@ function renderTable() {
             <tr class="${rowClass}">
                 <td class="player-cell">
                     ${p.name}
-                    <div class="team-league">${p.team} / ${p.leagueCode}</div>
+                    <div class="team-league">${clubOf(p)}</div>
                 </td>
                 <td class="num-strong">${p.goals}</td>
                 <td class="num-strong">${p.assists}</td>

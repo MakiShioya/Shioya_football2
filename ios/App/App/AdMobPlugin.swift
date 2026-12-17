@@ -38,6 +38,12 @@ public class AdMobPlugin: CAPPlugin {
                 return
             }
 
+            // App Store 用のスクリーンショットを撮るとき（起動の引数 -screenshotMode）は広告を出さない（2026-12-18）
+            if ProcessInfo.processInfo.arguments.contains("-screenshotMode") {
+                call.resolve(["status": "screenshot mode"])
+                return
+            }
+
             // すでにバナーが表示されている場合は何もしない（重複防止）
             if self.bannerView != nil {
                 call.resolve(["status": "already showing"])

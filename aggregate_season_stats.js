@@ -21,7 +21,7 @@ async function aggregateSeasonStats() {
     const seasonDir = path.join(__dirname, 'public', 'data', 'season');
     if (!fs.existsSync(seasonDir)) fs.mkdirSync(seasonDir, { recursive: true });
 
-    const statsFiles = fs.readdirSync(matchesDir).filter(f => f.startsWith('stats_') && f.endsWith('.json'));
+    const statsFiles = fs.readdirSync(matchesDir).filter(f => f.startsWith('stats_') && f.endsWith('.json')).sort(); // 日付の順（下の「いまのリーグ」のため）
     
     if (statsFiles.length === 0) {
         console.log("計算対象のスタッツデータが見つかりません。");
@@ -81,7 +81,8 @@ async function aggregateSeasonStats() {
             const isCurrentMain = mainLeagues.includes(stat.compCode);
             const isSavedMain = mainLeagues.includes(p.leagueCode);
 
-            if (isCurrentMain && !isSavedMain) {
+            // 主なリーグの試合が来たら、いちばん新しい試合のリーグにする（シーズンの途中で移籍した選手が、前のクラブのリーグのままにならないように。2026-12-18 上田綺世がリールなのにオランダになっていた）
+            if (isCurrentMain) {
                 p.leagueCode = stat.compCode;
                 if (matchInfo) p.league = matchInfo.competition.name;
             }
