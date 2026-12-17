@@ -7,6 +7,7 @@
 //   ・shioya_text  … 文字の大きさ 'm'（標準。初めの値）/ 'l'（大）/ 'xl'（特大）。html の文字の大きさを 100% / 115% / 130% に
 //                    （2026-12-17 塩谷さん「文字を大きく見たい人のために、大きさを切り替えるボタンを」）
 // 切り替えは ☰ のメニューの中。☰ の無いページ（マイページ・選手別ページなど）には、上のバーに ☰ を足し、メニューも作る。
+// ☰ のメニューは「サイトの目次」も兼ねる（SITE_INDEX。2026-12-17 塩谷さんと決めた。導線の地図は docs/navigation-map.md）。
 (function () {
     var root = document.documentElement;
     var KEY_MODE = 'shioya_mode';
@@ -16,6 +17,18 @@
     // ブラウザの上の帯（theme-color）に使う色。上のバーの帯（common.css の --band-bg）と同じ
     var BAR = { light: '#290F0E', dark: '#202020', 'theme-grass': '#576637', 'theme-midnight': '#573866' };
     var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+    // サイトの目次（☰ のメニュー）。アドレスは「/」から書く（Web もアプリも public が一番上なので、どの深さのページからでも同じ）
+    var SITE_INDEX = [
+        ['試合', [['/', '試合日程（今日）'], ['/schedule/', '今週・来週の日程'], ['/results/', '直近1週間の結果'], ['/archive/index.html', '過去の試合']]],
+        ['選手', [['/performance.html', '昨日の日本人'], ['/best11.html', '今週の日本代表'], ['/player/', '選手一覧'], ['/ranking/', '得点・アシスト'], ['/dashboard.html', 'シーズン成績'], ['/transfer.html', '移籍情報']]],
+        ['大会', [['/standings/', '順位表'], ['/europe/', 'CL・EL・ECL']]],
+        ['ほか', [['/watch/', '日本で観る方法'], ['/mypage.html', 'マイページ'], ['/about/', 'このサイトについて']]]
+    ];
+    function samePage(a, b) {
+        var norm = function (p) { return p.replace(/_web\.html$/, '.html').replace(/\/index\.html$/, '/'); };
+        return norm(a) === norm(b);
+    }
 
     function read(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
     function write(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* 保存できない環境では、その場だけ */ } }
@@ -100,6 +113,19 @@
         if (!modal || document.getElementById('modeSwitch')) return;
         var firstLink = modal.querySelector('.modal-link');
         var put = function (el) { if (firstLink) modal.insertBefore(el, firstLink); else modal.appendChild(el); };
+
+        // サイトの目次（今いるページは塗る）
+        var idx = document.createElement('nav');
+        idx.id = 'siteIndex';
+        idx.className = 'site-index';
+        idx.setAttribute('aria-label', 'サイトの目次');
+        var here = location.pathname;
+        idx.innerHTML = SITE_INDEX.map(function (g) {
+            return '<div class="si-group">' + g[0] + '</div><div class="si-grid">'
+                + g[1].map(function (l) { return '<a href="' + l[0] + '"' + (samePage(l[0], here) ? ' class="is-here" aria-current="page"' : '') + '>' + l[1] + '</a>'; }).join('')
+                + '</div>';
+        }).join('');
+        put(idx);
 
         var box = document.createElement('div');
         box.id = 'modeSwitch';
