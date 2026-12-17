@@ -73,6 +73,22 @@ function jst(utc) {
     };
 }
 
+// 試合の日時（2026-12-17〜、塩谷さんの方針）：日本時間の朝6時までに始まる試合は「前の日の夜の試合」として扱う。
+// 日付は前の日にし、時刻は「29:00」のように24を足して書く（例：12/18(金) 05:00 → 12/17(木) 29:00）。形は jst() と同じ。
+// ヨーロッパの夜の試合が、日本の朝の更新の時点では「昨日の試合」になるため。試合以外の日付（誕生日・更新日など）は jst() のまま
+function mjst(utc) {
+    const real = new Date(new Date(utc).getTime() + 9 * 3600 * 1000);
+    const d = real.getUTCHours() < 6 ? new Date(real.getTime() - 24 * 3600 * 1000) : real;
+    const p = n => String(n).padStart(2, '0');
+    const h = real.getUTCHours() < 6 ? real.getUTCHours() + 24 : real.getUTCHours();
+    return {
+        ymd: `${d.getUTCFullYear()}-${p(d.getUTCMonth() + 1)}-${p(d.getUTCDate())}`,
+        label: `${d.getUTCMonth() + 1}/${d.getUTCDate()}(${WEEKDAYS[d.getUTCDay()]})`,
+        time: `${p(h)}:${p(real.getUTCMinutes())}`,
+        year: d.getUTCFullYear()
+    };
+}
+
 function writeIfChanged(file, content) {
     if (fs.existsSync(file) && fs.readFileSync(file, 'utf8') === content) return false;
     fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -120,7 +136,7 @@ const upcomingAll = (fs.existsSync(SCHEDULE_FILE) ? JSON.parse(fs.readFileSync(S
     .sort((a, b) => a.utcDate.localeCompare(b.utcDate));
 const NEXT_DETAIL = 3;   // 選手ページで詳しく出す試合の数（残りは「今後の日程」の表）
 const LD_EVENTS = 5;     // 構造化データにする試合の数（ページが重くならないように）
-const timeText = m => `${jst(m.utcDate).time}${m.tentative ? '（予定）' : ''}`;
+const timeText = m => `${mjst(m.utcDate).time}${m.tentative ? '（予定）' : ''}`;
 const TENTATIVE_NOTE = '「予定」の時刻は仮のもので、リーグの発表で変わることがあります。';
 
 // 試合 → リーグ別ページのキー（国内リーグでなければ null）
@@ -404,7 +420,7 @@ const archiveLink = day => (day && fs.existsSync(path.join(PUBLIC_DIR, 'archive'
 function latestSentence(p) {
     const r = p.recs[0];
     if (!r) return '';
-    const m = r.match, st = r.stat, t = jst(m.utcDate);
+    const m = r.match, st = r.stat, t = mjst(m.utcDate);
     const isHome = m.homeTeam.name === p.team, isAway = m.awayTeam.name === p.team;
     const opp = isHome ? teamJP(m.awayTeam.name) : isAway ? teamJP(m.homeTeam.name) : `${teamJP(m.homeTeam.name)}対${teamJP(m.awayTeam.name)}`;
     const h = m.score?.fullTime?.home, a = m.score?.fullTime?.away;
@@ -427,7 +443,7 @@ function latestSentence(p) {
 function nextSentence(p) {
     const m = p.upcoming[0];
     if (!m) return '';
-    const t = jst(m.utcDate), home = m.homeTeam.name === p.team;
+    const t = mjst(m.utcDate), home = m.homeTeam.name === p.team;
     return `次の試合は${t.label.replace('/', '月').replace('(', '日(')}の${compJP(m.competition?.code, m.competition?.name)}、${teamJP(home ? m.awayTeam.name : m.homeTeam.name)}戦（${home ? 'ホーム' : 'アウェイ'}）で、日本時間${t.time}キックオフ${m.tentative ? '予定' : ''}です。`;
 }
 
@@ -437,12 +453,12 @@ function descriptionOf(p, tJP, lgJP) {
     const parts = [`${p.full}（${tJP}${lgJP ? '・' + lgJP.replace(/（.*）/, '') : ''}）の試合日程・結果・成績。`];
     const m = p.upcoming[0];
     if (m) {
-        const t = jst(m.utcDate), home = m.homeTeam.name === p.team;
+        const t = mjst(m.utcDate), home = m.homeTeam.name === p.team;
         parts.push(`次の試合は${mdJP(t)}の${compJP(m.competition?.code, m.competition?.name)}・${teamJP(home ? m.awayTeam.name : m.homeTeam.name)}戦（日本時間${t.time}${m.tentative ? '予定' : ''}）。`);
     }
     const r = p.recs[0];
     if (r) {
-        const t = jst(r.match.utcDate), home = r.match.homeTeam.name === p.team, isTeam = home || r.match.awayTeam.name === p.team;
+        const t = mjst(r.match.utcDate), home = r.match.homeTeam.name === p.team, isTeam = home || r.match.awayTeam.name === p.team;
         const min = parseInt(r.stat.minutes || 0), g = parseInt(r.stat.goals || 0), as = parseInt(r.stat.assists || 0);
         const opp = isTeam ? `${teamJP(home ? r.match.awayTeam.name : r.match.homeTeam.name)}戦` : '';
         parts.push(`直近は${mdJP(t)}の${opp}で${min > 0 ? `${min}分出場${g ? `・${g}ゴール` : ''}${as ? `・${as}アシスト` : ''}` : '出場なし'}。`);
@@ -453,7 +469,7 @@ function descriptionOf(p, tJP, lgJP) {
 
 function matchRow(rec, p) {
     const { stat, match: m } = rec;
-    const t = jst(m.utcDate);
+    const t = mjst(m.utcDate);
     const isHome = m.homeTeam.name === p.team;
     const isAway = m.awayTeam.name === p.team;
     const h = m.score?.fullTime?.home, a = m.score?.fullTime?.away;
@@ -481,7 +497,7 @@ function matchRow(rec, p) {
 }
 
 function upcomingRow(m, p) {
-    const t = jst(m.utcDate);
+    const t = mjst(m.utcDate);
     const isHome = m.homeTeam.name === p.team;
     const opp = teamJP(isHome ? m.awayTeam.name : m.homeTeam.name);
     return `
@@ -503,7 +519,7 @@ function monthlyHtml(p) {
             const diff = home ? h - a : a - h;
             w[diff > 0 ? 'w' : diff < 0 ? 'l' : 'd']++;
         }
-        const k = jst(m.utcDate).ymd.slice(0, 7);
+        const k = mjst(m.utcDate).ymd.slice(0, 7);
         const t = months.get(k) || { apps: 0, minutes: 0, goals: 0, assists: 0, sum: 0, n: 0 };
         const r = parseFloat(stat.rating);
         t.apps++; t.minutes += parseInt(stat.minutes || 0); t.goals += parseInt(stat.goals || 0); t.assists += parseInt(stat.assists || 0);
@@ -552,7 +568,7 @@ function playerPage(p) {
                 <table class="pp-table">
                     <thead><tr><th>日付</th><th>時刻</th><th class="pl">対戦相手</th><th>大会</th></tr></thead>
                     <tbody>${rest.map(m => {
-                        const t = jst(m.utcDate), home = m.homeTeam.name === p.team;
+                        const t = mjst(m.utcDate), home = m.homeTeam.name === p.team;
                         return `
                     <tr><td>${t.label}</td><td>${t.time}${m.tentative ? '<br><span style="font-size:0.75rem; color:#666;">予定</span>' : ''}</td><td class="pl">${esc(teamJP(home ? m.awayTeam.name : m.homeTeam.name))}<br><span>${home ? 'ホーム' : 'アウェイ'}</span></td><td>${esc(compJP(m.competition?.code, m.competition?.name))}</td></tr>`;
                     }).join('')}
@@ -815,7 +831,7 @@ function seasonSpanSentence(code) {
         .filter(m => m.utcDate && m.utcDate.substring(0, 10) >= SEASON_START_DATE && leagueKeyOfMatch(m) === code)
         .map(m => m.utcDate).sort();
     if (ms.length < 2) return '';
-    const a = jst(ms[0]), b = jst(ms[ms.length - 1]);
+    const a = mjst(ms[0]), b = mjst(ms[ms.length - 1]);
     const md = t => `${t.year}年${t.label.replace(/\(.\)/, '').replace('/', '月')}日`;
     return `今季は${md(a)}に開幕し、分かっている日程では${md(b)}まで試合があります。`;
 }
@@ -833,7 +849,7 @@ function leaguePage(code) {
         && new Date(m.utcDate).getTime() < nowMs + LEAGUE_DAYS * 24 * 3600 * 1000);
     const namesOf = team => ps.filter(p => p.team === team).map(p => `<a href="../../player/${encodeURIComponent(p.full)}/">${esc(p.short)}</a>`).join('・');
     const upcomingHtml = upcoming.length ? upcoming.map(m => {
-        const t = jst(m.utcDate);
+        const t = mjst(m.utcDate);
         const hn = namesOf(m.homeTeam.name), an = namesOf(m.awayTeam.name);
         return `
             <div class="pp-match">
@@ -861,7 +877,7 @@ function leaguePage(code) {
     }
     const recent = Object.values(byFixture).sort((a, b) => b.match.utcDate.localeCompare(a.match.utcDate));
     const recentHtml = recent.length ? recent.map(({ match: m, list }) => {
-        const t = jst(m.utcDate);
+        const t = mjst(m.utcDate);
         const h = m.score?.fullTime?.home, a = m.score?.fullTime?.away;
         const lines = list.map(({ p, stat }) => {
             const min = parseInt(stat.minutes || 0), g = parseInt(stat.goals || 0), as = parseInt(stat.assists || 0), r = parseFloat(stat.rating);
@@ -1022,7 +1038,7 @@ function watchPage() {
         const [y, mo, d] = b.date.split('-').map(Number);
         return `
             <div class="pp-match">
-                <div class="pp-match-head">${mo}月${d}日${m ? ` ${jst(m.utcDate).time}${m.tentative ? '（予定）' : ''}` : ''}（日本時間） ・ ${b.services.filter(sv => sv.type === '無料').map(sv => `<b style="color:#d32f2f;">${esc(sv.name)}（無料）</b>`).join('、')}</div>
+                <div class="pp-match-head">${m ? `${mdJP(mjst(m.utcDate))} ${mjst(m.utcDate).time}${m.tentative ? '（予定）' : ''}` : `${mo}月${d}日`}（日本時間） ・ ${b.services.filter(sv => sv.type === '無料').map(sv => `<b style="color:#d32f2f;">${esc(sv.name)}（無料）</b>`).join('、')}</div>
                 <div class="pp-match-main"><span class="pp-vs">${esc(teamJP(m ? m.homeTeam.name : b.teams[0]))} vs ${esc(teamJP(m ? m.awayTeam.name : b.teams[1]))}</span></div>
                 ${ps.length ? `<div class="pp-line">日本人選手：${playerLinks(ps).replace(/<\/a><a/g, '</a>、<a')}</div>` : ''}
             </div>`;
@@ -1125,12 +1141,8 @@ ${sec('運営者・お問い合わせ', p(`運営：<a href="https://shioya-soft
 const SCHEDULE_DAYS = 14;
 // 日本時間の朝6時より前の試合は、前の日の夜の試合として扱い、時刻は「26:30」のように書く（トップと同じ）
 function eveOf(utc) {
-    const real = new Date(new Date(utc).getTime() + 9 * 3600 * 1000);
-    const key = new Date(real.getTime() - 6 * 3600 * 1000);
-    const ymd = key.toISOString().slice(0, 10);
-    let h = real.getUTCHours();
-    if (real.toISOString().slice(0, 10) !== ymd) h += 24;
-    return { ymd, time: `${h}:${String(real.getUTCMinutes()).padStart(2, '0')}`, label: `${key.getUTCMonth() + 1}月${key.getUTCDate()}日（${WEEKDAYS[key.getUTCDay()]}）` };
+    const t = mjst(utc), d = new Date(t.ymd + 'T00:00:00Z');
+    return { ymd: t.ymd, time: t.time.replace(/^0/, ''), label: `${d.getUTCMonth() + 1}月${d.getUTCDate()}日（${WEEKDAYS[d.getUTCDay()]}）` };
 }
 function schedulePage() {
     const todayKey = eveOf(new Date().toISOString()).ymd;
@@ -1255,7 +1267,7 @@ function teamPage(team) {
     const names = ps.map(p => p.full).join('・');
 
     const upcomingHtml = upcoming.length ? upcoming.map(m => {
-        const t = jst(m.utcDate), home = m.homeTeam.name === team;
+        const t = mjst(m.utcDate), home = m.homeTeam.name === team;
         const b = broadcastFor(m, team);
         return `
             <div class="pp-match">
@@ -1266,7 +1278,7 @@ function teamPage(team) {
     }).join('') + (upcoming.some(m => m.tentative) ? `<div class="pp-note">${TENTATIVE_NOTE}</div>` : '') : `<div class="pp-empty">今季の残りの試合予定は、まだ分かっていません。</div>`;
 
     const recentHtml = recent.length ? recent.map(m => {
-        const t = jst(m.utcDate), home = m.homeTeam.name === team;
+        const t = mjst(m.utcDate), home = m.homeTeam.name === team;
         const h = m.score?.fullTime?.home, a = m.score?.fullTime?.away;
         const lines = ps.map(p => {
             const r = (records[p.full] || {})[m.fixtureId];
@@ -1295,7 +1307,7 @@ function teamPage(team) {
     const others = teamsWithPlayers.filter(t => t !== team && teamLeague[t] && teamLeague[t] === code);
     const next = upcoming[0];
     const lead = `${tJP}${lgLabel ? `（${lgLabel}）` : ''}に所属する日本人選手は${ps.length}人です（${names}）。`
-        + (next ? `次の試合は${mdJP(jst(next.utcDate))}の${compJP(next.competition?.code, next.competition?.name)}、${teamJP(next.homeTeam.name === team ? next.awayTeam.name : next.homeTeam.name)}戦で、日本時間${jst(next.utcDate).time}キックオフ${next.tentative ? '予定' : ''}です。` : '')
+        + (next ? `次の試合は${mdJP(mjst(next.utcDate))}の${compJP(next.competition?.code, next.competition?.name)}、${teamJP(next.homeTeam.name === team ? next.awayTeam.name : next.homeTeam.name)}戦で、日本時間${mjst(next.utcDate).time}キックオフ${next.tentative ? '予定' : ''}です。` : '')
         + `日本時間の試合日程と、日本人選手の今季成績・直近の結果を毎日更新しています。`;
     const tb = teamBroadcasts(team);
 
@@ -1338,7 +1350,7 @@ ${others.length ? `
         <div class="pp-back"><a href="../../player/">海外日本人選手の一覧へ</a></div>`;
 
     const desc = `${tJP}に所属する日本人選手（${names}）の試合日程（日本時間）・結果・今季成績。`
-        + (next ? `次の試合は${mdJP(jst(next.utcDate))}の${teamJP(next.homeTeam.name === team ? next.awayTeam.name : next.homeTeam.name)}戦。` : '') + '毎日更新。';
+        + (next ? `次の試合は${mdJP(mjst(next.utcDate))}の${teamJP(next.homeTeam.name === team ? next.awayTeam.name : next.homeTeam.name)}戦。` : '') + '毎日更新。';
     return pageShell({
         title: `${tJP}の日本人選手 試合日程・結果 | しおやフットボール`,
         description: desc, canonical, depth: 2,
@@ -1493,7 +1505,7 @@ function standingsPage(code) {
     const canonical = standingsUrl(code);
     const jpRows = S.rows.filter(r => playersOf(r.team).length);
     const rankBy = new Map(S.rows.map(r => [r.team, r.rank]));
-    const lastDay = mdJP(jst(S.last)), top = S.rows[0];
+    const lastDay = mdJP(mjst(S.last)), top = S.rows[0];
     const jpCount = jpRows.reduce((n, r) => n + playersOf(r.team).length, 0);
     const lead = `${SEASON_LABEL}シーズンの${label}${euro ? 'のリーグフェーズ' : ''}の順位表です（日本時間${lastDay}までの試合の結果）。首位は${teamJP(top.team)}（勝点${top.pts}）。`
         + `日本人選手の所属クラブは${jpRows.length}つで、${jpClubSentence(code, jpRows.slice(0, 5))}${jpRows.length > 5 ? 'など' : ''}です。`
@@ -1526,7 +1538,7 @@ ${next.length ? `
         <section class="pp-card">
             <h2>日本人所属クラブのこれからの試合（日本時間）</h2>${next.slice(0, 10).map(m => `
             <div class="pp-match">
-                <div class="pp-match-head">${jst(m.utcDate).label} ${timeText(m)}</div>
+                <div class="pp-match-head">${mjst(m.utcDate).label} ${timeText(m)}</div>
                 <div class="pp-match-main"><span class="pp-vs">${withRank(m.homeTeam.name)} vs ${withRank(m.awayTeam.name)}</span></div>
                 <div class="pp-line">日本人選手：${[...playersOf(m.homeTeam.name), ...playersOf(m.awayTeam.name)].map(p => `<a href="../../player/${encodeURIComponent(p.full)}/" style="color:#8b4513;">${esc(p.full)}</a>`).join('、')}</div>
             </div>`).join('')}${next.slice(0, 10).some(m => m.tentative) ? `
@@ -1568,7 +1580,7 @@ function standingsIndexPage() {
         return `
         <section class="pp-card st-league" id="${info.slug}" data-lg="${info.slug}"${i ? ' hidden' : ''}>
             <h2>${esc(info.name)} 順位表（${SEASON_LABEL}）</h2>
-            <div class="pp-note" style="text-align:left; margin-top:0;">日本時間${mdJP(jst(S.last))}までの結果。日本人選手の所属クラブは${jp.length}つ（色の付いた行）。</div>
+            <div class="pp-note" style="text-align:left; margin-top:0;">日本時間${mdJP(mjst(S.last))}までの結果。日本人選手の所属クラブは${jp.length}つ（色の付いた行）。</div>
             <div class="pp-table-wrap">
                 <table class="pp-table st-table">
                     <thead><tr><th>順</th><th class="pl">クラブ</th><th>試</th><th>点</th><th>勝-分-敗</th><th>差</th><th>直近5試合</th></tr></thead>
@@ -1581,7 +1593,7 @@ function standingsIndexPage() {
             <div class="pp-note"><a href="${info.slug}/" style="color:#8b4513;">${esc(info.name)}の順位表のページ（日本人所属クラブのこれからの試合も）</a></div>
         </section>`;
     };
-    const lead = `日本人選手がプレーする${domestic.length}リーグと、CL・EL・ECLの順位表です（日本時間${mdJP(jst(last))}までの試合の結果）。下のボタンでリーグを選ぶと、全クラブの順位表に切り替わります。日本人選手の所属クラブ（${clubs.length}クラブ）には色と選手名を付けています。所属クラブで首位に立っているのは${firsts.length ? firsts.map(r => `${teamJP(r.team)}（${playersOf(r.team).map(p => p.full).join('・')}）`).join('、') + 'です。' : 'まだありません。'}毎朝更新。`;
+    const lead = `日本人選手がプレーする${domestic.length}リーグと、CL・EL・ECLの順位表です（日本時間${mdJP(mjst(last))}までの試合の結果）。下のボタンでリーグを選ぶと、全クラブの順位表に切り替わります。日本人選手の所属クラブ（${clubs.length}クラブ）には色と選手名を付けています。所属クラブで首位に立っているのは${firsts.length ? firsts.map(r => `${teamJP(r.team)}（${playersOf(r.team).map(p => p.full).join('・')}）`).join('、') + 'です。' : 'まだありません。'}毎朝更新。`;
     const body = `${STANDINGS_STYLE}
         <section class="pp-card pp-profile">
             <div class="pp-name" style="font-size:1.3rem;">海外サッカーの順位表</div>
@@ -1741,7 +1753,7 @@ function europePage() {
         <section class="pp-card">
             <h2>${c.code}の次の試合（日本時間）</h2>${nx.map(m => `
             <div class="pp-match">
-                <div class="pp-match-head">${jst(m.utcDate).label} ${timeText(m)}</div>
+                <div class="pp-match-head">${mjst(m.utcDate).label} ${timeText(m)}</div>
                 <div class="pp-match-main"><span class="pp-vs">${esc(teamJP(m.homeTeam.name))} vs ${esc(teamJP(m.awayTeam.name))}</span></div>
                 <div class="pp-line">日本人選手：${jpOf(m).map(p => `<a href="../player/${encodeURIComponent(p.full)}/" style="color:#8b4513;">${esc(p.full)}</a>`).join('、')}</div>
             </div>`).join('') || '<div class="pp-empty">次の試合は、まだ決まっていません。</div>'}${nx.some(m => m.tentative) ? `
@@ -1749,7 +1761,7 @@ function europePage() {
             <div class="pp-line">視聴：${servicesHtml(b)}</div>` : ''}
         </section>${rc.length ? `
         <section class="pp-card">
-            <h2>${c.code}の直近の結果</h2>${rc.map(m => resultCard(m, `${jst(m.utcDate).label} ${jst(m.utcDate).time}`)).join('')}
+            <h2>${c.code}の直近の結果</h2>${rc.map(m => resultCard(m, `${mjst(m.utcDate).label} ${mjst(m.utcDate).time}`)).join('')}
         </section>` : ''}`;
     }).join('');
     const body = `
@@ -1959,7 +1971,7 @@ if (standingsCodes.length) {
         const pub = new Date(Date.parse(m.utcDate) + 2 * 3600000);
         items.push({ pub, title: `${p.full}が${ga}（${score}・${compJP(m.competition?.code, m.competition?.name)}）`,
             link: playerUrl(p.full), guid: `${m.fixtureId}-${p.full}`,
-            desc: `${p.full}（${teamJP(p.team)}）が${mdJP(jst(m.utcDate))}の${compJP(m.competition?.code, m.competition?.name)}、${score}で${parseInt(stat.minutes || 0)}分出場し、${ga}。` });
+            desc: `${p.full}（${teamJP(p.team)}）が${mdJP(mjst(m.utcDate))}の${compJP(m.competition?.code, m.competition?.name)}、${score}で${parseInt(stat.minutes || 0)}分出場し、${ga}。` });
     }
     items.sort((x, y) => y.pub - x.pub);
     const latest = items[0] ? items[0].pub : new Date(Date.parse(SEASON_START_DATE));

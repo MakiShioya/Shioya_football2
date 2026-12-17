@@ -15,11 +15,14 @@ const { LEAGUE_INFO, COMPETITION_LABELS, TEAM_DISPLAYS } = require('./site_dicts
 // --- 3. ヘルパー関数 ---
 function formatJST(utcDateString) {
     // 9時間足した時刻を UTC の読み方で読む（実行する端末のタイムゾーンに左右されない）
-    const date = new Date(new Date(utcDateString).getTime() + 9 * 3600 * 1000);
+    // 日本時間の朝6時までの試合は、前の日の夜の試合として「29:00」のように書く（2026-12-17〜。サイト全体で同じ考え方）
+    const real = new Date(new Date(utcDateString).getTime() + 9 * 3600 * 1000);
+    const early = real.getUTCHours() < 6;
+    const date = early ? new Date(real.getTime() - 24 * 3600 * 1000) : real;
     const yyyy = date.getUTCFullYear();
     const mm = String(date.getUTCMonth() + 1).padStart(2, '0');
     const dd = String(date.getUTCDate()).padStart(2, '0');
-    const hh = String(date.getUTCHours()).padStart(2, '0');
+    const hh = String(real.getUTCHours() + (early ? 24 : 0)).padStart(2, '0');
     const min = String(date.getUTCMinutes()).padStart(2, '0');
     return `${yyyy}/${mm}/${dd} ${hh}:${min}`;
 }
