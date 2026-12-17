@@ -15,6 +15,7 @@ const path = require('path');
 const { LEAGUE_NAME_BY_ID, LEAGUE_INFO, COMPETITION_LABELS, hasNamesakeTeam, TEAM_DISPLAYS, LEAGUE_PAGES, COMPETITION_NAME_TO_KEY } = require('./site_dicts');
 const { sportsEventLd } = require('./seo_ld');
 const { careerHtml } = require('./player_career');
+const { readingOf } = require('./kana_reading'); // 50音順の読み（2026-12-18〜）
 
 // ★ シーズン期間（aggregate_season_stats.js の先頭と合わせる。新シーズンは両方を直す）
 const SEASON_START_DATE = '2026-08-01';
@@ -259,7 +260,7 @@ function lastSeasonOf(p) {
         const x = sq && sq.players.find(y => y.id === p.id);
         if (x) { number = x.number || null; nowPos = POSITION_JP[x.position] || null; }
     } catch (e) { /* 一覧が無ければ出さない */ }
-    return { profileOnly, rows, club, roman: [r.player.firstname, r.player.lastname].filter(Boolean).join(' '), birth: r.player.birth && r.player.birth.date, height: parseInt(r.player.height, 10) || null, weight: parseInt(r.player.weight, 10) || null,
+    return { profileOnly, rows, club, roman: [r.player.firstname, r.player.lastname].filter(Boolean).join(' '), first: r.player.firstname || '', family: r.player.lastname || '', birth: r.player.birth && r.player.birth.date, height: parseInt(r.player.height, 10) || null, weight: parseInt(r.player.weight, 10) || null,
         number, position: nowPos || (pos ? POSITION_JP[pos[0]] : null) };
 }
 // 生年月日 → 「1998年6月16日」と年齢（年齢は日本時間の今日で数える）
@@ -392,8 +393,8 @@ function pageShell({ title, description, canonical, depth, h1, appH1, breadcrumb
     <meta name="theme-color" content="#D5CBB7">
     <link rel="alternate" type="application/rss+xml" title="しおやフットボール｜海外日本人選手のゴール・アシスト" href="${SITE}/feed.xml">
     <link rel="preload" href="${up}font/split/shioya-hand.0.woff2" as="font" type="font/woff2" crossorigin>
-    <script src="${up}theme.js?v=2026121811"></script>
-    <link rel="stylesheet" href="${up}common.css?v=2026121811">
+    <script src="${up}theme.js?v=2026121815"></script>
+    <link rel="stylesheet" href="${up}common.css?v=2026121815">
     <style>${STYLE}
     </style>
     <script src="/ga.js" defer></script>
@@ -716,7 +717,7 @@ function indexPage() {
     // 並べ替え・検索の表（2026-12-17〜。ブラウザの中で並べ替えるだけ）
     const rows = [...built].sort((a, b) => (b.total.goals + b.total.assists) - (a.total.goals + a.total.assists) || b.total.minutes - a.total.minutes).map(p => {
         const T = p.total, key = Object.entries(dict[p.team] || {}).find(([, v]) => v.full === p.full)?.[0] || '';
-        const search = [p.full, p.short, p.last?.roman || '', key, teamJP(p.team), p.team, lgShort(p)].join(' ').toLowerCase();
+        const search = [p.full, p.short, p.last?.roman || '', key, teamJP(p.team), p.team, lgShort(p), readingOf({ full: p.full, first: p.last?.first, last: p.last?.family, key }).replace(/ /g, '')].join(' ').toLowerCase();
         return `
                     <tr class="pl-row" data-lg="${p.league || 'other'}" data-s="${esc(search)}" data-ga="${T.goals + T.assists}" data-g="${T.goals}" data-a="${T.assists}" data-m="${T.minutes}" data-p="${T.apps}" data-age="${ageOf(p)}"><td class="pl"><a class="jp" href="${encodeURIComponent(p.full)}/">${esc(p.full)}</a><br><span>${esc(teamJP(p.team))}・${esc(lgShort(p))}</span></td><td>${T.apps}</td><td>${T.goals}</td><td>${T.assists}</td><td>${T.minutes}</td><td>${ageOf(p)}</td></tr>`;
     }).join('');
@@ -764,8 +765,11 @@ function indexPage() {
         // 名前で探す＋リーグで絞る
         function filterRows() {
             var t = q.value.trim().toLowerCase(), l = lg.value, n = 0;
+            // カタカナで打っても読み（ひらがな）で見つかるように（2026-12-18）
+            var th = t.replace(/[\u30a1-\u30f6]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0x60); }).replace(/\s+/g, '');
             rows.forEach(function (r) {
-                var show = (!t || r.getAttribute('data-s').indexOf(t) >= 0) && (!l || r.getAttribute('data-lg') === l);
+                var s = r.getAttribute('data-s');
+                var show = (!t || s.indexOf(t) >= 0 || (th && s.indexOf(th) >= 0)) && (!l || r.getAttribute('data-lg') === l);
                 r.hidden = !show; if (show) n++;
             });
             empty.hidden = n > 0;
@@ -1935,6 +1939,27 @@ for (const p of built) {
     sitemapEntries.push({ loc, lastmod: did || !prevLastmod[loc] ? today : prevLastmod[loc] });
 }
 const idxChanged = writeIfChanged(path.join(PLAYER_DIR, 'index.html'), indexPage());
+
+// お気に入りの選手選び（players.html）用の一覧（2026-12-18〜）：辞書の全選手の読み（50音順用）・所属・リーグ・今季の成績
+// アプリも Web も本番のこのファイルを読む（アプリに入れた辞書は古くなるため）
+(function writePlayersIndex() {
+    const lgName = c => STANDINGS_BUTTON[c] || (LEAGUE_PAGES[c]?.name) || leagueLabel(c).replace(/（.*）$/, '') || c;
+    const ageOf = p => { const b = p.last && p.last.birth; if (!b) return null; const t = jst(new Date().toISOString()).ymd; return parseInt(t.slice(0, 4)) - parseInt(b.slice(0, 4)) - (t.slice(5) < b.slice(5) ? 1 : 0); };
+    const order = new Map(LEAGUE_ORDER.map(([c], i) => [c, i]));
+    const players = built.map(p => {
+        const key = Object.entries(dict[p.team] || {}).find(([, v]) => v.full === p.full)?.[0] || '';
+        return {
+            key, full: p.full, short: p.short, team: p.team, teamJP: teamJP(p.team),
+            lg: p.league || 'other', lgOrder: p.league && order.has(p.league) ? order.get(p.league) : 99,
+            reading: readingOf({ full: p.full, first: p.last?.first, last: p.last?.family, key }),
+            roman: p.last?.roman || '', ga: p.total.goals + p.total.assists, age: ageOf(p)
+        };
+    });
+    const leagues = LEAGUE_ORDER.map(([c]) => [c, lgName(c), players.filter(x => x.lg === c).length]).filter(x => x[2]);
+    const other = players.filter(x => x.lg === 'other').length;
+    if (other) leagues.push(['other', 'その他', other]);
+    writeIfChanged(path.join(PUBLIC_DIR, 'data', 'players_index.json'), JSON.stringify({ leagues, players }));
+})();
 const idxLoc = `${SITE}/player/`;
 sitemapEntries.unshift({ loc: idxLoc, lastmod: idxChanged || !prevLastmod[idxLoc] ? today : prevLastmod[idxLoc] });
 

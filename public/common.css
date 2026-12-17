@@ -456,15 +456,20 @@ html[data-app] .web-only { display: none !important; }
 /* アプリ用の短い文（Web では出さない） */
 html:not([data-app]) .app-only { display: none !important; }
 /* 中身がそろうまでのロード画面：上の帯と下のメニューはそのまま、中身の代わりに輪と「読み込み中」 */
-html.app-wait body > :not(.top-bar):not(.bottom-menu):not(.modal-overlay), html.app-wait .top-bar h1 { visibility: hidden; }
+html[data-app] body > :not(.top-bar):not(.bottom-menu):not(.modal-overlay), html[data-app] .top-bar h1 { transition: opacity 0.15s ease; } /* ロード画面の後は溶かすように出す */
+html.app-wait body > :not(.top-bar):not(.bottom-menu):not(.modal-overlay), html.app-wait .top-bar h1 { visibility: hidden; opacity: 0; }
 html.app-wait body::after {
     content: ""; position: fixed; left: 50%; top: 40%; width: 28px; height: 28px; margin: -14px 0 0 -14px;
     border: 3px solid var(--line); border-top-color: var(--accent); border-radius: 50%;
-    animation: app-spin 0.9s linear infinite; z-index: 50;
+    animation: app-spin 0.9s linear infinite, app-late 0.2s ease 0.4s both; z-index: 50;
 }
 html.app-wait body::before {
     content: "読み込み中"; position: fixed; left: 0; right: 0; top: calc(40% + 26px);
     text-align: center; color: var(--sub); font-size: 0.85rem; z-index: 50;
+    animation: app-late 0.2s ease 0.4s both; /* すぐ終わるときは出さない */
 }
 @keyframes app-spin { to { transform: rotate(360deg); } }
+@keyframes app-late { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { html.app-wait body::after { animation-duration: 2.4s; } }
+/* 押した反応（アプリ）：押している間と、押してから次の画面が出るまでは少し薄く（2026-12-18） */
+html[data-app] a:active, html[data-app] button:active, html[data-app] .match-card.has-standings:active { opacity: 0.55; }

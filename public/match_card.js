@@ -142,7 +142,7 @@
             var card = e.target.closest && e.target.closest('.match-card.has-standings');
             if (!card || e.target.closest('a, button')) return;
             var to = card.getAttribute('data-href');
-            if (window.shioyaGo) window.shioyaGo(to); else location.href = to; // アプリでは theme.js が行き先を振り分ける
+            if (window.shioyaGo) window.shioyaGo(to, card); else location.href = to; // アプリでは theme.js が行き先を振り分ける
         });
     }
 

@@ -7,8 +7,8 @@
     <title>お気に入りの選手選び | しおやフットボール</title>
     
     
-    <script src="theme.js?v=2026121811"></script>
-    <link rel="stylesheet" href="common.css?v=2026121811">
+    <script src="theme.js?v=2026121815"></script>
+    <link rel="stylesheet" href="common.css?v=2026121815">
 
     <style>
         /* players.html だけのスタイル（2026-12-17 作り直し：箱をやめ、線で区切る。最推しは common.css の .favorite-shine） */
@@ -37,6 +37,13 @@
         }
         /* 今の最推し：押せない印 */
         .fav-button.current-btn { border-color: var(--fav-line); color: var(--fav); pointer-events: none; }
+
+        /* 名前で探す・リーグで絞る・並べ替え（2026-12-18 塩谷さん「お気に入り選手を選ぶ画面にも並び替えや絞り込みを。50音順の昇順降順など」） */
+        .pick-tools { padding: 10px 18px; border-bottom: 1px solid var(--line); }
+        .pick-tools input { width: 100%; box-sizing: border-box; font: inherit; font-size: max(16px, 1rem); padding: 8px 10px; border: 2px solid var(--frame); border-radius: 6px; background: var(--bg); color: var(--text); }
+        .pick-sort { display: flex; gap: 6px; margin-top: 8px; }
+        .pick-sort select { flex: 1 1 0; min-width: 0; font: inherit; font-size: 0.85rem; padding: 5px 4px; border: 2px solid var(--frame); border-radius: 6px; background: var(--bg); color: var(--text); }
+        .pick-count { margin-top: 6px; font-size: 0.8rem; color: var(--sub); text-align: right; }
     </style>
     <script src="/ga.js" defer></script>
 </head>
@@ -53,6 +60,21 @@
             <small>（初回は無料、2回目以降は 100G 消費します）</small>
         </p>
 
+        <div class="pick-tools">
+            <input type="search" id="pick-q" placeholder="選手名・クラブ名（ひらがな・ローマ字でも）" aria-label="選手名・クラブ名で探す">
+            <div class="pick-sort">
+                <select id="pick-lg" aria-label="リーグで絞り込む"><option value="">すべてのリーグ</option></select>
+                <select id="pick-order" aria-label="並べ替え">
+                    <option value="kana">50音順（あ→ん）</option>
+                    <option value="kana-desc">50音順（ん→あ）</option>
+                    <option value="league">リーグ・クラブ順</option>
+                    <option value="ga">得点関与が多い順</option>
+                    <option value="age">若い順</option>
+                </select>
+            </div>
+            <div class="pick-count" id="pick-count"></div>
+        </div>
+
         <div id="player-list"><p class="empty-note">読み込み中...</p></div>
     </main>
 
@@ -68,8 +90,8 @@
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-functions-compat.js"></script>
-    <script src="auth.js?v=2026121811"></script> 
-    <script src="players.js?v=2026121811"></script>
+    <script src="auth.js?v=2026121815"></script> 
+    <script src="players.js?v=2026121815"></script>
 
 </body>
 </html>

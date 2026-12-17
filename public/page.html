@@ -14,8 +14,8 @@
       ・リンクを押したときのアプリの中での行き先は theme.js が振り分ける
       Web で開かれたときは、そのページへそのまま移る。
     -->
-    <script src="/theme.js?v=2026121811"></script>
-    <link rel="stylesheet" href="/common.css?v=2026121811">
+    <script src="/theme.js?v=2026121815"></script>
+    <link rel="stylesheet" href="/common.css?v=2026121815">
     <style>
         .pg-msg { padding: 2rem 1rem; text-align: center; color: var(--sub); }
         .pg-msg button { margin-top: 1rem; }
@@ -44,8 +44,28 @@
 
         var url = SITE + p;
         var esc = function (s) { return s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); };
+        // 切り替える前に、新しいページの CSS・JS・最初の字を読み込んでおく（切り替えの一瞬に帯やメニューが消えて、ちらつかないように。2026-12-18）
+        // 最長 2.5 秒待って、そろわなくても切り替える
+        function preload(html) {
+            var doc = new DOMParser().parseFromString(html, 'text/html');
+            var items = [];
+            doc.querySelectorAll('link[rel="stylesheet"][href]').forEach(function (e) { items.push(['style', e.getAttribute('href'), false]); });
+            doc.querySelectorAll('script[src]:not([defer]):not([async])').forEach(function (e) { items.push(['script', e.getAttribute('src'), false]); });
+            doc.querySelectorAll('link[rel="preload"][as="font"][href]').forEach(function (e) { items.push(['font', e.getAttribute('href'), true]); });
+            var waits = items.map(function (it) {
+                return new Promise(function (done) {
+                    var l = document.createElement('link');
+                    l.rel = 'preload'; l.as = it[0]; l.href = new URL(it[1], url).href;
+                    if (it[2]) l.crossOrigin = 'anonymous';
+                    l.onload = l.onerror = function () { done(); };
+                    document.head.appendChild(l);
+                });
+            });
+            return Promise.race([Promise.all(waits), new Promise(function (r) { setTimeout(r, 2500); })]).then(function () { return html; });
+        }
         fetch(url, { cache: 'no-cache' })
             .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+            .then(preload)
             .then(function (html) {
                 // 本番のページの住所を基準にする（CSS・JS・画像・リンク）。拡大しない設定はアプリの他の画面と同じ
                 // 新しいページの CSS が届くまでの一瞬も、白くならないよう今の背景の色に

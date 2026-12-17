@@ -55,7 +55,9 @@
         return SHELL + '?p=' + encodeURIComponent(path + u.search) + u.hash;
     }
     // ページを移る（アプリでは振り分ける。同じページの中の印（#）なら、そこへ動くだけ）
-    function go(href) {
+    // el：押された物。アプリでは、押した印（下のメニューは「今いる画面」の塗り）を描いてから移る
+    // （前の画面の写しを残して次の画面を待つので、押した反応がすぐ見えるように。2026-12-18 塩谷さん「ボタンの反応が悪くなったように感じる」）
+    function go(href, el) {
         if (!IS_APP) { location.href = href; return; }
         var to = appUrl(href);
         if (!to) { location.href = href; return; }
@@ -65,7 +67,19 @@
             location.hash = hash; // 順位表の大会の切り替えなど（ページの仕組みが hashchange で動く）
             return;
         }
-        location.href = APP_ROOT + to;
+        if (el && el.classList) {
+            if (el.classList.contains('menu-btn')) {
+                var cur = document.querySelectorAll('.bottom-menu .menu-btn.is-current');
+                for (var i = 0; i < cur.length; i++) cur[i].classList.remove('is-current');
+                el.classList.add('is-current');
+            }
+        }
+        // 押した瞬間に今の中身を消して（帯と下のメニューは残す）、次の画面へ。描き終わったら新しい中身を出す
+        // （2026-12-18 塩谷さん「押してから0.数秒画面が変わらない」。輪と「読み込み中」は 0.4 秒たっても出ていなければ出す＝common.css）
+        revealed = false;
+        root.classList.add('app-wait');
+        setTimeout(function () { root.classList.remove('app-wait'); }, 4000); // 何かで移れなかったときの念のため
+        requestAnimationFrame(function () { requestAnimationFrame(function () { location.href = APP_ROOT + to; }); });
     }
     window.shioyaGo = go;
 
@@ -76,12 +90,28 @@
     //   Web では何もしない（ロード画面は Google の評価に響くため）
     var DATA_PAGES = { '/': 1, '/index.html': 1, '/performance.html': 1, '/best11.html': 1, '/transfer.html': 1, '/dashboard.html': 1 };
     var revealed = false;
-    function reveal() { revealed = true; root.classList.remove('app-wait'); }
+    // アプリ（ViewController.swift）へ「描き終わった」と知らせる：前の画面の写しを外してもらう
+    function painted() { try { window.webkit.messageHandlers.shioyaPaint.postMessage('painted'); } catch (e) { /* Web では何もしない */ } }
+    // 見せるのは、字が読み込まれ、長いチーム名・題の大きさを合わせ、描き終わってから（2026-12-18 塩谷さん「描画が終わってからロード画面を消す」）
+    function reveal() {
+        if (revealed) return;
+        revealed = true;
+        var fonts = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+        Promise.race([fonts, new Promise(function (r) { setTimeout(r, 1000); })]).then(function () {
+            if (window.fitMatchNames && document.body) window.fitMatchNames(document);
+            if (document.body) fitTitle();
+            requestAnimationFrame(function () {
+                root.classList.remove('app-wait');
+                requestAnimationFrame(function () { requestAnimationFrame(painted); });
+            });
+        });
+    }
     window.shioyaReady = reveal;
     if (IS_APP) {
         root.setAttribute('data-app', '1');
         root.classList.add('app-wait');
         setTimeout(reveal, 8000); // 何かで合図が来なくても、8秒で見せる
+        setTimeout(painted, 700); // 時間がかかるときは、前の画面の写しを外してロード画面を見せる
     }
     function appReady() {
         if (!IS_APP) return;
@@ -89,9 +119,7 @@
         if (h) { h.textContent = h.getAttribute('data-app-title'); h.removeAttribute('data-app-title'); }
         if (location.pathname === SHELL && document.getElementById('pg-msg')) return; // 枠ページは、取ってきたページを書くまで待つ
         if (DATA_PAGES[location.pathname] || revealed) return;
-        var done = false, show = function () { if (!done) { done = true; reveal(); } };
-        if (document.fonts && document.fonts.ready) document.fonts.ready.then(show);
-        setTimeout(show, 1500);
+        reveal(); // 字の読み込みを待ってから見せる（reveal の中で待つ）
     }
     if (IS_APP) {
         document.addEventListener('click', function (e) {
@@ -103,8 +131,10 @@
             if (href === '#') { e.preventDefault(); return; } // 押すと仕組みが動くだけのリンク（枠ページの中で本番へ移らないように）
             if (!appUrl(href)) return;
             e.preventDefault();
-            go(href);
+            go(href, a);
         });
+        // iOS で押している間の見た目（:active）を効かせる
+        document.addEventListener('touchstart', function () {}, { passive: true });
     }
 
     function samePage(a, b) {
