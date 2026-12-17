@@ -79,7 +79,9 @@ function buildBest11() {
     const teamOf = {};
     for (const [team, ps] of Object.entries(readJson(path.join(PUBLIC_DIR, 'japanese_players.json')))) for (const p of Object.values(ps)) teamOf[p.full] = team;
 
-    const row = (pos, p, score) => `<tr style="border-top: 1px dashed #d2b48c;"><td style="padding: 6px 4px;">${pos}</td><td style="padding: 6px 4px; text-align: left;"><b>${playerHtml(p.name, 'color: #8b4513;')}</b>${teamOf[p.name] ? `<br><span style="font-size: 0.8em; color: #666;">${teamJP(teamOf[p.name])}</span>` : ''}</td><td style="padding: 6px 4px;">${score.toFixed(1)}</td></tr>`;
+    // 今週いちばん評価の高い選手（全員の中で。同点なら全員）に ★（画面の best11.js と同じ）
+    const top = Math.max(0, ...starters.map(p => (p.finalScore || 0) * (p.suit || 1)), ...subs.map(p => (p.baseScore || p.finalScore || 0) * (p.suit || 1)));
+    const row = (pos, p, score) => `<tr style="border-top: 1px dashed #d2b48c;"><td style="padding: 6px 4px;">${pos}</td><td style="padding: 6px 4px; text-align: left;">${top > 0 && Math.abs(score - top) < 1e-9 ? '<span style="color: #d4a017;" title="今週の最高評価">★</span> ' : ''}<b>${playerHtml(p.name, 'color: #8b4513;')}</b>${teamOf[p.name] ? `<br><span style="font-size: 0.8em; color: #666;">${teamJP(teamOf[p.name])}</span>` : ''}</td><td style="padding: 6px 4px;">${score.toFixed(1)}</td></tr>`;
     const section = `
         <section style="max-width: 400px; margin: 20px auto 0; background: #fff8dc; border: 3px solid #8b4513; border-radius: 12px; padding: 12px 14px; color: #333;">
             <h2 style="font-size: 1rem; margin: 0 0 8px; color: #432517; text-align: center;">今週の日本代表 ${latest.label}のメンバー</h2>

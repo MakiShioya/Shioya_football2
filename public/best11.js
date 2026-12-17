@@ -45,6 +45,12 @@ async function loadBest11(targetFile = null) {
 
         currentWeeklyData = [...data.list, ...subMembers];
 
+        // 今週いちばん評価の高い選手（スタメン・控えの全員から。同点なら全員）に星の印を付ける（2026-12-17〜）
+        const shownScore = (p, isSub) => p.isDummy ? 0 : (isSub ? (p.baseScore || p.finalScore || 0) : (p.finalScore || 0)) * (p.suit || 1.0);
+        const topScore = Math.max(0, ...data.list.map(p => shownScore(p, false)), ...subMembers.map(p => shownScore(p, true)));
+        const isTop = (p, isSub) => topScore > 0 && Math.abs(shownScore(p, isSub) - topScore) < 1e-9;
+        const TOP_STAR = '<span class="top-star" title="今週の最高評価" aria-label="今週の最高評価">★</span>';
+
         // 1. ピッチ（スタメン）の描画
         document.querySelector('.top-bar h1').innerHTML = `今週の日本代表<br><span style="font-size: 0.7em;">フォーメーション ${data.formation}</span>`;
         container.innerHTML = data.list.map((p, index) => {
@@ -60,7 +66,7 @@ async function loadBest11(targetFile = null) {
 
             return `
                 <div class="player-node ${shineClass}" style="top: ${p.top}%; left: ${p.left}%;" onclick="showPlayerDetail(${index})">
-                    <div class="rating-icon ${rankClass}">${ratingDisplay}</div>
+                    ${isTop(p, false) ? TOP_STAR : ''}<div class="rating-icon ${rankClass}">${ratingDisplay}</div>
                     <div class="player-name-label">${p.name}</div>
                 </div>
             `;
@@ -84,7 +90,7 @@ async function loadBest11(targetFile = null) {
                             
                             return `
                                 <div class="sub-item ${isFavoriteSub ? 'favorite-shine' : ''}" onclick="showPlayerDetail(${globalIndex})">
-                                    ${m.name} <span class="sub-rating ${rankClass}">${displayScore.toFixed(1)}</span>
+                                    ${isTop(m, true) ? TOP_STAR : ''}${m.name} <span class="sub-rating ${rankClass}">${displayScore.toFixed(1)}</span>
                                 </div>
                             `;
                         }).join('')}
