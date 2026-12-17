@@ -1,4 +1,5 @@
 let appTransferData = [];
+const APP_PLAYER_FULLS = new Set();
 
 // 5大リーグの定義
 const BIG_FIVE_LEAGUES = ["プレミア", "ラ・リーガ", "ブンデス", "セリエA", "リーグアン"];
@@ -28,9 +29,17 @@ document.addEventListener('DOMContentLoaded', async () => {
 // iOSアプリ用：データをインターネットから取得
 async function loadTransferDataForApp() {
     try {
-        const response = await fetch('https://football.shioya-soft.com/data/transfers.json');
+        const [response, dictRes] = await Promise.all([
+            fetch('https://football.shioya-soft.com/data/transfers.json'),
+            fetch(`https://football.shioya-soft.com/japanese_players.json?t=${Date.now()}`).catch(() => null)
+        ]);
         const data = await response.json();
         appTransferData = data.transfers || [];
+        // 選手別ページのある選手（辞書の選手）は名前をリンクに（Web版 generate_web_transfer.js と同じ。2026-12-18〜 アプリでも）
+        try {
+            const dict = dictRes && dictRes.ok ? await dictRes.json() : {};
+            for (const team of Object.values(dict)) for (const p of Object.values(team)) APP_PLAYER_FULLS.add(p.full);
+        } catch (e) { /* 辞書が読めなければ、リンクを付けないだけ */ }
         renderTransfersForApp();
     } catch (error) {
         console.error("移籍データの取得に失敗しました:", error);
@@ -88,7 +97,7 @@ function transferCardHtml(data) {
     return `
             <div class="transfer-card">
                 <div class="card-header">
-                    <span class="player-name">${data.player}</span>
+                    <span class="player-name">${APP_PLAYER_FULLS.has(data.player) ? `<a href="player/${encodeURIComponent(data.player)}/">${data.player}</a>` : data.player}</span>
                     <span class="status-badge ${badgeClass}">${data.status}</span>
                     <span class="update-time">更新 ${data.lastUpdated}</span>
                 </div>

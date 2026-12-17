@@ -54,7 +54,9 @@ async function loadBest11(targetFile = null) {
         const TOP_STAR = '<span class="top-star" title="今週の最高評価" aria-label="今週の最高評価">★</span>';
 
         // 1. ピッチ（スタメン）の描画
-        document.querySelector('.top-bar h1').innerHTML = `今週の日本代表<br><span style="font-size: 0.7em;">フォーメーション ${data.formation}</span>`;
+        // 2行目は best11.html に最初からある（高さを変えない＝がたつかない。2026-12-18）
+        const fEl = document.getElementById('b11-formation');
+        if (fEl) fEl.textContent = `フォーメーション ${data.formation}`;
         container.innerHTML = data.list.map((p, index) => {
             const score = p.finalScore || 0;
             const displayScore = p.isDummy ? 0 : score * (p.suit || 1.0);
@@ -131,7 +133,7 @@ function showPlayerDetail(index) {
             <tr><th>リーグ係数</th><td>× ${leagueMult}</td></tr>
             <tr><th>ポジション係数</th><td>× ${suitVal.toFixed(2)}</td></tr>
         </table>
-        ${(typeof IS_WEB === 'undefined' || IS_WEB) && PLAYER_FULLS.has(p.name)
+        ${PLAYER_FULLS.has(p.name)
             ? `<a class="btn-main detail-link" href="/player/${encodeURIComponent(p.name)}/">選手のページへ（日程・成績）</a>` : ''}
     `;
     modal.style.display = 'flex';

@@ -2,9 +2,8 @@
 const fs = require('fs');
 const path = require('path');
 
-// 今日の日付文字列を取得 (JST)
-const d = new Date();
-d.setUTCHours(d.getUTCHours() + 9);
+// 今日の日付文字列を取得 (JST)。朝6時前は前の日（app.js の TODAY と同じ決まり。ずれると、開いた後に別の日の試合で描き直されて画面がずれる。2026-12-18）
+const d = new Date(Date.now() + (9 - 6) * 3600 * 1000);
 const dateStr = d.toISOString().split('T')[0].replace(/-/g, '');
 
 const matchesPath = path.join(__dirname, 'public', 'data', 'matches', `matches_${dateStr}.json`);
@@ -87,10 +86,8 @@ if (filtered.length === 0) {
         let displayHour = jstTime.getUTCHours();
         const displayMinute = String(jstTime.getUTCMinutes()).padStart(2, '0');
         
-        const todayObj = new Date();
-        todayObj.setUTCHours(todayObj.getUTCHours() + 9);
-        
-        if (jstTime.getUTCDate() !== todayObj.getUTCDate() && jstTime.getTime() > todayObj.getTime()) {
+        // 日本時間で次の日にまたぐ試合は「26:00」のように書く（app.js と同じ：試合の日がこのページの日より後なら +24）
+        if (jstTime.toISOString().slice(0, 10).replace(/-/g, '') > dateStr) {
             displayHour += 24;
         }
         const timeStr = `${displayHour}:${displayMinute}`;

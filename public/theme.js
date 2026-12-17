@@ -25,6 +25,63 @@
         ['大会', [['/standings/', '順位表'], ['/europe/', 'CL・EL・ECL']]],
         ['ほか', [['/watch/', '日本で観る方法'], ['/mypage.html', 'マイページ'], ['/about/', 'このサイトについて']]]
     ];
+    // ---- アプリ（iOS）の中での行き先の振り分け（2026-12-18 塩谷さんと決めた「やり方B」） ----
+    // アプリに入っているのは、開くたびに本番からデータを読む画面（APP_PAGES）だけ。
+    // 毎朝自動で作るページ（順位表・選手一覧・選手別など）は、アプリの枠ページ page.html が本番から出来上がったページを取ってきて表示する。
+    // （アプリの中の仕組みは「/standings/」を「/standings/index.html」に直してくれず、入れた中身も古くなるため）
+    var IS_APP = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+    var APP_ROOT = location.protocol + '//' + location.host; // アプリの中の一番上（capacitor://localhost）
+    var APP_PAGES = { '/index.html': 1, '/performance.html': 1, '/best11.html': 1, '/transfer.html': 1, '/dashboard.html': 1, '/mypage.html': 1, '/shop.html': 1, '/players.html': 1 };
+    var SHELL = '/page.html';
+    // 今いるページの住所（枠ページの中では、取ってきたページの住所）
+    var HERE = location.pathname;
+    if (location.pathname === SHELL) {
+        var hp = (location.search.match(/[?&]p=([^&]*)/) || [])[1];
+        if (hp) { try { HERE = decodeURIComponent(hp).split('?')[0]; } catch (e) { /* そのまま */ } }
+    }
+    // アプリの中での行き先。外のサイト・ファイル（画像など）は null（そのまま開く）
+    function appUrl(href) {
+        var u;
+        try { u = new URL(href, document.baseURI); } catch (e) { return null; }
+        var base;
+        try { base = new URL(document.baseURI); } catch (e) { base = location; }
+        // 自分のサイト：アプリの中・本番・取ってきたページの元（試すときの手元のサーバーも）
+        if (!((u.protocol === location.protocol && u.host === location.host) || u.host === 'football.shioya-soft.com' || u.host === base.host)) return null;
+        var path = u.pathname.replace(/_web\.html$/, '.html');
+        if (path === '/') path = '/index.html';
+        if (path === SHELL) return u.pathname + u.search + u.hash;
+        if (APP_PAGES[path]) return path + u.search + u.hash;
+        if (!/\/$|\.html$/.test(path)) return null; // ページ以外（画像・RSS など）
+        return SHELL + '?p=' + encodeURIComponent(path + u.search) + u.hash;
+    }
+    // ページを移る（アプリでは振り分ける。同じページの中の印（#）なら、そこへ動くだけ）
+    function go(href) {
+        if (!IS_APP) { location.href = href; return; }
+        var to = appUrl(href);
+        if (!to) { location.href = href; return; }
+        var hash = to.indexOf('#') >= 0 ? to.slice(to.indexOf('#')) : '';
+        var u = new URL(href, document.baseURI);
+        if (hash && u.pathname.replace(/index\.html$/, '') === HERE.replace(/index\.html$/, '')) {
+            location.hash = hash; // 順位表の大会の切り替えなど（ページの仕組みが hashchange で動く）
+            return;
+        }
+        location.href = APP_ROOT + to;
+    }
+    window.shioyaGo = go;
+    if (IS_APP) {
+        document.addEventListener('click', function (e) {
+            if (e.defaultPrevented || e.button) return;
+            var a = e.target.closest && e.target.closest('a[href]');
+            if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
+            var href = a.getAttribute('href');
+            if (!href || href.charAt(0) === '#' && location.pathname !== SHELL) return;
+            if (href === '#') { e.preventDefault(); return; } // 押すと仕組みが動くだけのリンク（枠ページの中で本番へ移らないように）
+            if (!appUrl(href)) return;
+            e.preventDefault();
+            go(href);
+        });
+    }
+
     function samePage(a, b) {
         var norm = function (p) { return p.replace(/_web\.html$/, '.html').replace(/\/index\.html$/, '/'); };
         return norm(a) === norm(b);
@@ -59,8 +116,9 @@
         var meta = document.querySelector('meta[name="theme-color"]');
         if (meta) meta.setAttribute('content', BAR[theme] || (dark ? BAR.dark : BAR.light));
         refreshSwitch();
-        // 文字の大きさが変わったら、長いチーム名の大きさを測り直す（match_card.js）
+        // 文字の大きさが変わったら、長いチーム名・題の大きさを測り直す（match_card.js）
         if (window.fitMatchNames && document.body) window.fitMatchNames(document);
+        if (document.body) fitTitle();
     }
 
     // ☰ のメニューの中の「画面の色」「文字の大きさ」の、選んでいる物に印
@@ -97,6 +155,20 @@
         if (!window.closeNavModal) window.closeNavModal = function () { document.getElementById('navModal').style.display = 'none'; };
 
         var bar = document.querySelector('.top-bar');
+        // 右上のアカウントのボタン（無いページにも足す。2026-12-18 塩谷さん「選手一覧の右上にアカウントボタンがない」）
+        if (bar && !bar.querySelector('.account-icon-btn')) {
+            var ab = document.createElement('button');
+            ab.type = 'button';
+            ab.className = 'account-icon-btn';
+            ab.setAttribute('aria-label', 'アカウント');
+            ab.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>';
+            ab.addEventListener('click', function () {
+                // ログインの仕組み（auth.js）のあるページではいつもの動き、無いページ（自動で作るページ）ではマイページへ
+                if (typeof window.handleAccountClick === 'function') window.handleAccountClick();
+                else go('/mypage.html');
+            });
+            bar.appendChild(ab);
+        }
         if (bar && !bar.querySelector('.menu-icon-btn:not(.back-btn)')) {
             var btn = document.createElement('button');
             btn.type = 'button';
@@ -106,6 +178,15 @@
             btn.addEventListener('click', function () { window.openNavModal(); });
             bar.insertBefore(btn, bar.firstChild);
         }
+    }
+
+    // 上の帯の題：1行に入らなければ小さい字の2行に（帯の厚さはどのページも同じ）
+    function fitTitle() {
+        var h = document.querySelector('.top-bar h1');
+        if (!h) return;
+        h.classList.remove('is-long');
+        var lh = parseFloat(getComputedStyle(h).lineHeight) || 20;
+        if (h.scrollHeight > lh * 1.5 || h.scrollWidth > h.clientWidth + 1) h.classList.add('is-long');
     }
 
     function addSwitches() {
@@ -119,7 +200,7 @@
         idx.id = 'siteIndex';
         idx.className = 'site-index';
         idx.setAttribute('aria-label', 'サイトの目次');
-        var here = location.pathname;
+        var here = HERE;
         idx.innerHTML = SITE_INDEX.map(function (g) {
             return '<div class="si-group">' + g[0] + '</div><div class="si-grid">'
                 + g[1].map(function (l) { return '<a href="' + l[0] + '"' + (samePage(l[0], here) ? ' class="is-here" aria-current="page"' : '') + '>' + l[1] + '</a>'; }).join('')
@@ -165,7 +246,7 @@
 
     // 下のメニューで、今いるページに印を付ける
     function markCurrentMenu() {
-        var here = location.pathname.replace(/\/$/, '/index.html').replace(/_web\.html$/, '.html');
+        var here = HERE.replace(/\/$/, '/index.html').replace(/_web\.html$/, '.html');
         var links = document.querySelectorAll('.bottom-menu a.menu-btn');
         for (var i = 0; i < links.length; i++) {
             var p = links[i].pathname.replace(/\/$/, '/index.html').replace(/_web\.html$/, '.html');
@@ -191,7 +272,9 @@
     // ほかのタブで切り替えたとき
     window.addEventListener('storage', function (e) { if (e.key === KEY_MODE || e.key === KEY_THEME || e.key === KEY_TEXT) apply(); });
 
-    var ready = function () { ensureMenu(); addSwitches(); markCurrentMenu(); };
+    var ready = function () { ensureMenu(); addSwitches(); markCurrentMenu(); fitTitle(); };
+    window.addEventListener('resize', function () { fitTitle(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitTitle);
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready);
     else ready();
 })();

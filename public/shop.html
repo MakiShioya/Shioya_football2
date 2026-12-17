@@ -8,8 +8,8 @@
     
     <!-- Firebase SDK -->
     
-    <script src="theme.js?v=2026121804"></script>
-    <link rel="stylesheet" href="common.css?v=2026121804">
+    <script src="theme.js?v=2026121810"></script>
+    <link rel="stylesheet" href="common.css?v=2026121810">
 
     <style>
         /* shop.html だけのスタイル（2026-12-17 作り直し：箱をやめ、線で区切る。色は19色だけ） */
@@ -85,9 +85,9 @@
 <body>
 
     <header class="top-bar">
-        <button class="menu-icon-btn back-btn" onclick="location.href='mypage.html'" aria-label="戻る"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
         <h1>ショップ</h1>
     </header>
+    <a class="page-back" href="mypage.html">‹ マイページへ戻る</a>
 
     <div class="shop-container">
 
@@ -195,7 +195,7 @@
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-functions-compat.js"></script>
-    <script src="auth.js?v=2026121804"></script>
+    <script src="auth.js?v=2026121810"></script>
     <script>
         let currentUser = null;
         let userData = null;
@@ -224,10 +224,29 @@
             }
         }
 
+        // 前回の中身で、ボタンをすぐ出す（2026-12-18 塩谷さん「着替えるボタンがずっと『読み込み中』。10秒以上かかった」）。
+        // ログインの確認が済むまでは押せない形で見せ、済んだら押せるように。そのあと Firestore の最新の中身で静かに直す
+        const SHOP_CACHE = 'shioya_shop_cache';
+        function readShopCache() { try { return JSON.parse(localStorage.getItem(SHOP_CACHE) || 'null'); } catch (e) { return null; } }
+        function saveShopCache() {
+            if (!currentUser || !userData) return;
+            try { localStorage.setItem(SHOP_CACHE, JSON.stringify({ uid: currentUser.uid, ownedThemes: userData.ownedThemes, currentTheme: userData.currentTheme, currentIcon: userData.currentIcon, gold: userData.gold })); } catch (e) {}
+        }
+        const shopCache = readShopCache();
+        if (shopCache && shopCache.ownedThemes) {
+            userData = shopCache;
+            document.getElementById('shop-gold-display').innerText = shopCache.gold || 0;
+            updateButtons();
+            document.querySelectorAll('.btn-shop').forEach(b => { b.disabled = true; });
+        }
+
         firebase.auth().onAuthStateChanged(async (user) => {
             if (user) {
                 currentUser = user;
+                if (shopCache && shopCache.uid === user.uid) updateButtons(); // 前回の中身のまま押せるように
+                const t0 = performance.now();
                 await loadShopData();
+                console.info('[shop] Firestore の読み込み', Math.round(performance.now() - t0), 'ms');
             } else {
                 alert('ログインが必要です。');
                 location.href = 'index.html';
@@ -297,6 +316,7 @@
                     btn.onclick = () => buyItem(item.id, item.price, item.type, item.xcodeName);
                 }
             });
+            saveShopCache(); // 次にショップを開いたとき、すぐ出せるように
         }
 
         // 装備（着替え）処理

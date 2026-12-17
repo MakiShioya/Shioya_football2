@@ -27,6 +27,8 @@ if (!firebase.apps.length) {
     firebase.initializeApp(firebaseConfig);
 }
 const db = firebase.firestore();
+// 通信の方式を自動で選ぶ（ブラウザ・アプリの中で、ふつうの方式がつながらないときに10秒ほど待ってしまうのを避ける。2026-12-18）
+try { db.settings({ experimentalAutoDetectLongPolling: true, merge: true }); } catch (e) { /* もう使い始めていたら何もしない */ }
 const auth = firebase.auth();
 
 // ----------------------

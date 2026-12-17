@@ -108,12 +108,21 @@ function selectTab(offset, tabId) {
     loadMatches();
 }
 
+let isFirstLoad = true;
 async function loadMatches() {
     const container = document.getElementById('match-list');
     // Web版で最初から入っている「今日の試合」が同じ日のものなら、読み込み中も消さずに見せておく
     const embedded = container.querySelector('[data-match-date]');
-    if (!embedded || embedded.dataset.matchDate !== getFormattedDateForAPI()) {
-        container.innerHTML = '<p class="empty-note">試合情報を読み込み中...</p>';
+    if (isFirstLoad) {
+        // 最初の読み込みでは中身を消さず、描き直しでページが縮んで下がずれないよう、今の高さを保つ
+        // （がたつき＝CLS を抑える。2026-12-18。Web版の朝6〜9時は、入っている中身が前の日のまま描き直されるため）
+        container.style.minHeight = container.offsetHeight + 'px';
+        isFirstLoad = false;
+    } else {
+        container.style.minHeight = '';
+        if (!embedded || embedded.dataset.matchDate !== getFormattedDateForAPI()) {
+            container.innerHTML = '<p class="empty-note">試合情報を読み込み中...</p>';
+        }
     }
     
     try {
@@ -231,9 +240,10 @@ function renderMatches() {
         const homeJP = TEAM_DISPLAYS[homeNameRaw] || homeNameRaw;
         const awayJP = TEAM_DISPLAYS[awayNameRaw] || awayNameRaw;
 
-        // Web 版では、日本人のいるチームの名前をチームのページへ、選手の名前を選手ページへのリンクにする（アプリの中ではリンクにしない）
-        const teamLink = (raw, jp) => (IS_WEB && JAPANESE_PLAYERS[raw] && window.teamSlug) ? `<a href="team/${window.teamSlug(raw)}/">${jp}</a>` : jp;
-        const jpOf = (d, raw) => jpNamesHtml(d.names, IS_WEB ? d.fulls.map(f => `player/${encodeURIComponent(f)}/`) : null, (IS_WEB && window.teamSlug) ? `team/${window.teamSlug(raw)}/` : null);
+        // 日本人のいるチームの名前をチームのページへ、選手の名前を選手ページへのリンクにする
+        // （アプリでも。2026-12-18〜 アプリでは theme.js が枠ページ page.html に振り分け、本番の最新のページを見せる）
+        const teamLink = (raw, jp) => (JAPANESE_PLAYERS[raw] && window.teamSlug) ? `<a href="team/${window.teamSlug(raw)}/">${jp}</a>` : jp;
+        const jpOf = (d, raw) => jpNamesHtml(d.names, d.fulls.map(f => `player/${encodeURIComponent(f)}/`), window.teamSlug ? `team/${window.teamSlug(raw)}/` : null);
 
         return matchCardHtml({
             time: timeStr,
@@ -254,6 +264,8 @@ function renderMatches() {
 }
 
 window.addEventListener('DOMContentLoaded', async () => {
+    // トップ以外のページ（app.js の辞書だけ使うページ）では何もしない（前は見つからない要素でエラーが出ていた。2026-12-18）
+    if (!document.getElementById('match-list')) return;
     // 1. フィルターのイベント登録（最優先でUIを動かせる状態にする）
     document.getElementById('league-filter').addEventListener('change', renderMatches);
     document.getElementById('japanese-filter').addEventListener('change', renderMatches);

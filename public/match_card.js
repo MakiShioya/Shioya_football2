@@ -141,7 +141,8 @@
         document.addEventListener('click', function (e) {
             var card = e.target.closest && e.target.closest('.match-card.has-standings');
             if (!card || e.target.closest('a, button')) return;
-            location.href = card.getAttribute('data-href');
+            var to = card.getAttribute('data-href');
+            if (window.shioyaGo) window.shioyaGo(to); else location.href = to; // アプリでは theme.js が行き先を振り分ける
         });
     }
 

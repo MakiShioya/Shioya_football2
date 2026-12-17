@@ -100,6 +100,8 @@ function buildBest11() {
         </section>`;
 
     let html = fs.readFileSync(path.join(PUBLIC_DIR, 'best11.html'), 'utf8');
+    // 上の帯の2行目（フォーメーション）も最初から入れておく（読み込み後に変わらない＝がたつかない。2026-12-18）
+    html = replaceOnce(html, '<span id="b11-formation" style="font-size: 0.7em;">フォーメーション</span>', `<span id="b11-formation" style="font-size: 0.7em;">フォーメーション ${data.formation}</span>`);
     const anchor = '<p class="empty-note">データを集計中...</p>\n        </div>';
     html = replaceOnce(html, anchor, anchor + section);
     fs.writeFileSync(path.join(PUBLIC_DIR, 'best11_web.html'), html, 'utf8');

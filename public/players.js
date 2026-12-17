@@ -26,7 +26,7 @@ async function loadPlayers() {
                 // ボタンのHTMLを条件分岐
                 const buttonHtml = isFavorite 
                     ? `<button class="fav-button current-btn">設定中</button>`
-                    : `<button class="fav-button" onclick="setFavorite('${key}', '${player.full}')">最推しに設定</button>`;
+                    : `<button class="fav-button" onclick="setFavorite('${key}', '${player.full}')">お気に入りに設定</button>`;
 
                 card.innerHTML = `
                     <div>
@@ -45,7 +45,7 @@ async function loadPlayers() {
 
 // 2. 最推し設定（Functionsの呼び出し）
 async function setFavorite(playerId, playerName) {
-    if (!confirm(`${playerName}選手を「最推し」に設定しますか？\n（2回目以降の変更は100G必要です）`)) return;
+    if (!confirm(`${playerName}選手を「お気に入り」に設定しますか？\n（2回目以降の変更は100G必要です）`)) return;
 
     // 処理中はボタンを連打できないようにする工夫を入れるのもありですが、今回はFunctions呼び出しを待機
     const setMostFavoritePlayer = firebase.app().functions('asia-northeast1').httpsCallable('setMostFavoritePlayer');

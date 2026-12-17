@@ -12,8 +12,8 @@
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4686002256203931" crossorigin="anonymous"></script>
     <link rel="preload" href="font/split/shioya-hand.0.woff2" as="font" type="font/woff2" crossorigin>
     
-    <script src="theme.js?v=2026121804"></script>
-    <link rel="stylesheet" href="common.css?v=2026121804">
+    <script src="theme.js?v=2026121810"></script>
+    <link rel="stylesheet" href="common.css?v=2026121810">
 
     <style>
         /* best11.html だけのスタイル（2026-12-17 作り直し：19色だけ・影や光る演出なし・箱をやめ線で区切る） */
@@ -151,7 +151,7 @@
 
     <header class="top-bar">
         <button class="menu-icon-btn" onclick="openNavModal()">☰</button>
-        <h1>今週の日本代表</h1>
+        <h1>今週の日本代表<br><span id="b11-formation" style="font-size: 0.7em;">フォーメーション</span></h1> <!-- 2行目を最初から用意して、読み込み後に高さが変わらないように（2026-12-18） -->
         <!-- ▼ アカウントアイコンを追加 ▼ -->
         <button id="accountIconBtn" class="account-icon-btn" onclick="handleAccountClick()" aria-label="アカウント"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></button>
     </header>
@@ -221,7 +221,7 @@
                     <li><span class="help-chip rank-6">6.0点以上（緑）</span>: 標準的なパフォーマンスを維持した状態。</li>
                 </ul>
 
-                <p class="help-note">※アカウントログイン機能をご利用いただくことで、あなたのご自身の「最推し選手」のスタメン情報をピッチ上で目立たせるカスタムハイライト機能が有効になります。</p>
+                <p class="help-note">※アカウントログイン機能をご利用いただくことで、あなたのお気に入りの選手のスタメン情報をピッチ上で目立たせるカスタムハイライト機能が有効になります。</p>
             </div>
         </div>
     </div>
@@ -342,11 +342,11 @@
     <!-- 既存のデータ・ロジックスクリプト -->
     <script src="player_master.js"></script> 
     <script src="formations.js"></script>    
-    <script src="best11.js?v=2026121804"></script>        
+    <script src="best11.js?v=2026121810"></script>        
 
     <!-- ▼ アカウント認証・広告用スクリプト ▼ -->
-    <script src="auth.js?v=2026121804"></script>
+    <script src="auth.js?v=2026121810"></script>
     <script src="team_names.js"></script>
-    <script src="app.js?v=2026121804"></script>
+    <script src="app.js?v=2026121810"></script>
 </body>
 </html>

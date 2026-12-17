@@ -391,15 +391,15 @@ function pageShell({ title, description, canonical, depth, h1, breadcrumbHtml, j
     <meta name="theme-color" content="#D5CBB7">
     <link rel="alternate" type="application/rss+xml" title="しおやフットボール｜海外日本人選手のゴール・アシスト" href="${SITE}/feed.xml">
     <link rel="preload" href="${up}font/split/shioya-hand.0.woff2" as="font" type="font/woff2" crossorigin>
-    <script src="${up}theme.js?v=2026121804"></script>
-    <link rel="stylesheet" href="${up}common.css?v=2026121804">
+    <script src="${up}theme.js?v=2026121810"></script>
+    <link rel="stylesheet" href="${up}common.css?v=2026121810">
     <style>${STYLE}
     </style>
     <script src="/ga.js" defer></script>
 </head>
 <body>
     <header class="top-bar">
-        <h1 style="font-size: 1.1rem; line-height: 1.4;">${h1}</h1>
+        <h1>${h1}</h1>
     </header>
     <nav class="breadcrumb-nav" aria-label="パンくずリスト">${breadcrumbHtml}</nav>
     <main class="pp-wrap">
@@ -706,24 +706,34 @@ function indexPage() {
     const byLeague = LEAGUE_ORDER.map(([c]) => [c, built.filter(p => p.league === c).length]).filter(x => x[1]).sort((a, b) => b[1] - a[1]);
     const countText = byLeague.slice(0, 4).map(([c, n]) => `${(LEAGUE_PAGES[c]?.name || leagueLabel(c)).replace(/（.*）$/, '')}${n}人`).join('・');
     const ageOf = p => { const b = p.last && p.last.birth; if (!b) return ''; const t = jst(new Date().toISOString()).ymd; return parseInt(t.slice(0, 4)) - parseInt(b.slice(0, 4)) - (t.slice(5) < b.slice(5) ? 1 : 0); };
+    // リーグで絞り込む選択肢（2026-12-18）：多い順ではなく LEAGUE_ORDER の順、人数つき。呼び方は順位表のボタンと同じ
+    const lgName = c => STANDINGS_BUTTON[c] || (LEAGUE_PAGES[c]?.name) || leagueLabel(c).replace(/（.*）$/, '') || c;
+    const otherCount = built.filter(p => !p.league).length;
+    const lgOptions = LEAGUE_ORDER.map(([c]) => [c, built.filter(p => p.league === c).length]).filter(x => x[1])
+        .map(([c, n]) => `<option value="${c}">${esc(lgName(c))}（${n}）</option>`).join('') + (otherCount ? `<option value="other">その他（${otherCount}）</option>` : '');
     // 並べ替え・検索の表（2026-12-17〜。ブラウザの中で並べ替えるだけ）
     const rows = [...built].sort((a, b) => (b.total.goals + b.total.assists) - (a.total.goals + a.total.assists) || b.total.minutes - a.total.minutes).map(p => {
         const T = p.total, key = Object.entries(dict[p.team] || {}).find(([, v]) => v.full === p.full)?.[0] || '';
         const search = [p.full, p.short, p.last?.roman || '', key, teamJP(p.team), p.team, lgShort(p)].join(' ').toLowerCase();
         return `
-                    <tr class="pl-row" data-s="${esc(search)}" data-ga="${T.goals + T.assists}" data-g="${T.goals}" data-a="${T.assists}" data-m="${T.minutes}" data-p="${T.apps}" data-age="${ageOf(p)}"><td class="pl"><a class="jp" href="${encodeURIComponent(p.full)}/">${esc(p.full)}</a><br><span>${esc(teamJP(p.team))}・${esc(lgShort(p))}</span></td><td>${T.apps}</td><td>${T.goals}</td><td>${T.assists}</td><td>${T.minutes}</td><td>${ageOf(p)}</td></tr>`;
+                    <tr class="pl-row" data-lg="${p.league || 'other'}" data-s="${esc(search)}" data-ga="${T.goals + T.assists}" data-g="${T.goals}" data-a="${T.assists}" data-m="${T.minutes}" data-p="${T.apps}" data-age="${ageOf(p)}"><td class="pl"><a class="jp" href="${encodeURIComponent(p.full)}/">${esc(p.full)}</a><br><span>${esc(teamJP(p.team))}・${esc(lgShort(p))}</span></td><td>${T.apps}</td><td>${T.goals}</td><td>${T.assists}</td><td>${T.minutes}</td><td>${ageOf(p)}</td></tr>`;
     }).join('');
     const tableHtml = `
         <style>
             .pl-tools input { width: 100%; box-sizing: border-box; font: inherit; font-size: max(16px, 1rem); padding: 8px 10px; border: 2px solid var(--frame); border-radius: 6px; background: var(--bg); color: var(--text); }
-            .pl-sort { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; font-size: 0.8rem; align-items: center; color: var(--sub); }
+            /* リーグの絞り込みと並べ替え（2026-12-18 塩谷さん：並べ替えはボタンの羅列ではなくプルダウンに） */
+            .pl-sort { display: flex; gap: 6px; margin: 8px 0; }
+            .pl-sort select { flex: 1 1 0; min-width: 0; font: inherit; font-size: 0.85rem; padding: 5px 4px; border: 2px solid var(--frame); border-radius: 6px; background: var(--bg); color: var(--text); }
             .pl-row[hidden], #pl-empty[hidden] { display: none !important; }
             .pl-table td, .pl-table th { padding: 6px 3px; }
         </style>
         <section class="pp-card">
-            <h2>名前で探す・成績で並べ替え</h2>
+            <h2>名前で探す・リーグで絞る・並べ替え</h2>
             <div class="pl-tools"><input type="search" id="pl-q" placeholder="選手名・クラブ名（ローマ字でも）" aria-label="選手名・クラブ名で探す"></div>
-            <div class="pl-sort" role="group" aria-label="並べ替え">並べ替え：<button type="button" class="on" data-k="ga">得点関与</button><button type="button" data-k="g">ゴール</button><button type="button" data-k="a">アシスト</button><button type="button" data-k="m">出場時間</button><button type="button" data-k="p">試合数</button><button type="button" data-k="age" data-asc="1">若い順</button></div>
+            <div class="pl-sort">
+                <select id="pl-lg" aria-label="リーグで絞り込む"><option value="">すべてのリーグ（${built.length}）</option>${lgOptions}</select>
+                <select id="pl-order" aria-label="並べ替え"><option value="ga">得点関与が多い順</option><option value="g">ゴールが多い順</option><option value="a">アシストが多い順</option><option value="m">出場時間が長い順</option><option value="p">試合数が多い順</option><option value="age" data-asc="1">若い順</option></select>
+            </div>
             <div class="pp-table-wrap">
                 <table class="pp-table pl-table">
                     <thead><tr><th class="pl">選手</th><th>試合</th><th>G</th><th>A</th><th>分</th><th>年齢</th></tr></thead>
@@ -737,24 +747,30 @@ function indexPage() {
     <script>
     (function () {
         var body = document.getElementById('pl-body'), q = document.getElementById('pl-q'), empty = document.getElementById('pl-empty');
+        var lg = document.getElementById('pl-lg'), order = document.getElementById('pl-order');
         var rows = Array.prototype.slice.call(body.querySelectorAll('.pl-row'));
-        document.querySelectorAll('.pl-sort button').forEach(function (b) {
-            b.addEventListener('click', function () {
-                var k = b.getAttribute('data-k'), asc = b.getAttribute('data-asc') === '1';
-                document.querySelectorAll('.pl-sort button').forEach(function (x) { x.classList.toggle('on', x === b); });
-                rows.sort(function (x, y) {
-                    var vx = parseFloat(x.getAttribute('data-' + k)), vy = parseFloat(y.getAttribute('data-' + k));
-                    if (isNaN(vx)) return 1; if (isNaN(vy)) return -1;
-                    return asc ? vx - vy : vy - vx;
-                });
-                rows.forEach(function (r) { body.appendChild(r); });
+        // 並べ替え（プルダウン）
+        function sortRows() {
+            var opt = order.options[order.selectedIndex], k = opt.value, asc = opt.getAttribute('data-asc') === '1';
+            rows.sort(function (x, y) {
+                var vx = parseFloat(x.getAttribute('data-' + k)), vy = parseFloat(y.getAttribute('data-' + k));
+                if (isNaN(vx)) return 1; if (isNaN(vy)) return -1;
+                return asc ? vx - vy : vy - vx;
             });
-        });
-        q.addEventListener('input', function () {
-            var t = q.value.trim().toLowerCase(), n = 0;
-            rows.forEach(function (r) { var show = !t || r.getAttribute('data-s').indexOf(t) >= 0; r.hidden = !show; if (show) n++; });
+            rows.forEach(function (r) { body.appendChild(r); });
+        }
+        // 名前で探す＋リーグで絞る
+        function filterRows() {
+            var t = q.value.trim().toLowerCase(), l = lg.value, n = 0;
+            rows.forEach(function (r) {
+                var show = (!t || r.getAttribute('data-s').indexOf(t) >= 0) && (!l || r.getAttribute('data-lg') === l);
+                r.hidden = !show; if (show) n++;
+            });
             empty.hidden = n > 0;
-        });
+        }
+        order.addEventListener('change', sortRows);
+        lg.addEventListener('change', filterRows);
+        q.addEventListener('input', filterRows);
     })();
     </script>`;
     const body = `
@@ -1116,14 +1132,14 @@ function aboutPage() {
     const body = `
         <section class="pp-card pp-profile">
             <div class="pp-name" style="font-size:1.3rem;">このサイトについて</div>
-            ${p(`しおやフットボールは、海外のクラブでプレーする日本人サッカー選手の試合日程・結果・成績をまとめたサイトです。「推しの選手の次の試合はいつ？」「昨日は何分出た？」にすぐ答えられることを目指して、毎朝自動で更新しています。`)}
+            ${p(`しおやフットボールは、海外のクラブでプレーする日本人サッカー選手の試合日程・結果・成績をまとめたサイトです。「応援している選手の次の試合はいつ？」「昨日は何分出た？」にすぐ答えられることを目指して、毎朝自動で更新しています。`)}
         </section>
 ${sec('掲載している範囲', p(`日本人選手${built.length}人（${teams.size}クラブ、${leagues.length}リーグ）の、リーグ戦・国内カップ戦・欧州カップ戦の試合を掲載しています（2026年12月時点）。リーグは${leagues.map(([, l]) => esc(l.replace(/（.*）/, ''))).join('、')}です。選手の一覧は<a href="../player/">海外日本人選手一覧</a>で見られます。`))}
 ${sec('更新のしかた', p(`毎朝9時ごろに、前日・当日・翌日の試合と、終わった試合の日本人選手の成績（出場時間・ゴール・アシスト・評価点）を取り込み、すべてのページを作り直しています。試合の時刻はすべて日本時間です。数週間より先の試合は、リーグの発表前の仮の時刻のことがあり、その場合は「予定」と書いています。`))}
 ${sec('データの出どころと注意点', p(`試合・成績・選手のプロフィール・経歴のデータは、サッカーのデータサービス API-Football（API-Sports）から取得しています。評価点は同サービスの数値です。データの都合で、一部の試合の記録が欠けたり、ほかのサイトと数字が異なったりすることがあります。お気づきの点は下のお問い合わせからお知らせください。`))}
 ${sec('移籍情報・配信情報について', p(`<a href="../transfer.html">移籍情報</a>は、クラブの公式発表や報道を管理人が確認して、手作業で載せています。<a href="../watch/">日本で観る方法</a>の配信情報は、各配信サービスの公表内容をもとに確認した日付とあわせて載せています。放送・配信の予定は変わることがあるため、最新の情報は各サービスでご確認ください。`))}
 ${sec('広告について', p(`このサイトには、Google AdSense の広告が表示されます。また、配信サービスへのリンクのうち「（広告）」と書いてあるものは、広告（アフィリエイト）のリンクです。リンク先で申し込みがあると、運営者に報酬が支払われることがあります。掲載する内容（試合日程・成績・配信の情報）は、広告の有無で変えていません。`))}
-${sec('アプリ版', p(`同じ内容を iPhone アプリ「しおやフットボール」でも見られます。アプリでは、お気に入りの選手（最推し）を登録して、その選手の試合を目立たせることもできます。詳しくは<a href="https://shioya-soft.com/football/">アプリの紹介ページ</a>をご覧ください。`))}
+${sec('アプリ版', p(`同じ内容を iPhone アプリ「しおやフットボール」でも見られます。アプリでは、お気に入りの選手を登録して、その選手の試合を目立たせることもできます。詳しくは<a href="https://shioya-soft.com/football/">アプリの紹介ページ</a>をご覧ください。`))}
 ${sec('運営者・お問い合わせ', p(`運営：<a href="https://shioya-soft.com/">しおやソフト</a><br>お問い合わせ：<a href="https://shioya-soft.com/support/">サポートページ</a><br><a href="https://shioya-soft.com/terms/">利用規約</a> ／ <a href="https://shioya-soft.com/privacy/">プライバシーポリシー</a>`))}`;
     return pageShell({
         title: 'このサイトについて | しおやフットボール',

@@ -144,8 +144,8 @@ validDates.forEach((targetDate, index) => {
     </script>
     
     <link rel="preload" href="../../font/split/shioya-hand.0.woff2" as="font" type="font/woff2" crossorigin>
-    <script src="../../theme.js?v=2026121804"></script>
-    <link rel="stylesheet" href="../../common.css?v=2026121804">
+    <script src="../../theme.js?v=2026121810"></script>
+    <link rel="stylesheet" href="../../common.css?v=2026121810">
 
     <style>
         /* 日別ページだけのスタイル（2026-12-17 作り直し：箱をやめ、線で区切る。試合は common.css の .match-card） */
@@ -260,7 +260,7 @@ validDates.forEach((targetDate, index) => {
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
-    <script src="../../auth.js?v=2026121804"></script> <!-- Firebase の初期化と、ログイン中の最推しの判定（isFavoritePlayer） -->
+    <script src="../../auth.js?v=2026121810"></script> <!-- Firebase の初期化と、ログイン中の最推しの判定（isFavoritePlayer） -->
     <script>
         document.addEventListener("DOMContentLoaded", () => {
             fetch('../../japanese_players.json').then(res => res.json()).then(playerDict => {
@@ -341,8 +341,8 @@ let calendarHtmlContent = `<!DOCTYPE html>
     <meta name="description" content="海外で活躍する日本人サッカー選手の過去の試合結果・成績をカレンダーから確認できます。">
     <title>海外サッカー日本人選手の過去の試合結果（日付別） | しおやフットボール</title>
     <link rel="canonical" href="https://football.shioya-soft.com/archive/">
-    <script src="../theme.js?v=2026121804"></script>
-    <link rel="stylesheet" href="../common.css?v=2026121804">
+    <script src="../theme.js?v=2026121810"></script>
+    <link rel="stylesheet" href="../common.css?v=2026121810">
     <style>
         /* カレンダーだけのスタイル（2026-12-17 作り直し：箱をやめ、線で区切る） */
         .calendar-container { max-width: 560px; margin: 0 auto; padding: 14px 18px 18px; border-bottom: 1px solid var(--line); }
@@ -394,7 +394,7 @@ let calendarHtmlContent = `<!DOCTYPE html>
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
-    <script src="../auth.js?v=2026121804"></script>
+    <script src="../auth.js?v=2026121810"></script>
     <script>
         const validDates = ${JSON.stringify(validDates)};
         const playerAppearanceMap = ${JSON.stringify(playerAppearanceMap)};
