@@ -955,7 +955,7 @@ ${sec('更新のしかた', p(`毎朝9時ごろに、前日・当日・翌日の
 ${sec('データの出どころと注意点', p(`試合・成績・選手のプロフィール・経歴のデータは、サッカーのデータサービス API-Football（API-Sports）から取得しています。評価点は同サービスの数値です。データの都合で、一部の試合の記録が欠けたり、ほかのサイトと数字が異なったりすることがあります。お気づきの点は下のお問い合わせからお知らせください。`))}
 ${sec('移籍情報・配信情報について', p(`<a href="../transfer.html" style="color:#8b4513;">移籍情報</a>は、クラブの公式発表や報道を管理人が確認して、手作業で載せています。<a href="../watch/" style="color:#8b4513;">日本で観る方法</a>の配信情報は、各配信サービスの公表内容をもとに確認した日付とあわせて載せています。放送・配信の予定は変わることがあるため、最新の情報は各サービスでご確認ください。`))}
 ${sec('アプリ版', p(`同じ内容を iPhone アプリ「しおやフットボール」でも見られます。アプリでは、お気に入りの選手（最推し）を登録して、その選手の試合を目立たせることもできます。詳しくは<a href="https://shioya-soft.com/football/" style="color:#8b4513;">アプリの紹介ページ</a>をご覧ください。`))}
-${sec('運営者・お問い合わせ', p(`運営：<a href="https://shioya-soft.com/" style="color:#8b4513;">しおやソフト</a>（個人で運営しているサイトです）<br>お問い合わせ：<a href="https://shioya-soft.com/support/" style="color:#8b4513;">サポートページ</a><br><a href="https://shioya-soft.com/terms/" style="color:#8b4513;">利用規約</a> ／ <a href="https://shioya-soft.com/privacy/" style="color:#8b4513;">プライバシーポリシー</a>`))}`;
+${sec('運営者・お問い合わせ', p(`運営：<a href="https://shioya-soft.com/" style="color:#8b4513;">しおやソフト</a><br>お問い合わせ：<a href="https://shioya-soft.com/support/" style="color:#8b4513;">サポートページ</a><br><a href="https://shioya-soft.com/terms/" style="color:#8b4513;">利用規約</a> ／ <a href="https://shioya-soft.com/privacy/" style="color:#8b4513;">プライバシーポリシー</a>`))}`;
     return pageShell({
         title: 'このサイトについて | しおやフットボール',
         description: `しおやフットボールは、海外のクラブでプレーする日本人サッカー選手${built.length}人の試合日程（日本時間）・結果・成績を毎朝更新しているサイトです。掲載の範囲、更新のしかた、データの出どころ、運営者について。`,
