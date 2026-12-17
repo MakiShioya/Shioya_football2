@@ -36,6 +36,8 @@ async function loadDashboard() {
         console.error(error);
         document.getElementById('leaders-container').innerHTML = 
             '<p class="empty-note">データがありません。</p>';
+    } finally {
+        if (window.shioyaReady) window.shioyaReady(); // アプリのロード画面を閉じる（theme.js）
     }
 }
 

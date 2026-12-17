@@ -449,3 +449,22 @@ main { padding-bottom: calc(10rem + env(safe-area-inset-bottom)); } /* 下のメ
 .auth-lead { font-size: 0.95rem; text-align: left; line-height: 1.6; }
 .auth-hint { font-size: 0.8rem; color: var(--sub); }
 .auth-foot { margin-top: 15px; border-top: 1px solid var(--line); padding-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+
+/* ---- アプリだけ（theme.js が <html data-app="1"> と class="app-wait" を付ける。2026-12-18） ---- */
+/* 検索向けの文（道しるべ・下の案内・長い説明文など）はアプリでは出さない */
+html[data-app] .web-only { display: none !important; }
+/* アプリ用の短い文（Web では出さない） */
+html:not([data-app]) .app-only { display: none !important; }
+/* 中身がそろうまでのロード画面：上の帯と下のメニューはそのまま、中身の代わりに輪と「読み込み中」 */
+html.app-wait body > :not(.top-bar):not(.bottom-menu):not(.modal-overlay), html.app-wait .top-bar h1 { visibility: hidden; }
+html.app-wait body::after {
+    content: ""; position: fixed; left: 50%; top: 40%; width: 28px; height: 28px; margin: -14px 0 0 -14px;
+    border: 3px solid var(--line); border-top-color: var(--accent); border-radius: 50%;
+    animation: app-spin 0.9s linear infinite; z-index: 50;
+}
+html.app-wait body::before {
+    content: "読み込み中"; position: fixed; left: 0; right: 0; top: calc(40% + 26px);
+    text-align: center; color: var(--sub); font-size: 0.85rem; z-index: 50;
+}
+@keyframes app-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { html.app-wait body::after { animation-duration: 2.4s; } }

@@ -147,6 +147,8 @@ async function loadMatches() {
     } catch (error) {
         console.error('Display Error:', error);
         container.innerHTML = '<p class="empty-note is-error">データの取得に失敗しました。</p>';
+    } finally {
+        if (window.shioyaReady) window.shioyaReady(); // アプリのロード画面を閉じる（theme.js）
     }
 }
 

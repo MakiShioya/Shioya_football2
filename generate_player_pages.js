@@ -212,7 +212,7 @@ function broadcastTableHtml(entries) {
                 ${e.services.map(sv => `<div class="pp-line"><b>${serviceLink(sv.name)}</b>：${esc(sv.type)}${sv.price ? `（${esc(sv.price)}）` : ''}${sv.note ? ` ・ ${esc(sv.note)}` : ''}</div>`).join('')}${sourceHtml(e)}
             </div>`).join('') + `
             <div class="pp-note">${esc(BROADCASTS.note || '')}（${esc(BROADCASTS.checked || '')} 時点）</div>
-            <div class="pp-note"><a href="../../watch/">ほかのリーグ・大会も含めた「海外サッカーを日本で観る方法」</a></div>`;
+            <div class="pp-note web-only"><a href="../../watch/">ほかのリーグ・大会も含めた「海外サッカーを日本で観る方法」</a></div>`;
 }
 // チームが今季戦っている大会の配信の項目（リーグ → 欧州カップ → 国内カップの順。重複なし）
 function teamBroadcasts(team) {
@@ -363,7 +363,8 @@ const STYLE = `
         /* 選んでいる物は塗る（トップの日付のタブと同じ形。2026-12-17） */
         .pl-sort button.on, .sf-bar button.on, .st-bar a.on { background: var(--chip-bg); color: var(--chip-text); border-color: var(--frame); }`;
 
-function pageShell({ title, description, canonical, depth, h1, breadcrumbHtml, jsonLd, body, noindex = false }) {
+// appH1：アプリで出すときの短い題（検索向けの言葉を省く。theme.js が差し替える。2026-12-18 塩谷さんと決めた）
+function pageShell({ title, description, canonical, depth, h1, appH1, breadcrumbHtml, jsonLd, body, noindex = false }) {
     const up = '../'.repeat(depth);
     return `<!DOCTYPE html>
 <html lang="ja">
@@ -391,21 +392,21 @@ function pageShell({ title, description, canonical, depth, h1, breadcrumbHtml, j
     <meta name="theme-color" content="#D5CBB7">
     <link rel="alternate" type="application/rss+xml" title="しおやフットボール｜海外日本人選手のゴール・アシスト" href="${SITE}/feed.xml">
     <link rel="preload" href="${up}font/split/shioya-hand.0.woff2" as="font" type="font/woff2" crossorigin>
-    <script src="${up}theme.js?v=2026121810"></script>
-    <link rel="stylesheet" href="${up}common.css?v=2026121810">
+    <script src="${up}theme.js?v=2026121811"></script>
+    <link rel="stylesheet" href="${up}common.css?v=2026121811">
     <style>${STYLE}
     </style>
     <script src="/ga.js" defer></script>
 </head>
 <body>
     <header class="top-bar">
-        <h1>${h1}</h1>
+        <h1${appH1 ? ` data-app-title="${appH1}"` : ''}>${h1}</h1>
     </header>
-    <nav class="breadcrumb-nav" aria-label="パンくずリスト">${breadcrumbHtml}</nav>
+    <nav class="breadcrumb-nav web-only" aria-label="パンくずリスト">${breadcrumbHtml}</nav>
     <main class="pp-wrap">
 ${body}
-        <div class="pp-back"><a href="${up}index.html">今日の日本人選手の試合日程を見る</a></div>
-        <div class="pp-note"><a href="${up}results/">直近1週間の結果</a> ／ <a href="${up}standings/">順位表</a> ／ <a href="${up}europe/">CL・ELの日本人</a> ／ <a href="${up}ranking/">得点ランキング</a> ／ <a href="${up}about/">このサイトについて</a> ／ <a href="${up}watch/">日本で観る方法</a> ／ 運営：<a href="https://shioya-soft.com/">しおやソフト</a></div>
+        <div class="pp-back web-only"><a href="${up}index.html">今日の日本人選手の試合日程を見る</a></div>
+        <div class="pp-note web-only"><a href="${up}results/">直近1週間の結果</a> ／ <a href="${up}standings/">順位表</a> ／ <a href="${up}europe/">CL・ELの日本人</a> ／ <a href="${up}ranking/">得点ランキング</a> ／ <a href="${up}about/">このサイトについて</a> ／ <a href="${up}watch/">日本で観る方法</a> ／ 運営：<a href="https://shioya-soft.com/">しおやソフト</a></div>
     </main>
     <!-- 下部メニュー（ほかのページと同じ） -->
     <div class="bottom-menu">
@@ -637,13 +638,13 @@ function playerPage(p) {
         <section class="pp-card pp-profile">
             <div class="pp-name">${esc(p.full)}</div>
             <div class="pp-sub"><a href="../../team/${teamSlug(p.team)}/">${esc(tJP)}</a>${lgJP ? ' ／ ' + (LEAGUE_PAGES[p.league] ? `<a href="../../league/${LEAGUE_PAGES[p.league].slug}/">${esc(lgJP)}</a>` : esc(lgJP)) : ''}</div>${rankLineHtml(p.team, p.league)}${profileHtml}
-            <p class="pp-lead">${PARTIAL_RECORDS.includes(p.full) ? `${SEASON_LABEL}シーズンの途中までの出場記録を取り込み中です。下の成績は一部の試合だけの合計です。` : lead}${latestSentence(p) ? ' ' + esc(latestSentence(p)) : ''}${nextSentence(p) ? ' ' + esc(nextSentence(p)) : ''}${lastSentence ? ' ' + esc(lastSentence) : ''}</p>
+            <p class="pp-lead web-only">${PARTIAL_RECORDS.includes(p.full) ? `${SEASON_LABEL}シーズンの途中までの出場記録を取り込み中です。下の成績は一部の試合だけの合計です。` : lead}${latestSentence(p) ? ' ' + esc(latestSentence(p)) : ''}${nextSentence(p) ? ' ' + esc(nextSentence(p)) : ''}${lastSentence ? ' ' + esc(lastSentence) : ''}</p>
         </section>
 
         <section class="pp-card">
             <h2>${esc(p.short)}の次の試合（日本時間）</h2>${upcomingHtml}${p.upcoming.slice(0, NEXT_DETAIL).some(m => m.tentative) ? `
             <div class="pp-note">${TENTATIVE_NOTE}</div>` : ''}
-            <div class="pp-note"><a href="../../schedule/">海外日本人選手の今週の試合日程（全選手）</a></div>
+            <div class="pp-note web-only"><a href="../../schedule/">海外日本人選手の今週の試合日程（全選手）</a></div>
         </section>
 ${restHtml}
 ${teamBroadcasts(p.team).length ? `
@@ -692,6 +693,7 @@ ${matesHtml}${leagueHtml}
     return pageShell({
         title, description, canonical, depth: 2,
         h1: `${esc(p.full)}<br>試合日程・結果・成績`,
+        appH1: esc(p.full),
         breadcrumbHtml: `<a href="../../index.html">TOP</a> ＞ <a href="../">海外日本人選手一覧</a> ＞ <span>${esc(p.full)}</span>`,
         jsonLd, body,
         noindex: isThin(p)
@@ -776,7 +778,7 @@ function indexPage() {
     const body = `
         <!-- 選手一覧の上の説明文は無し（2026-12-18 塩谷さん「全部いらない」） -->
 ${tableHtml}
-        <section class="pp-card">
+        <section class="pp-card web-only">
             <h2>リーグ別の日本人選手</h2>
             ${groups.filter(g => g[1].length).map(([label, ps]) => `
             <div class="pp-league">
@@ -790,6 +792,7 @@ ${tableHtml}
         description: `海外でプレーする日本人サッカー選手${built.length}人の一覧（${countText}など）。所属クラブ、${SEASON_LABEL}シーズンの出場・ゴール・アシスト、次の試合日程（日本時間）を毎日更新。名前で探したり、成績で並べ替えたりできます。`,
         canonical, depth: 1,
         h1: '海外日本人サッカー選手一覧',
+        appH1: '選手一覧',
         breadcrumbHtml: `<a href="../index.html">TOP</a> ＞ <span>海外日本人選手一覧</span>`,
         jsonLd: [{
             '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
@@ -920,7 +923,9 @@ function leaguePage(code) {
     const others = leagueCodesWithPlayers.filter(c => c !== code);
     const playing = ps.filter(p => p.total.apps > 0).length;
     const top = ps.find(p => p.total.goals + p.total.assists > 0);
-    const lead = `${label}でプレーする日本人選手は、当サイトの掲載で${ps.length}人（${SEASON_LABEL}シーズンに出場したのは${playing}人、${teams.size}クラブ）です。`
+    // アプリでは最初の1文だけ（残りは検索向けなので Web だけ。2026-12-18）
+    const leadKeep = `${label}でプレーする日本人選手は、当サイトの掲載で${ps.length}人（${SEASON_LABEL}シーズンに出場したのは${playing}人、${teams.size}クラブ）です。`;
+    const lead = leadKeep
         + japaneseRankSentence(code) + seasonSpanSentence(code)
         + (top ? `得点関与がいちばん多いのは${top.full}（${top.total.goals}ゴール・${top.total.assists}アシスト）。` : '')
         + (BROADCASTS.byCode[code] ? `日本では${servicesText(BROADCASTS.byCode[code])}で視聴できます。` : '')
@@ -929,7 +934,7 @@ function leaguePage(code) {
     const body = `
         <section class="pp-card pp-profile">
             <div class="pp-name" style="font-size:1.3rem;">${esc(L.name)}の日本人選手</div>
-            <p class="pp-lead">${esc(lead)}</p>
+            <p class="pp-lead">${esc(leadKeep)}<span class="web-only">${esc(lead.slice(leadKeep.length))}</span></p>
         </section>
 ${STND[code] ? `
         <section class="pp-card">
@@ -940,7 +945,7 @@ ${STND[code] ? `
 ` : ''}
         <section class="pp-card">
             <h2>今後2週間の試合（日本時間）</h2>${upcomingHtml}
-            <div class="pp-note"><a href="../../schedule/">海外日本人選手の今週の試合日程（全リーグ）</a></div>
+            <div class="pp-note web-only"><a href="../../schedule/">海外日本人選手の今週の試合日程（全リーグ）</a></div>
         </section>
 ${BROADCASTS.byCode[code] ? `
         <section class="pp-card">
@@ -985,6 +990,7 @@ ${BROADCASTS.byCode[code] ? `
         description: `${label}でプレーする日本人サッカー選手${ps.length}人の試合日程（日本時間）と、${SEASON_LABEL}シーズンの出場・ゴール・アシスト・評価点、直近の結果。毎日更新。`,
         canonical, depth: 2,
         h1: `${esc(L.name)}の日本人選手<br>試合日程・成績`,
+        appH1: esc(L.name),
         breadcrumbHtml: `<a href="../../index.html">TOP</a> ＞ <a href="../../player/">海外日本人選手一覧</a> ＞ <span>${esc(L.name)}</span>`,
         jsonLd: [{
             '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
@@ -1107,6 +1113,7 @@ ${detailHtml}
         description: `プレミアリーグ・ラ・リーガ・ブンデスリーガ・チャンピオンズリーグなど、日本人選手がプレーする海外サッカーのリーグ・大会を日本で観られる配信サービス（U-NEXT・DAZN・WOWOW・ABEMA など）と無料中継をまとめました。${BROADCASTS.checked || ''} 時点。`,
         canonical, depth: 1,
         h1: '海外サッカーを<br>日本で観る方法',
+        appH1: '日本で観る方法',
         breadcrumbHtml: `<a href="../index.html">TOP</a> ＞ <span>日本で観る方法</span>`,
         jsonLd: [{
             '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
@@ -1139,7 +1146,7 @@ ${sec('更新のしかた', p(`毎朝9時ごろに、前日・当日・翌日の
 ${sec('データの出どころと注意点', p(`試合・成績・選手のプロフィール・経歴のデータは、サッカーのデータサービス API-Football（API-Sports）から取得しています。評価点は同サービスの数値です。データの都合で、一部の試合の記録が欠けたり、ほかのサイトと数字が異なったりすることがあります。お気づきの点は下のお問い合わせからお知らせください。`))}
 ${sec('移籍情報・配信情報について', p(`<a href="../transfer.html">移籍情報</a>は、クラブの公式発表や報道を管理人が確認して、手作業で載せています。<a href="../watch/">日本で観る方法</a>の配信情報は、各配信サービスの公表内容をもとに確認した日付とあわせて載せています。放送・配信の予定は変わることがあるため、最新の情報は各サービスでご確認ください。`))}
 ${sec('広告について', p(`このサイトには、Google AdSense の広告が表示されます。また、配信サービスへのリンクのうち「（広告）」と書いてあるものは、広告（アフィリエイト）のリンクです。リンク先で申し込みがあると、運営者に報酬が支払われることがあります。掲載する内容（試合日程・成績・配信の情報）は、広告の有無で変えていません。`))}
-${sec('アプリ版', p(`同じ内容を iPhone アプリ「しおやフットボール」でも見られます。アプリでは、お気に入りの選手を登録して、その選手の試合を目立たせることもできます。詳しくは<a href="https://shioya-soft.com/football/">アプリの紹介ページ</a>をご覧ください。`))}
+${sec('アプリ版', p(`同じ内容を iPhone アプリ「しおやフットボール」でも見られます。アプリでは、お気に入りの選手を登録して、その選手の試合を目立たせることもできます。詳しくは<a href="https://shioya-soft.com/football/">アプリの紹介ページ</a>をご覧ください。`)).replace('<section class="pp-card">', '<section class="pp-card web-only">')}
 ${sec('運営者・お問い合わせ', p(`運営：<a href="https://shioya-soft.com/">しおやソフト</a><br>お問い合わせ：<a href="https://shioya-soft.com/support/">サポートページ</a><br><a href="https://shioya-soft.com/terms/">利用規約</a> ／ <a href="https://shioya-soft.com/privacy/">プライバシーポリシー</a>`))}`;
     return pageShell({
         title: 'このサイトについて | しおやフットボール',
@@ -1253,6 +1260,7 @@ ${nextWeek.replace(/class="pp-card sf-day"/g, 'class="pp-card sf-day sf-next"')}
         description: `海外サッカーでプレーする日本人選手の今週（${label(todayKey)}〜${label(lastDay)}）の試合は${weekCount}試合。来週までの日程（日本時間）、リーグ戦・カップ戦・欧州大会の対戦カード、キックオフ時刻、所属する日本人選手、日本での視聴方法を毎朝更新。`,
         canonical, depth: 1,
         h1: '海外日本人選手<br>今週の試合日程',
+        appH1: '今週・来週の日程',
         breadcrumbHtml: `<a href="../index.html">TOP</a> ＞ <span>今週の試合日程</span>`,
         jsonLd: [{
             '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
@@ -1327,16 +1335,17 @@ function teamPage(team) {
 
     const others = teamsWithPlayers.filter(t => t !== team && teamLeague[t] && teamLeague[t] === code);
     const next = upcoming[0];
+    const leadWeb = `日本時間の試合日程と、日本人選手の今季成績・直近の結果を毎日更新しています。`; // 検索向け（Web だけ）
     const lead = `${tJP}${lgLabel ? `（${lgLabel}）` : ''}に所属する日本人選手は${ps.length}人です（${names}）。`
         + (next ? `次の試合は${mdJP(mjst(next.utcDate))}の${compJP(next.competition?.code, next.competition?.name)}、${teamJP(next.homeTeam.name === team ? next.awayTeam.name : next.homeTeam.name)}戦で、日本時間${mjst(next.utcDate).time}キックオフ${next.tentative ? '予定' : ''}です。` : '')
-        + `日本時間の試合日程と、日本人選手の今季成績・直近の結果を毎日更新しています。`;
+        + leadWeb;
     const tb = teamBroadcasts(team);
 
     const body = `
         <section class="pp-card pp-profile">
             <div class="pp-name" style="font-size:1.3rem;">${esc(tJP)}の日本人選手</div>
             ${code && LEAGUE_PAGES[code] && leagueCodesWithPlayers.includes(code) ? `<div class="pp-sub"><a href="../../league/${LEAGUE_PAGES[code].slug}/">${esc(lgLabel)}</a></div>` : (lgLabel ? `<div class="pp-sub">${esc(lgLabel)}</div>` : '')}${rankLineHtml(team, code)}
-            <p class="pp-lead">${esc(lead)}</p>
+            <p class="pp-lead">${esc(lead.slice(0, lead.length - leadWeb.length))}<span class="web-only">${esc(leadWeb)}</span></p>
         </section>
 
         <section class="pp-card">
@@ -1353,7 +1362,7 @@ function teamPage(team) {
 
         <section class="pp-card">
             <h2>${esc(tJP)}の次の試合（日本時間）</h2>${upcomingHtml}
-            <div class="pp-note"><a href="../../schedule/">海外日本人選手の今週の試合日程（全チーム）</a></div>
+            <div class="pp-note web-only"><a href="../../schedule/">海外日本人選手の今週の試合日程（全チーム）</a></div>
         </section>
 ${tb.length ? `
         <section class="pp-card">
@@ -1376,6 +1385,7 @@ ${others.length ? `
         title: `${tJP}の日本人選手 試合日程・結果 | しおやフットボール`,
         description: desc, canonical, depth: 2,
         h1: `${esc(tJP)}の日本人選手<br>試合日程・結果`,
+        appH1: esc(tJP),
         breadcrumbHtml: `<a href="../../index.html">TOP</a> ＞ <a href="../../player/">海外日本人選手一覧</a> ＞ <span>${esc(tJP)}</span>`,
         jsonLd: [{
             '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
@@ -1469,6 +1479,7 @@ ${tables.map(t => `
             + (top(G).length ? `${asOf}時点の得点王は${top(G).map(r => r.p.full).join('・')}（${G.rows[0].value}ゴール）。` : '') + '毎朝更新。',
         canonical, depth: 1,
         h1: '海外日本人選手<br>得点・アシストランキング',
+        appH1: '得点・アシスト',
         breadcrumbHtml: `<a href="../index.html">TOP</a> ＞ <span>得点・アシストランキング</span>`,
         jsonLd: [{
             '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
@@ -1556,7 +1567,7 @@ function standingsPage(code) {
     const body = `${STANDINGS_STYLE}
         <section class="pp-card pp-profile">
             <div class="pp-name" style="font-size:1.3rem;">${esc(info.name)}の順位表</div>
-            <p class="pp-lead">${esc(lead)}</p>
+            <p class="pp-lead web-only">${esc(lead)}</p>
         </section>
 
         <section class="pp-card">
@@ -1592,6 +1603,7 @@ ${next.length ? `
         description: `${label}の${SEASON_LABEL}シーズンの順位表（${lastDay}までの結果）。日本人選手${jpCount}人の所属クラブに印を付け、${jpRows.slice(0, 3).map(r => `${teamJP(r.team)}${r.rank}位`).join('、')}など、勝点・得失点差・直近5試合・先週からの動きを毎朝更新。`,
         canonical, depth: 2,
         h1: `${esc(info.name)}<br>順位表 ${SEASON_LABEL}`,
+        appH1: `${esc(info.name)} 順位表`,
         breadcrumbHtml: `<a href="../../index.html">TOP</a> ＞ <a href="../">順位表</a> ＞ <span>${esc(info.name)}</span>`,
         jsonLd: [{
             '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
@@ -1666,6 +1678,7 @@ ${standingsCodes.map(card).join('')}
         description: `海外サッカー${standingsCodes.length}大会の${SEASON_LABEL}シーズンの順位表（全クラブ）。勝点・勝敗・得失点差・直近5試合・先週からの順位の動きを毎朝更新。日本人選手の所属クラブ（${clubs.length}クラブ）には印と選手名。プレミアリーグ、ラ・リーガ、ブンデスリーガ、ベルギー、オランダ、CL・EL・ECLなど。`,
         canonical, depth: 1,
         h1: `海外サッカー順位表<br>${SEASON_LABEL}`,
+        appH1: '順位表',
         breadcrumbHtml: '<a href="../index.html">TOP</a> ＞ <span>順位表</span>',
         jsonLd: [{
             '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
@@ -1813,6 +1826,7 @@ ${compHtml}
         description: `${SEASON_LABEL}シーズンのチャンピオンズリーグ（CL）・ヨーロッパリーグ（EL）・カンファレンスリーグ（ECL）に出ている日本人選手の一覧（${active.map(c => `${c.code} ${c.members.length}人`).join('・')}）。次の試合の日本時間、出場・ゴール・アシスト、直近の結果、視聴方法を毎朝更新。`,
         canonical, depth: 1,
         h1: 'CL・EL・ECLの<br>日本人選手',
+        appH1: 'CL・EL・ECL',
         breadcrumbHtml: `<a href="../index.html">TOP</a> ＞ <span>欧州カップ戦の日本人選手</span>`,
         jsonLd: [{
             '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
@@ -1884,6 +1898,7 @@ ${videoSection('この1週間の公式ハイライト動画', VIDEOS.filter(v =>
         description: `海外サッカーの日本人選手の試合結果まとめ。${span ? `${span}は${ms.length}試合に${played.length}人が出場し、合計${goalTotal}ゴール・${assistTotal}アシスト。` : ''}${contrib.length ? `${contrib.slice(0, 3).map(t => `${t.p.full}（${ga(t)}）`).join('、')}ほか、` : ''}全選手の出場時間・評価点を毎朝更新。`,
         canonical, depth: 1,
         h1: '海外日本人選手<br>直近1週間の試合結果',
+        appH1: '直近1週間の結果',
         breadcrumbHtml: `<a href="../index.html">TOP</a> ＞ <span>直近1週間の試合結果</span>`,
         jsonLd: {
             '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [

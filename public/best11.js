@@ -109,6 +109,8 @@ async function loadBest11(targetFile = null) {
         console.error("表示エラー:", error);
         container.innerHTML = '<p class="empty-note">データ集計中です。</p>';
         listContainer.innerHTML = ''; 
+    } finally {
+        if (window.shioyaReady) window.shioyaReady(); // アプリのロード画面を閉じる（theme.js）
     }
 }
 

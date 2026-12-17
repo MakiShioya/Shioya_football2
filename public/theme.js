@@ -68,6 +68,31 @@
         location.href = APP_ROOT + to;
     }
     window.shioyaGo = go;
+
+    // ---- アプリだけの見せ方（2026-12-18 塩谷さんと決めた） ----
+    // ・<html data-app="1">：検索向けの文（class="web-only"）を隠す（common.css）。上の帯の題は data-app-title の短い題に
+    // ・<html class="app-wait">：中身がそろうまでロード画面（common.css）。データを読む画面（DATA_PAGES）は、
+    //   各ページの JS が描き終えたら window.shioyaReady() を呼ぶ。ほかのページは字が読み込まれたら見せる。
+    //   Web では何もしない（ロード画面は Google の評価に響くため）
+    var DATA_PAGES = { '/': 1, '/index.html': 1, '/performance.html': 1, '/best11.html': 1, '/transfer.html': 1, '/dashboard.html': 1 };
+    var revealed = false;
+    function reveal() { revealed = true; root.classList.remove('app-wait'); }
+    window.shioyaReady = reveal;
+    if (IS_APP) {
+        root.setAttribute('data-app', '1');
+        root.classList.add('app-wait');
+        setTimeout(reveal, 8000); // 何かで合図が来なくても、8秒で見せる
+    }
+    function appReady() {
+        if (!IS_APP) return;
+        var h = document.querySelector('.top-bar h1[data-app-title]');
+        if (h) { h.textContent = h.getAttribute('data-app-title'); h.removeAttribute('data-app-title'); }
+        if (location.pathname === SHELL && document.getElementById('pg-msg')) return; // 枠ページは、取ってきたページを書くまで待つ
+        if (DATA_PAGES[location.pathname] || revealed) return;
+        var done = false, show = function () { if (!done) { done = true; reveal(); } };
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(show);
+        setTimeout(show, 1500);
+    }
     if (IS_APP) {
         document.addEventListener('click', function (e) {
             if (e.defaultPrevented || e.button) return;
@@ -272,7 +297,7 @@
     // ほかのタブで切り替えたとき
     window.addEventListener('storage', function (e) { if (e.key === KEY_MODE || e.key === KEY_THEME || e.key === KEY_TEXT) apply(); });
 
-    var ready = function () { ensureMenu(); addSwitches(); markCurrentMenu(); fitTitle(); };
+    var ready = function () { appReady(); ensureMenu(); addSwitches(); markCurrentMenu(); fitTitle(); };
     window.addEventListener('resize', function () { fitTitle(); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitTitle);
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready);

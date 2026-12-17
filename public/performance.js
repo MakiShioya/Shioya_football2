@@ -173,6 +173,8 @@ async function loadPerformance() {
     } catch (error) {
         console.error("Fatal Error:", error);
         container.innerHTML = '<p class="empty-note is-error">データの表示中にエラーが発生しました。</p>';
+    } finally {
+        if (window.shioyaReady) window.shioyaReady(); // アプリのロード画面を閉じる（theme.js）
     }
 }
 

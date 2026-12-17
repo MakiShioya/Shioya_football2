@@ -44,6 +44,8 @@ async function loadTransferDataForApp() {
     } catch (error) {
         console.error("移籍データの取得に失敗しました:", error);
         document.getElementById('transfer-list').innerHTML = '<p class="empty-note is-error">データの読み込みに失敗しました。</p>';
+    } finally {
+        if (window.shioyaReady) window.shioyaReady(); // アプリのロード画面を閉じる（theme.js）
     }
 }
 

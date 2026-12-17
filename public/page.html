@@ -14,8 +14,8 @@
       ・リンクを押したときのアプリの中での行き先は theme.js が振り分ける
       Web で開かれたときは、そのページへそのまま移る。
     -->
-    <script src="/theme.js?v=2026121810"></script>
-    <link rel="stylesheet" href="/common.css?v=2026121810">
+    <script src="/theme.js?v=2026121811"></script>
+    <link rel="stylesheet" href="/common.css?v=2026121811">
     <style>
         .pg-msg { padding: 2rem 1rem; text-align: center; color: var(--sub); }
         .pg-msg button { margin-top: 1rem; }
@@ -48,7 +48,10 @@
             .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
             .then(function (html) {
                 // 本番のページの住所を基準にする（CSS・JS・画像・リンク）。拡大しない設定はアプリの他の画面と同じ
+                // 新しいページの CSS が届くまでの一瞬も、白くならないよう今の背景の色に
+                var bg = getComputedStyle(document.body).backgroundColor;
                 var head = '<base href="' + esc(url) + '">'
+                    + '<style>html{background:' + bg + '}</style>'
                     + '<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">';
                 html = html.replace(/<meta name="viewport"[^>]*>/gi, '');
                 html = html.replace(/<head[^>]*>/i, function (h) { return h + head; });
@@ -57,6 +60,7 @@
                 document.close();
             })
             .catch(function () {
+                if (window.shioyaReady) window.shioyaReady(); // ロード画面を閉じて、知らせを見せる
                 var msg = document.getElementById('pg-msg');
                 msg.innerHTML = '読み込めませんでした。電波の良い所で、もう一度お試しください。<br>'
                     + '<button type="button" class="btn-frame" onclick="location.reload()">もう一度読み込む</button>';
