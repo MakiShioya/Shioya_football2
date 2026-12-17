@@ -30,6 +30,8 @@ function scanFile(file) {
         let text = fs.readFileSync(file, 'utf8');
         // HTML の構造化データ（JSON-LD）は画面に出ないので調べない（会場名などに特殊な文字が入る）
         if (file.endsWith('.html')) text = text.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '');
+        // 配信サービスの動画の題名（yt-title）は端末の字で出すので調べない（2026-12-17〜）
+        if (file.endsWith('.html')) text = text.replace(/<span class="yt-title">[\s\S]*?<\/span>/g, '');
         scanText(text, path.relative(ROOT, file));
     } catch (e) { /* 読めないファイルは飛ばす */ }
 }

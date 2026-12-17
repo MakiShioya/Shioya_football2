@@ -1,0 +1,15 @@
+{
+  "name": "しおやフットボール｜海外日本人選手の試合日程・成績",
+  "short_name": "しおやフットボール",
+  "description": "海外でプレーする日本人サッカー選手の試合日程（日本時間）・結果・成績・順位表",
+  "lang": "ja",
+  "start_url": "/?source=homescreen",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ECDBBF",
+  "theme_color": "#432517",
+  "icons": [
+    { "src": "/favicon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

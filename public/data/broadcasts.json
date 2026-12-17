@@ -155,6 +155,25 @@
           "note": "注目試合のみ"
         }
       ]
+    },
+    "SD": {
+      "name": "セグンダ・ディビシオン（スペイン2部）",
+      "services": [
+        {
+          "name": "DAZN",
+          "type": "有料",
+          "note": "一部の試合のみ（LaLiga公式の日本向け案内では、12月の第19節11試合のうち1試合）"
+        },
+        {
+          "name": "U-NEXT サッカーパック",
+          "type": "有料",
+          "note": "LaLiga公式の日本向け案内に名前あり。対象の試合は公式の案内で確認"
+        }
+      ],
+      "source": {
+        "label": "LaLiga公式の日本向け案内",
+        "url": "https://www.laliga.com/en-JP/where-to-watch-laliga-hypermotion"
+      }
     }
   },
   "byName": {
@@ -220,5 +239,55 @@
       ],
       "source": "ABEMA アプリの番組表（塩谷さん確認 2026-12-16）"
     }
-  ]
+  ],
+  "officialLinks": {
+    "_説明": "日本での配信を確かめられなかったリーグの、公式サイトへのリンク（2026-12-17。日本で観られるとは書かない）",
+    "ELC": {
+      "label": "EFL（イングランド・フットボールリーグ）公式",
+      "url": "https://www.efl.com/"
+    },
+    "SPL": {
+      "label": "SPFL（スコットランド・プロサッカーリーグ）公式",
+      "url": "https://spfl.co.uk/"
+    },
+    "BL2": {
+      "label": "ブンデスリーガ公式「日本の放送局」の案内（試合ごとの放送局は試合の3日前から表示）",
+      "url": "https://www.bundesliga.com/en/bundesliga/info/broadcasters/japan/jp"
+    },
+    "SSL": {
+      "label": "スイス・フットボールリーグ公式",
+      "url": "https://sfl.ch/"
+    },
+    "ABL": {
+      "label": "オーストリア・ブンデスリーガ公式",
+      "url": "https://www.bundesliga.at/"
+    }
+  },
+  "serviceLinks": {
+    "_説明": "配信サービスの公式サイト（url）と、広告（アフィリエイト）のリンク（affiliateUrl。空なら使わない）。affiliateUrl があると「（広告）」と書いて rel=\"sponsored\" を付ける（Web の生成ページだけ。アプリ（app.js）では使わない）。2026-12-17〜",
+    "DAZN": {
+      "url": "https://www.dazn.com/ja-JP/home",
+      "affiliateUrl": ""
+    },
+    "ABEMA de DAZN": {
+      "url": "https://abema.tv/",
+      "affiliateUrl": ""
+    },
+    "ABEMA": {
+      "url": "https://abema.tv/",
+      "affiliateUrl": ""
+    },
+    "U-NEXT サッカーパック": {
+      "url": "https://video.unext.jp/",
+      "affiliateUrl": ""
+    },
+    "WOWOWオンデマンド": {
+      "url": "https://www.wowow.co.jp/",
+      "affiliateUrl": ""
+    },
+    "Lemino プレミアム": {
+      "url": "https://lemino.docomo.ne.jp/",
+      "affiliateUrl": ""
+    }
+  }
 }

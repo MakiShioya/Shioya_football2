@@ -170,6 +170,7 @@ validDates.forEach((targetDate, index) => {
         .static-back-link { text-align: center; margin: 20px auto 40px; }
         .static-back-link a { color: #8b4513; font-weight: bold; text-decoration: underline; font-size: 0.95rem; }
     </style>
+    <script src="/ga.js" defer></script>
 </head>
 <body class="theme-default">
 
@@ -363,6 +364,7 @@ let calendarHtmlContent = `<!DOCTYPE html>
         .favorite-shine-day { background: linear-gradient(145deg, #fff3e0, #ffecb3) !important; border: 3px solid #ffd700 !important; color: #e91e63 !important; font-weight: 900 !important; box-shadow: 0 0 10px rgba(255, 215, 0, 0.8) !important; z-index: 10; transform: scale(1.05); }
         .favorite-shine-day::after { content: '★'; position: absolute; top: -8px; right: -5px; font-size: 0.8rem; color: #e91e63; text-shadow: 1px 1px 0 #ffd700; }
     </style>
+    <script src="/ga.js" defer></script>
 </head>
 <body class="theme-default">
     <header class="top-bar">
