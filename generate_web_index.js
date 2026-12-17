@@ -227,7 +227,8 @@ function dayListHtml(title, ymd, moreHtml) {
 const yesterday = addDays(dateStr, -1), tomorrow = addDays(dateStr, 1);
 const more = (href, text) => `<div style="text-align: right; margin: 0 0 16px; font-size: 0.85rem;"><a href="${href}" style="color: #8b4513; font-weight: bold;">${text}</a></div>`;
 const daysHtml = dayListHtml('明日', tomorrow, '<div style="margin-bottom: 16px;"></div>')
-    + dayListHtml('昨日', yesterday, more('performance.html', '昨日の日本人選手の成績を見る'));
+    + dayListHtml('昨日', yesterday, more('performance.html', '昨日の日本人選手の成績を見る').replace('margin: 0 0 16px', 'margin: 0 0 4px')
+    + more('results/', '直近1週間の試合結果をまとめて見る'));
 
 // サイトの説明と運営者の情報（検索エンジンと、初めて来た人のため。2026-12-17〜）
 const playerCount = Object.values(JP_TEAM_PLAYERS).reduce((n, ps) => n + Object.keys(ps).length, 0);
@@ -250,7 +251,8 @@ const playerLinksHtml = `
         <div style="text-align: center; margin: 0 0 14px;"><a href="schedule/" style="display: inline-block; padding: 10px 16px; background: #8b4513; color: #ECDBBF; border-radius: 10px; font-weight: bold; text-decoration: none;">今週・来週の試合日程を見る（全選手）</a>
             <div style="margin-top: 8px; font-size: 0.85rem;"><a href="watch/" style="color: #8b4513; font-weight: bold;">海外サッカーを日本で観る方法（配信サービスまとめ）</a></div></div>${daysHtml}
         <h2 style="font-size: 1rem; margin: 0 0 4px; color: #432517;">リーグ別・選手別の試合日程・成績</h2>${playerGroupsHtml}
-        <div style="text-align: right; margin-top: 8px;"><a href="ranking/" style="color: #8b4513; font-weight: bold;">日本人選手の得点・アシストランキング</a></div>
+        <div style="text-align: right; margin-top: 8px;"><a href="europe/" style="color: #8b4513; font-weight: bold;">CL・EL・ECLの日本人選手（日程・成績）</a></div>
+        <div style="text-align: right; margin-top: 4px;"><a href="ranking/" style="color: #8b4513; font-weight: bold;">日本人選手の得点・アシストランキング</a></div>
         <div style="text-align: right; margin-top: 4px;"><a href="player/" style="color: #8b4513; font-weight: bold;">海外日本人選手の一覧へ</a></div>
         ${aboutHtml}
     </section>

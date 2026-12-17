@@ -3,6 +3,8 @@
 //   public/player/<選手名>/index.html … 1人1ページ（今日・明日の試合、今季成績、試合ごとの記録）
 //   public/player/index.html          … 選手一覧（リーグ別）
 //   public/league/<slug>/index.html   … リーグ別ページ（今日・明日の試合、今季成績の表、直近7日の結果）
+//   public/europe/index.html          … 欧州カップ戦（CL・EL・ECL）の日本人選手
+//   public/results/index.html         … 直近1週間の試合結果
 //   public/sitemap_players.xml        … 上のページのサイトマップ（robots.txt から参照）
 // 対象は public/japanese_players.json に載っている選手。辞書から外れた選手のページは消す。
 // データは public/data/matches/ の matches_*.json / stats_*.json だけを使う（API は使わない）。
@@ -347,7 +349,7 @@ function pageShell({ title, description, canonical, depth, h1, breadcrumbHtml, j
     <main class="pp-wrap">
 ${body}
         <div class="pp-back"><a href="${up}index.html">今日の日本人選手の試合日程を見る</a></div>
-        <div class="pp-note"><a href="${up}ranking/" style="color:#8b4513;">得点ランキング</a> ／ <a href="${up}about/" style="color:#8b4513;">このサイトについて</a> ／ <a href="${up}watch/" style="color:#8b4513;">日本で観る方法</a> ／ 運営：<a href="https://shioya-soft.com/" style="color:#8b4513;">しおやソフト</a></div>
+        <div class="pp-note"><a href="${up}results/" style="color:#8b4513;">直近1週間の結果</a> ／ <a href="${up}europe/" style="color:#8b4513;">CL・ELの日本人</a> ／ <a href="${up}ranking/" style="color:#8b4513;">得点ランキング</a> ／ <a href="${up}about/" style="color:#8b4513;">このサイトについて</a> ／ <a href="${up}watch/" style="color:#8b4513;">日本で観る方法</a> ／ 運営：<a href="https://shioya-soft.com/" style="color:#8b4513;">しおやソフト</a></div>
     </main>
     <!-- 下部メニュー（ほかのページと同じ） -->
     <div class="bottom-menu">
@@ -459,13 +461,49 @@ function upcomingRow(m, p) {
             </div>`;
 }
 
+// 月ごとの成績と、出場した試合のチームの勝敗（PK戦は引き分けに数える。今のチームでの試合だけ）
+function monthlyHtml(p) {
+    const played = p.recs.filter(r => parseInt(r.stat.minutes || 0) > 0);
+    if (!played.length || PARTIAL_RECORDS.includes(p.full)) return '';
+    const w = { w: 0, d: 0, l: 0 }, months = new Map();
+    for (const { stat, match: m } of played) {
+        const h = m.score?.fullTime?.home, a = m.score?.fullTime?.away, home = m.homeTeam.name === p.team;
+        if ((home || m.awayTeam.name === p.team) && h !== null && h !== undefined && FINISHED.includes(m.status)) {
+            const diff = home ? h - a : a - h;
+            w[diff > 0 ? 'w' : diff < 0 ? 'l' : 'd']++;
+        }
+        const k = jst(m.utcDate).ymd.slice(0, 7);
+        const t = months.get(k) || { apps: 0, minutes: 0, goals: 0, assists: 0, sum: 0, n: 0 };
+        const r = parseFloat(stat.rating);
+        t.apps++; t.minutes += parseInt(stat.minutes || 0); t.goals += parseInt(stat.goals || 0); t.assists += parseInt(stat.assists || 0);
+        if (!isNaN(r) && r > 0) { t.sum += r; t.n++; }
+        months.set(k, t);
+    }
+    const n = w.w + w.d + w.l;
+    return `
+        <section class="pp-card">
+            <h2>${esc(p.short)}の月ごとの成績</h2>
+            <div class="pp-table-wrap">
+                <table class="pp-table">
+                    <thead><tr><th>月</th><th>出場</th><th>G</th><th>A</th><th>分</th><th>評価</th></tr></thead>
+                    <tbody>${[...months.keys()].sort().reverse().map(k => { const t = months.get(k); return `
+                    <tr><td>${+k.slice(0, 4)}年${+k.slice(5, 7)}月</td><td>${t.apps}</td><td>${t.goals}</td><td>${t.assists}</td><td>${t.minutes}</td><td>${t.n ? (t.sum / t.n).toFixed(2) : '-'}</td></tr>`; }).join('')}
+                    </tbody>
+                </table>
+            </div>${n ? `
+            <p class="pp-lead">${esc(p.full)}が出場した${esc(teamJP(p.team))}の${n}試合のチームの成績は、${w.w}勝${w.d}分${w.l}敗です（PK戦は引き分けに数えています）。</p>` : ''}
+        </section>`;
+}
+
 function playerPage(p) {
     const tJP = teamJP(p.team);
     const lgJP = p.league ? (LEAGUE_ORDER.find(l => l[0] === p.league)?.[1] || '') : '';
     const T = p.total;
     const avg = T.ratingCount ? (T.ratingSum / T.ratingCount).toFixed(2) : '-';
     const canonical = playerUrl(p.full);
-    const title = `${p.full}の試合日程・結果・成績（${tJP}） | しおやフットボール`;
+    // 検索結果で中身が分かるように、題名にも今季の数字を入れる（記録の欠けている選手・出場0の選手は入れない）
+    const titleStats = T.apps > 0 && !PARTIAL_RECORDS.includes(p.full) ? `今季${T.apps}試合${T.goals > 0 ? `${T.goals}ゴール` : ''}${T.assists > 0 ? `${T.assists}アシスト` : ''}${T.goals + T.assists === 0 ? '出場' : ''}` : '';
+    const title = `${p.full}の試合日程・成績${titleStats ? `｜${titleStats}` : ''}（${tJP}） | しおやフットボール`;
     const description = descriptionOf(p, tJP, lgJP);
 
     const lead = T.apps > 0
@@ -569,7 +607,7 @@ ${teamBroadcasts(p.team).length ? `
             <div class="pp-note">リーグ戦・カップ戦・欧州大会の合計。評価点は API-Sports の数値。</div>
         </section>
 
-        ${lastHtml}${careerHtml(p, { todayYmd: jst(new Date().toISOString()).ymd, lastSeasonYear: 2025, playerName: p.short }).html}
+        ${monthlyHtml(p)}${lastHtml}${careerHtml(p, { todayYmd: jst(new Date().toISOString()).ymd, lastSeasonYear: 2025, playerName: p.short }).html}
         <section class="pp-card">
             <h2>試合ごとの記録（新しい順）</h2>${recsHtml}
         </section>
@@ -1031,7 +1069,7 @@ ${nextWeek}` : ''}
         </section>`;
     return pageShell({
         title: '海外日本人選手の今週の試合日程（日本時間） | しおやフットボール',
-        description: `海外サッカーでプレーする日本人選手の今週・来週の試合日程（日本時間）。リーグ戦・カップ戦・欧州大会の対戦カード、キックオフ時刻、所属する日本人選手、日本での視聴方法を毎朝更新。`,
+        description: `海外サッカーでプレーする日本人選手の今週（${label(todayKey)}〜${label(lastDay)}）の試合は${weekCount}試合。来週までの日程（日本時間）、リーグ戦・カップ戦・欧州大会の対戦カード、キックオフ時刻、所属する日本人選手、日本での視聴方法を毎朝更新。`,
         canonical, depth: 1,
         h1: '海外日本人選手<br>今週の試合日程',
         breadcrumbHtml: `<a href="../index.html">TOP</a> ＞ <span>今週の試合日程</span>`,
@@ -1177,6 +1215,7 @@ ${others.length ? `
 // 「海外組 得点ランキング」「日本人 アシスト ランキング」などの検索の入口。
 // 選手ページと同じ数字（今季の公式戦すべて＝リーグ戦・国内カップ戦・欧州カップ戦の合計）で並べる
 const RANK_MAX = 20;          // 1つの表に出す順位（同じ順位の人はまとめて出す）
+const PER90_MIN_MINUTES = 450; // 90分あたりの表に載せる最低の出場時間（5試合分。途中出場の数分だけで上に来ないように）
 const RATING_MIN_APPS = 5;    // 平均評価点の表に載せる最低の出場試合数（1試合だけの高い点が上に来ないように）
 function rankRows(list, valueOf, fmt = v => v) {
     // 同じ数字は同じ順位（1, 2, 2, 4…）。同じ数字の中では出場時間の短い順（効率の良い順）
@@ -1207,6 +1246,7 @@ function rankingPage() {
         { id: 'goals', h: 'ゴール数ランキング', col: 'ゴール', unit: 'ゴール', rows: rankRows(ps, p => p.total.goals) },
         { id: 'assists', h: 'アシスト数ランキング', col: 'アシスト', unit: 'アシスト', rows: rankRows(ps, p => p.total.assists) },
         { id: 'involve', h: '得点関与（ゴール＋アシスト）ランキング', col: '得点関与', unit: '', pre: '得点関与', rows: rankRows(ps, p => p.total.goals + p.total.assists) },
+        { id: 'per90', h: `90分あたりの得点関与ランキング（${PER90_MIN_MINUTES}分以上出場）`, col: '90分あたり', unit: '', rows: rankRows(ps.filter(p => p.total.minutes >= PER90_MIN_MINUTES), p => Math.round((p.total.goals + p.total.assists) * 9000 / p.total.minutes) / 100, v => v.toFixed(2)) },
         { id: 'minutes', h: '出場時間ランキング', col: '出場(分)', unit: '分', rows: rankRows(ps, p => p.total.minutes) },
         { id: 'rating', h: `平均評価点ランキング（${RATING_MIN_APPS}試合以上出場）`, col: '平均評価点', unit: '', rows: rankRows(ps.filter(p => p.total.apps >= RATING_MIN_APPS), avgRating, v => v.toFixed(2)) }
     ];
@@ -1220,7 +1260,7 @@ function rankingPage() {
             <div class="pp-note">ほかに${t.rows.rest.count}人が${t.pre || ''}${t.rows.rest.value}${t.unit}です。</div>` : ''}` : `<div class="pp-empty">まだ記録がありません。</div>`;
     const top = t => t.rows.filter(r => r.rank === 1);
     const names = t => top(t).map(r => `${r.p.full}（${teamJP(r.p.team)}）`).join('と');
-    const [G, A, I] = tables;
+    const [G, A, I] = tables; // 先頭の3つ（ゴール・アシスト・得点関与）
     const lead = `海外のクラブでプレーする日本人選手の、${SEASON_LABEL}シーズンの公式戦（リーグ戦・国内カップ戦・欧州カップ戦の合計）の成績ランキングです。`
         + (top(G).length ? `${asOf}時点で、ゴールがいちばん多いのは${names(G)}の${G.rows[0].value}ゴール` : '')
         + (top(A).length ? `、アシストは${names(A)}の${A.rows[0].value}` : '')
@@ -1259,6 +1299,196 @@ ${tables.map(t => `
             ]
         }, itemList(G, `海外日本人選手 ゴール数ランキング ${SEASON_LABEL}`), itemList(A, `海外日本人選手 アシスト数ランキング ${SEASON_LABEL}`)],
         body
+    });
+}
+
+// ---------- 試合ごとの日本人選手の記録（欧州カップのページと、直近の試合結果のページで使う） ----------
+// 試合番号 → [{ p, stat }]（出場時間の長い順）
+const statsByFixture = {};
+for (const p of built) for (const { stat } of p.recs) (statsByFixture[stat.fixtureId] = statsByFixture[stat.fixtureId] || []).push({ p, stat });
+for (const l of Object.values(statsByFixture)) l.sort((a, b) => parseInt(b.stat.minutes || 0) - parseInt(a.stat.minutes || 0));
+// 今季の、日本人選手のいるチームの終わった試合（新しい順）
+const finishedAll = Object.values(matchLookup)
+    .filter(m => m.utcDate && m.utcDate.substring(0, 10) >= SEASON_START_DATE && FINISHED.includes(m.status) && (dict[m.homeTeam.name] || dict[m.awayTeam.name]) && m.competition?.name !== 'Friendlies Clubs')
+    .sort((a, b) => b.utcDate.localeCompare(a.utcDate));
+const statLine = ({ p, stat }) => {
+    const min = parseInt(stat.minutes || 0), g = parseInt(stat.goals || 0), as = parseInt(stat.assists || 0), r = parseFloat(stat.rating);
+    const name = `<a href="../player/${encodeURIComponent(p.full)}/" style="color:#8b4513; font-weight:bold;">${esc(p.full)}</a>`;
+    if (min === 0) return `<div class="pp-line">${name} 出場なし</div>`;
+    return `<div class="pp-line">${name} ${min}分${g > 0 ? ` <span class="badge b-goal">${g}ゴール</span>` : ''}${as > 0 ? ` <span class="badge b-ast">${as}アシスト</span>` : ''}${!isNaN(r) && r > 0 ? ` 評価点 ${r.toFixed(1)}` : ''}</div>`;
+};
+const scoreText = m => {
+    const h = m.score?.fullTime?.home, a = m.score?.fullTime?.away;
+    return (h === null || h === undefined) ? '-' : `${h} - ${a}${m.status === 'PEN' ? '（PK戦）' : m.status === 'AET' ? '（延長）' : ''}`;
+};
+const resultCard = (m, head) => `
+            <div class="pp-match">
+                <div class="pp-match-head">${head}</div>
+                <div class="pp-match-main"><span class="pp-vs">${esc(teamJP(m.homeTeam.name))} vs ${esc(teamJP(m.awayTeam.name))}</span><span class="pp-score">${scoreText(m)}</span></div>
+                ${(statsByFixture[m.fixtureId] || []).map(statLine).join('') || '<div class="pp-line">日本人選手の出場記録はありません。</div>'}
+            </div>`;
+
+// ---------- 欧州カップ（CL・EL・ECL）の日本人選手（public/europe/。2026-12-17〜） ----------
+// 「チャンピオンズリーグ 日本人選手」などの検索の入口。今あるデータだけで作る
+const EURO_MAIN_FROM = '2026-09-01'; // この日より前の試合は予選・プレーオフ。★ 新シーズンに直す
+const EURO_COMPS = [['CL', 'UEFAチャンピオンズリーグ', 'チャンピオンズリーグ（CL）'], ['EL', 'UEFAヨーロッパリーグ', 'ヨーロッパリーグ（EL）'], ['ECL', 'UEFAカンファレンスリーグ', 'カンファレンスリーグ（ECL）']];
+function europePage() {
+    const canonical = `${SITE}/europe/`;
+    const asOf = mdJP(jst(new Date().toISOString()));
+    const comps = EURO_COMPS.map(([code, full, label]) => {
+        const main = [...Object.values(matchLookup), ...upcomingAll].filter(m => m.competition?.code === code && m.utcDate && m.utcDate.substring(0, 10) >= EURO_MAIN_FROM && m.utcDate.substring(0, 10) <= SEASON_END_DATE);
+        const teams = new Set(main.flatMap(m => [m.homeTeam.name, m.awayTeam.name]).filter(t => dict[t]));
+        const members = built.filter(p => teams.has(p.team));
+        // 本大会の成績（予選・プレーオフは入れない）
+        const rows = built.map(p => {
+            const rs = p.recs.filter(r => r.stat.compCode === code && r.match.utcDate.substring(0, 10) >= EURO_MAIN_FROM);
+            const t = { p, apps: 0, minutes: 0, goals: 0, assists: 0, sum: 0, n: 0 };
+            for (const { stat } of rs) {
+                const min = parseInt(stat.minutes || 0), r = parseFloat(stat.rating);
+                if (min > 0) t.apps++;
+                t.minutes += min; t.goals += parseInt(stat.goals || 0); t.assists += parseInt(stat.assists || 0);
+                if (!isNaN(r) && r > 0) { t.sum += r; t.n++; }
+            }
+            return t;
+        }).filter(t => t.apps > 0 || members.includes(t.p))
+            .sort((a, b) => (b.goals + b.assists) - (a.goals + a.assists) || b.goals - a.goals || b.minutes - a.minutes);
+        return { code, full, label, members, rows,
+            next: upcomingAll.filter(m => m.competition?.code === code && (dict[m.homeTeam.name] || dict[m.awayTeam.name])),
+            recent: finishedAll.filter(m => m.competition?.code === code && m.utcDate.substring(0, 10) >= EURO_MAIN_FROM) };
+    });
+    const active = comps.filter(c => c.members.length);
+    const jpOf = m => built.filter(p => p.team === m.homeTeam.name || p.team === m.awayTeam.name);
+    // 次の試合：大会ごとに、いちばん近い試合から4日以内（＝次の節）
+    const nextRound = c => { if (!c.next.length) return []; const end = new Date(c.next[0].utcDate).getTime() + 4 * 86400000; return c.next.filter(m => new Date(m.utcDate).getTime() <= end); };
+    const recentRound = c => { if (!c.recent.length) return []; const from = new Date(c.recent[0].utcDate).getTime() - 4 * 86400000; return c.recent.filter(m => new Date(m.utcDate).getTime() >= from); };
+    const scorers = comps.flatMap(c => c.rows.filter(r => r.goals > 0).map(r => ({ ...r, code: c.code }))).sort((a, b) => b.goals - a.goals);
+    const countText = active.map(c => `${c.code}に${c.members.length}人`).join('、');
+    const lead = `${SEASON_LABEL}シーズンの欧州カップ戦の本大会に出ているクラブには、${countText}の日本人選手が所属しています（${asOf}時点、当サイトの掲載選手）。`
+        + (scorers.length ? `本大会では、${scorers.slice(0, 5).map(r => `${r.p.full}が${r.code}で${r.goals}ゴール`).join('、')}${scorers.length > 5 ? 'など' : ''}です。` : '')
+        + '次の試合は日本時間で、日本での視聴方法もまとめています。毎朝更新。';
+    const compHtml = active.map(c => {
+        const b = BROADCASTS.byCode[c.code], nx = nextRound(c), rc = recentRound(c);
+        return `
+        <section class="pp-card" id="${c.code.toLowerCase()}">
+            <h2>${esc(c.label)}の日本人選手</h2>
+            <div class="pp-table-wrap">
+                <table class="pp-table">
+                    <thead><tr><th class="pl">選手</th><th>出場</th><th>G</th><th>A</th><th>分</th><th>評価</th></tr></thead>
+                    <tbody>${c.rows.map(r => `
+                    <tr><td class="pl"><a href="../player/${encodeURIComponent(r.p.full)}/">${esc(r.p.full)}</a><br><span>${esc(teamJP(r.p.team))}</span></td><td>${r.apps}</td><td>${r.goals}</td><td>${r.assists}</td><td>${r.minutes}</td><td>${r.n ? (r.sum / r.n).toFixed(2) : '-'}</td></tr>`).join('')}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        <section class="pp-card">
+            <h2>${c.code}の次の試合（日本時間）</h2>${nx.map(m => `
+            <div class="pp-match">
+                <div class="pp-match-head">${jst(m.utcDate).label} ${timeText(m)}</div>
+                <div class="pp-match-main"><span class="pp-vs">${esc(teamJP(m.homeTeam.name))} vs ${esc(teamJP(m.awayTeam.name))}</span></div>
+                <div class="pp-line">日本人選手：${jpOf(m).map(p => `<a href="../player/${encodeURIComponent(p.full)}/" style="color:#8b4513;">${esc(p.full)}</a>`).join('、')}</div>
+            </div>`).join('') || '<div class="pp-empty">次の試合は、まだ決まっていません。</div>'}${nx.some(m => m.tentative) ? `
+            <div class="pp-note">${TENTATIVE_NOTE}</div>` : ''}${b ? `
+            <div class="pp-line">視聴：${servicesHtml(b)}</div>` : ''}
+        </section>${rc.length ? `
+        <section class="pp-card">
+            <h2>${c.code}の直近の結果</h2>${rc.map(m => resultCard(m, `${jst(m.utcDate).label} ${jst(m.utcDate).time}`)).join('')}
+        </section>` : ''}`;
+    }).join('');
+    const body = `
+        <section class="pp-card pp-profile">
+            <div class="pp-name" style="font-size:1.3rem;">欧州カップ戦の日本人選手</div>
+            <p class="pp-lead">${esc(lead)}</p>
+            <div class="pp-links">${active.map(c => `<a href="#${c.code.toLowerCase()}">${esc(c.label)}</a>`).join('')}</div>
+        </section>
+${compHtml}
+        <section class="pp-card">
+            <h2>このページについて</h2>
+            <div class="pp-note" style="margin-top:0; text-align:left;">成績は本大会（リーグフェーズ以降）の合計で、8月までの予選・プレーオフは含みません。出場0の選手は、クラブは本大会に出ていて、本人の出場記録がまだない選手です。記録は API-Football（API-Sports）のデータです。配信の詳しい内容は<a href="../watch/" style="color:#8b4513;">海外サッカーを日本で観る方法</a>へ。</div>
+        </section>`;
+    return pageShell({
+        title: `チャンピオンズリーグの日本人選手 ${SEASON_LABEL}｜CL・EL・ECLの日程と成績 | しおやフットボール`,
+        description: `${SEASON_LABEL}シーズンのチャンピオンズリーグ（CL）・ヨーロッパリーグ（EL）・カンファレンスリーグ（ECL）に出ている日本人選手の一覧（${active.map(c => `${c.code} ${c.members.length}人`).join('・')}）。次の試合の日本時間、出場・ゴール・アシスト、直近の結果、視聴方法を毎朝更新。`,
+        canonical, depth: 1,
+        h1: 'CL・EL・ECLの<br>日本人選手',
+        breadcrumbHtml: `<a href="../index.html">TOP</a> ＞ <span>欧州カップ戦の日本人選手</span>`,
+        jsonLd: [{
+            '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'しおやフットボール', item: `${SITE}/` },
+                { '@type': 'ListItem', position: 2, name: '欧州カップ戦の日本人選手', item: canonical }
+            ]
+        }, ...eventsLd(active.flatMap(nextRound).slice(0, 10), canonical)],
+        body,
+        noindex: !active.length
+    });
+}
+
+// ---------- 直近1週間の試合結果（public/results/。2026-12-17〜） ----------
+// 「海外組 日本人 試合結果」などの検索の入口。1日ごとのページ（archive/）と違い、1週間のゴール・アシストと全選手の出場をまとめて見られる
+const RESULT_DAYS = 7;
+function resultsPage() {
+    const canonical = `${SITE}/results/`;
+    const todayKey = eveOf(new Date().toISOString()).ymd;
+    const shift = (k, d) => new Date(Date.parse(k) + d * 86400000).toISOString().slice(0, 10);
+    // 区切りは「夜」ごと（朝6時まで前の日）。今日の夜の試合がもう終わっていれば、それも入れる
+    const ms = finishedAll.filter(m => eveOf(m.utcDate).ymd >= shift(todayKey, -RESULT_DAYS));
+    const byDay = {};
+    for (const m of ms) (byDay[eveOf(m.utcDate).ymd] = byDay[eveOf(m.utcDate).ymd] || []).push(m);
+    const days = Object.keys(byDay).sort().reverse();
+    const label = k => `${+k.slice(5, 7)}月${+k.slice(8, 10)}日`;
+    const span = days.length ? `${label(days[days.length - 1])}〜${label(days[0])}` : '';
+    // 1週間の合計（選手ごと）
+    const week = new Map();
+    for (const m of ms) for (const { p, stat } of statsByFixture[m.fixtureId] || []) {
+        const t = week.get(p.full) || { p, apps: 0, minutes: 0, goals: 0, assists: 0, best: 0 };
+        const min = parseInt(stat.minutes || 0), r = parseFloat(stat.rating);
+        if (min > 0) t.apps++;
+        t.minutes += min; t.goals += parseInt(stat.goals || 0); t.assists += parseInt(stat.assists || 0);
+        if (!isNaN(r) && min >= 45) t.best = Math.max(t.best, r);
+        week.set(p.full, t);
+    }
+    const all = [...week.values()], played = all.filter(t => t.apps > 0);
+    const contrib = played.filter(t => t.goals + t.assists > 0).sort((a, b) => b.goals - a.goals || b.assists - a.assists || a.minutes - b.minutes);
+    const top = played.filter(t => t.best > 0).sort((a, b) => b.best - a.best).slice(0, 5);
+    const ga = t => [t.goals ? `${t.goals}ゴール` : '', t.assists ? `${t.assists}アシスト` : ''].filter(Boolean).join('・');
+    const row = (t, right) => `
+            <div class="pp-match"><div class="pp-match-main"><span class="pp-vs"><a href="../player/${encodeURIComponent(t.p.full)}/" style="color:#8b4513;">${esc(t.p.full)}</a><span style="font-weight:normal; color:#666; font-size:0.8rem;">（${esc(teamJP(t.p.team))}）</span></span><span class="pp-score">${right}</span></div></div>`;
+    const goalTotal = contrib.reduce((n, t) => n + t.goals, 0), assistTotal = contrib.reduce((n, t) => n + t.assists, 0);
+    const lead = ms.length ? `${span}は、海外でプレーする日本人選手の所属チームの試合が${ms.length}試合あり、${played.length}人が出場しました。日本人選手の成績は合計${goalTotal}ゴール・${assistTotal}アシスト${contrib.length ? `で、${contrib.slice(0, 4).map(t => `${t.p.full}が${ga(t)}`).join('、')}${contrib.length > 4 ? 'など' : ''}` : ''}です。深夜・早朝の試合は、前の日の夜の試合としてまとめています。毎朝更新。` : 'この1週間は、海外でプレーする日本人選手の所属チームの試合がありませんでした。';
+    const body = `
+        <section class="pp-card pp-profile">
+            <div class="pp-name" style="font-size:1.3rem;">直近1週間の試合結果</div>
+            <p class="pp-lead">${esc(lead)}</p>
+            <div class="pp-links">${days.map(k => `<a href="#d${k.replace(/-/g, '')}">${label(k)}</a>`).join('')}</div>
+        </section>${contrib.length ? `
+        <section class="pp-card">
+            <h2>この1週間のゴール・アシスト</h2>${contrib.map(t => row(t, ga(t))).join('')}
+        </section>` : ''}${top.length ? `
+        <section class="pp-card">
+            <h2>評価点の高かった選手</h2>${top.map(t => row(t, t.best.toFixed(1))).join('')}
+            <div class="pp-note">45分以上出場した試合の、いちばん高い評価点（API-Sports の数値）。</div>
+        </section>` : ''}
+${days.map(k => `
+        <section class="pp-card" id="d${k.replace(/-/g, '')}">
+            <h2>${eveOf(byDay[k][0].utcDate).label}の結果</h2>${byDay[k].sort((a, b) => a.utcDate.localeCompare(b.utcDate)).map(m => resultCard(m, `${eveOf(m.utcDate).time} ・ ${esc(compJP(m.competition?.code, m.competition?.name))}`)).join('')}
+        </section>`).join('')}
+        <section class="pp-card">
+            <h2>ほかの日の結果・これからの試合</h2>
+            <div class="pp-links"><a href="../archive/index.html">過去の試合結果カレンダー</a><a href="../schedule/">今週の試合日程</a><a href="../ranking/">得点・アシストランキング</a><a href="../europe/">CL・EL・ECLの日本人選手</a></div>
+        </section>`;
+    return pageShell({
+        title: `海外日本人選手の試合結果${span ? `（${span}）` : ''}ゴール・出場時間まとめ | しおやフットボール`,
+        description: `海外サッカーの日本人選手の試合結果まとめ。${span ? `${span}は${ms.length}試合に${played.length}人が出場し、合計${goalTotal}ゴール・${assistTotal}アシスト。` : ''}${contrib.length ? `${contrib.slice(0, 3).map(t => `${t.p.full}（${ga(t)}）`).join('、')}ほか、` : ''}全選手の出場時間・評価点を毎朝更新。`,
+        canonical, depth: 1,
+        h1: '海外日本人選手<br>直近1週間の試合結果',
+        breadcrumbHtml: `<a href="../index.html">TOP</a> ＞ <span>直近1週間の試合結果</span>`,
+        jsonLd: {
+            '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'しおやフットボール', item: `${SITE}/` },
+                { '@type': 'ListItem', position: 2, name: '直近1週間の試合結果', item: canonical }
+            ]
+        },
+        body,
+        noindex: ms.length === 0
     });
 }
 
@@ -1338,6 +1568,12 @@ for (const team of teamsWithPlayers) {
 {
     const did = writeIfChanged(path.join(PUBLIC_DIR, 'ranking', 'index.html'), rankingPage());
     const loc = `${SITE}/ranking/`;
+    sitemapEntries.splice(1, 0, { loc, lastmod: did || !prevLastmod[loc] ? today : prevLastmod[loc] });
+}
+// 欧州カップの日本人選手・直近1週間の試合結果
+for (const [dir, make] of [['europe', europePage], ['results', resultsPage]]) {
+    const did = writeIfChanged(path.join(PUBLIC_DIR, dir, 'index.html'), make());
+    const loc = `${SITE}/${dir}/`;
     sitemapEntries.splice(1, 0, { loc, lastmod: did || !prevLastmod[loc] ? today : prevLastmod[loc] });
 }
 // 日本で観る方法
