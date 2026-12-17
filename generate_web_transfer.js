@@ -14,35 +14,27 @@ const transferData = JSON.parse(fs.readFileSync(transfersPath, 'utf8')).transfer
 
 let transferHtml = '';
 if (transferData.length === 0) {
-    transferHtml = '<p style="text-align:center; padding: 40px; color: #ECDBBF;">該当する移籍情報はありません。</p>';
+    transferHtml = '<p class="empty-note">該当する移籍情報はありません。</p>';
 } else {
-    // generate_web_transfer.js のループ処理修正案
-    // generate_web_transfer.js のループ処理修正
+    // 移籍1件の HTML（transfer.js の transferCardHtml と同じ形。絞り込み用の data-* を付ける。2026-12-17 作り直し：箱をやめ、線で区切る）
     transferHtml = transferData.map(data => {
-        const cardClass = data.status === "確定" ? "status-confirmed" : "status-rumor";
         const badgeClass = data.status === "確定" ? "badge-confirmed" : "badge-rumor";
-        const clubsHtml = data.clubs.map(club => `<li class="club-item">➡ ${club.name}</li>`).join('');
+        const clubsHtml = data.clubs.map(club =>
+            `<li class="club-item">→ ${club.name}${club.league ? `<span class="club-league">${club.league}</span>` : ''}</li>`
+        ).join('');
         const leaguesAttr = data.clubs.map(c => c.league).join(',');
-
-        // 移籍先の下に表示される小さめの文章欄
-        const commentHtml = data.comment ? `
-            <div class="transfer-comment" style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed rgba(139,69,19,0.2); font-size: 0.85rem; color: #555; line-height: 1.4; text-align: left;">
-                ${data.comment}
-            </div>` : '';
+        const commentHtml = data.comment ? `<div class="transfer-comment">${data.comment}</div>` : '';
 
         return `
-            <div class="transfer-card ${cardClass}" data-status="${data.status}" data-leagues="${leaguesAttr}" data-time="${data.lastUpdated}" data-player="${data.player}">
-                <div class="update-time">更新: ${data.lastUpdated}</div>
+            <div class="transfer-card" data-status="${data.status}" data-leagues="${leaguesAttr}" data-time="${data.lastUpdated}" data-player="${data.player}">
                 <div class="card-header">
                     <span class="player-name">🇯🇵 ${data.player}</span>
                     <span class="status-badge ${badgeClass}">${data.status}</span>
+                    <span class="update-time">更新 ${data.lastUpdated}</span>
                 </div>
-                <ul class="club-list">
-                    ${clubsHtml}
-                </ul>
+                <ul class="club-list">${clubsHtml}</ul>
                 ${commentHtml}
-            </div>
-        `;
+            </div>`;
     }).join('\n');
 }
 

@@ -16,7 +16,7 @@
     <link rel="icon" type="image/png" href="/favicon-192.png" sizes="192x192">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="manifest" href="/manifest.webmanifest">
-    <meta name="theme-color" content="#432517">
+    <meta name="theme-color" content="#D5CBB7">
     <link rel="alternate" type="application/rss+xml" title="しおやフットボール｜海外日本人選手のゴール・アシスト" href="https://football.shioya-soft.com/feed.xml">
     <title>海外サッカー 日本人選手の試合日程・結果（日本時間） | しおやフットボール</title>
     <script type="application/ld+json">
@@ -34,116 +34,47 @@
     <link rel="preload" href="font/split/shioya-hand.0.woff2" as="font" type="font/woff2" crossorigin>
     
     <!-- ▼ 新しく作った common.css を読み込む ▼ -->
+    <script src="theme.js"></script>
     <link rel="stylesheet" href="common.css">
 
     <style>
-        /* index.html 固有のスタイル（フィルターやコントロールパネル） */
-        .control-panel {
-            background: #fff8dc;
-            border: 3px solid #8b4513;
-            border-radius: 12px;
-            margin: 15px auto;
-            padding: 15px;
-            width: 95%;
-            max-width: 500px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
-        }
-
-        .tab-container {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 15px;
-            background: #ECDBBF;
-            border-radius: 10px;
-            border: 2px solid #8b4513;
-            overflow: hidden;
-        }
-
+        /* index.html だけのスタイル（2026-12-17 作り直し：箱をやめ、線で区切る） */
+        .control-panel { max-width: 560px; margin: 0 auto; }
+        .tab-container { display: flex; border-bottom: 1px solid var(--line); padding: 0 6px; }
         .tab-btn {
-            flex: 1;
-            padding: 10px 0;
-            border: none;
-            background: transparent;
-            color: #8b4513;
-            font-weight: bold;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: background-color 0.2s;
+            flex: 1; padding: 10px 0 9px; border: none; border-bottom: 3px solid transparent;
+            background: none; color: var(--sub); font-size: 1rem; cursor: pointer;
+            text-align: center; text-decoration: none; font-family: inherit;
         }
-
-        .tab-btn:not(:last-child) {
-            border-right: 2px solid #8b4513;
-        }
-
-        .tab-btn.active {
-            background: linear-gradient(to bottom, #ff9800, #f57c00);
-            color: #fff;
-            text-shadow: 1px 1px 2px #432517;
-        }
-
+        .tab-btn.active { color: var(--text); border-bottom-color: var(--mark); }
         .filter-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 6px;
+            display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 10px 18px;
+            border-bottom: 1px solid var(--line); font-size: 0.85rem; color: var(--sub);
         }
-
         .filter-select {
-            flex: 1.2;
-            padding: 8px 2px;
-            border-radius: 8px;
-            border: 2px solid #8b4513;
-            font-size: 0.85rem;
-            background-color: #ECDBBF;
-            color: #333;
-            font-weight: bold;
-            text-align: center;
+            background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 6px;
+            padding: 5px 6px; font-size: 0.85rem; font-family: inherit;
         }
-
-        .filter-toggle {
-            flex: 1;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            background: #ECDBBF;
-            border: 2px solid #8b4513;
-            padding: 8px 2px;
-            border-radius: 8px;
-            font-weight: bold;
-            font-size: 0.85rem;
-            color: #432517;
-            white-space: nowrap;
-        }
-
-        .filter-toggle input[type="checkbox"] {
-            margin-right: 4px;
-            transform: scale(1.1);
-        }
-
-        /* ネタバレ防止ボタン */
-        .spoiler-btn {
-            cursor: pointer;
-            background: linear-gradient(to bottom, #8b4513, #432517);
-            color: #ECDBBF;
-            padding: 6px 8px;
-            border-radius: 8px;
-            font-size: 0.9rem;
-            font-weight: bold;
-            border: 1px solid #2c160c;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.4);
-            text-align: center;
-            line-height: 1.3;
-            width: 100%;
-        }
-        .spoiler-btn:active { transform: scale(0.95); }
-        .spoiler-btn span { font-size: 0.7rem; opacity: 0.9; }
-        .actual-score {
-            display: none; font-size: 1.3em; font-weight: 900; color: #432517;
-        }
-        
-        /* 現在のページのメニューボタンの枠線を強調 */
-        .btn-schedule { border-color: white !important; }
+        .filter-toggle { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; color: var(--text); white-space: nowrap; }
+        .filter-toggle input[type="checkbox"] { accent-color: var(--mark); margin: 0; }
+        #match-list { max-width: 560px; margin: 0 auto; }
+        /* Web版だけ：試合の下の案内（generate_web_index.js が入れる） */
+        .site-links { max-width: 560px; margin: -110px auto 0; padding: 18px; border-top: 1px solid var(--line); font-size: 0.9rem; }
+        .sl-top { text-align: center; margin-bottom: 18px; }
+        .sl-top .btn-main { display: inline-flex; width: auto; text-decoration: none; }
+        .sl-h2 { font-size: 1rem; font-weight: normal; margin: 18px 0 6px; }
+        .sl-about { border-top: 1px solid var(--line); padding-top: 14px; }
+        .sl-h3 { font-size: 0.9rem; font-weight: normal; margin: 12px 0 2px; color: var(--sub); }
+        .sl-h3 a { color: var(--sub); }
+        .sl-names { line-height: 2; }
+        .sl-name { display: inline-block; white-space: nowrap; margin-right: 12px; }
+        .sl-list { list-style: none; margin: 0 0 6px; padding: 0; line-height: 1.6; }
+        .sl-list li { padding: 7px 0; border-top: 1px solid var(--line); }
+        .sl-sub { color: var(--sub); font-size: 0.85rem; }
+        .sl-more { text-align: right; margin: 4px 0; font-size: 0.85rem; }
+        .sl-p { line-height: 1.7; margin: 0 0 8px; }
+        .sl-note { font-size: 0.75rem; color: var(--sub); margin: 0 0 6px; }
+        .sl-foot { font-size: 0.8rem; line-height: 2; color: var(--sub); }
     </style>
     <script src="/ga.js" defer></script>
     <script type="application/ld+json">
@@ -151,21 +82,17 @@
     </script>
 </head>
 <body>
-<script>
-        const savedTheme = localStorage.getItem('shioya_theme');
-        if (savedTheme) document.body.className = savedTheme;
-    </script>
     <header class="top-bar">
         <button class="menu-icon-btn" onclick="openNavModal()">☰</button>
         <h1 style="font-size: 1.2rem; line-height: 1.4;">海外サッカー 日本人選手<br>試合日程・結果</h1>
 
         <!-- 追加: 右上のアカウントアイコン -->
-        <button id="accountIconBtn" class="account-icon-btn" onclick="handleAccountClick()">👤</button>
+        <button id="accountIconBtn" class="account-icon-btn" onclick="handleAccountClick()" aria-label="アカウント"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></button>
     </header>
 
     <div class="control-panel">
-        <div class="tab-container" style="margin-bottom: 12px;">
-            <a class="tab-btn" href="archive/index.html" style="background: #8b4513; color: #ECDBBF; text-align: center; text-decoration: none;">過去</a>
+        <div class="tab-container">
+            <a class="tab-btn" href="archive/index.html">過去</a>
             <button id="tab-yesterday" class="tab-btn" onclick="selectTab(-1, 'tab-yesterday')">昨日</button>
             <button id="tab-today" class="tab-btn" onclick="selectTab(0, 'tab-today')">今日</button>
             <button id="tab-tomorrow" class="tab-btn" onclick="selectTab(1, 'tab-tomorrow')">明日</button>
@@ -199,297 +126,192 @@
 
             <label class="filter-toggle">
                 <input type="checkbox" id="major-league-filter">
-                五大
+                五大リーグ
             </label>
         </div>
     </div>
 
     <main id="match-list">
- <h2 data-match-date="20261217" style="font-size: 1.1rem; text-align: center;">今日 12月17日（木）の日本人選手の試合</h2>
-
-            <div class="match-card">
-                <div style="position: relative; margin-bottom: 10px; text-align: center;">
-                    <span style="position: absolute; left: 0; top: 50%; transform: translateY(-50%); font-size: 1.1rem;">🇪🇺</span>
-                    <span style="font-size: 0.85em; color: #666; font-weight: bold;">29:00 (日本時間)</span>
-                    <div style="font-size: 0.72em; color: #666;">ECL</div>
-                </div>
-                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
-                    <div style="width: 38%; text-align: center;">
-                        <div class="player-name" style="font-weight: bold; font-size: 1rem; line-height: 1.4;">カウノ・ジャルギリス</div>
-                        
-                    </div>
-                    <div style="width: 24%; text-align: center; margin-top: 5px; display: flex; justify-content: center; align-items: center;">
-                        <div style="font-size: 1.3em; font-weight: 900; color: #432517;">VS</div>
-                    </div>
-                    <div style="width: 38%; text-align: center;">
-                        <div class="player-name" style="font-weight: bold; font-size: 1rem; line-height: 1.4;"><a href="team/sc-freiburg/" style="color: inherit; text-decoration: none;">フライブルク</a></div>
-                        <div style="font-size: 0.75em; color: white; background: #0046A7; padding: 3px 8px; border-radius: 10px; margin-top: 8px; display: inline-block;"><a href="player/%E9%88%B4%E6%9C%A8%E5%94%AF%E4%BA%BA/" style="color: white;">唯人</a>, <a href="player/%E5%BE%8C%E8%97%A4%E5%95%93%E4%BB%8B/" style="color: white;">後藤</a>, <a href="player/%E5%B1%B1%E6%9C%AC%E7%90%86%E4%BB%81/" style="color: white;">山本</a></div>
-                    </div>
-                </div>
-                <div style="font-size: 0.75em; color: #666; margin-top: 8px; text-align: center;">視聴：WOWOWオンデマンド（有料）</div>
-            </div>
-
-            <div class="match-card">
-                <div style="position: relative; margin-bottom: 10px; text-align: center;">
-                    <span style="position: absolute; left: 0; top: 50%; transform: translateY(-50%); font-size: 1.1rem;">🇪🇺</span>
-                    <span style="font-size: 0.85em; color: #666; font-weight: bold;">29:00 (日本時間)</span>
-                    <div style="font-size: 0.72em; color: #666;">ECL</div>
-                </div>
-                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
-                    <div style="width: 38%; text-align: center;">
-                        <div class="player-name" style="font-weight: bold; font-size: 1rem; line-height: 1.4;">ルガーノ</div>
-                        
-                    </div>
-                    <div style="width: 24%; text-align: center; margin-top: 5px; display: flex; justify-content: center; align-items: center;">
-                        <div style="font-size: 1.3em; font-weight: 900; color: #432517;">VS</div>
-                    </div>
-                    <div style="width: 38%; text-align: center;">
-                        <div class="player-name" style="font-weight: bold; font-size: 1rem; line-height: 1.4;"><a href="team/st-truiden/" style="color: inherit; text-decoration: none;">シント＝トロイデン</a></div>
-                        <div style="font-size: 0.75em; color: white; background: #0046A7; padding: 3px 8px; border-radius: 10px; margin-top: 8px; display: inline-block;"><a href="player/%E6%96%B0%E5%B7%9D%E5%BF%97%E9%9F%B3/" style="color: white;">新川</a>, <a href="player/%E6%9D%BE%E6%BE%A4%E6%B5%B7%E6%96%97/" style="color: white;">松澤</a>, <a href="player/%E8%8D%92%E6%9C%A8%E9%81%BC%E5%A4%AA%E9%83%8E/" style="color: white;">荒木</a>, <a href="player/%E7%9F%B3%E6%B8%A1%E3%83%8D%E3%83%AB%E3%82%BD%E3%83%B3/" style="color: white;">石渡</a>, <a href="player/%E7%95%91%E5%A4%A7%E9%9B%85/" style="color: white;">畑</a>, <a href="player/%E5%B0%8F%E4%B9%85%E4%BF%9D%E7%8E%B2%E5%A4%AE%E3%83%96%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3/" style="color: white;">小久保</a>, <a href="player/%E8%B0%B7%E5%8F%A3%E5%BD%B0%E6%82%9F/" style="color: white;">谷口</a>, <a href="player/%E9%AB%98%E4%BA%95%E5%B9%B8%E5%A4%A7/" style="color: white;">高井</a></div>
-                    </div>
-                </div>
-                <div style="font-size: 0.75em; color: #666; margin-top: 8px; text-align: center;">視聴：WOWOWオンデマンド（有料）</div>
-            </div>
-
-            <div class="match-card">
-                <div style="position: relative; margin-bottom: 10px; text-align: center;">
-                    <span style="position: absolute; left: 0; top: 50%; transform: translateY(-50%); font-size: 1.1rem;">🇪🇺</span>
-                    <span style="font-size: 0.85em; color: #666; font-weight: bold;">29:00 (日本時間)</span>
-                    <div style="font-size: 0.72em; color: #666;">ECL</div>
-                </div>
-                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
-                    <div style="width: 38%; text-align: center;">
-                        <div class="player-name" style="font-weight: bold; font-size: 1rem; line-height: 1.4;"><a href="team/monaco/" style="color: inherit; text-decoration: none;">モナコ</a></div>
-                        <div style="font-size: 0.75em; color: white; background: #0046A7; padding: 3px 8px; border-radius: 10px; margin-top: 8px; display: inline-block;"><a href="player/%E5%8D%97%E9%87%8E%E6%8B%93%E5%AE%9F/" style="color: white;">南野</a></div>
-                    </div>
-                    <div style="width: 24%; text-align: center; margin-top: 5px; display: flex; justify-content: center; align-items: center;">
-                        <div style="font-size: 1.3em; font-weight: 900; color: #432517;">VS</div>
-                    </div>
-                    <div style="width: 38%; text-align: center;">
-                        <div class="player-name" style="font-weight: bold; font-size: 1rem; line-height: 1.4;">リンカーン・レッド・インプス</div>
-                        
-                    </div>
-                </div>
-                <div style="font-size: 0.75em; color: #666; margin-top: 8px; text-align: center;">視聴：WOWOWオンデマンド（有料）</div>
-            </div>
-
-            <div class="match-card">
-                <div style="position: relative; margin-bottom: 10px; text-align: center;">
-                    <span style="position: absolute; left: 0; top: 50%; transform: translateY(-50%); font-size: 1.1rem;">🇪🇺</span>
-                    <span style="font-size: 0.85em; color: #666; font-weight: bold;">29:00 (日本時間)</span>
-                    <div style="font-size: 0.72em; color: #666;">ECL</div>
-                </div>
-                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
-                    <div style="width: 38%; text-align: center;">
-                        <div class="player-name" style="font-weight: bold; font-size: 1rem; line-height: 1.4;">パナシナイコス</div>
-                        
-                    </div>
-                    <div style="width: 24%; text-align: center; margin-top: 5px; display: flex; justify-content: center; align-items: center;">
-                        <div style="font-size: 1.3em; font-weight: 900; color: #432517;">VS</div>
-                    </div>
-                    <div style="width: 38%; text-align: center;">
-                        <div class="player-name" style="font-weight: bold; font-size: 1rem; line-height: 1.4;"><a href="team/brighton/" style="color: inherit; text-decoration: none;">ブライトン</a></div>
-                        <div style="font-size: 0.75em; color: white; background: #0046A7; padding: 3px 8px; border-radius: 10px; margin-top: 8px; display: inline-block;"><a href="player/%E4%B8%89%E7%AC%98%E8%96%AB/" style="color: white;">三笘</a></div>
-                    </div>
-                </div>
-                <div style="font-size: 0.75em; color: #666; margin-top: 8px; text-align: center;">視聴：WOWOWオンデマンド（有料）</div>
-            </div>
-
-            <div class="match-card">
-                <div style="position: relative; margin-bottom: 10px; text-align: center;">
-                    <span style="position: absolute; left: 0; top: 50%; transform: translateY(-50%); font-size: 1.1rem;">🇪🇺</span>
-                    <span style="font-size: 0.85em; color: #666; font-weight: bold;">29:00 (日本時間)</span>
-                    <div style="font-size: 0.72em; color: #666;">ECL</div>
-                </div>
-                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
-                    <div style="width: 38%; text-align: center;">
-                        <div class="player-name" style="font-weight: bold; font-size: 1rem; line-height: 1.4;">クラヨーヴァ</div>
-                        
-                    </div>
-                    <div style="width: 24%; text-align: center; margin-top: 5px; display: flex; justify-content: center; align-items: center;">
-                        <div style="font-size: 1.3em; font-weight: 900; color: #432517;">VS</div>
-                    </div>
-                    <div style="width: 38%; text-align: center;">
-                        <div class="player-name" style="font-weight: bold; font-size: 1rem; line-height: 1.4;"><a href="team/fc-copenhagen/" style="color: inherit; text-decoration: none;">コペンハーゲン</a></div>
-                        <div style="font-size: 0.75em; color: white; background: #0046A7; padding: 3px 8px; border-radius: 10px; margin-top: 8px; display: inline-block;"><a href="player/%E9%88%B4%E6%9C%A8%E6%B7%B3%E4%B9%8B%E4%BB%8B/" style="color: white;">淳之介</a></div>
-                    </div>
-                </div>
-                <div style="font-size: 0.75em; color: #666; margin-top: 8px; text-align: center;">視聴：WOWOWオンデマンド（有料）</div>
-            </div></main>
-    <section style="width: 95%; max-width: 500px; margin: -110px auto 0; background: #fff8dc; border: 3px solid #8b4513; border-radius: 12px; padding: 12px 14px; color: #333;">
-        <div style="text-align: center; margin: 0 0 14px;"><a href="schedule/" style="display: inline-block; padding: 10px 16px; background: #8b4513; color: #ECDBBF; border-radius: 10px; font-weight: bold; text-decoration: none;">今週・来週の試合日程を見る（全選手）</a>
-            <div style="margin-top: 8px; font-size: 0.85rem;"><a href="watch/" style="color: #8b4513; font-weight: bold;">海外サッカーを日本で観る方法（配信サービスまとめ）</a></div></div>
-        <h2 style="font-size: 1rem; margin: 0 0 8px; color: #432517;">明日 12月18日（金）の日本人選手の試合</h2>
-        <ul style="list-style: none; margin: 0 0 8px; padding: 0; font-size: 0.85rem; line-height: 1.6;">
-            <li style="padding: 7px 0; border-top: 1px dashed #d2b48c;"><span style="color: #666;">26:30 ドイツ2部</span><br><b>コットブス 対 キール</b><br><a href="player/%E9%96%A2%E6%A0%B9%E5%A4%A7%E8%BC%9D/" style="color: #8b4513;">関根大輝</a>、<a href="player/%E5%AE%89%E9%83%A8%E5%A4%A7%E6%99%B4/" style="color: #8b4513;">安部大晴</a>、<a href="player/%E9%AB%98%E6%A9%8B%E4%BB%81%E8%83%A1/" style="color: #8b4513;">高橋仁胡</a></li>
-            <li style="padding: 7px 0; border-top: 1px dashed #d2b48c;"><span style="color: #666;">28:30 ブンデス</span><br><b>バイエルン 対 ブレーメン</b><br><a href="player/%E4%BC%8A%E8%97%A4%E6%B4%8B%E8%BC%9D/" style="color: #8b4513;">伊藤洋輝</a></li>
-            <li style="padding: 7px 0; border-top: 1px dashed #d2b48c;"><span style="color: #666;">28:45 ベルギー</span><br><b>アントワープ 対 OHルーヴェン</b><br><a href="player/%E9%87%8E%E6%BE%A4%E5%A4%A7%E5%BF%97%E3%83%96%E3%83%A9%E3%83%B3%E3%83%89%E3%83%B3/" style="color: #8b4513;">野澤大志ブランドン</a>、<a href="player/%E7%B6%B1%E5%B3%B6%E6%82%A0%E6%96%97/" style="color: #8b4513;">綱島悠斗</a>、<a href="player/%E5%AE%89%E8%97%A4%E6%99%83%E5%B8%8C/" style="color: #8b4513;">安藤晃希</a>、<a href="player/%E5%B1%B1%E7%94%B0%E6%96%B0/" style="color: #8b4513;">山田新</a>、<a href="player/%E8%8D%BB%E5%8E%9F%E6%8B%93%E4%B9%9F/" style="color: #8b4513;">荻原拓也</a></li>
+ <h2 data-match-date="20261217" class="match-day">今日 12月17日（木）の日本人選手の試合<span class="tz">時刻は日本時間</span></h2>
+<div class="match-card"><div class="m-top"><span class="m-time">29:00</span><span class="m-comp">🇪🇺 ECL</span></div><div class="m-team"><span class="m-name m-solo player-name">カウノ・ジャルギリス</span></div><div class="m-team"><span class="m-name player-name"><a href="team/sc-freiburg/">フライブルク</a></span><span class="m-jp"><a class="jp-name" href="player/%E9%88%B4%E6%9C%A8%E5%94%AF%E4%BA%BA/">唯人</a><a class="jp-name" href="player/%E5%BE%8C%E8%97%A4%E5%95%93%E4%BB%8B/">後藤</a><a class="jp-name" href="player/%E5%B1%B1%E6%9C%AC%E7%90%86%E4%BB%81/">山本</a></span></div><div class="m-foot"><span class="m-tv">WOWOWオンデマンド（有料）</span></div></div>
+<div class="match-card"><div class="m-top"><span class="m-time">29:00</span><span class="m-comp">🇪🇺 ECL</span></div><div class="m-team"><span class="m-name m-solo player-name">ルガーノ</span></div><div class="m-team"><span class="m-name player-name"><a href="team/st-truiden/">シント＝トロイデン</a></span><span class="m-jp"><a class="jp-name" href="player/%E6%96%B0%E5%B7%9D%E5%BF%97%E9%9F%B3/">新川</a><a class="jp-name" href="player/%E6%9D%BE%E6%BE%A4%E6%B5%B7%E6%96%97/">松澤</a><a class="jp-name" href="player/%E8%8D%92%E6%9C%A8%E9%81%BC%E5%A4%AA%E9%83%8E/">荒木</a><a class="jp-name" href="player/%E7%9F%B3%E6%B8%A1%E3%83%8D%E3%83%AB%E3%82%BD%E3%83%B3/">石渡</a><a class="jp-name" href="player/%E7%95%91%E5%A4%A7%E9%9B%85/">畑</a><a class="jp-name" href="player/%E5%B0%8F%E4%B9%85%E4%BF%9D%E7%8E%B2%E5%A4%AE%E3%83%96%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3/">小久保</a><a class="jp-name" href="player/%E8%B0%B7%E5%8F%A3%E5%BD%B0%E6%82%9F/">谷口</a><a class="jp-name" href="player/%E9%AB%98%E4%BA%95%E5%B9%B8%E5%A4%A7/">高井</a></span></div><div class="m-foot"><span class="m-tv">WOWOWオンデマンド（有料）</span></div></div>
+<div class="match-card"><div class="m-top"><span class="m-time">29:00</span><span class="m-comp">🇪🇺 ECL</span></div><div class="m-team"><span class="m-name player-name"><a href="team/monaco/">モナコ</a></span><span class="m-jp"><a class="jp-name" href="player/%E5%8D%97%E9%87%8E%E6%8B%93%E5%AE%9F/">南野</a></span></div><div class="m-team"><span class="m-name m-solo player-name">リンカーン・レッド・インプス</span></div><div class="m-foot"><span class="m-tv">WOWOWオンデマンド（有料）</span></div></div>
+<div class="match-card"><div class="m-top"><span class="m-time">29:00</span><span class="m-comp">🇪🇺 ECL</span></div><div class="m-team"><span class="m-name m-solo player-name">パナシナイコス</span></div><div class="m-team"><span class="m-name player-name"><a href="team/brighton/">ブライトン</a></span><span class="m-jp"><a class="jp-name" href="player/%E4%B8%89%E7%AC%98%E8%96%AB/">三笘</a></span></div><div class="m-foot"><span class="m-tv">WOWOWオンデマンド（有料）</span></div></div>
+<div class="match-card"><div class="m-top"><span class="m-time">29:00</span><span class="m-comp">🇪🇺 ECL</span></div><div class="m-team"><span class="m-name m-solo player-name">クラヨーヴァ</span></div><div class="m-team"><span class="m-name player-name"><a href="team/fc-copenhagen/">コペンハーゲン</a></span><span class="m-jp"><a class="jp-name" href="player/%E9%88%B4%E6%9C%A8%E6%B7%B3%E4%B9%8B%E4%BB%8B/">淳之介</a></span></div><div class="m-foot"><span class="m-tv">WOWOWオンデマンド（有料）</span></div></div></main>
+    <section class="site-links">
+        <div class="sl-top"><a class="btn-main" href="schedule/">今週・来週の試合日程（全選手）</a>
+            <div class="sl-more"><a href="watch/">海外サッカーを日本で観る方法（配信サービスまとめ）</a></div></div>
+        <h2 class="sl-h2">明日 12月18日（金）の日本人選手の試合</h2>
+        <ul class="sl-list">
+            <li><span class="sl-sub">26:30 ドイツ2部</span><br><b>コットブス 対 キール</b><br><a href="player/%E9%96%A2%E6%A0%B9%E5%A4%A7%E8%BC%9D/">関根大輝</a>、<a href="player/%E5%AE%89%E9%83%A8%E5%A4%A7%E6%99%B4/">安部大晴</a>、<a href="player/%E9%AB%98%E6%A9%8B%E4%BB%81%E8%83%A1/">高橋仁胡</a></li>
+            <li><span class="sl-sub">28:30 ブンデス</span><br><b>バイエルン 対 ブレーメン</b><br><a href="player/%E4%BC%8A%E8%97%A4%E6%B4%8B%E8%BC%9D/">伊藤洋輝</a></li>
+            <li><span class="sl-sub">28:45 ベルギー</span><br><b>アントワープ 対 OHルーヴェン</b><br><a href="player/%E9%87%8E%E6%BE%A4%E5%A4%A7%E5%BF%97%E3%83%96%E3%83%A9%E3%83%B3%E3%83%89%E3%83%B3/">野澤大志ブランドン</a>、<a href="player/%E7%B6%B1%E5%B3%B6%E6%82%A0%E6%96%97/">綱島悠斗</a>、<a href="player/%E5%AE%89%E8%97%A4%E6%99%83%E5%B8%8C/">安藤晃希</a>、<a href="player/%E5%B1%B1%E7%94%B0%E6%96%B0/">山田新</a>、<a href="player/%E8%8D%BB%E5%8E%9F%E6%8B%93%E4%B9%9F/">荻原拓也</a></li>
         </ul>
-        <div style="margin-bottom: 16px;"></div>
-        <h2 style="font-size: 1rem; margin: 0 0 8px; color: #432517;">昨日 12月16日（水）の日本人選手の試合</h2>
-        <ul style="list-style: none; margin: 0 0 8px; padding: 0; font-size: 0.85rem; line-height: 1.6;">
-            <li style="padding: 7px 0; border-top: 1px dashed #d2b48c;"><span style="color: #666;">26:45 KNVBカップ</span><br><b>GVVV 対 フェイエノールト</b><br><a href="player/%E6%B8%A1%E8%BE%BA%E5%89%9B/" style="color: #8b4513;">渡辺剛</a></li>
-            <li style="padding: 7px 0; border-top: 1px dashed #d2b48c;"><span style="color: #666;">27:00 コパ・デル・レイ</span><br><b>レウス 対 レアル・ソシエダ</b><br><a href="player/%E4%B9%85%E4%BF%9D%E5%BB%BA%E8%8B%B1/" style="color: #8b4513;">久保建英</a></li>
-            <li style="padding: 7px 0; border-top: 1px dashed #d2b48c;"><span style="color: #666;">28:00 PLインターナショナルカップ（U21）</span><br><b>ノッティンガム・フォレストU21 対 レアル・ソシエダB</b><br><a href="player/%E5%96%9C%E5%A4%9A%E5%A3%B1%E4%B9%9F/" style="color: #8b4513;">喜多壱也</a></li>
-            <li style="padding: 7px 0; border-top: 1px dashed #d2b48c;"><span style="color: #666;">28:00 KNVBカップ</span><br><b>ホーク 対 AZ</b><br><a href="player/%E6%AF%8E%E7%86%8A%E6%99%9F%E7%9F%A2/" style="color: #8b4513;">毎熊晟矢</a>、<a href="player/%E5%B8%82%E5%8E%9F%E5%90%8F%E9%9F%B3/" style="color: #8b4513;">市原吏音</a></li>
-            <li style="padding: 7px 0; border-top: 1px dashed #d2b48c;"><span style="color: #666;">28:30 リーグカップ</span><br><b>クリスタル・パレス 対 サンダーランド</b><br><a href="player/%E9%8E%8C%E7%94%B0%E5%A4%A7%E5%9C%B0/" style="color: #8b4513;">鎌田大地</a>、<a href="player/%E5%86%A8%E5%AE%89%E5%81%A5%E6%B4%8B/" style="color: #8b4513;">冨安健洋</a></li>
-            <li style="padding: 7px 0; border-top: 1px dashed #d2b48c;"><span style="color: #666;">29:00 リーグカップ</span><br><b>リヴァプール 対 ボーンマス</b><br><a href="player/%E9%81%A0%E8%97%A4%E8%88%AA/" style="color: #8b4513;">遠藤航</a></li>
-            <li style="padding: 7px 0; border-top: 1px dashed #d2b48c;"><span style="color: #666;">29:00 KNVBカップ</span><br><b>PSV 対 フィテッセ</b><br><a href="player/%E4%BD%90%E9%87%8E%E8%88%AA%E5%A4%A7/" style="color: #8b4513;">佐野航大</a></li>
-            <li style="padding: 7px 0; border-top: 1px dashed #d2b48c;"><span style="color: #666;">29:00 コパ・デル・レイ</span><br><b>サン・アンドレウ 対 バレンシア</b><br><a href="player/%E4%BD%90%E8%97%A4%E9%BE%8D%E4%B9%8B%E4%BB%8B/" style="color: #8b4513;">佐藤龍之介</a></li>
-        </ul>
-        <div style="text-align: right; margin: 0 0 4px; font-size: 0.85rem;"><a href="performance.html" style="color: #8b4513; font-weight: bold;">昨日の日本人選手の成績を見る</a></div><div style="text-align: right; margin: 0 0 16px; font-size: 0.85rem;"><a href="results/" style="color: #8b4513; font-weight: bold;">直近1週間の試合結果をまとめて見る</a></div>
-        <h2 style="font-size: 1rem; margin: 0 0 4px; color: #432517;">リーグ別・選手別の試合日程・成績</h2>
-        <h3 style="font-size: 0.9rem; margin: 10px 0 2px; color: #432517; border-bottom: 1px dashed #d2b48c; padding-bottom: 2px;"><a href="league/premier-league/" style="color: #432517;">プレミアリーグ（イングランド）</a></h3>
-        <div style="font-size: 0.85rem; line-height: 2;">
-            <a href="player/%E9%8E%8C%E7%94%B0%E5%A4%A7%E5%9C%B0/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">鎌田大地</a>
-            <a href="player/%E5%86%A8%E5%AE%89%E5%81%A5%E6%B4%8B/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">冨安健洋</a>
-            <a href="player/%E9%88%B4%E6%9C%A8%E5%BD%A9%E8%89%B6/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">鈴木彩艶</a>
-            <a href="player/%E9%81%A0%E8%97%A4%E8%88%AA/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">遠藤航</a>
-            <a href="player/%E4%B8%89%E7%AC%98%E8%96%AB/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">三笘薫</a>
-            <a href="player/%E5%9D%82%E5%85%83%E9%81%94%E8%A3%95/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">坂元達裕</a>
-            <a href="player/%E5%AE%88%E7%94%B0%E8%8B%B1%E6%AD%A3/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">守田英正</a>
-            <a href="player/%E5%89%8D%E7%94%B0%E5%A4%A7%E7%84%B6/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">前田大然</a>
-            <a href="player/%E7%94%B0%E4%B8%AD%E7%A2%A7/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">田中碧</a>
-        </div>
-        <h3 style="font-size: 0.9rem; margin: 10px 0 2px; color: #432517; border-bottom: 1px dashed #d2b48c; padding-bottom: 2px;"><a href="league/la-liga/" style="color: #432517;">ラ・リーガ（スペイン）</a></h3>
-        <div style="font-size: 0.85rem; line-height: 2;">
-            <a href="player/%E4%B9%85%E4%BF%9D%E5%BB%BA%E8%8B%B1/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">久保建英</a>
-            <a href="player/%E4%BD%90%E8%97%A4%E9%BE%8D%E4%B9%8B%E4%BB%8B/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">佐藤龍之介</a>
-        </div>
-        <h3 style="font-size: 0.9rem; margin: 10px 0 2px; color: #432517; border-bottom: 1px dashed #d2b48c; padding-bottom: 2px;"><a href="league/bundesliga/" style="color: #432517;">ブンデスリーガ（ドイツ）</a></h3>
-        <div style="font-size: 0.85rem; line-height: 2;">
-            <a href="player/%E4%BC%8A%E8%97%A4%E6%B4%8B%E8%BC%9D/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">伊藤洋輝</a>
-            <a href="player/%E9%88%B4%E6%9C%A8%E5%94%AF%E4%BA%BA/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">鈴木唯人</a>
-            <a href="player/%E5%BE%8C%E8%97%A4%E5%95%93%E4%BB%8B/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">後藤啓介</a>
-            <a href="player/%E5%B1%B1%E6%9C%AC%E7%90%86%E4%BB%81/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">山本理仁</a>
-            <a href="player/%E5%B0%8F%E6%9D%89%E5%95%93%E5%A4%AA/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">小杉啓太</a>
-            <a href="player/%E5%A0%82%E5%AE%89%E5%BE%8B/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">堂安律</a>
-            <a href="player/%E7%94%BA%E7%94%B0%E6%B5%A9%E6%A8%B9/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">町田浩樹</a>
-            <a href="player/%E5%B7%9D%E5%B4%8E%E9%A2%AF%E5%A4%AA/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">川崎颯太</a>
-            <a href="player/%E4%BD%90%E9%87%8E%E6%B5%B7%E8%88%9F/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">佐野海舟</a>
-            <a href="player/%E7%94%BA%E9%87%8E%E4%BF%AE%E6%96%97/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">町野修斗</a>
-            <a href="player/%E5%AE%87%E9%87%8E%E7%A6%85%E6%96%97/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">宇野禅斗</a>
-            <a href="player/%E6%9D%BF%E5%80%89%E6%BB%89/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">板倉滉</a>
-            <a href="player/%E6%A9%8B%E5%B2%A1%E5%A4%A7%E6%A8%B9/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">橋岡大樹</a>
-            <a href="player/%E7%94%B0%E4%B8%AD%E8%81%A1/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">田中聡</a>
-        </div>
-        <h3 style="font-size: 0.9rem; margin: 10px 0 2px; color: #432517; border-bottom: 1px dashed #d2b48c; padding-bottom: 2px;"><a href="league/serie-a/" style="color: #432517;">セリエA（イタリア）</a></h3>
-        <div style="font-size: 0.85rem; line-height: 2;">
-            <a href="player/%E8%8F%85%E5%8E%9F%E7%94%B1%E5%8B%A2/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">菅原由勢</a>
-        </div>
-        <h3 style="font-size: 0.9rem; margin: 10px 0 2px; color: #432517; border-bottom: 1px dashed #d2b48c; padding-bottom: 2px;"><a href="league/ligue-1/" style="color: #432517;">リーグ・アン（フランス）</a></h3>
-        <div style="font-size: 0.85rem; line-height: 2;">
-            <a href="player/%E5%8D%97%E9%87%8E%E6%8B%93%E5%AE%9F/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">南野拓実</a>
-            <a href="player/%E4%B8%8A%E7%94%B0%E7%B6%BA%E4%B8%96/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">上田綺世</a>
-            <a href="player/%E4%B8%AD%E6%9D%91%E6%95%AC%E6%96%97/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">中村敬斗</a>
-            <a href="player/%E7%80%AC%E5%8F%A4%E6%AD%A9%E5%A4%A2/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">瀬古歩夢</a>
-            <a href="player/%E4%B8%AD%E6%9D%91%E8%8D%89%E5%A4%AA/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">中村草太</a>
-            <a href="player/%E6%B0%B4%E5%A4%9A%E6%B5%B7%E6%96%97/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">水多海斗</a>
-        </div>
-        <h3 style="font-size: 0.9rem; margin: 10px 0 2px; color: #432517; border-bottom: 1px dashed #d2b48c; padding-bottom: 2px;"><a href="league/championship/" style="color: #432517;">チャンピオンシップ（イングランド2部）</a></h3>
-        <div style="font-size: 0.85rem; line-height: 2;">
-            <a href="player/%E6%9D%BE%E6%9C%A8%E7%8E%96%E7%94%9F/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">松木玖生</a>
-            <a href="player/%E5%B9%B3%E6%B2%B3%E6%82%A0/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">平河悠</a>
-            <a href="player/%E5%A4%A7%E6%A9%8B%E7%A5%90%E7%B4%80/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">大橋祐紀</a>
-            <a href="player/%E6%A3%AE%E4%B8%8B%E9%BE%8D%E7%9F%A2/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">森下龍矢</a>
-            <a href="player/%E6%96%89%E8%97%A4%E5%85%89%E6%AF%85/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">斉藤光毅</a>
-            <a href="player/%E5%B2%A9%E7%94%B0%E6%99%BA%E8%BC%9D/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">岩田智輝</a>
-            <a href="player/%E6%97%97%E6%89%8B%E6%80%9C%E5%A4%AE/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">旗手怜央</a>
-            <a href="player/%E4%BC%8A%E8%97%A4%E6%95%A6%E6%A8%B9/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">伊藤敦樹</a>
-        </div>
-        <h3 style="font-size: 0.9rem; margin: 10px 0 2px; color: #432517; border-bottom: 1px dashed #d2b48c; padding-bottom: 2px;"><a href="league/primeira-liga/" style="color: #432517;">プリメイラ・リーガ（ポルトガル）</a></h3>
-        <div style="font-size: 0.85rem; line-height: 2;">
-            <a href="player/%E7%A6%8F%E4%BA%95%E5%A4%AA%E6%99%BA/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">福井太智</a>
-        </div>
-        <h3 style="font-size: 0.9rem; margin: 10px 0 2px; color: #432517; border-bottom: 1px dashed #d2b48c; padding-bottom: 2px;"><a href="league/eredivisie/" style="color: #432517;">エールディヴィジ（オランダ）</a></h3>
-        <div style="font-size: 0.85rem; line-height: 2;">
-            <a href="player/%E4%BD%90%E9%87%8E%E8%88%AA%E5%A4%A7/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">佐野航大</a>
-            <a href="player/%E6%B8%A1%E8%BE%BA%E5%89%9B/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">渡辺剛</a>
-            <a href="player/%E6%AF%8E%E7%86%8A%E6%99%9F%E7%9F%A2/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">毎熊晟矢</a>
-            <a href="player/%E5%B8%82%E5%8E%9F%E5%90%8F%E9%9F%B3/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">市原吏音</a>
-            <a href="player/%E4%B8%89%E6%88%B8%E8%88%9C%E4%BB%8B/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">三戸舜介</a>
-        </div>
-        <h3 style="font-size: 0.9rem; margin: 10px 0 2px; color: #432517; border-bottom: 1px dashed #d2b48c; padding-bottom: 2px;"><a href="league/jupiler-pro-league/" style="color: #432517;">ジュピラー・プロ・リーグ（ベルギー）</a></h3>
-        <div style="font-size: 0.85rem; line-height: 2;">
-            <a href="player/%E6%96%B0%E5%B7%9D%E5%BF%97%E9%9F%B3/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">新川志音</a>
-            <a href="player/%E6%9D%BE%E6%BE%A4%E6%B5%B7%E6%96%97/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">松澤海斗</a>
-            <a href="player/%E8%8D%92%E6%9C%A8%E9%81%BC%E5%A4%AA%E9%83%8E/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">荒木遼太郎</a>
-            <a href="player/%E7%9F%B3%E6%B8%A1%E3%83%8D%E3%83%AB%E3%82%BD%E3%83%B3/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">石渡ネルソン</a>
-            <a href="player/%E7%95%91%E5%A4%A7%E9%9B%85/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">畑大雅</a>
-            <a href="player/%E5%B0%8F%E4%B9%85%E4%BF%9D%E7%8E%B2%E5%A4%AE%E3%83%96%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">小久保玲央ブライアン</a>
-            <a href="player/%E8%B0%B7%E5%8F%A3%E5%BD%B0%E6%82%9F/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">谷口彰悟</a>
-            <a href="player/%E9%AB%98%E4%BA%95%E5%B9%B8%E5%A4%A7/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">高井幸大</a>
-            <a href="player/%E4%BC%8A%E6%9D%B1%E7%B4%94%E4%B9%9F/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">伊東純也</a>
-            <a href="player/%E6%A8%AA%E5%B1%B1%E6%AD%A9%E5%A4%A2/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">横山歩夢</a>
-            <a href="player/%E9%87%8E%E6%BE%A4%E5%A4%A7%E5%BF%97%E3%83%96%E3%83%A9%E3%83%B3%E3%83%89%E3%83%B3/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">野澤大志ブランドン</a>
-            <a href="player/%E7%B6%B1%E5%B3%B6%E6%82%A0%E6%96%97/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">綱島悠斗</a>
-            <a href="player/%E5%AE%89%E8%97%A4%E6%99%83%E5%B8%8C/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">安藤晃希</a>
-            <a href="player/%E5%B1%B1%E7%94%B0%E6%96%B0/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">山田新</a>
-            <a href="player/%E8%8D%BB%E5%8E%9F%E6%8B%93%E4%B9%9F/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">荻原拓也</a>
-            <a href="player/%E5%9D%82%E6%9C%AC%E4%B8%80%E5%BD%A9/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">坂本一彩</a>
-            <a href="player/%E9%BD%8B%E8%97%A4%E4%BF%8A%E8%BC%94/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">齋藤俊輔</a>
-            <a href="player/%E6%9C%A8%E6%9D%91%E8%AA%A0%E4%BA%8C/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">木村誠二</a>
-            <a href="player/%E5%80%8D%E4%BA%95%E8%AC%99/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">倍井謙</a>
-            <a href="player/%E5%90%8D%E5%92%8C%E7%94%B0%E6%88%91%E7%A9%BA/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">名和田我空</a>
-            <a href="player/%E3%83%8F%E3%83%BC%E3%83%95%E3%83%8A%E3%83%BC%E3%83%BB%E3%83%8B%E3%83%83%E3%82%AD/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">ハーフナー・ニッキ</a>
-        </div>
-        <h3 style="font-size: 0.9rem; margin: 10px 0 2px; color: #432517; border-bottom: 1px dashed #d2b48c; padding-bottom: 2px;"><a href="league/scottish-premiership/" style="color: #432517;">スコティッシュ・プレミアシップ（スコットランド）</a></h3>
-        <div style="font-size: 0.85rem; line-height: 2;">
-            <a href="player/%E6%A8%AA%E7%94%B0%E5%A4%A7%E7%A5%90/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">横田大祐</a>
-        </div>
-        <h3 style="font-size: 0.9rem; margin: 10px 0 2px; color: #432517; border-bottom: 1px dashed #d2b48c; padding-bottom: 2px;"><a href="league/2-bundesliga/" style="color: #432517;">2. ブンデスリーガ（ドイツ2部）</a></h3>
-        <div style="font-size: 0.85rem; line-height: 2;">
-            <a href="player/%E3%83%8B%E3%83%83%E3%82%AF%E3%83%BB%E3%82%B7%E3%83%A5%E3%83%9F%E3%83%83%E3%83%88/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">ニック・シュミット</a>
-            <a href="player/%E5%AE%89%E8%97%A4%E6%99%BA%E5%93%89/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">安藤智哉</a>
-            <a href="player/%E5%8E%9F%E5%A4%A7%E6%99%BA/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">原大智</a>
-            <a href="player/%E8%97%A4%E7%94%B0%E8%AD%B2%E7%91%A0%E3%83%81%E3%83%9E/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">藤田譲瑠チマ</a>
-            <a href="player/%E5%A1%A9%E8%B2%9D%E5%81%A5%E4%BA%BA/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">塩貝健人</a>
-            <a href="player/%E4%B8%89%E5%A5%BD%E5%BA%B7%E5%85%90/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">三好康児</a>
-            <a href="player/%E9%96%A2%E6%A0%B9%E5%A4%A7%E8%BC%9D/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">関根大輝</a>
-            <a href="player/%E5%AE%89%E9%83%A8%E5%A4%A7%E6%99%B4/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">安部大晴</a>
-            <a href="player/%E9%AB%98%E6%A9%8B%E4%BB%81%E8%83%A1/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">高橋仁胡</a>
-            <a href="player/%E6%9D%BE%E7%94%B0%E9%9A%BC%E9%A2%A8/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">松田隼風</a>
-            <a href="player/%E7%A7%8B%E5%B1%B1%E8%A3%95%E7%B4%80/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">秋山裕紀</a>
-            <a href="player/%E5%8F%A4%E5%B7%9D%E9%99%BD%E4%BB%8B/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">古川陽介</a>
-            <a href="player/%E3%82%A2%E3%83%9A%E3%83%AB%E3%82%AB%E3%83%B3%E3%83%97%E7%9C%9F%E5%A4%A7/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">アペルカンプ真大</a>
-            <a href="player/%E7%A6%8F%E7%94%B0%E5%B8%AB%E7%8E%8B/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">福田師王</a>
-        </div>
-        <h3 style="font-size: 0.9rem; margin: 10px 0 2px; color: #432517; border-bottom: 1px dashed #d2b48c; padding-bottom: 2px;"><a href="league/segunda-division/" style="color: #432517;">セグンダ・ディビシオン（スペイン2部）</a></h3>
-        <div style="font-size: 0.85rem; line-height: 2;">
-            <a href="player/%E4%BC%8A%E8%97%A4%E6%B6%BC%E5%A4%AA%E9%83%8E/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">伊藤涼太郎</a>
-            <a href="player/%E5%AE%AE%E4%BB%A3%E5%A4%A7%E8%81%96/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">宮代大聖</a>
-            <a href="player/%E5%96%9C%E5%A4%9A%E5%A3%B1%E4%B9%9F/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">喜多壱也</a>
-        </div>
-        <h3 style="font-size: 0.9rem; margin: 10px 0 2px; color: #432517; border-bottom: 1px dashed #d2b48c; padding-bottom: 2px;">スーペルリーガ（デンマーク）</h3>
-        <div style="font-size: 0.85rem; line-height: 2;">
-            <a href="player/%E7%A6%8F%E7%94%B0%E7%BF%94%E7%94%9F/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">福田翔生</a>
-            <a href="player/%E9%88%B4%E6%9C%A8%E6%B7%B3%E4%B9%8B%E4%BB%8B/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">鈴木淳之介</a>
-        </div>
-        <h3 style="font-size: 0.9rem; margin: 10px 0 2px; color: #432517; border-bottom: 1px dashed #d2b48c; padding-bottom: 2px;">スーパーリーグ（スイス）</h3>
-        <div style="font-size: 0.85rem; line-height: 2;">
-            <a href="player/%E5%B8%B8%E6%9C%AC%E4%BD%B3%E5%90%BE/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">常本佳吾</a>
-        </div>
-        <h3 style="font-size: 0.9rem; margin: 10px 0 2px; color: #432517; border-bottom: 1px dashed #d2b48c; padding-bottom: 2px;">ブンデスリーガ（オーストリア）</h3>
-        <div style="font-size: 0.85rem; line-height: 2;">
-            <a href="player/%E5%8C%97%E9%87%8E%E9%A2%AF%E5%A4%AA/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">北野颯太</a>
-            <a href="player/%E3%83%81%E3%82%A7%E3%82%A4%E3%82%B9%E3%83%BB%E3%82%A2%E3%83%B3%E3%83%AA/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">チェイス・アンリ</a>
-        </div>
-        <div style="text-align: right; margin-top: 8px;"><a href="standings/" style="color: #8b4513; font-weight: bold;">順位表（日本人選手の所属クラブは何位？）</a></div>
-        <div style="text-align: right; margin-top: 4px;"><a href="europe/" style="color: #8b4513; font-weight: bold;">CL・EL・ECLの日本人選手（日程・成績）</a></div>
-        <div style="text-align: right; margin-top: 4px;"><a href="ranking/" style="color: #8b4513; font-weight: bold;">日本人選手の得点・アシストランキング</a></div>
-        <div style="text-align: right; margin-top: 4px;"><a href="player/" style="color: #8b4513; font-weight: bold;">海外日本人選手の一覧へ</a></div>
         
-        <h2 style="font-size: 1rem; margin: 18px 0 6px; color: #432517; border-top: 2px dashed #d2b48c; padding-top: 12px;">しおやフットボールについて</h2>
-        <p style="font-size: 0.85rem; line-height: 1.7; margin: 0 0 8px;">しおやフットボールは、海外のクラブでプレーする日本人サッカー選手（90人）の試合日程・結果・成績をまとめたサイトです。プレミアリーグ・ラ・リーガ・ブンデスリーガなどの欧州5大リーグに加え、ベルギー・オランダ・ポルトガルや2部リーグ、国内カップ戦・欧州カップ戦の試合も日本時間で掲載し、毎朝9時ごろに更新しています。選手ごとの次の試合・今季の成績・経歴、日本での視聴方法、移籍情報も確認できます。</p>
-        <p style="font-size: 0.75rem; color: #666; margin: 0 0 6px;">試合・成績のデータ：API-Football（API-Sports）。配信情報は各サービスの公表内容をもとに掲載しています。</p>
-        <div style="font-size: 0.8rem; line-height: 2;">
-            <a href="about/" style="color: #8b4513;">このサイトについて</a>
-            ／ 運営：<a href="https://shioya-soft.com/" style="color: #8b4513;">しおやソフト</a>
-            ／ <a href="watch/" style="color: #8b4513;">日本で観る方法</a>
-            ／ <a href="https://shioya-soft.com/football/" style="color: #8b4513;">アプリの紹介</a>
-            ／ <a href="https://shioya-soft.com/terms/" style="color: #8b4513;">利用規約</a>
-            ／ <a href="https://shioya-soft.com/privacy/" style="color: #8b4513;">プライバシーポリシー</a>
-            ／ <a href="https://shioya-soft.com/support/" style="color: #8b4513;">お問い合わせ</a>
+        <h2 class="sl-h2">昨日 12月16日（水）の日本人選手の試合</h2>
+        <ul class="sl-list">
+            <li><span class="sl-sub">26:45 KNVBカップ</span><br><b>GVVV 対 フェイエノールト</b><br><a href="player/%E6%B8%A1%E8%BE%BA%E5%89%9B/">渡辺剛</a></li>
+            <li><span class="sl-sub">27:00 コパ・デル・レイ</span><br><b>レウス 対 レアル・ソシエダ</b><br><a href="player/%E4%B9%85%E4%BF%9D%E5%BB%BA%E8%8B%B1/">久保建英</a></li>
+            <li><span class="sl-sub">28:00 PLインターナショナルカップ（U21）</span><br><b>ノッティンガム・フォレストU21 対 レアル・ソシエダB</b><br><a href="player/%E5%96%9C%E5%A4%9A%E5%A3%B1%E4%B9%9F/">喜多壱也</a></li>
+            <li><span class="sl-sub">28:00 KNVBカップ</span><br><b>ホーク 対 AZ</b><br><a href="player/%E6%AF%8E%E7%86%8A%E6%99%9F%E7%9F%A2/">毎熊晟矢</a>、<a href="player/%E5%B8%82%E5%8E%9F%E5%90%8F%E9%9F%B3/">市原吏音</a></li>
+            <li><span class="sl-sub">28:30 リーグカップ</span><br><b>クリスタル・パレス 対 サンダーランド</b><br><a href="player/%E9%8E%8C%E7%94%B0%E5%A4%A7%E5%9C%B0/">鎌田大地</a>、<a href="player/%E5%86%A8%E5%AE%89%E5%81%A5%E6%B4%8B/">冨安健洋</a></li>
+            <li><span class="sl-sub">29:00 リーグカップ</span><br><b>リヴァプール 対 ボーンマス</b><br><a href="player/%E9%81%A0%E8%97%A4%E8%88%AA/">遠藤航</a></li>
+            <li><span class="sl-sub">29:00 KNVBカップ</span><br><b>PSV 対 フィテッセ</b><br><a href="player/%E4%BD%90%E9%87%8E%E8%88%AA%E5%A4%A7/">佐野航大</a></li>
+            <li><span class="sl-sub">29:00 コパ・デル・レイ</span><br><b>サン・アンドレウ 対 バレンシア</b><br><a href="player/%E4%BD%90%E8%97%A4%E9%BE%8D%E4%B9%8B%E4%BB%8B/">佐藤龍之介</a></li>
+        </ul>
+        <div class="sl-more"><a href="performance.html">昨日の日本人選手の成績を見る</a></div><div class="sl-more"><a href="results/">直近1週間の試合結果をまとめて見る</a></div>
+        <h2 class="sl-h2">リーグ別・選手別の試合日程・成績</h2>
+        <h3 class="sl-h3"><a href="league/premier-league/">プレミアリーグ（イングランド）</a></h3>
+        <div class="sl-names">
+            <a class="sl-name" href="player/%E9%8E%8C%E7%94%B0%E5%A4%A7%E5%9C%B0/">鎌田大地</a>
+            <a class="sl-name" href="player/%E5%86%A8%E5%AE%89%E5%81%A5%E6%B4%8B/">冨安健洋</a>
+            <a class="sl-name" href="player/%E9%88%B4%E6%9C%A8%E5%BD%A9%E8%89%B6/">鈴木彩艶</a>
+            <a class="sl-name" href="player/%E9%81%A0%E8%97%A4%E8%88%AA/">遠藤航</a>
+            <a class="sl-name" href="player/%E4%B8%89%E7%AC%98%E8%96%AB/">三笘薫</a>
+            <a class="sl-name" href="player/%E5%9D%82%E5%85%83%E9%81%94%E8%A3%95/">坂元達裕</a>
+            <a class="sl-name" href="player/%E5%AE%88%E7%94%B0%E8%8B%B1%E6%AD%A3/">守田英正</a>
+            <a class="sl-name" href="player/%E5%89%8D%E7%94%B0%E5%A4%A7%E7%84%B6/">前田大然</a>
+            <a class="sl-name" href="player/%E7%94%B0%E4%B8%AD%E7%A2%A7/">田中碧</a>
+        </div>
+        <h3 class="sl-h3"><a href="league/la-liga/">ラ・リーガ（スペイン）</a></h3>
+        <div class="sl-names">
+            <a class="sl-name" href="player/%E4%B9%85%E4%BF%9D%E5%BB%BA%E8%8B%B1/">久保建英</a>
+            <a class="sl-name" href="player/%E4%BD%90%E8%97%A4%E9%BE%8D%E4%B9%8B%E4%BB%8B/">佐藤龍之介</a>
+        </div>
+        <h3 class="sl-h3"><a href="league/bundesliga/">ブンデスリーガ（ドイツ）</a></h3>
+        <div class="sl-names">
+            <a class="sl-name" href="player/%E4%BC%8A%E8%97%A4%E6%B4%8B%E8%BC%9D/">伊藤洋輝</a>
+            <a class="sl-name" href="player/%E9%88%B4%E6%9C%A8%E5%94%AF%E4%BA%BA/">鈴木唯人</a>
+            <a class="sl-name" href="player/%E5%BE%8C%E8%97%A4%E5%95%93%E4%BB%8B/">後藤啓介</a>
+            <a class="sl-name" href="player/%E5%B1%B1%E6%9C%AC%E7%90%86%E4%BB%81/">山本理仁</a>
+            <a class="sl-name" href="player/%E5%B0%8F%E6%9D%89%E5%95%93%E5%A4%AA/">小杉啓太</a>
+            <a class="sl-name" href="player/%E5%A0%82%E5%AE%89%E5%BE%8B/">堂安律</a>
+            <a class="sl-name" href="player/%E7%94%BA%E7%94%B0%E6%B5%A9%E6%A8%B9/">町田浩樹</a>
+            <a class="sl-name" href="player/%E5%B7%9D%E5%B4%8E%E9%A2%AF%E5%A4%AA/">川崎颯太</a>
+            <a class="sl-name" href="player/%E4%BD%90%E9%87%8E%E6%B5%B7%E8%88%9F/">佐野海舟</a>
+            <a class="sl-name" href="player/%E7%94%BA%E9%87%8E%E4%BF%AE%E6%96%97/">町野修斗</a>
+            <a class="sl-name" href="player/%E5%AE%87%E9%87%8E%E7%A6%85%E6%96%97/">宇野禅斗</a>
+            <a class="sl-name" href="player/%E6%9D%BF%E5%80%89%E6%BB%89/">板倉滉</a>
+            <a class="sl-name" href="player/%E6%A9%8B%E5%B2%A1%E5%A4%A7%E6%A8%B9/">橋岡大樹</a>
+            <a class="sl-name" href="player/%E7%94%B0%E4%B8%AD%E8%81%A1/">田中聡</a>
+        </div>
+        <h3 class="sl-h3"><a href="league/serie-a/">セリエA（イタリア）</a></h3>
+        <div class="sl-names">
+            <a class="sl-name" href="player/%E8%8F%85%E5%8E%9F%E7%94%B1%E5%8B%A2/">菅原由勢</a>
+        </div>
+        <h3 class="sl-h3"><a href="league/ligue-1/">リーグ・アン（フランス）</a></h3>
+        <div class="sl-names">
+            <a class="sl-name" href="player/%E5%8D%97%E9%87%8E%E6%8B%93%E5%AE%9F/">南野拓実</a>
+            <a class="sl-name" href="player/%E4%B8%8A%E7%94%B0%E7%B6%BA%E4%B8%96/">上田綺世</a>
+            <a class="sl-name" href="player/%E4%B8%AD%E6%9D%91%E6%95%AC%E6%96%97/">中村敬斗</a>
+            <a class="sl-name" href="player/%E7%80%AC%E5%8F%A4%E6%AD%A9%E5%A4%A2/">瀬古歩夢</a>
+            <a class="sl-name" href="player/%E4%B8%AD%E6%9D%91%E8%8D%89%E5%A4%AA/">中村草太</a>
+            <a class="sl-name" href="player/%E6%B0%B4%E5%A4%9A%E6%B5%B7%E6%96%97/">水多海斗</a>
+        </div>
+        <h3 class="sl-h3"><a href="league/championship/">チャンピオンシップ（イングランド2部）</a></h3>
+        <div class="sl-names">
+            <a class="sl-name" href="player/%E6%9D%BE%E6%9C%A8%E7%8E%96%E7%94%9F/">松木玖生</a>
+            <a class="sl-name" href="player/%E5%B9%B3%E6%B2%B3%E6%82%A0/">平河悠</a>
+            <a class="sl-name" href="player/%E5%A4%A7%E6%A9%8B%E7%A5%90%E7%B4%80/">大橋祐紀</a>
+            <a class="sl-name" href="player/%E6%A3%AE%E4%B8%8B%E9%BE%8D%E7%9F%A2/">森下龍矢</a>
+            <a class="sl-name" href="player/%E6%96%89%E8%97%A4%E5%85%89%E6%AF%85/">斉藤光毅</a>
+            <a class="sl-name" href="player/%E5%B2%A9%E7%94%B0%E6%99%BA%E8%BC%9D/">岩田智輝</a>
+            <a class="sl-name" href="player/%E6%97%97%E6%89%8B%E6%80%9C%E5%A4%AE/">旗手怜央</a>
+            <a class="sl-name" href="player/%E4%BC%8A%E8%97%A4%E6%95%A6%E6%A8%B9/">伊藤敦樹</a>
+        </div>
+        <h3 class="sl-h3"><a href="league/primeira-liga/">プリメイラ・リーガ（ポルトガル）</a></h3>
+        <div class="sl-names">
+            <a class="sl-name" href="player/%E7%A6%8F%E4%BA%95%E5%A4%AA%E6%99%BA/">福井太智</a>
+        </div>
+        <h3 class="sl-h3"><a href="league/eredivisie/">エールディヴィジ（オランダ）</a></h3>
+        <div class="sl-names">
+            <a class="sl-name" href="player/%E4%BD%90%E9%87%8E%E8%88%AA%E5%A4%A7/">佐野航大</a>
+            <a class="sl-name" href="player/%E6%B8%A1%E8%BE%BA%E5%89%9B/">渡辺剛</a>
+            <a class="sl-name" href="player/%E6%AF%8E%E7%86%8A%E6%99%9F%E7%9F%A2/">毎熊晟矢</a>
+            <a class="sl-name" href="player/%E5%B8%82%E5%8E%9F%E5%90%8F%E9%9F%B3/">市原吏音</a>
+            <a class="sl-name" href="player/%E4%B8%89%E6%88%B8%E8%88%9C%E4%BB%8B/">三戸舜介</a>
+        </div>
+        <h3 class="sl-h3"><a href="league/jupiler-pro-league/">ジュピラー・プロ・リーグ（ベルギー）</a></h3>
+        <div class="sl-names">
+            <a class="sl-name" href="player/%E6%96%B0%E5%B7%9D%E5%BF%97%E9%9F%B3/">新川志音</a>
+            <a class="sl-name" href="player/%E6%9D%BE%E6%BE%A4%E6%B5%B7%E6%96%97/">松澤海斗</a>
+            <a class="sl-name" href="player/%E8%8D%92%E6%9C%A8%E9%81%BC%E5%A4%AA%E9%83%8E/">荒木遼太郎</a>
+            <a class="sl-name" href="player/%E7%9F%B3%E6%B8%A1%E3%83%8D%E3%83%AB%E3%82%BD%E3%83%B3/">石渡ネルソン</a>
+            <a class="sl-name" href="player/%E7%95%91%E5%A4%A7%E9%9B%85/">畑大雅</a>
+            <a class="sl-name" href="player/%E5%B0%8F%E4%B9%85%E4%BF%9D%E7%8E%B2%E5%A4%AE%E3%83%96%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3/">小久保玲央ブライアン</a>
+            <a class="sl-name" href="player/%E8%B0%B7%E5%8F%A3%E5%BD%B0%E6%82%9F/">谷口彰悟</a>
+            <a class="sl-name" href="player/%E9%AB%98%E4%BA%95%E5%B9%B8%E5%A4%A7/">高井幸大</a>
+            <a class="sl-name" href="player/%E4%BC%8A%E6%9D%B1%E7%B4%94%E4%B9%9F/">伊東純也</a>
+            <a class="sl-name" href="player/%E6%A8%AA%E5%B1%B1%E6%AD%A9%E5%A4%A2/">横山歩夢</a>
+            <a class="sl-name" href="player/%E9%87%8E%E6%BE%A4%E5%A4%A7%E5%BF%97%E3%83%96%E3%83%A9%E3%83%B3%E3%83%89%E3%83%B3/">野澤大志ブランドン</a>
+            <a class="sl-name" href="player/%E7%B6%B1%E5%B3%B6%E6%82%A0%E6%96%97/">綱島悠斗</a>
+            <a class="sl-name" href="player/%E5%AE%89%E8%97%A4%E6%99%83%E5%B8%8C/">安藤晃希</a>
+            <a class="sl-name" href="player/%E5%B1%B1%E7%94%B0%E6%96%B0/">山田新</a>
+            <a class="sl-name" href="player/%E8%8D%BB%E5%8E%9F%E6%8B%93%E4%B9%9F/">荻原拓也</a>
+            <a class="sl-name" href="player/%E5%9D%82%E6%9C%AC%E4%B8%80%E5%BD%A9/">坂本一彩</a>
+            <a class="sl-name" href="player/%E9%BD%8B%E8%97%A4%E4%BF%8A%E8%BC%94/">齋藤俊輔</a>
+            <a class="sl-name" href="player/%E6%9C%A8%E6%9D%91%E8%AA%A0%E4%BA%8C/">木村誠二</a>
+            <a class="sl-name" href="player/%E5%80%8D%E4%BA%95%E8%AC%99/">倍井謙</a>
+            <a class="sl-name" href="player/%E5%90%8D%E5%92%8C%E7%94%B0%E6%88%91%E7%A9%BA/">名和田我空</a>
+            <a class="sl-name" href="player/%E3%83%8F%E3%83%BC%E3%83%95%E3%83%8A%E3%83%BC%E3%83%BB%E3%83%8B%E3%83%83%E3%82%AD/">ハーフナー・ニッキ</a>
+        </div>
+        <h3 class="sl-h3"><a href="league/scottish-premiership/">スコティッシュ・プレミアシップ（スコットランド）</a></h3>
+        <div class="sl-names">
+            <a class="sl-name" href="player/%E6%A8%AA%E7%94%B0%E5%A4%A7%E7%A5%90/">横田大祐</a>
+        </div>
+        <h3 class="sl-h3"><a href="league/2-bundesliga/">2. ブンデスリーガ（ドイツ2部）</a></h3>
+        <div class="sl-names">
+            <a class="sl-name" href="player/%E3%83%8B%E3%83%83%E3%82%AF%E3%83%BB%E3%82%B7%E3%83%A5%E3%83%9F%E3%83%83%E3%83%88/">ニック・シュミット</a>
+            <a class="sl-name" href="player/%E5%AE%89%E8%97%A4%E6%99%BA%E5%93%89/">安藤智哉</a>
+            <a class="sl-name" href="player/%E5%8E%9F%E5%A4%A7%E6%99%BA/">原大智</a>
+            <a class="sl-name" href="player/%E8%97%A4%E7%94%B0%E8%AD%B2%E7%91%A0%E3%83%81%E3%83%9E/">藤田譲瑠チマ</a>
+            <a class="sl-name" href="player/%E5%A1%A9%E8%B2%9D%E5%81%A5%E4%BA%BA/">塩貝健人</a>
+            <a class="sl-name" href="player/%E4%B8%89%E5%A5%BD%E5%BA%B7%E5%85%90/">三好康児</a>
+            <a class="sl-name" href="player/%E9%96%A2%E6%A0%B9%E5%A4%A7%E8%BC%9D/">関根大輝</a>
+            <a class="sl-name" href="player/%E5%AE%89%E9%83%A8%E5%A4%A7%E6%99%B4/">安部大晴</a>
+            <a class="sl-name" href="player/%E9%AB%98%E6%A9%8B%E4%BB%81%E8%83%A1/">高橋仁胡</a>
+            <a class="sl-name" href="player/%E6%9D%BE%E7%94%B0%E9%9A%BC%E9%A2%A8/">松田隼風</a>
+            <a class="sl-name" href="player/%E7%A7%8B%E5%B1%B1%E8%A3%95%E7%B4%80/">秋山裕紀</a>
+            <a class="sl-name" href="player/%E5%8F%A4%E5%B7%9D%E9%99%BD%E4%BB%8B/">古川陽介</a>
+            <a class="sl-name" href="player/%E3%82%A2%E3%83%9A%E3%83%AB%E3%82%AB%E3%83%B3%E3%83%97%E7%9C%9F%E5%A4%A7/">アペルカンプ真大</a>
+            <a class="sl-name" href="player/%E7%A6%8F%E7%94%B0%E5%B8%AB%E7%8E%8B/">福田師王</a>
+        </div>
+        <h3 class="sl-h3"><a href="league/segunda-division/">セグンダ・ディビシオン（スペイン2部）</a></h3>
+        <div class="sl-names">
+            <a class="sl-name" href="player/%E4%BC%8A%E8%97%A4%E6%B6%BC%E5%A4%AA%E9%83%8E/">伊藤涼太郎</a>
+            <a class="sl-name" href="player/%E5%AE%AE%E4%BB%A3%E5%A4%A7%E8%81%96/">宮代大聖</a>
+            <a class="sl-name" href="player/%E5%96%9C%E5%A4%9A%E5%A3%B1%E4%B9%9F/">喜多壱也</a>
+        </div>
+        <h3 class="sl-h3">スーペルリーガ（デンマーク）</h3>
+        <div class="sl-names">
+            <a class="sl-name" href="player/%E7%A6%8F%E7%94%B0%E7%BF%94%E7%94%9F/">福田翔生</a>
+            <a class="sl-name" href="player/%E9%88%B4%E6%9C%A8%E6%B7%B3%E4%B9%8B%E4%BB%8B/">鈴木淳之介</a>
+        </div>
+        <h3 class="sl-h3">スーパーリーグ（スイス）</h3>
+        <div class="sl-names">
+            <a class="sl-name" href="player/%E5%B8%B8%E6%9C%AC%E4%BD%B3%E5%90%BE/">常本佳吾</a>
+        </div>
+        <h3 class="sl-h3">ブンデスリーガ（オーストリア）</h3>
+        <div class="sl-names">
+            <a class="sl-name" href="player/%E5%8C%97%E9%87%8E%E9%A2%AF%E5%A4%AA/">北野颯太</a>
+            <a class="sl-name" href="player/%E3%83%81%E3%82%A7%E3%82%A4%E3%82%B9%E3%83%BB%E3%82%A2%E3%83%B3%E3%83%AA/">チェイス・アンリ</a>
+        </div>
+        <div class="sl-more"><a href="standings/">順位表（日本人選手の所属クラブは何位？）</a></div>
+        <div class="sl-more"><a href="europe/">CL・EL・ECLの日本人選手（日程・成績）</a></div>
+        <div class="sl-more"><a href="ranking/">日本人選手の得点・アシストランキング</a></div>
+        <div class="sl-more"><a href="player/">海外日本人選手の一覧へ</a></div>
+        
+        <h2 class="sl-h2 sl-about">しおやフットボールについて</h2>
+        <p class="sl-p">しおやフットボールは、海外のクラブでプレーする日本人サッカー選手（90人）の試合日程・結果・成績をまとめたサイトです。プレミアリーグ・ラ・リーガ・ブンデスリーガなどの欧州5大リーグに加え、ベルギー・オランダ・ポルトガルや2部リーグ、国内カップ戦・欧州カップ戦の試合も日本時間で掲載し、毎朝9時ごろに更新しています。選手ごとの次の試合・今季の成績・経歴、日本での視聴方法、移籍情報も確認できます。</p>
+        <p class="sl-note">試合・成績のデータ：API-Football（API-Sports）。配信情報は各サービスの公表内容をもとに掲載しています。</p>
+        <div class="sl-foot">
+            <a href="about/">このサイトについて</a>
+            ／ 運営：<a href="https://shioya-soft.com/">しおやソフト</a>
+            ／ <a href="watch/">日本で観る方法</a>
+            ／ <a href="https://shioya-soft.com/football/">アプリの紹介</a>
+            ／ <a href="https://shioya-soft.com/terms/">利用規約</a>
+            ／ <a href="https://shioya-soft.com/privacy/">プライバシーポリシー</a>
+            ／ <a href="https://shioya-soft.com/support/">お問い合わせ</a>
         </div>
     </section>
     <div style="height: 160px;"></div>
@@ -509,72 +331,69 @@
     <div id="navModal" class="modal-overlay" onclick="closeNavModal()">
         <div class="modal-content" onclick="event.stopPropagation()">
             <button class="modal-close-btn" onclick="closeNavModal()">×</button>
-            <div style="color:#432517; font-size: 1.2rem; font-weight: bold; margin: 0.83em 0 20px; border-bottom: 2px dashed #432517; padding-bottom:10px;">メニュー</div>
-            <a href="https://shioya-soft.com/" target="_blank" rel="noopener noreferrer" class="modal-link" style="background: #ff9800;">しおやソフト公式</a>
+            <div style="font-size: 1.1rem; margin: 0.6em 0 14px;">メニュー</div>
+            <a href="https://shioya-soft.com/" target="_blank" rel="noopener noreferrer" class="modal-link">しおやソフト公式</a>
             <a href="https://shioya-soft.com/terms.html" target="_blank" rel="noopener noreferrer" class="modal-link">利用規約</a>
             <a href="https://shioya-soft.com/privacy.html" target="_blank" rel="noopener noreferrer" class="modal-link">プライバシーポリシー</a>
         </div>
     </div>
 
-    <div id="authModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 9999; justify-content: center; align-items: center;">
-        <div style="background: #fff8dc; padding: 20px; border: 4px solid #8b4513; border-radius: 10px; text-align: center; width: 320px; max-height: 90vh; overflow-y: auto; box-sizing: border-box;">
-          <div id="authTitle" style="margin: 0 0 0.83em; color: #8b4513; font-size: 1.2rem; font-weight: bold;">アカウント</div>
-          
-          <!-- 現在のポイント(Gold)表示エリア（ログイン中のみ表示） -->
-          <div id="pointsArea" style="display: none; background: #FFB347; color: #fff; padding: 10px; border-radius: 8px; margin-bottom: 15px; font-weight: bold; text-shadow: 1px 1px 2px #432517;">
-              所持ポイント: <span id="userGoldDisplay">0</span> G
+    <!-- ログインの窓（各ページで同じ。元は tools/auth_modal.html。2026-12-17 に19色へ） -->
+    <div id="authModal" class="auth-overlay" style="display: none;">
+        <div class="auth-box">
+          <div id="authTitle" class="auth-title">アカウント</div>
+
+          <!-- 所持ポイント（ログイン中だけ） -->
+          <div id="pointsArea" class="auth-points" style="display: none;">
+              所持ポイント <span id="userGoldDisplay">0</span> G
           </div>
 
-          <div id="authButtons" style="display: flex; flex-direction: column; gap: 10px; margin-top: 15px;">
-            <button id="btnEmailLogin" onclick="showEmailInputs()" style="background: #8b4513; color: #ECDBBF; width: 100%; height: 40px; border: none; border-radius: 5px; cursor: pointer; font-size: 14px;">
-              しおやアカウントでサインイン
+          <div id="authButtons" class="auth-buttons" style="display: flex;">
+            <button id="btnEmailLogin" class="btn-main" onclick="showEmailInputs()">しおやアカウントでサインイン</button>
+            <!-- Apple・Google のボタンは、各社の決まりの色のまま（19色の例外） -->
+            <button id="btnAppleLogin" class="btn-apple" onclick="loginWithApple()">
+              <span style="font-size: 18px; margin-right: 8px;"></span> Appleでサインイン
             </button>
-            <button id="btnAppleLogin" onclick="loginWithApple()" style="background: #000; color: #fff; width: 100%; height: 40px; border: none; border-radius: 5px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 14px;">
-              <span style="font-size: 18px; margin-right: 8px;"></span> Appleでサインイン
-            </button>
-            <button id="btnGoogleLogin" onclick="loginWithGoogle()" style="background: #fff; color: #757575; width: 100%; height: 40px; border: 1px solid #ccc; border-radius: 5px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 14px;">
-              <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="18" height="18" style="margin-right: 8px;"> Googleでサインイン
+            <button id="btnGoogleLogin" class="btn-google" onclick="loginWithGoogle()">
+              <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="18" height="18" style="margin-right: 8px;" alt=""> Googleでサインイン
             </button>
           </div>
-      
-          <div id="emailInputArea" style="display: none; margin-top: 15px; border-top: 1px solid #ccc; padding-top: 15px;">
-            <input type="email" id="authEmail" placeholder="メールアドレス" style="width: 100%; padding: 8px; font-size: 16px; margin-bottom: 10px; box-sizing: border-box;">
-            <input type="password" id="authPass" placeholder="パスワード" style="width: 100%; padding: 8px; font-size: 16px; margin-bottom: 10px; box-sizing: border-box;">
-            <div style="display: flex; justify-content: space-between; gap: 5px;">
-              <button onclick="loginUser()" style="background: #007bff; color: #fff; flex: 1; height: 35px; border: none; border-radius: 5px; font-size: 14px;">ログイン</button>
-              <button onclick="registerUser()" style="background: #28a745; color: #fff; flex: 1; height: 35px; border: none; border-radius: 5px; font-size: 14px;">新規登録</button>
+
+          <div id="emailInputArea" class="auth-email" style="display: none;">
+            <input type="email" id="authEmail" class="auth-field" placeholder="メールアドレス">
+            <input type="password" id="authPass" class="auth-field" placeholder="パスワード">
+            <div class="auth-row">
+              <button class="btn-main" onclick="loginUser()">ログイン</button>
+              <button class="btn-sub" onclick="registerUser()">新規登録</button>
             </div>
-            <button onclick="hideEmailInputs()" style="margin-top: 10px; background: none; border: none; color: #8b4513; text-decoration: underline; font-size: 12px; cursor: pointer;">戻る</button>
+            <button class="btn-text" onclick="hideEmailInputs()">戻る</button>
           </div>
-      
-          <div id="loggedInStatusArea" style="display: none; margin: 15px 0 10px 0; font-size: 1rem; color: #333; font-weight: bold; background: rgba(255,255,255,0.6); padding: 10px; border-radius: 5px; text-align: center;">
-            ✅ <span id="loginProviderText"></span> でログイン中
+
+          <div id="loggedInStatusArea" class="auth-status" style="display: none;">
+            <span id="loginProviderText"></span> でログイン中
           </div>
-      
-          <div id="tosPrivacyText" style="margin-top: 15px; font-size: 0.75rem; color: #555; line-height: 1.4; text-align: left;">
+
+          <div id="tosPrivacyText" class="auth-note">
            サインイン（または新規登録）をすることで、<br>
-           <a href="https://shioya-soft.com/terms.html" target="_blank" style="color: #007bff;">利用規約</a> および <a href="https://shioya-soft.com/privacy.html" target="_blank" style="color: #007bff;">プライバシーポリシー</a><br>
+           <a href="https://shioya-soft.com/terms.html" target="_blank">利用規約</a> および <a href="https://shioya-soft.com/privacy.html" target="_blank">プライバシーポリシー</a><br>
            に同意したものとみなされます。
           </div>
-      
-          <div style="margin-top:15px; border-top:1px solid #ccc; padding-top:10px;">
-             <button id="logoutBtnInModal" onclick="logoutUser()" style="display:none; background: #6c757d; border:none; border-radius:5px; color: #ECDBBF; width: 100%; height: 40px; font-size: 14px; cursor:pointer; margin-bottom: 10px;">ログアウト</button>
-             <button id="deleteAccountBtnInModal" onclick="deleteUserAccount()" style="display:none; background: transparent; border: 1px solid #dc3545; border-radius:5px; color: #dc3545; width: 100%; height: 35px; font-size: 13px; font-weight:bold; margin-bottom: 10px; cursor:pointer;">退会（アカウントを削除する）</button>
-             <button onclick="closeAuthModal()" style="margin-top: 10px; background: #ccc; border: none; color: black; width: 100%; height: 35px; font-size: 14px; border-radius: 5px; cursor:pointer;">閉じる</button>
+
+          <div class="auth-foot">
+             <button id="logoutBtnInModal" class="btn-sub" onclick="logoutUser()" style="display:none;">ログアウト</button>
+             <button id="deleteAccountBtnInModal" class="btn-danger" onclick="deleteUserAccount()" style="display:none;">退会（アカウントを削除する）</button>
+             <button class="btn-sub" onclick="closeAuthModal()">閉じる</button>
           </div>
         </div>
     </div>
 
-    <!-- 名前入力用モーダル（初回登録時） -->
-    <div id="initialNameModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 10000; justify-content: center; align-items: center;">
-        <div style="background: #fff8dc; padding: 25px; border: 4px solid #8b4513; border-radius: 10px; text-align: center; width: 300px;">
-          <div style="margin: 0 0 1em; color: #8b4513; font-size: 1.17em; font-weight: bold;">登録ありがとうございます！</div>
-          <p style="font-size: 0.9rem; color: #333; line-height: 1.5; text-align: left;">
-            まずはあなたのお名前を入力してください。<br>
-            <span style="font-size: 0.8rem; color: #666;">（8文字以内）</span>
-          </p>
-          <input type="text" id="initialNameInput" maxlength="8" placeholder="なまえ" style="width: 100%; padding: 10px; font-size: 1.2rem; border: 2px solid #8b4513; border-radius: 5px; text-align: center; box-sizing: border-box; margin-bottom: 20px;">
-          <button onclick="saveNewName()" style="background: #28a745; color: #ECDBBF; width: 100%; height: 45px; border: none; border-radius: 5px; font-size: 1.1rem; font-weight: bold; cursor: pointer;">決定</button>
+    <!-- 名前入力用の窓（初回登録時） -->
+    <div id="initialNameModal" class="auth-overlay" style="display: none;">
+        <div class="auth-box">
+          <div class="auth-title">登録ありがとうございます</div>
+          <p class="auth-lead">お名前を入力してください。<span class="auth-hint">（8文字以内）</span></p>
+          <input type="text" id="initialNameInput" class="auth-field auth-field-big" maxlength="8" placeholder="なまえ">
+          <button class="btn-main" onclick="saveNewName()">決定</button>
         </div>
     </div>
 
@@ -602,6 +421,7 @@
     </script>
 
     <script src="team_names.js"></script>
+    <script src="match_card.js"></script>
     <script src="app.js"></script>
 </body>
 </html>

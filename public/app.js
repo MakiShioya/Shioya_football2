@@ -70,8 +70,7 @@ function broadcastLine(match) {
     const services = one ? [...one.services] : [];
     for (const sv of (e ? e.services : [])) if (!services.some(x => x.name === sv.name)) services.push(sv);
     if (!services.length) return '';
-    const text = services.map(sv => sv.type === '無料' ? `<b style="color:#d32f2f;">${sv.name}（無料）</b>` : `${sv.name}（${sv.type}）`).join('、');
-    return `<div style="font-size: 0.75em; color: #666; margin-top: 8px; text-align: center;">視聴：${text}</div>`;
+    return tvHtml(services); // match_card.js
 }
 let allMatches = [];
 // 日付と時刻は、見ている端末の時間帯ではなく、いつも日本時間で計算する（海外の端末や Google の読み取りでもずれないように）。
@@ -114,7 +113,7 @@ async function loadMatches() {
     // Web版で最初から入っている「今日の試合」が同じ日のものなら、読み込み中も消さずに見せておく
     const embedded = container.querySelector('[data-match-date]');
     if (!embedded || embedded.dataset.matchDate !== getFormattedDateForAPI()) {
-        container.innerHTML = '<p style="text-align: center; color: #ECDBBF; margin-top: 40px; font-size: 1.1rem; font-weight: bold;">試合情報を読み込み中...</p>';
+        container.innerHTML = '<p class="empty-note">試合情報を読み込み中...</p>';
     }
     
     try {
@@ -123,14 +122,14 @@ async function loadMatches() {
         const response = await fetch(`https://football.shioya-soft.com/data/matches/matches_${dateStr}.json?t=${cacheBuster}`);
         
         if (!response.ok) {
-            container.innerHTML = '<p style="text-align:center; padding: 40px; color: #888;">試合データがありません。</p>';
+            container.innerHTML = '<p class="empty-note">試合データがありません。</p>';
             allMatches = [];
             return;
         }
 
         const data = await response.json();
         if (!data.status || !data.response.matches) {
-            container.innerHTML = '<p style="text-align:center; padding: 40px; color: #888;">試合データがありません。</p>';
+            container.innerHTML = '<p class="empty-note">試合データがありません。</p>';
             return;
         }
 
@@ -138,7 +137,7 @@ async function loadMatches() {
         renderMatches();
     } catch (error) {
         console.error('Display Error:', error);
-        container.innerHTML = '<p style="text-align:center; color: red; padding: 40px;">データの取得に失敗しました。</p>';
+        container.innerHTML = '<p class="empty-note is-error">データの取得に失敗しました。</p>';
     }
 }
 
@@ -166,18 +165,18 @@ function renderMatches() {
     if (filtered.length === 0) {
         // 空のときは、理由と次の行き先を出す（「五大」で隠れている日本人の試合があれば数を出す）
         const hiddenJp = (isMajorLeagueOnly && selectedLeague === "all") ? allMatches.filter(isJapaneseTeamMatch).length : 0;
-        const btn = 'display:inline-block; margin-top:14px; padding:10px 18px; border:none; border-radius:10px; background:#8b4513; color:#ECDBBF; font-weight:bold; font-size:0.95rem; cursor:pointer; font-family:inherit;';
+        const btn = 'display:inline-flex; width:auto; margin:14px auto 0;';
         const activeTab = document.querySelector('.tab-btn.active');
         const nextTab = activeTab && activeTab.id === 'tab-yesterday' ? ['tab-today', 0, '今日'] : ['tab-tomorrow', 1, '明日'];
-        let html = '<div style="text-align:center; padding: 30px 16px; color: #888;">';
+        let html = '<div class="empty-note">';
         if (hiddenJp > 0) {
             html += `<p style="margin:0;">五大リーグ・欧州大会の日本人選手の試合はありません。</p>`
                  + `<p style="margin:6px 0 0;">ほかのリーグに日本人選手の試合が${hiddenJp}試合あります。</p>`
-                 + `<button style="${btn}" onclick="document.getElementById('major-league-filter').checked=false; renderMatches();">ほかのリーグも表示する</button>`;
+                 + `<button class="btn-main" style="${btn}" onclick="document.getElementById('major-league-filter').checked=false; renderMatches();">ほかのリーグも表示する</button>`;
         } else {
             html += `<p style="margin:0;">この日は、条件に合う試合はありません。</p>`;
             if (!activeTab || activeTab.id !== 'tab-tomorrow') {
-                html += `<button style="${btn}" onclick="selectTab(${nextTab[1]}, '${nextTab[0]}')">${nextTab[2]}の試合を見る</button>`;
+                html += `<button class="btn-main" style="${btn}" onclick="selectTab(${nextTab[1]}, '${nextTab[0]}')">${nextTab[2]}の試合を見る</button>`;
             }
         }
         container.innerHTML = html + '</div>';
@@ -188,7 +187,7 @@ function renderMatches() {
 
     // 見出し（Web版に最初から入っている見出しと同じ形）
     const dayWord = { 'tab-yesterday': '昨日', 'tab-today': '今日', 'tab-tomorrow': '明日' }[(document.querySelector('.tab-btn.active') || {}).id] || '';
-    const heading = `<h2 data-match-date="${getFormattedDateForAPI()}" style="font-size: 1.1rem; text-align: center;">${dayWord} ${targetDate.getUTCMonth() + 1}月${targetDate.getUTCDate()}日（${'日月火水木金土'[targetDate.getUTCDay()]}）の${isJapaneseOnly ? '日本人選手の' : ''}試合</h2>`;
+    const heading = `<h2 data-match-date="${getFormattedDateForAPI()}" class="match-day">${dayWord} ${targetDate.getUTCMonth() + 1}月${targetDate.getUTCDate()}日（${'日月火水木金土'[targetDate.getUTCDay()]}）の${isJapaneseOnly ? '日本人選手の' : ''}試合<span class="tz">時刻は日本時間</span></h2>`;
 
     container.innerHTML = heading + filtered.map(match => {
         const info = competitionInfo(match);
@@ -204,24 +203,21 @@ function renderMatches() {
         if (Date.UTC(kickoff.getUTCFullYear(), kickoff.getUTCMonth(), kickoff.getUTCDate()) > targetDate.getTime()) {
             displayHour += 24;
         }
-        let timeDisplayStr = `${displayHour}:${displayMinute} (日本時間)`;
+        const timeStr = `${displayHour}:${displayMinute}`;
 
         const inPlayCodes = ["1H", "2H", "HT", "ET", "BT", "P", "SUSP", "INT", "LIVE"];
         const finishedCodes = ["FT", "AET", "PEN"];
         const postponedCodes = ["PST", "CANC", "ABD", "AWD", "WO"];
 
-        let isMatchInProgress = false;
-        let isMatchFinished = false;
-
-        if (finishedCodes.includes(match.status) || elapsedMinutes >= 120) {
-            isMatchFinished = true;
-        } else if (inPlayCodes.includes(match.status) || (elapsedMinutes >= 0 && elapsedMinutes < 120)) {
-            isMatchInProgress = true;
-        }
-
-        if (isMatchInProgress) {
-            timeDisplayStr += ` <span style="color: #d32f2f; font-weight: bold;">試合中</span>`;
-        }
+        const status = match.status;
+        let state = 'ns';
+        if (postponedCodes.includes(status)) state = 'postponed';
+        else if (finishedCodes.includes(status) || elapsedMinutes >= 120) state = 'finished';
+        else if (inPlayCodes.includes(status) || (elapsedMinutes >= 0 && elapsedMinutes < 120)) state = 'live';
+        // 始まる前の印のまま時間が過ぎた試合（スコアが無い）は、「これから」のまま出す
+        const hScore = match.score?.fullTime?.home;
+        const aScore = match.score?.fullTime?.away;
+        if ((status === 'NS' || status === 'TBD') && hScore == null && state !== 'live') state = 'ns';
 
         const homeNameRaw = match.homeTeam.name;
         const awayNameRaw = match.awayTeam.name;
@@ -231,74 +227,25 @@ function renderMatches() {
 
         const isFavInHome = homeData.ids.some((k, i) => isFav(k, homeData.fulls[i]));
         const isFavInAway = awayData.ids.some((k, i) => isFav(k, awayData.fulls[i]));
-        const isFavoriteMatch = isFavInHome || isFavInAway;
-
-        let cardClasses = ['match-card'];
-        if (isFavoriteMatch) cardClasses.push('favorite-shine');
-        if (isMatchInProgress) cardClasses.push('match-in-play');
-        else if (isMatchFinished) cardClasses.push('match-finished');
 
         const homeJP = TEAM_DISPLAYS[homeNameRaw] || homeNameRaw;
         const awayJP = TEAM_DISPLAYS[awayNameRaw] || awayNameRaw;
 
-        // チーム名から国旗を削除
         // Web 版では、日本人のいるチームの名前をチームのページへ、選手の名前を選手ページへのリンクにする（アプリの中ではリンクにしない）
-        const teamLink = (raw, jp) => (IS_WEB && JAPANESE_PLAYERS[raw] && window.teamSlug) ? `<a href="team/${window.teamSlug(raw)}/" style="color: inherit; text-decoration: none;">${jp}</a>` : jp;
-        const displayHomeName = teamLink(homeNameRaw, homeJP);
-        const displayAwayName = teamLink(awayNameRaw, awayJP);
+        const teamLink = (raw, jp) => (IS_WEB && JAPANESE_PLAYERS[raw] && window.teamSlug) ? `<a href="team/${window.teamSlug(raw)}/">${jp}</a>` : jp;
+        const jpOf = d => jpNamesHtml(d.names, IS_WEB ? d.fulls.map(f => `player/${encodeURIComponent(f)}/`) : null);
 
-        const playersStr = d => d.names.map((n, i) => IS_WEB ? `<a href="player/${encodeURIComponent(d.fulls[i])}/" style="color: white;">${n}</a>` : n).join(', ');
-        const homePlayersStr = playersStr(homeData);
-        const awayPlayersStr = playersStr(awayData);
-        
-        const homeBadge = homePlayersStr ? `<div style="font-size: 0.75em; color: white; background: #0046A7; padding: 3px 8px; border-radius: 10px; margin-top: 8px; display: inline-block;">${homePlayersStr}</div>` : '';
-        const awayBadge = awayPlayersStr ? `<div style="font-size: 0.75em; color: white; background: #0046A7; padding: 3px 8px; border-radius: 10px; margin-top: 8px; display: inline-block;">${awayPlayersStr}</div>` : '';
-
-        const hScore = match.score?.fullTime?.home;
-        const aScore = match.score?.fullTime?.away;
-        const status = match.status;
-
-        let scoreDisplay = "";
-        if (status === "NS" || status === "TBD" || (hScore === null && !isMatchFinished && !isMatchInProgress)) {
-            scoreDisplay = `<div style="font-size: 1.3em; font-weight: 900; color: #432517;">VS</div>`;
-        } else {
-            let statusJp = "試合中";
-            if (isMatchFinished) statusJp = "終了";
-            else if (postponedCodes.includes(status)) statusJp = "延期・中止";
-
-            scoreDisplay = `
-                <div class="spoiler-btn" onclick="this.style.display='none'; this.nextElementSibling.style.display='block';">
-                    ${statusJp}<br><span>結果を見る</span>
-                </div>
-                <div class="actual-score">
-                    ${hScore ?? 0} - ${aScore ?? 0}
-                </div>
-            `;
-        }
-
-        return `
-            <div class="${cardClasses.join(' ')}">
-                <div style="position: relative; margin-bottom: 10px; text-align: center;">
-                    <span style="position: absolute; left: 0; top: 50%; transform: translateY(-50%); font-size: 1.1rem;">${info.flag}</span>
-                    <span style="font-size: 0.85em; color: #666; font-weight: bold;">${timeDisplayStr}</span>
-                    <div style="font-size: 0.72em; color: #666;">${info.jp}</div>
-                </div>
-                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
-                    <div style="width: 38%; text-align: center;">
-                        <div class="player-name" style="font-weight: bold; font-size: 1rem; line-height: 1.4;">${displayHomeName}</div>
-                        ${homeBadge}
-                    </div>
-                    <div style="width: 24%; text-align: center; margin-top: 5px; display: flex; justify-content: center; align-items: center;">
-                        ${scoreDisplay}
-                    </div>
-                    <div style="width: 38%; text-align: center;">
-                        <div class="player-name" style="font-weight: bold; font-size: 1rem; line-height: 1.4;">${displayAwayName}</div>
-                        ${awayBadge}
-                    </div>
-                </div>
-                ${broadcastLine(match)}
-            </div>
-        `;
+        return matchCardHtml({
+            time: timeStr,
+            comp: `${info.flag} ${info.jp}`,
+            home: teamLink(homeNameRaw, homeJP),
+            away: teamLink(awayNameRaw, awayJP),
+            homeJp: jpOf(homeData),
+            awayJp: jpOf(awayData),
+            state, hs: hScore, as: aScore,
+            tv: broadcastLine(match),
+            fav: isFavInHome || isFavInAway
+        });
     }).join('');
 }
 

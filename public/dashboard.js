@@ -35,7 +35,7 @@ async function loadDashboard() {
     } catch (error) {
         console.error(error);
         document.getElementById('leaders-container').innerHTML = 
-            '<p style="text-align:center; grid-column: 1 / -1;">データがありません。</p>';
+            '<p class="empty-note">データがありません。</p>';
     }
 }
 
@@ -67,7 +67,7 @@ function renderDashboard() {
 function renderLeaders() {
     const container = document.getElementById('leaders-container');
     if (currentStats.length === 0) {
-        container.innerHTML = '<p style="text-align: center; grid-column: 1 / -1;">所属選手が見つかりません。</p>';
+        container.innerHTML = '<p class="empty-note">所属選手が見つかりません。</p>';
         return;
     }
 
@@ -82,36 +82,22 @@ function renderLeaders() {
         return isFav(pId, name) ? 'favorite-shine' : '';
     };
 
-    container.innerHTML = `
-        <div class="leader-card ${getShineClass(topScorer.name)}">
-            <div class="leader-icon">⚽</div>
-            <div class="leader-title">得点王</div>
-            <div class="leader-name">${topScorer.name}</div>
-            <div class="leader-stat">${topScorer.goals} <span style="font-size:0.8rem; color:#8b4513;">G</span></div>
-            <div class="leader-sub">${topScorer.team}</div>
-        </div>
-        <div class="leader-card ${getShineClass(topAssist.name)}">
-            <div class="leader-icon">🅰️</div>
-            <div class="leader-title">アシスト王</div>
-            <div class="leader-name">${topAssist.name}</div>
-            <div class="leader-stat">${topAssist.assists} <span style="font-size:0.8rem; color:#8b4513;">A</span></div>
-            <div class="leader-sub">${topAssist.team}</div>
-        </div>
-        <div class="leader-card ${getShineClass(topRating.name)}">
-            <div class="leader-icon">👑</div>
-            <div class="leader-title">MVP (平均評点)</div>
-            <div class="leader-name">${topRating.name}</div>
-            <div class="leader-stat">${topRating.rating}</div>
-            <div class="leader-sub">${topRating.team}</div>
-        </div>
-        <div class="leader-card ${getShineClass(topMinutes.name)}">
-            <div class="leader-icon">⏱️</div>
-            <div class="leader-title">鉄人 (出場時間)</div>
-            <div class="leader-name">${topMinutes.name}</div>
-            <div class="leader-stat">${topMinutes.minutes} <span style="font-size:0.8rem; color:#8b4513;">分</span></div>
-            <div class="leader-sub">${topMinutes.team}</div>
-        </div>
-    `;
+    // 2026-12-17 作り直し：箱（カード）と絵文字をやめ、1行ずつ線で区切る
+    const row = (title, p, stat, unit) => `
+        <div class="leader-row ${getShineClass(p.name)}">
+            <div class="leader-title">${title}</div>
+            <div class="leader-main">
+                <span class="leader-name player-name">${p.name}</span>
+                <span class="leader-sub">${p.team}</span>
+            </div>
+            <div class="leader-stat">${stat}${unit ? `<span class="leader-unit">${unit}</span>` : ''}</div>
+        </div>`;
+
+    container.innerHTML =
+        row('得点王', topScorer, topScorer.goals, '得点') +
+        row('アシスト王', topAssist, topAssist.assists, 'アシスト') +
+        row('MVP（平均評点）', topRating, topRating.rating, '') +
+        row('鉄人（出場時間）', topMinutes, topMinutes.minutes, '分');
 }
 
 // 5. テーブルのソート機能（変更なし）
@@ -139,14 +125,25 @@ window.sortData = function(column, keepDirection = false) {
         return 0;
     });
     renderTable();
+    markSortColumn();
 };
+
+// 並べ替えている列に印（▼ 多い順・▲ 少ない順）。2026-12-17
+function markSortColumn() {
+    document.querySelectorAll('.stats-table th[data-col]').forEach(th => {
+        const on = th.getAttribute('data-col') === sortCol;
+        th.classList.toggle('sorted', on);
+        const mark = th.querySelector('.sort-mark');
+        if (mark) mark.textContent = on ? (sortAsc ? '▲' : '▼') : '';
+    });
+}
 
 // 6. テーブルの描画（行の最推し判定を追加）
 // 6. テーブルの描画（dashboard.js の下の方）
 function renderTable() {
     const tbody = document.getElementById('stats-tbody');
     if (currentStats.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="5">データがありません。</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="5" class="empty-note">データがありません。</td></tr>';
         return;
     }
 
@@ -154,17 +151,17 @@ function renderTable() {
         const pId = NAME_TO_ID_MAP[p.name];
         const isFavRow = isFav(pId, p.name);
         
-        // ★ ここを修正: テーブル行専用の安全なクラスにする
+        // テーブル行専用のクラス（色と線は common.css の .favorite-row）
         const rowClass = isFavRow ? 'favorite-row' : '';
 
         return `
             <tr class="${rowClass}">
                 <td class="player-cell">
-                    ${p.name}<br>
+                    ${p.name}
                     <div class="team-league">${p.team} / ${p.leagueCode}</div>
                 </td>
-                <td style="font-weight: bold; color: #d35400;">${p.goals}</td>
-                <td style="font-weight: bold; color: #d35400;">${p.assists}</td>
+                <td class="num-strong">${p.goals}</td>
+                <td class="num-strong">${p.assists}</td>
                 <td>${p.rating}</td>
                 <td>${p.minutes}</td>
             </tr>

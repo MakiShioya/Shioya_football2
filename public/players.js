@@ -20,8 +20,8 @@ async function loadPlayers() {
                 
                 // カードの作成
                 const card = document.createElement('div');
-                // 最推しなら 'active-favorite' クラスを追加
-                card.className = `player-card ${isFavorite ? 'active-favorite' : ''}`;
+                // 最推しなら共通の印（common.css の .favorite-shine：左の線と名前の色）。2026-12-17
+                card.className = `player-card ${isFavorite ? 'favorite-shine' : ''}`;
                 
                 // ボタンのHTMLを条件分岐
                 const buttonHtml = isFavorite 
@@ -86,6 +86,6 @@ firebase.auth().onAuthStateChanged(async (user) => {
         // データの取得が終わってから選手一覧を描画する
         loadPlayers();
     } else {
-        document.getElementById('player-list').innerHTML = 'ログインしてください。';
+        document.getElementById('player-list').innerHTML = '<p class="empty-note">ログインしてください。</p>';
     }
 });

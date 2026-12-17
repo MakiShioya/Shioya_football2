@@ -16,7 +16,7 @@
     <link rel="icon" type="image/png" href="/favicon-192.png" sizes="192x192">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="manifest" href="/manifest.webmanifest">
-    <meta name="theme-color" content="#432517">
+    <meta name="theme-color" content="#D5CBB7">
     <link rel="alternate" type="application/rss+xml" title="しおやフットボール｜海外日本人選手のゴール・アシスト" href="https://football.shioya-soft.com/feed.xml">
     <title>海外サッカー 日本人選手の試合日程・結果（日本時間） | しおやフットボール</title>
     <script type="application/ld+json">
@@ -34,134 +34,61 @@
     <link rel="preload" href="font/split/shioya-hand.0.woff2" as="font" type="font/woff2" crossorigin>
     
     <!-- ▼ 新しく作った common.css を読み込む ▼ -->
+    <script src="theme.js"></script>
     <link rel="stylesheet" href="common.css">
 
     <style>
-        /* index.html 固有のスタイル（フィルターやコントロールパネル） */
-        .control-panel {
-            background: #fff8dc;
-            border: 3px solid #8b4513;
-            border-radius: 12px;
-            margin: 15px auto;
-            padding: 15px;
-            width: 95%;
-            max-width: 500px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
-        }
-
-        .tab-container {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 15px;
-            background: #ECDBBF;
-            border-radius: 10px;
-            border: 2px solid #8b4513;
-            overflow: hidden;
-        }
-
+        /* index.html だけのスタイル（2026-12-17 作り直し：箱をやめ、線で区切る） */
+        .control-panel { max-width: 560px; margin: 0 auto; }
+        .tab-container { display: flex; border-bottom: 1px solid var(--line); padding: 0 6px; }
         .tab-btn {
-            flex: 1;
-            padding: 10px 0;
-            border: none;
-            background: transparent;
-            color: #8b4513;
-            font-weight: bold;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: background-color 0.2s;
+            flex: 1; padding: 10px 0 9px; border: none; border-bottom: 3px solid transparent;
+            background: none; color: var(--sub); font-size: 1rem; cursor: pointer;
+            text-align: center; text-decoration: none; font-family: inherit;
         }
-
-        .tab-btn:not(:last-child) {
-            border-right: 2px solid #8b4513;
-        }
-
-        .tab-btn.active {
-            background: linear-gradient(to bottom, #ff9800, #f57c00);
-            color: #fff;
-            text-shadow: 1px 1px 2px #432517;
-        }
-
+        .tab-btn.active { color: var(--text); border-bottom-color: var(--mark); }
         .filter-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 6px;
+            display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 10px 18px;
+            border-bottom: 1px solid var(--line); font-size: 0.85rem; color: var(--sub);
         }
-
         .filter-select {
-            flex: 1.2;
-            padding: 8px 2px;
-            border-radius: 8px;
-            border: 2px solid #8b4513;
-            font-size: 0.85rem;
-            background-color: #ECDBBF;
-            color: #333;
-            font-weight: bold;
-            text-align: center;
+            background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 6px;
+            padding: 5px 6px; font-size: 0.85rem; font-family: inherit;
         }
-
-        .filter-toggle {
-            flex: 1;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            background: #ECDBBF;
-            border: 2px solid #8b4513;
-            padding: 8px 2px;
-            border-radius: 8px;
-            font-weight: bold;
-            font-size: 0.85rem;
-            color: #432517;
-            white-space: nowrap;
-        }
-
-        .filter-toggle input[type="checkbox"] {
-            margin-right: 4px;
-            transform: scale(1.1);
-        }
-
-        /* ネタバレ防止ボタン */
-        .spoiler-btn {
-            cursor: pointer;
-            background: linear-gradient(to bottom, #8b4513, #432517);
-            color: #ECDBBF;
-            padding: 6px 8px;
-            border-radius: 8px;
-            font-size: 0.9rem;
-            font-weight: bold;
-            border: 1px solid #2c160c;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.4);
-            text-align: center;
-            line-height: 1.3;
-            width: 100%;
-        }
-        .spoiler-btn:active { transform: scale(0.95); }
-        .spoiler-btn span { font-size: 0.7rem; opacity: 0.9; }
-        .actual-score {
-            display: none; font-size: 1.3em; font-weight: 900; color: #432517;
-        }
-        
-        /* 現在のページのメニューボタンの枠線を強調 */
-        .btn-schedule { border-color: white !important; }
+        .filter-toggle { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; color: var(--text); white-space: nowrap; }
+        .filter-toggle input[type="checkbox"] { accent-color: var(--mark); margin: 0; }
+        #match-list { max-width: 560px; margin: 0 auto; }
+        /* Web版だけ：試合の下の案内（generate_web_index.js が入れる） */
+        .site-links { max-width: 560px; margin: -110px auto 0; padding: 18px; border-top: 1px solid var(--line); font-size: 0.9rem; }
+        .sl-top { text-align: center; margin-bottom: 18px; }
+        .sl-top .btn-main { display: inline-flex; width: auto; text-decoration: none; }
+        .sl-h2 { font-size: 1rem; font-weight: normal; margin: 18px 0 6px; }
+        .sl-about { border-top: 1px solid var(--line); padding-top: 14px; }
+        .sl-h3 { font-size: 0.9rem; font-weight: normal; margin: 12px 0 2px; color: var(--sub); }
+        .sl-h3 a { color: var(--sub); }
+        .sl-names { line-height: 2; }
+        .sl-name { display: inline-block; white-space: nowrap; margin-right: 12px; }
+        .sl-list { list-style: none; margin: 0 0 6px; padding: 0; line-height: 1.6; }
+        .sl-list li { padding: 7px 0; border-top: 1px solid var(--line); }
+        .sl-sub { color: var(--sub); font-size: 0.85rem; }
+        .sl-more { text-align: right; margin: 4px 0; font-size: 0.85rem; }
+        .sl-p { line-height: 1.7; margin: 0 0 8px; }
+        .sl-note { font-size: 0.75rem; color: var(--sub); margin: 0 0 6px; }
+        .sl-foot { font-size: 0.8rem; line-height: 2; color: var(--sub); }
     </style>
     <script src="/ga.js" defer></script>
 </head>
 <body>
-<script>
-        const savedTheme = localStorage.getItem('shioya_theme');
-        if (savedTheme) document.body.className = savedTheme;
-    </script>
     <header class="top-bar">
         <button class="menu-icon-btn" onclick="openNavModal()">☰</button>
         <h1>予定確認</h1>
 
         <!-- 追加: 右上のアカウントアイコン -->
-        <button id="accountIconBtn" class="account-icon-btn" onclick="handleAccountClick()">👤</button>
+        <button id="accountIconBtn" class="account-icon-btn" onclick="handleAccountClick()" aria-label="アカウント"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></button>
     </header>
 
     <div class="control-panel">
-        <div class="tab-container" style="margin-bottom: 12px;">
+        <div class="tab-container">
             <button id="tab-yesterday" class="tab-btn" onclick="selectTab(-1, 'tab-yesterday')">昨日</button>
             <button id="tab-today" class="tab-btn" onclick="selectTab(0, 'tab-today')">今日</button>
             <button id="tab-tomorrow" class="tab-btn" onclick="selectTab(1, 'tab-tomorrow')">明日</button>
@@ -195,13 +122,13 @@
 
             <label class="filter-toggle">
                 <input type="checkbox" id="major-league-filter">
-                五大
+                五大リーグ
             </label>
         </div>
     </div>
 
     <main id="match-list">
-        <p style="text-align: center; color: #ECDBBF; margin-top: 20px;">試合情報を読み込み中...</p>
+        <p class="empty-note">試合情報を読み込み中...</p>
     </main>
 
     <!-- 下部メニュー -->
@@ -219,72 +146,69 @@
     <div id="navModal" class="modal-overlay" onclick="closeNavModal()">
         <div class="modal-content" onclick="event.stopPropagation()">
             <button class="modal-close-btn" onclick="closeNavModal()">×</button>
-            <div style="color:#432517; font-size: 1.2rem; font-weight: bold; margin: 0.83em 0 20px; border-bottom: 2px dashed #432517; padding-bottom:10px;">メニュー</div>
-            <a href="https://shioya-soft.com/" target="_blank" rel="noopener noreferrer" class="modal-link" style="background: #ff9800;">しおやソフト公式</a>
+            <div style="font-size: 1.1rem; margin: 0.6em 0 14px;">メニュー</div>
+            <a href="https://shioya-soft.com/" target="_blank" rel="noopener noreferrer" class="modal-link">しおやソフト公式</a>
             <a href="https://shioya-soft.com/terms.html" target="_blank" rel="noopener noreferrer" class="modal-link">利用規約</a>
             <a href="https://shioya-soft.com/privacy.html" target="_blank" rel="noopener noreferrer" class="modal-link">プライバシーポリシー</a>
         </div>
     </div>
 
-    <div id="authModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 9999; justify-content: center; align-items: center;">
-        <div style="background: #fff8dc; padding: 20px; border: 4px solid #8b4513; border-radius: 10px; text-align: center; width: 320px; max-height: 90vh; overflow-y: auto; box-sizing: border-box;">
-          <div id="authTitle" style="margin: 0 0 0.83em; color: #8b4513; font-size: 1.2rem; font-weight: bold;">アカウント</div>
-          
-          <!-- 現在のポイント(Gold)表示エリア（ログイン中のみ表示） -->
-          <div id="pointsArea" style="display: none; background: #FFB347; color: #fff; padding: 10px; border-radius: 8px; margin-bottom: 15px; font-weight: bold; text-shadow: 1px 1px 2px #432517;">
-              所持ポイント: <span id="userGoldDisplay">0</span> G
+    <!-- ログインの窓（各ページで同じ。元は tools/auth_modal.html。2026-12-17 に19色へ） -->
+    <div id="authModal" class="auth-overlay" style="display: none;">
+        <div class="auth-box">
+          <div id="authTitle" class="auth-title">アカウント</div>
+
+          <!-- 所持ポイント（ログイン中だけ） -->
+          <div id="pointsArea" class="auth-points" style="display: none;">
+              所持ポイント <span id="userGoldDisplay">0</span> G
           </div>
 
-          <div id="authButtons" style="display: flex; flex-direction: column; gap: 10px; margin-top: 15px;">
-            <button id="btnEmailLogin" onclick="showEmailInputs()" style="background: #8b4513; color: #ECDBBF; width: 100%; height: 40px; border: none; border-radius: 5px; cursor: pointer; font-size: 14px;">
-              しおやアカウントでサインイン
+          <div id="authButtons" class="auth-buttons" style="display: flex;">
+            <button id="btnEmailLogin" class="btn-main" onclick="showEmailInputs()">しおやアカウントでサインイン</button>
+            <!-- Apple・Google のボタンは、各社の決まりの色のまま（19色の例外） -->
+            <button id="btnAppleLogin" class="btn-apple" onclick="loginWithApple()">
+              <span style="font-size: 18px; margin-right: 8px;"></span> Appleでサインイン
             </button>
-            <button id="btnAppleLogin" onclick="loginWithApple()" style="background: #000; color: #fff; width: 100%; height: 40px; border: none; border-radius: 5px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 14px;">
-              <span style="font-size: 18px; margin-right: 8px;"></span> Appleでサインイン
-            </button>
-            <button id="btnGoogleLogin" onclick="loginWithGoogle()" style="background: #fff; color: #757575; width: 100%; height: 40px; border: 1px solid #ccc; border-radius: 5px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 14px;">
-              <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="18" height="18" style="margin-right: 8px;"> Googleでサインイン
+            <button id="btnGoogleLogin" class="btn-google" onclick="loginWithGoogle()">
+              <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="18" height="18" style="margin-right: 8px;" alt=""> Googleでサインイン
             </button>
           </div>
-      
-          <div id="emailInputArea" style="display: none; margin-top: 15px; border-top: 1px solid #ccc; padding-top: 15px;">
-            <input type="email" id="authEmail" placeholder="メールアドレス" style="width: 100%; padding: 8px; font-size: 16px; margin-bottom: 10px; box-sizing: border-box;">
-            <input type="password" id="authPass" placeholder="パスワード" style="width: 100%; padding: 8px; font-size: 16px; margin-bottom: 10px; box-sizing: border-box;">
-            <div style="display: flex; justify-content: space-between; gap: 5px;">
-              <button onclick="loginUser()" style="background: #007bff; color: #fff; flex: 1; height: 35px; border: none; border-radius: 5px; font-size: 14px;">ログイン</button>
-              <button onclick="registerUser()" style="background: #28a745; color: #fff; flex: 1; height: 35px; border: none; border-radius: 5px; font-size: 14px;">新規登録</button>
+
+          <div id="emailInputArea" class="auth-email" style="display: none;">
+            <input type="email" id="authEmail" class="auth-field" placeholder="メールアドレス">
+            <input type="password" id="authPass" class="auth-field" placeholder="パスワード">
+            <div class="auth-row">
+              <button class="btn-main" onclick="loginUser()">ログイン</button>
+              <button class="btn-sub" onclick="registerUser()">新規登録</button>
             </div>
-            <button onclick="hideEmailInputs()" style="margin-top: 10px; background: none; border: none; color: #8b4513; text-decoration: underline; font-size: 12px; cursor: pointer;">戻る</button>
+            <button class="btn-text" onclick="hideEmailInputs()">戻る</button>
           </div>
-      
-          <div id="loggedInStatusArea" style="display: none; margin: 15px 0 10px 0; font-size: 1rem; color: #333; font-weight: bold; background: rgba(255,255,255,0.6); padding: 10px; border-radius: 5px; text-align: center;">
-            ✅ <span id="loginProviderText"></span> でログイン中
+
+          <div id="loggedInStatusArea" class="auth-status" style="display: none;">
+            <span id="loginProviderText"></span> でログイン中
           </div>
-      
-          <div id="tosPrivacyText" style="margin-top: 15px; font-size: 0.75rem; color: #555; line-height: 1.4; text-align: left;">
+
+          <div id="tosPrivacyText" class="auth-note">
            サインイン（または新規登録）をすることで、<br>
-           <a href="https://shioya-soft.com/terms.html" target="_blank" style="color: #007bff;">利用規約</a> および <a href="https://shioya-soft.com/privacy.html" target="_blank" style="color: #007bff;">プライバシーポリシー</a><br>
+           <a href="https://shioya-soft.com/terms.html" target="_blank">利用規約</a> および <a href="https://shioya-soft.com/privacy.html" target="_blank">プライバシーポリシー</a><br>
            に同意したものとみなされます。
           </div>
-      
-          <div style="margin-top:15px; border-top:1px solid #ccc; padding-top:10px;">
-             <button id="logoutBtnInModal" onclick="logoutUser()" style="display:none; background: #6c757d; border:none; border-radius:5px; color: #ECDBBF; width: 100%; height: 40px; font-size: 14px; cursor:pointer; margin-bottom: 10px;">ログアウト</button>
-             <button id="deleteAccountBtnInModal" onclick="deleteUserAccount()" style="display:none; background: transparent; border: 1px solid #dc3545; border-radius:5px; color: #dc3545; width: 100%; height: 35px; font-size: 13px; font-weight:bold; margin-bottom: 10px; cursor:pointer;">退会（アカウントを削除する）</button>
-             <button onclick="closeAuthModal()" style="margin-top: 10px; background: #ccc; border: none; color: black; width: 100%; height: 35px; font-size: 14px; border-radius: 5px; cursor:pointer;">閉じる</button>
+
+          <div class="auth-foot">
+             <button id="logoutBtnInModal" class="btn-sub" onclick="logoutUser()" style="display:none;">ログアウト</button>
+             <button id="deleteAccountBtnInModal" class="btn-danger" onclick="deleteUserAccount()" style="display:none;">退会（アカウントを削除する）</button>
+             <button class="btn-sub" onclick="closeAuthModal()">閉じる</button>
           </div>
         </div>
     </div>
 
-    <!-- 名前入力用モーダル（初回登録時） -->
-    <div id="initialNameModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 10000; justify-content: center; align-items: center;">
-        <div style="background: #fff8dc; padding: 25px; border: 4px solid #8b4513; border-radius: 10px; text-align: center; width: 300px;">
-          <div style="margin: 0 0 1em; color: #8b4513; font-size: 1.17em; font-weight: bold;">登録ありがとうございます！</div>
-          <p style="font-size: 0.9rem; color: #333; line-height: 1.5; text-align: left;">
-            まずはあなたのお名前を入力してください。<br>
-            <span style="font-size: 0.8rem; color: #666;">（8文字以内）</span>
-          </p>
-          <input type="text" id="initialNameInput" maxlength="8" placeholder="なまえ" style="width: 100%; padding: 10px; font-size: 1.2rem; border: 2px solid #8b4513; border-radius: 5px; text-align: center; box-sizing: border-box; margin-bottom: 20px;">
-          <button onclick="saveNewName()" style="background: #28a745; color: #ECDBBF; width: 100%; height: 45px; border: none; border-radius: 5px; font-size: 1.1rem; font-weight: bold; cursor: pointer;">決定</button>
+    <!-- 名前入力用の窓（初回登録時） -->
+    <div id="initialNameModal" class="auth-overlay" style="display: none;">
+        <div class="auth-box">
+          <div class="auth-title">登録ありがとうございます</div>
+          <p class="auth-lead">お名前を入力してください。<span class="auth-hint">（8文字以内）</span></p>
+          <input type="text" id="initialNameInput" class="auth-field auth-field-big" maxlength="8" placeholder="なまえ">
+          <button class="btn-main" onclick="saveNewName()">決定</button>
         </div>
     </div>
 
@@ -312,6 +236,7 @@
     </script>
 
     <script src="team_names.js"></script>
+    <script src="match_card.js"></script>
     <script src="app.js"></script>
 </body>
 </html>

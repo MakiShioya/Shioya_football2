@@ -34,7 +34,7 @@ async function loadTransferDataForApp() {
         renderTransfersForApp();
     } catch (error) {
         console.error("移籍データの取得に失敗しました:", error);
-        document.getElementById('transfer-list').innerHTML = '<p style="text-align:center; padding: 40px; color: red;">データの読み込みに失敗しました。</p>';
+        document.getElementById('transfer-list').innerHTML = '<p class="empty-note is-error">データの読み込みに失敗しました。</p>';
     }
 }
 
@@ -71,34 +71,30 @@ function renderTransfersForApp() {
     });
 
     if (filtered.length === 0) {
-        container.innerHTML = '<p style="text-align:center; padding: 40px; color: #ECDBBF;">該当する移籍情報はありません。</p>';
+        container.innerHTML = '<p class="empty-note">該当する移籍情報はありません。</p>';
         return;
     }
 
-    container.innerHTML = filtered.map(data => {
-        const cardClass = data.status === "確定" ? "status-confirmed" : "status-rumor";
-        const badgeClass = data.status === "確定" ? "badge-confirmed" : "badge-rumor";
-        const clubsHtml = data.clubs.map(club => `<li class="club-item">➡ ${club.name}</li>`).join('');
-        
-        const commentHtml = data.comment ? `
-            <div class="transfer-comment" style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed rgba(139,69,19,0.2); font-size: 0.85rem; color: #555; line-height: 1.4; text-align: left;">
-                ${data.comment}
-            </div>` : '';
+    container.innerHTML = filtered.map(data => transferCardHtml(data)).join('');
+}
 
-        return `
-            <div class="transfer-card ${cardClass}">
-                <div class="update-time">更新: ${data.lastUpdated}</div>
+// 移籍1件の HTML（generate_web_transfer.js の Web版と同じ形。2026-12-17 作り直し：箱をやめ、線で区切る）
+function transferCardHtml(data) {
+    const badgeClass = data.status === "確定" ? "badge-confirmed" : "badge-rumor";
+    const clubsHtml = data.clubs.map(club =>
+        `<li class="club-item">→ ${club.name}${club.league ? `<span class="club-league">${club.league}</span>` : ''}</li>`
+    ).join('');
+    const commentHtml = data.comment ? `<div class="transfer-comment">${data.comment}</div>` : '';
+    return `
+            <div class="transfer-card">
                 <div class="card-header">
                     <span class="player-name">🇯🇵 ${data.player}</span>
                     <span class="status-badge ${badgeClass}">${data.status}</span>
+                    <span class="update-time">更新 ${data.lastUpdated}</span>
                 </div>
-                <ul class="club-list">
-                    ${clubsHtml}
-                </ul>
+                <ul class="club-list">${clubsHtml}</ul>
                 ${commentHtml}
-            </div>
-        `;
-    }).join('');
+            </div>`;
 }
 
 // Web環境用：カードの絞り込み・検索・並び替え制御
@@ -153,7 +149,7 @@ function filterAndSortWebCards() {
         if (!noMatchMessage) {
             noMatchMessage = document.createElement('p');
             noMatchMessage.id = 'web-no-match-message';
-            noMatchMessage.style.cssText = 'text-align:center; padding: 40px; color: #ECDBBF;';
+            noMatchMessage.className = 'empty-note';
             noMatchMessage.innerText = '該当する移籍情報はありません。';
             container.appendChild(noMatchMessage);
         } else {

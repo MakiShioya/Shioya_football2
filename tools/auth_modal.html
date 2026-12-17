@@ -1,0 +1,59 @@
+    <!-- ログインの窓（各ページで同じ。元は tools/auth_modal.html。2026-12-17 に19色へ） -->
+    <div id="authModal" class="auth-overlay" style="display: none;">
+        <div class="auth-box">
+          <div id="authTitle" class="auth-title">アカウント</div>
+
+          <!-- 所持ポイント（ログイン中だけ） -->
+          <div id="pointsArea" class="auth-points" style="display: none;">
+              所持ポイント <span id="userGoldDisplay">0</span> G
+          </div>
+
+          <div id="authButtons" class="auth-buttons" style="display: flex;">
+            <button id="btnEmailLogin" class="btn-main" onclick="showEmailInputs()">しおやアカウントでサインイン</button>
+            <!-- Apple・Google のボタンは、各社の決まりの色のまま（19色の例外） -->
+            <button id="btnAppleLogin" class="btn-apple" onclick="loginWithApple()">
+              <span style="font-size: 18px; margin-right: 8px;"></span> Appleでサインイン
+            </button>
+            <button id="btnGoogleLogin" class="btn-google" onclick="loginWithGoogle()">
+              <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="18" height="18" style="margin-right: 8px;" alt=""> Googleでサインイン
+            </button>
+          </div>
+
+          <div id="emailInputArea" class="auth-email" style="display: none;">
+            <input type="email" id="authEmail" class="auth-field" placeholder="メールアドレス">
+            <input type="password" id="authPass" class="auth-field" placeholder="パスワード">
+            <div class="auth-row">
+              <button class="btn-main" onclick="loginUser()">ログイン</button>
+              <button class="btn-sub" onclick="registerUser()">新規登録</button>
+            </div>
+            <button class="btn-text" onclick="hideEmailInputs()">戻る</button>
+          </div>
+
+          <div id="loggedInStatusArea" class="auth-status" style="display: none;">
+            <span id="loginProviderText"></span> でログイン中
+          </div>
+
+          <div id="tosPrivacyText" class="auth-note">
+           サインイン（または新規登録）をすることで、<br>
+           <a href="https://shioya-soft.com/terms.html" target="_blank">利用規約</a> および <a href="https://shioya-soft.com/privacy.html" target="_blank">プライバシーポリシー</a><br>
+           に同意したものとみなされます。
+          </div>
+
+          <div class="auth-foot">
+             <button id="logoutBtnInModal" class="btn-sub" onclick="logoutUser()" style="display:none;">ログアウト</button>
+             <button id="deleteAccountBtnInModal" class="btn-danger" onclick="deleteUserAccount()" style="display:none;">退会（アカウントを削除する）</button>
+             <button class="btn-sub" onclick="closeAuthModal()">閉じる</button>
+          </div>
+        </div>
+    </div>
+
+    <!-- 名前入力用の窓（初回登録時） -->
+    <div id="initialNameModal" class="auth-overlay" style="display: none;">
+        <div class="auth-box">
+          <div class="auth-title">登録ありがとうございます</div>
+          <p class="auth-lead">お名前を入力してください。<span class="auth-hint">（8文字以内）</span></p>
+          <input type="text" id="initialNameInput" class="auth-field auth-field-big" maxlength="8" placeholder="なまえ">
+          <button class="btn-main" onclick="saveNewName()">決定</button>
+        </div>
+    </div>
+

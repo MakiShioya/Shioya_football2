@@ -8,6 +8,19 @@ const teamJP = name => (window.TEAM_NAMES_JA || {})[name] || name;
 const IS_APP = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
 const playerNameHtml = name => (!IS_APP && NAME_TO_ID_MAP[name]) ? `<a href="player/${encodeURIComponent(name)}/" style="color: inherit;">${name}</a>` : name;
 
+// 評点の段階（best11.js の getRankClass と同じ段階。色は performance.html の rank-*。2026-12-17 作り直し）
+function rankClass(score) {
+    if (score >= 10) return 'rank-10';
+    if (score >= 9)  return 'rank-9';
+    if (score >= 8)  return 'rank-8';
+    if (score >= 7)  return 'rank-7';
+    if (score >= 6)  return 'rank-6';
+    return 'rank-low';
+}
+const ratingHtml = r => Number(r) > 0
+    ? `<span class="rating-badge ${rankClass(Number(r))}">評点 ${r}</span>`
+    : '<span class="rating-badge rating-none">評点 -</span>';
+
 // Web版に最初から入っている「直近の成績」（generate_web_pages.js）。昨日の分が無い日は、案内の下に残しておく
 let EMBEDDED_RECENT = '';
 window.addEventListener('DOMContentLoaded', () => {
@@ -103,7 +116,7 @@ async function loadPerformance() {
             reportByMatch[s.fixtureId].players.push(s);
         });
 
-        const heading = `<h2 style="font-size: 1.1rem; text-align: center;">${targetDate.getUTCMonth() + 1}月${targetDate.getUTCDate()}日（${'日月火水木金土'[targetDate.getUTCDay()]}）の日本人選手の成績</h2>`;
+        const heading = `<h2 class="perf-day">${targetDate.getUTCMonth() + 1}月${targetDate.getUTCDate()}日（${'日月火水木金土'[targetDate.getUTCDay()]}）の日本人選手の成績</h2>`;
         container.innerHTML = heading + Object.keys(reportByMatch).map(fId => {
             const item = reportByMatch[fId];
             const match = item.info;
@@ -123,8 +136,8 @@ async function loadPerformance() {
 
             const playersHtml = item.players.map(s => {
                 const events = [];
-                if (s.goals > 0) events.push(`<span class="event-badge">⚽${s.goals}G</span>`);
-                if (s.assists > 0) events.push(`<span class="event-badge">🅰️${s.assists}A</span>`);
+                if (s.goals > 0) events.push(`<span class="event-badge">${s.goals}ゴール</span>`);
+                if (s.assists > 0) events.push(`<span class="event-badge">${s.assists}アシスト</span>`);
                 
                 // 個別の選手行の判定
                 const pId = NAME_TO_ID_MAP[s.name];
@@ -134,10 +147,10 @@ async function loadPerformance() {
                     <div class="player-row ${shineClass}">
                         <div class="player-header">
                             <span class="player-name">🇯🇵 ${playerNameHtml(s.name)}</span>
-                            <span class="rating-badge">評点: ${Number(s.rating) > 0 ? s.rating : '-'}</span>
+                            ${ratingHtml(s.rating)}
                         </div>
                         <div class="stat-details">
-                            ${s.minutes > 0 ? `${s.minutes}分出場` : '出場なし'} ${events.join(' ')}
+                            ${s.minutes > 0 ? `${s.minutes}分出場` : '出場なし'}${events.join('')}
                         </div>
                     </div>
                 `;
@@ -153,7 +166,7 @@ async function loadPerformance() {
 
     } catch (error) {
         console.error("Fatal Error:", error);
-        container.innerHTML = '<p style="text-align:center; color: red; padding: 20px;">データの表示中にエラーが発生しました。</p>';
+        container.innerHTML = '<p class="empty-note is-error">データの表示中にエラーが発生しました。</p>';
     }
 }
 

@@ -21,58 +21,65 @@
     <link rel="icon" type="image/png" href="/favicon-192.png" sizes="192x192">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="manifest" href="/manifest.webmanifest">
-    <meta name="theme-color" content="#432517">
+    <meta name="theme-color" content="#D5CBB7">
     <link rel="alternate" type="application/rss+xml" title="しおやフットボール｜海外日本人選手のゴール・アシスト" href="https://football.shioya-soft.com/feed.xml">
     <link rel="preload" href="../font/split/shioya-hand.0.woff2" as="font" type="font/woff2" crossorigin>
+    <script src="../theme.js"></script>
     <link rel="stylesheet" href="../common.css">
     <style>
         body { padding-bottom: 40px; }
-        .breadcrumb-nav { width: 95%; max-width: 560px; margin: 10px auto 0; font-size: 0.8rem; color: #666; }
-        .breadcrumb-nav a { color: #8b4513; text-decoration: underline; }
-        .pp-wrap { width: 95%; max-width: 560px; margin: 0 auto; color: #333; }
-        .pp-card { background: #fff8dc; border: 3px solid #8b4513; border-radius: 12px; margin: 15px 0; padding: 14px 16px; box-shadow: 0 4px 6px rgba(0,0,0,0.3); }
-        .pp-card h2 { font-size: 1.05rem; margin: 0 0 10px; color: #432517; border-bottom: 2px solid #d2b48c; padding-bottom: 6px; }
+        .breadcrumb-nav { max-width: 560px; margin: 10px auto 0; padding: 0 16px; font-size: 0.8rem; color: var(--sub); }
+        .breadcrumb-nav a { color: var(--sub); text-decoration: underline; }
+        .pp-wrap { max-width: 560px; margin: 0 auto; padding-left: 16px; padding-right: 16px; color: var(--text); }
+        .pp-card { padding: 16px 0; border-bottom: 1px solid var(--line); }
+        .pp-card h2 { font-size: 1.05rem; font-weight: normal; margin: 0 0 8px; color: var(--text); }
         .pp-profile { text-align: center; }
-        .pp-name { font-size: 1.5rem; font-weight: 900; color: #432517; margin: 4px 0; }
-        .pp-sub { font-size: 0.95rem; color: #555; font-weight: bold; }
-        .pp-lead { font-size: 0.85rem; color: #555; margin: 10px 0 0; line-height: 1.6; text-align: left; }
-        .pp-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
-        .pp-stat { background: #fffdf3; border: 1px solid #d2b48c; border-radius: 8px; padding: 8px 4px; }
-        .pp-stat b { display: block; font-size: 1.35rem; color: #432517; }
-        .pp-stat span { font-size: 0.75rem; color: #666; }
-        .pp-match { border-top: 1px dashed #ccc; padding: 9px 0; font-size: 0.9rem; }
+        .pp-name { font-size: 1.5rem; font-weight: bold; margin: 4px 0; }
+        .pp-sub { font-size: 0.95rem; color: var(--sub); }
+        .pp-lead { font-size: 0.85rem; margin: 10px 0 0; line-height: 1.7; text-align: left; }
+        .pp-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 8px; text-align: center; }
+        .pp-stat b { display: block; font-size: 1.35rem; }
+        .pp-stat span { font-size: 0.75rem; color: var(--sub); }
+        .pp-match { border-top: 1px solid var(--line); padding: 10px 0; font-size: 0.9rem; }
         .pp-match:first-of-type { border-top: none; }
-        .pp-match-head { font-size: 0.78rem; color: #666; font-weight: bold; }
+        .pp-match-head { font-size: 0.78rem; color: var(--sub); }
         .pp-match-main { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 3px; }
-        .pp-vs { font-weight: bold; }
-        .pp-score { font-weight: 900; color: #432517; white-space: nowrap; }
-        .pp-line { font-size: 0.82rem; color: #444; margin-top: 3px; }
-        .badge { font-size: 0.7em; color: #ECDBBF; padding: 2px 5px; border-radius: 4px; margin-right: 4px; }
-        .b-start { background: #8b4513; } .b-sub { background: #4facfe; } .b-none { background: #6c757d; }
-        .b-goal { background: #d32f2f; } .b-ast { background: #2e7d32; }
-        .pp-empty { color: #888; font-size: 0.9rem; text-align: center; padding: 10px 0; }
-        .pp-links a { display: inline-block; margin: 4px 6px 4px 0; color: #8b4513; font-weight: bold; text-decoration: underline; }
+        .pp-score { font-weight: bold; white-space: nowrap; }
+        .pp-line { font-size: 0.82rem; margin-top: 3px; }
+        .badge { font-size: 0.72em; padding: 0 5px; border: 1px solid var(--line); border-radius: 4px; margin-right: 4px; color: var(--sub); white-space: nowrap; }
+        .b-start { color: var(--text); }
+        .b-goal { color: var(--good); border-color: var(--good); }
+        .b-ast { color: var(--accent); border-color: var(--accent); }
+        .pp-empty { color: var(--sub); font-size: 0.9rem; text-align: center; padding: 10px 0; }
+        .pp-links a { display: inline-block; margin: 4px 14px 4px 0; }
         .pp-league { margin-top: 12px; }
-        .pp-league h3 { font-size: 0.95rem; margin: 0 0 4px; color: #432517; }
-        .pp-note { font-size: 0.75rem; color: #777; text-align: center; margin: 10px 0; }
+        .pp-league h3 { font-size: 0.95rem; font-weight: normal; margin: 0 0 2px; color: var(--sub); }
+        .pp-note { font-size: 0.75rem; color: var(--sub); text-align: center; margin: 10px 0; line-height: 1.6; }
         .pp-back { text-align: center; margin: 20px 0; }
-        .pp-back a { color: #8b4513; font-weight: bold; text-decoration: underline; }
         .pp-table-wrap { overflow-x: auto; }
         .pp-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-        .pp-table th { background: #8b4513; color: #ECDBBF; padding: 6px 4px; font-weight: bold; }
-        .pp-table td { padding: 6px 4px; text-align: center; border-bottom: 1px dashed #d2b48c; }
+        .pp-table th { color: var(--sub); font-weight: normal; font-size: 0.8rem; padding: 6px 4px; border-bottom: 1px solid var(--line); }
+        .pp-table td { padding: 6px 4px; text-align: center; border-bottom: 1px solid var(--line); }
+        .pp-table tbody tr:last-child td { border-bottom: none; }
         .pp-table .pl { text-align: left; }
-        .pp-table td.pl a { color: #8b4513; font-weight: bold; }
-        .pp-table td.pl span { font-size: 0.75rem; color: #666; }
+        .pp-table td.pl span { font-size: 0.75rem; color: var(--sub); }
         .pp-sub a, .pp-league h3 a { color: inherit; }
-        .pp-prof { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; text-align: center; }
-        .pp-prof div { background: #fffdf3; border: 1px solid #d2b48c; border-radius: 8px; padding: 6px 2px; }
-        .pp-prof span { display: block; font-size: 0.7rem; color: #666; }
-        .pp-prof b { font-size: 0.85rem; color: #432517; }
+        .pp-prof { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 6px; margin-top: 14px; text-align: center; }
+        .pp-prof span { display: block; font-size: 0.7rem; color: var(--sub); }
+        .pp-prof b { font-size: 0.85rem; font-weight: normal; }
+        .pp-wrap a.jp { color: var(--accent); }
+        .pp-wrap .pp-dim, .pp-wrap a.pp-dim { color: var(--sub); font-weight: normal; }
+        .pp-wrap .free { color: var(--good); }
+        /* 並べ替え・絞り込み・リーグの切り替え（選手一覧・今週の試合日程・順位表の一覧） */
+        .pl-sort button, .sf-bar button, .st-bar a {
+            font: inherit; font-size: 0.8rem; padding: 4px 10px; border-radius: 16px; cursor: pointer; text-decoration: none;
+            border: 1px solid var(--line); background: none; color: var(--sub);
+        }
+        .pl-sort button.on, .sf-bar button.on, .st-bar a.on { background: var(--btn-bg); color: var(--btn-text); border-color: var(--btn-bg); }
     </style>
     <script src="/ga.js" defer></script>
 </head>
-<body class="theme-default">
+<body>
     <header class="top-bar">
         <h1 style="font-size: 1.1rem; line-height: 1.4;">海外日本人選手<br>得点・アシストランキング</h1>
     </header>
@@ -90,19 +97,19 @@
             <div class="pp-table-wrap">
                 <table class="pp-table">
                     <tr><th style="white-space:nowrap;">順位</th><th>選手</th><th style="white-space:nowrap;">ゴール</th><th style="white-space:nowrap;">試合</th></tr>
-                    <tr><td>1</td><td class="pl"><a href="../player/%E4%B8%8A%E7%94%B0%E7%B6%BA%E4%B8%96/">上田綺世</a><br><span><a href="../team/lille/" style="color:#666;">リール</a>（リーグ・アン）</span></td><td><b>10</b></td><td>16</td></tr>
-                    <tr><td>2</td><td class="pl"><a href="../player/%E9%88%B4%E6%9C%A8%E5%94%AF%E4%BA%BA/">鈴木唯人</a><br><span><a href="../team/sc-freiburg/" style="color:#666;">フライブルク</a>（ブンデスリーガ）</span></td><td><b>7</b></td><td>22</td></tr>
-                    <tr><td>3</td><td class="pl"><a href="../player/%E5%BE%8C%E8%97%A4%E5%95%93%E4%BB%8B/">後藤啓介</a><br><span><a href="../team/sc-freiburg/" style="color:#666;">フライブルク</a>（ブンデスリーガ）</span></td><td><b>5</b></td><td>20</td></tr>
-                    <tr><td>3</td><td class="pl"><a href="../player/%E9%BD%8B%E8%97%A4%E4%BF%8A%E8%BC%94/">齋藤俊輔</a><br><span><a href="../team/kvc-westerlo/" style="color:#666;">ウェステルロー</a>（ジュピラー・プロ・リーグ）</span></td><td><b>5</b></td><td>14</td></tr>
-                    <tr><td>3</td><td class="pl"><a href="../player/%E5%AE%AE%E4%BB%A3%E5%A4%A7%E8%81%96/">宮代大聖</a><br><span><a href="../team/las-palmas/" style="color:#666;">ラス・パルマス</a>（セグンダ・ディビシオン）</span></td><td><b>5</b></td><td>16</td></tr>
-                    <tr><td>6</td><td class="pl"><a href="../player/%E6%9D%BE%E6%9C%A8%E7%8E%96%E7%94%9F/">松木玖生</a><br><span><a href="../team/southampton/" style="color:#666;">サウサンプトン</a>（チャンピオンシップ）</span></td><td><b>4</b></td><td>22</td></tr>
-                    <tr><td>6</td><td class="pl"><a href="../player/%E9%8E%8C%E7%94%B0%E5%A4%A7%E5%9C%B0/">鎌田大地</a><br><span><a href="../team/crystal-palace/" style="color:#666;">クリスタル・パレス</a>（プレミアリーグ）</span></td><td><b>4</b></td><td>24</td></tr>
-                    <tr><td>8</td><td class="pl"><a href="../player/%E5%A1%A9%E8%B2%9D%E5%81%A5%E4%BA%BA/">塩貝健人</a><br><span><a href="../team/vfl-wolfsburg/" style="color:#666;">ヴォルフスブルク</a>（2. ブンデスリーガ）</span></td><td><b>3</b></td><td>13</td></tr>
-                    <tr><td>8</td><td class="pl"><a href="../player/%E4%B9%85%E4%BF%9D%E5%BB%BA%E8%8B%B1/">久保建英</a><br><span><a href="../team/real-sociedad/" style="color:#666;">レアル・ソシエダ</a>（ラ・リーガ）</span></td><td><b>3</b></td><td>16</td></tr>
-                    <tr><td>8</td><td class="pl"><a href="../player/%E7%A6%8F%E7%94%B0%E5%B8%AB%E7%8E%8B/">福田師王</a><br><span><a href="../team/karlsruher-sc/" style="color:#666;">カールスルーエ</a>（2. ブンデスリーガ）</span></td><td><b>3</b></td><td>14</td></tr>
-                    <tr><td>8</td><td class="pl"><a href="../player/%E4%B8%89%E5%A5%BD%E5%BA%B7%E5%85%90/">三好康児</a><br><span><a href="../team/vfl-bochum/" style="color:#666;">ボーフム</a>（2. ブンデスリーガ）</span></td><td><b>3</b></td><td>18</td></tr>
-                    <tr><td>8</td><td class="pl"><a href="../player/%E7%9F%B3%E6%B8%A1%E3%83%8D%E3%83%AB%E3%82%BD%E3%83%B3/">石渡ネルソン</a><br><span><a href="../team/st-truiden/" style="color:#666;">シント＝トロイデン</a>（ジュピラー・プロ・リーグ）</span></td><td><b>3</b></td><td>19</td></tr>
-                    <tr><td>8</td><td class="pl"><a href="../player/%E4%BD%90%E9%87%8E%E8%88%AA%E5%A4%A7/">佐野航大</a><br><span><a href="../team/psv-eindhoven/" style="color:#666;">PSV</a>（エールディヴィジ）</span></td><td><b>3</b></td><td>22</td></tr>
+                    <tr><td>1</td><td class="pl"><a class="jp" href="../player/%E4%B8%8A%E7%94%B0%E7%B6%BA%E4%B8%96/">上田綺世</a><br><span><a href="../team/lille/" class="pp-dim">リール</a>（リーグ・アン）</span></td><td><b>10</b></td><td>16</td></tr>
+                    <tr><td>2</td><td class="pl"><a class="jp" href="../player/%E9%88%B4%E6%9C%A8%E5%94%AF%E4%BA%BA/">鈴木唯人</a><br><span><a href="../team/sc-freiburg/" class="pp-dim">フライブルク</a>（ブンデスリーガ）</span></td><td><b>7</b></td><td>22</td></tr>
+                    <tr><td>3</td><td class="pl"><a class="jp" href="../player/%E5%BE%8C%E8%97%A4%E5%95%93%E4%BB%8B/">後藤啓介</a><br><span><a href="../team/sc-freiburg/" class="pp-dim">フライブルク</a>（ブンデスリーガ）</span></td><td><b>5</b></td><td>20</td></tr>
+                    <tr><td>3</td><td class="pl"><a class="jp" href="../player/%E9%BD%8B%E8%97%A4%E4%BF%8A%E8%BC%94/">齋藤俊輔</a><br><span><a href="../team/kvc-westerlo/" class="pp-dim">ウェステルロー</a>（ジュピラー・プロ・リーグ）</span></td><td><b>5</b></td><td>14</td></tr>
+                    <tr><td>3</td><td class="pl"><a class="jp" href="../player/%E5%AE%AE%E4%BB%A3%E5%A4%A7%E8%81%96/">宮代大聖</a><br><span><a href="../team/las-palmas/" class="pp-dim">ラス・パルマス</a>（セグンダ・ディビシオン）</span></td><td><b>5</b></td><td>16</td></tr>
+                    <tr><td>6</td><td class="pl"><a class="jp" href="../player/%E6%9D%BE%E6%9C%A8%E7%8E%96%E7%94%9F/">松木玖生</a><br><span><a href="../team/southampton/" class="pp-dim">サウサンプトン</a>（チャンピオンシップ）</span></td><td><b>4</b></td><td>22</td></tr>
+                    <tr><td>6</td><td class="pl"><a class="jp" href="../player/%E9%8E%8C%E7%94%B0%E5%A4%A7%E5%9C%B0/">鎌田大地</a><br><span><a href="../team/crystal-palace/" class="pp-dim">クリスタル・パレス</a>（プレミアリーグ）</span></td><td><b>4</b></td><td>24</td></tr>
+                    <tr><td>8</td><td class="pl"><a class="jp" href="../player/%E5%A1%A9%E8%B2%9D%E5%81%A5%E4%BA%BA/">塩貝健人</a><br><span><a href="../team/vfl-wolfsburg/" class="pp-dim">ヴォルフスブルク</a>（2. ブンデスリーガ）</span></td><td><b>3</b></td><td>13</td></tr>
+                    <tr><td>8</td><td class="pl"><a class="jp" href="../player/%E4%B9%85%E4%BF%9D%E5%BB%BA%E8%8B%B1/">久保建英</a><br><span><a href="../team/real-sociedad/" class="pp-dim">レアル・ソシエダ</a>（ラ・リーガ）</span></td><td><b>3</b></td><td>16</td></tr>
+                    <tr><td>8</td><td class="pl"><a class="jp" href="../player/%E7%A6%8F%E7%94%B0%E5%B8%AB%E7%8E%8B/">福田師王</a><br><span><a href="../team/karlsruher-sc/" class="pp-dim">カールスルーエ</a>（2. ブンデスリーガ）</span></td><td><b>3</b></td><td>14</td></tr>
+                    <tr><td>8</td><td class="pl"><a class="jp" href="../player/%E4%B8%89%E5%A5%BD%E5%BA%B7%E5%85%90/">三好康児</a><br><span><a href="../team/vfl-bochum/" class="pp-dim">ボーフム</a>（2. ブンデスリーガ）</span></td><td><b>3</b></td><td>18</td></tr>
+                    <tr><td>8</td><td class="pl"><a class="jp" href="../player/%E7%9F%B3%E6%B8%A1%E3%83%8D%E3%83%AB%E3%82%BD%E3%83%B3/">石渡ネルソン</a><br><span><a href="../team/st-truiden/" class="pp-dim">シント＝トロイデン</a>（ジュピラー・プロ・リーグ）</span></td><td><b>3</b></td><td>19</td></tr>
+                    <tr><td>8</td><td class="pl"><a class="jp" href="../player/%E4%BD%90%E9%87%8E%E8%88%AA%E5%A4%A7/">佐野航大</a><br><span><a href="../team/psv-eindhoven/" class="pp-dim">PSV</a>（エールディヴィジ）</span></td><td><b>3</b></td><td>22</td></tr>
                 </table>
             </div>
             <div class="pp-note">ほかに12人が2ゴールです。</div>
@@ -112,26 +119,26 @@
             <div class="pp-table-wrap">
                 <table class="pp-table">
                     <tr><th style="white-space:nowrap;">順位</th><th>選手</th><th style="white-space:nowrap;">アシスト</th><th style="white-space:nowrap;">試合</th></tr>
-                    <tr><td>1</td><td class="pl"><a href="../player/%E4%BC%8A%E6%9D%B1%E7%B4%94%E4%B9%9F/">伊東純也</a><br><span><a href="../team/genk/" style="color:#666;">ヘンク</a>（ジュピラー・プロ・リーグ）</span></td><td><b>6</b></td><td>14</td></tr>
-                    <tr><td>2</td><td class="pl"><a href="../player/%E5%8C%97%E9%87%8E%E9%A2%AF%E5%A4%AA/">北野颯太</a><br><span><a href="../team/red-bull-salzburg/" style="color:#666;">ザルツブルク</a>（ブンデスリーガ）</span></td><td><b>4</b></td><td>13</td></tr>
-                    <tr><td>2</td><td class="pl"><a href="../player/%E5%9D%82%E6%9C%AC%E4%B8%80%E5%BD%A9/">坂本一彩</a><br><span><a href="../team/kvc-westerlo/" style="color:#666;">ウェステルロー</a>（ジュピラー・プロ・リーグ）</span></td><td><b>4</b></td><td>14</td></tr>
-                    <tr><td>4</td><td class="pl"><a href="../player/%E6%B0%B4%E5%A4%9A%E6%B5%B7%E6%96%97/">水多海斗</a><br><span><a href="../team/le-havre/" style="color:#666;">ル・アーヴル</a>（リーグ・アン）</span></td><td><b>3</b></td><td>11</td></tr>
-                    <tr><td>4</td><td class="pl"><a href="../player/%E4%B8%89%E6%88%B8%E8%88%9C%E4%BB%8B/">三戸舜介</a><br><span><a href="../team/sparta-rotterdam/" style="color:#666;">スパルタ</a>（エールディヴィジ）</span></td><td><b>3</b></td><td>10</td></tr>
-                    <tr><td>4</td><td class="pl"><a href="../player/%E4%B8%AD%E6%9D%91%E6%95%AC%E6%96%97/">中村敬斗</a><br><span><a href="../team/lyon/" style="color:#666;">リヨン</a>（リーグ・アン）</span></td><td><b>3</b></td><td>16</td></tr>
-                    <tr><td>4</td><td class="pl"><a href="../player/%E6%97%97%E6%89%8B%E6%80%9C%E5%A4%AE/">旗手怜央</a><br><span><a href="../team/burnley/" style="color:#666;">バーンリー</a>（チャンピオンシップ）</span></td><td><b>3</b></td><td>18</td></tr>
-                    <tr><td>4</td><td class="pl"><a href="../player/%E6%A3%AE%E4%B8%8B%E9%BE%8D%E7%9F%A2/">森下龍矢</a><br><span><a href="../team/blackburn/" style="color:#666;">ブラックバーン</a>（チャンピオンシップ）</span></td><td><b>3</b></td><td>19</td></tr>
-                    <tr><td>4</td><td class="pl"><a href="../player/%E7%9F%B3%E6%B8%A1%E3%83%8D%E3%83%AB%E3%82%BD%E3%83%B3/">石渡ネルソン</a><br><span><a href="../team/st-truiden/" style="color:#666;">シント＝トロイデン</a>（ジュピラー・プロ・リーグ）</span></td><td><b>3</b></td><td>19</td></tr>
-                    <tr><td>4</td><td class="pl"><a href="../player/%E9%8E%8C%E7%94%B0%E5%A4%A7%E5%9C%B0/">鎌田大地</a><br><span><a href="../team/crystal-palace/" style="color:#666;">クリスタル・パレス</a>（プレミアリーグ）</span></td><td><b>3</b></td><td>24</td></tr>
-                    <tr><td>11</td><td class="pl"><a href="../player/%E7%A6%8F%E7%94%B0%E7%BF%94%E7%94%9F/">福田翔生</a><br><span><a href="../team/brondby/" style="color:#666;">ブレンビー</a>（スーペルリーガ）</span></td><td><b>2</b></td><td>12</td></tr>
-                    <tr><td>11</td><td class="pl"><a href="../player/%E6%9D%BE%E6%BE%A4%E6%B5%B7%E6%96%97/">松澤海斗</a><br><span><a href="../team/st-truiden/" style="color:#666;">シント＝トロイデン</a>（ジュピラー・プロ・リーグ）</span></td><td><b>2</b></td><td>19</td></tr>
-                    <tr><td>11</td><td class="pl"><a href="../player/%E4%B9%85%E4%BF%9D%E5%BB%BA%E8%8B%B1/">久保建英</a><br><span><a href="../team/real-sociedad/" style="color:#666;">レアル・ソシエダ</a>（ラ・リーガ）</span></td><td><b>2</b></td><td>16</td></tr>
-                    <tr><td>11</td><td class="pl"><a href="../player/%E5%AE%87%E9%87%8E%E7%A6%85%E6%96%97/">宇野禅斗</a><br><span><a href="../team/borussia-monchengladbach/" style="color:#666;">ボルシアMG</a>（ブンデスリーガ）</span></td><td><b>2</b></td><td>11</td></tr>
-                    <tr><td>11</td><td class="pl"><a href="../player/%E9%BD%8B%E8%97%A4%E4%BF%8A%E8%BC%94/">齋藤俊輔</a><br><span><a href="../team/kvc-westerlo/" style="color:#666;">ウェステルロー</a>（ジュピラー・プロ・リーグ）</span></td><td><b>2</b></td><td>14</td></tr>
-                    <tr><td>11</td><td class="pl"><a href="../player/%E7%A6%8F%E7%94%B0%E5%B8%AB%E7%8E%8B/">福田師王</a><br><span><a href="../team/karlsruher-sc/" style="color:#666;">カールスルーエ</a>（2. ブンデスリーガ）</span></td><td><b>2</b></td><td>14</td></tr>
-                    <tr><td>11</td><td class="pl"><a href="../player/%E5%AE%AE%E4%BB%A3%E5%A4%A7%E8%81%96/">宮代大聖</a><br><span><a href="../team/las-palmas/" style="color:#666;">ラス・パルマス</a>（セグンダ・ディビシオン）</span></td><td><b>2</b></td><td>16</td></tr>
-                    <tr><td>11</td><td class="pl"><a href="../player/%E4%BD%90%E9%87%8E%E6%B5%B7%E8%88%9F/">佐野海舟</a><br><span><a href="../team/fsv-mainz-05/" style="color:#666;">マインツ</a>（ブンデスリーガ）</span></td><td><b>2</b></td><td>15</td></tr>
-                    <tr><td>11</td><td class="pl"><a href="../player/%E9%88%B4%E6%9C%A8%E6%B7%B3%E4%B9%8B%E4%BB%8B/">鈴木淳之介</a><br><span><a href="../team/fc-copenhagen/" style="color:#666;">コペンハーゲン</a>（スーペルリーガ）</span></td><td><b>2</b></td><td>21</td></tr>
-                    <tr><td>11</td><td class="pl"><a href="../player/%E5%B2%A9%E7%94%B0%E6%99%BA%E8%BC%9D/">岩田智輝</a><br><span><a href="../team/birmingham/" style="color:#666;">バーミンガム</a>（チャンピオンシップ）</span></td><td><b>2</b></td><td>23</td></tr>
+                    <tr><td>1</td><td class="pl"><a class="jp" href="../player/%E4%BC%8A%E6%9D%B1%E7%B4%94%E4%B9%9F/">伊東純也</a><br><span><a href="../team/genk/" class="pp-dim">ヘンク</a>（ジュピラー・プロ・リーグ）</span></td><td><b>6</b></td><td>14</td></tr>
+                    <tr><td>2</td><td class="pl"><a class="jp" href="../player/%E5%8C%97%E9%87%8E%E9%A2%AF%E5%A4%AA/">北野颯太</a><br><span><a href="../team/red-bull-salzburg/" class="pp-dim">ザルツブルク</a>（ブンデスリーガ）</span></td><td><b>4</b></td><td>13</td></tr>
+                    <tr><td>2</td><td class="pl"><a class="jp" href="../player/%E5%9D%82%E6%9C%AC%E4%B8%80%E5%BD%A9/">坂本一彩</a><br><span><a href="../team/kvc-westerlo/" class="pp-dim">ウェステルロー</a>（ジュピラー・プロ・リーグ）</span></td><td><b>4</b></td><td>14</td></tr>
+                    <tr><td>4</td><td class="pl"><a class="jp" href="../player/%E6%B0%B4%E5%A4%9A%E6%B5%B7%E6%96%97/">水多海斗</a><br><span><a href="../team/le-havre/" class="pp-dim">ル・アーヴル</a>（リーグ・アン）</span></td><td><b>3</b></td><td>11</td></tr>
+                    <tr><td>4</td><td class="pl"><a class="jp" href="../player/%E4%B8%89%E6%88%B8%E8%88%9C%E4%BB%8B/">三戸舜介</a><br><span><a href="../team/sparta-rotterdam/" class="pp-dim">スパルタ</a>（エールディヴィジ）</span></td><td><b>3</b></td><td>10</td></tr>
+                    <tr><td>4</td><td class="pl"><a class="jp" href="../player/%E4%B8%AD%E6%9D%91%E6%95%AC%E6%96%97/">中村敬斗</a><br><span><a href="../team/lyon/" class="pp-dim">リヨン</a>（リーグ・アン）</span></td><td><b>3</b></td><td>16</td></tr>
+                    <tr><td>4</td><td class="pl"><a class="jp" href="../player/%E6%97%97%E6%89%8B%E6%80%9C%E5%A4%AE/">旗手怜央</a><br><span><a href="../team/burnley/" class="pp-dim">バーンリー</a>（チャンピオンシップ）</span></td><td><b>3</b></td><td>18</td></tr>
+                    <tr><td>4</td><td class="pl"><a class="jp" href="../player/%E6%A3%AE%E4%B8%8B%E9%BE%8D%E7%9F%A2/">森下龍矢</a><br><span><a href="../team/blackburn/" class="pp-dim">ブラックバーン</a>（チャンピオンシップ）</span></td><td><b>3</b></td><td>19</td></tr>
+                    <tr><td>4</td><td class="pl"><a class="jp" href="../player/%E7%9F%B3%E6%B8%A1%E3%83%8D%E3%83%AB%E3%82%BD%E3%83%B3/">石渡ネルソン</a><br><span><a href="../team/st-truiden/" class="pp-dim">シント＝トロイデン</a>（ジュピラー・プロ・リーグ）</span></td><td><b>3</b></td><td>19</td></tr>
+                    <tr><td>4</td><td class="pl"><a class="jp" href="../player/%E9%8E%8C%E7%94%B0%E5%A4%A7%E5%9C%B0/">鎌田大地</a><br><span><a href="../team/crystal-palace/" class="pp-dim">クリスタル・パレス</a>（プレミアリーグ）</span></td><td><b>3</b></td><td>24</td></tr>
+                    <tr><td>11</td><td class="pl"><a class="jp" href="../player/%E7%A6%8F%E7%94%B0%E7%BF%94%E7%94%9F/">福田翔生</a><br><span><a href="../team/brondby/" class="pp-dim">ブレンビー</a>（スーペルリーガ）</span></td><td><b>2</b></td><td>12</td></tr>
+                    <tr><td>11</td><td class="pl"><a class="jp" href="../player/%E6%9D%BE%E6%BE%A4%E6%B5%B7%E6%96%97/">松澤海斗</a><br><span><a href="../team/st-truiden/" class="pp-dim">シント＝トロイデン</a>（ジュピラー・プロ・リーグ）</span></td><td><b>2</b></td><td>19</td></tr>
+                    <tr><td>11</td><td class="pl"><a class="jp" href="../player/%E4%B9%85%E4%BF%9D%E5%BB%BA%E8%8B%B1/">久保建英</a><br><span><a href="../team/real-sociedad/" class="pp-dim">レアル・ソシエダ</a>（ラ・リーガ）</span></td><td><b>2</b></td><td>16</td></tr>
+                    <tr><td>11</td><td class="pl"><a class="jp" href="../player/%E5%AE%87%E9%87%8E%E7%A6%85%E6%96%97/">宇野禅斗</a><br><span><a href="../team/borussia-monchengladbach/" class="pp-dim">ボルシアMG</a>（ブンデスリーガ）</span></td><td><b>2</b></td><td>11</td></tr>
+                    <tr><td>11</td><td class="pl"><a class="jp" href="../player/%E9%BD%8B%E8%97%A4%E4%BF%8A%E8%BC%94/">齋藤俊輔</a><br><span><a href="../team/kvc-westerlo/" class="pp-dim">ウェステルロー</a>（ジュピラー・プロ・リーグ）</span></td><td><b>2</b></td><td>14</td></tr>
+                    <tr><td>11</td><td class="pl"><a class="jp" href="../player/%E7%A6%8F%E7%94%B0%E5%B8%AB%E7%8E%8B/">福田師王</a><br><span><a href="../team/karlsruher-sc/" class="pp-dim">カールスルーエ</a>（2. ブンデスリーガ）</span></td><td><b>2</b></td><td>14</td></tr>
+                    <tr><td>11</td><td class="pl"><a class="jp" href="../player/%E5%AE%AE%E4%BB%A3%E5%A4%A7%E8%81%96/">宮代大聖</a><br><span><a href="../team/las-palmas/" class="pp-dim">ラス・パルマス</a>（セグンダ・ディビシオン）</span></td><td><b>2</b></td><td>16</td></tr>
+                    <tr><td>11</td><td class="pl"><a class="jp" href="../player/%E4%BD%90%E9%87%8E%E6%B5%B7%E8%88%9F/">佐野海舟</a><br><span><a href="../team/fsv-mainz-05/" class="pp-dim">マインツ</a>（ブンデスリーガ）</span></td><td><b>2</b></td><td>15</td></tr>
+                    <tr><td>11</td><td class="pl"><a class="jp" href="../player/%E9%88%B4%E6%9C%A8%E6%B7%B3%E4%B9%8B%E4%BB%8B/">鈴木淳之介</a><br><span><a href="../team/fc-copenhagen/" class="pp-dim">コペンハーゲン</a>（スーペルリーガ）</span></td><td><b>2</b></td><td>21</td></tr>
+                    <tr><td>11</td><td class="pl"><a class="jp" href="../player/%E5%B2%A9%E7%94%B0%E6%99%BA%E8%BC%9D/">岩田智輝</a><br><span><a href="../team/birmingham/" class="pp-dim">バーミンガム</a>（チャンピオンシップ）</span></td><td><b>2</b></td><td>23</td></tr>
                 </table>
             </div>
         </section>
@@ -140,25 +147,25 @@
             <div class="pp-table-wrap">
                 <table class="pp-table">
                     <tr><th style="white-space:nowrap;">順位</th><th>選手</th><th style="white-space:nowrap;">得点関与</th><th style="white-space:nowrap;">試合</th></tr>
-                    <tr><td>1</td><td class="pl"><a href="../player/%E4%B8%8A%E7%94%B0%E7%B6%BA%E4%B8%96/">上田綺世</a><br><span><a href="../team/lille/" style="color:#666;">リール</a>（リーグ・アン）</span></td><td><b>11</b></td><td>16</td></tr>
-                    <tr><td>2</td><td class="pl"><a href="../player/%E4%BC%8A%E6%9D%B1%E7%B4%94%E4%B9%9F/">伊東純也</a><br><span><a href="../team/genk/" style="color:#666;">ヘンク</a>（ジュピラー・プロ・リーグ）</span></td><td><b>8</b></td><td>14</td></tr>
-                    <tr><td>2</td><td class="pl"><a href="../player/%E9%88%B4%E6%9C%A8%E5%94%AF%E4%BA%BA/">鈴木唯人</a><br><span><a href="../team/sc-freiburg/" style="color:#666;">フライブルク</a>（ブンデスリーガ）</span></td><td><b>8</b></td><td>22</td></tr>
-                    <tr><td>4</td><td class="pl"><a href="../player/%E9%BD%8B%E8%97%A4%E4%BF%8A%E8%BC%94/">齋藤俊輔</a><br><span><a href="../team/kvc-westerlo/" style="color:#666;">ウェステルロー</a>（ジュピラー・プロ・リーグ）</span></td><td><b>7</b></td><td>14</td></tr>
-                    <tr><td>4</td><td class="pl"><a href="../player/%E5%AE%AE%E4%BB%A3%E5%A4%A7%E8%81%96/">宮代大聖</a><br><span><a href="../team/las-palmas/" style="color:#666;">ラス・パルマス</a>（セグンダ・ディビシオン）</span></td><td><b>7</b></td><td>16</td></tr>
-                    <tr><td>4</td><td class="pl"><a href="../player/%E9%8E%8C%E7%94%B0%E5%A4%A7%E5%9C%B0/">鎌田大地</a><br><span><a href="../team/crystal-palace/" style="color:#666;">クリスタル・パレス</a>（プレミアリーグ）</span></td><td><b>7</b></td><td>24</td></tr>
-                    <tr><td>7</td><td class="pl"><a href="../player/%E5%8C%97%E9%87%8E%E9%A2%AF%E5%A4%AA/">北野颯太</a><br><span><a href="../team/red-bull-salzburg/" style="color:#666;">ザルツブルク</a>（ブンデスリーガ）</span></td><td><b>6</b></td><td>13</td></tr>
-                    <tr><td>7</td><td class="pl"><a href="../player/%E7%9F%B3%E6%B8%A1%E3%83%8D%E3%83%AB%E3%82%BD%E3%83%B3/">石渡ネルソン</a><br><span><a href="../team/st-truiden/" style="color:#666;">シント＝トロイデン</a>（ジュピラー・プロ・リーグ）</span></td><td><b>6</b></td><td>19</td></tr>
-                    <tr><td>9</td><td class="pl"><a href="../player/%E5%BE%8C%E8%97%A4%E5%95%93%E4%BB%8B/">後藤啓介</a><br><span><a href="../team/sc-freiburg/" style="color:#666;">フライブルク</a>（ブンデスリーガ）</span></td><td><b>5</b></td><td>20</td></tr>
-                    <tr><td>9</td><td class="pl"><a href="../player/%E4%B9%85%E4%BF%9D%E5%BB%BA%E8%8B%B1/">久保建英</a><br><span><a href="../team/real-sociedad/" style="color:#666;">レアル・ソシエダ</a>（ラ・リーガ）</span></td><td><b>5</b></td><td>16</td></tr>
-                    <tr><td>9</td><td class="pl"><a href="../player/%E4%B8%AD%E6%9D%91%E6%95%AC%E6%96%97/">中村敬斗</a><br><span><a href="../team/lyon/" style="color:#666;">リヨン</a>（リーグ・アン）</span></td><td><b>5</b></td><td>16</td></tr>
-                    <tr><td>9</td><td class="pl"><a href="../player/%E5%9D%82%E6%9C%AC%E4%B8%80%E5%BD%A9/">坂本一彩</a><br><span><a href="../team/kvc-westerlo/" style="color:#666;">ウェステルロー</a>（ジュピラー・プロ・リーグ）</span></td><td><b>5</b></td><td>14</td></tr>
-                    <tr><td>9</td><td class="pl"><a href="../player/%E6%97%97%E6%89%8B%E6%80%9C%E5%A4%AE/">旗手怜央</a><br><span><a href="../team/burnley/" style="color:#666;">バーンリー</a>（チャンピオンシップ）</span></td><td><b>5</b></td><td>18</td></tr>
-                    <tr><td>9</td><td class="pl"><a href="../player/%E7%A6%8F%E7%94%B0%E5%B8%AB%E7%8E%8B/">福田師王</a><br><span><a href="../team/karlsruher-sc/" style="color:#666;">カールスルーエ</a>（2. ブンデスリーガ）</span></td><td><b>5</b></td><td>14</td></tr>
-                    <tr><td>9</td><td class="pl"><a href="../player/%E6%A3%AE%E4%B8%8B%E9%BE%8D%E7%9F%A2/">森下龍矢</a><br><span><a href="../team/blackburn/" style="color:#666;">ブラックバーン</a>（チャンピオンシップ）</span></td><td><b>5</b></td><td>19</td></tr>
-                    <tr><td>9</td><td class="pl"><a href="../player/%E6%9D%BE%E6%9C%A8%E7%8E%96%E7%94%9F/">松木玖生</a><br><span><a href="../team/southampton/" style="color:#666;">サウサンプトン</a>（チャンピオンシップ）</span></td><td><b>5</b></td><td>22</td></tr>
-                    <tr><td>17</td><td class="pl"><a href="../player/%E6%9D%BE%E6%BE%A4%E6%B5%B7%E6%96%97/">松澤海斗</a><br><span><a href="../team/st-truiden/" style="color:#666;">シント＝トロイデン</a>（ジュピラー・プロ・リーグ）</span></td><td><b>4</b></td><td>19</td></tr>
-                    <tr><td>17</td><td class="pl"><a href="../player/%E4%B8%89%E5%A5%BD%E5%BA%B7%E5%85%90/">三好康児</a><br><span><a href="../team/vfl-bochum/" style="color:#666;">ボーフム</a>（2. ブンデスリーガ）</span></td><td><b>4</b></td><td>18</td></tr>
-                    <tr><td>17</td><td class="pl"><a href="../player/%E4%BD%90%E9%87%8E%E8%88%AA%E5%A4%A7/">佐野航大</a><br><span><a href="../team/psv-eindhoven/" style="color:#666;">PSV</a>（エールディヴィジ）</span></td><td><b>4</b></td><td>22</td></tr>
+                    <tr><td>1</td><td class="pl"><a class="jp" href="../player/%E4%B8%8A%E7%94%B0%E7%B6%BA%E4%B8%96/">上田綺世</a><br><span><a href="../team/lille/" class="pp-dim">リール</a>（リーグ・アン）</span></td><td><b>11</b></td><td>16</td></tr>
+                    <tr><td>2</td><td class="pl"><a class="jp" href="../player/%E4%BC%8A%E6%9D%B1%E7%B4%94%E4%B9%9F/">伊東純也</a><br><span><a href="../team/genk/" class="pp-dim">ヘンク</a>（ジュピラー・プロ・リーグ）</span></td><td><b>8</b></td><td>14</td></tr>
+                    <tr><td>2</td><td class="pl"><a class="jp" href="../player/%E9%88%B4%E6%9C%A8%E5%94%AF%E4%BA%BA/">鈴木唯人</a><br><span><a href="../team/sc-freiburg/" class="pp-dim">フライブルク</a>（ブンデスリーガ）</span></td><td><b>8</b></td><td>22</td></tr>
+                    <tr><td>4</td><td class="pl"><a class="jp" href="../player/%E9%BD%8B%E8%97%A4%E4%BF%8A%E8%BC%94/">齋藤俊輔</a><br><span><a href="../team/kvc-westerlo/" class="pp-dim">ウェステルロー</a>（ジュピラー・プロ・リーグ）</span></td><td><b>7</b></td><td>14</td></tr>
+                    <tr><td>4</td><td class="pl"><a class="jp" href="../player/%E5%AE%AE%E4%BB%A3%E5%A4%A7%E8%81%96/">宮代大聖</a><br><span><a href="../team/las-palmas/" class="pp-dim">ラス・パルマス</a>（セグンダ・ディビシオン）</span></td><td><b>7</b></td><td>16</td></tr>
+                    <tr><td>4</td><td class="pl"><a class="jp" href="../player/%E9%8E%8C%E7%94%B0%E5%A4%A7%E5%9C%B0/">鎌田大地</a><br><span><a href="../team/crystal-palace/" class="pp-dim">クリスタル・パレス</a>（プレミアリーグ）</span></td><td><b>7</b></td><td>24</td></tr>
+                    <tr><td>7</td><td class="pl"><a class="jp" href="../player/%E5%8C%97%E9%87%8E%E9%A2%AF%E5%A4%AA/">北野颯太</a><br><span><a href="../team/red-bull-salzburg/" class="pp-dim">ザルツブルク</a>（ブンデスリーガ）</span></td><td><b>6</b></td><td>13</td></tr>
+                    <tr><td>7</td><td class="pl"><a class="jp" href="../player/%E7%9F%B3%E6%B8%A1%E3%83%8D%E3%83%AB%E3%82%BD%E3%83%B3/">石渡ネルソン</a><br><span><a href="../team/st-truiden/" class="pp-dim">シント＝トロイデン</a>（ジュピラー・プロ・リーグ）</span></td><td><b>6</b></td><td>19</td></tr>
+                    <tr><td>9</td><td class="pl"><a class="jp" href="../player/%E5%BE%8C%E8%97%A4%E5%95%93%E4%BB%8B/">後藤啓介</a><br><span><a href="../team/sc-freiburg/" class="pp-dim">フライブルク</a>（ブンデスリーガ）</span></td><td><b>5</b></td><td>20</td></tr>
+                    <tr><td>9</td><td class="pl"><a class="jp" href="../player/%E4%B9%85%E4%BF%9D%E5%BB%BA%E8%8B%B1/">久保建英</a><br><span><a href="../team/real-sociedad/" class="pp-dim">レアル・ソシエダ</a>（ラ・リーガ）</span></td><td><b>5</b></td><td>16</td></tr>
+                    <tr><td>9</td><td class="pl"><a class="jp" href="../player/%E4%B8%AD%E6%9D%91%E6%95%AC%E6%96%97/">中村敬斗</a><br><span><a href="../team/lyon/" class="pp-dim">リヨン</a>（リーグ・アン）</span></td><td><b>5</b></td><td>16</td></tr>
+                    <tr><td>9</td><td class="pl"><a class="jp" href="../player/%E5%9D%82%E6%9C%AC%E4%B8%80%E5%BD%A9/">坂本一彩</a><br><span><a href="../team/kvc-westerlo/" class="pp-dim">ウェステルロー</a>（ジュピラー・プロ・リーグ）</span></td><td><b>5</b></td><td>14</td></tr>
+                    <tr><td>9</td><td class="pl"><a class="jp" href="../player/%E6%97%97%E6%89%8B%E6%80%9C%E5%A4%AE/">旗手怜央</a><br><span><a href="../team/burnley/" class="pp-dim">バーンリー</a>（チャンピオンシップ）</span></td><td><b>5</b></td><td>18</td></tr>
+                    <tr><td>9</td><td class="pl"><a class="jp" href="../player/%E7%A6%8F%E7%94%B0%E5%B8%AB%E7%8E%8B/">福田師王</a><br><span><a href="../team/karlsruher-sc/" class="pp-dim">カールスルーエ</a>（2. ブンデスリーガ）</span></td><td><b>5</b></td><td>14</td></tr>
+                    <tr><td>9</td><td class="pl"><a class="jp" href="../player/%E6%A3%AE%E4%B8%8B%E9%BE%8D%E7%9F%A2/">森下龍矢</a><br><span><a href="../team/blackburn/" class="pp-dim">ブラックバーン</a>（チャンピオンシップ）</span></td><td><b>5</b></td><td>19</td></tr>
+                    <tr><td>9</td><td class="pl"><a class="jp" href="../player/%E6%9D%BE%E6%9C%A8%E7%8E%96%E7%94%9F/">松木玖生</a><br><span><a href="../team/southampton/" class="pp-dim">サウサンプトン</a>（チャンピオンシップ）</span></td><td><b>5</b></td><td>22</td></tr>
+                    <tr><td>17</td><td class="pl"><a class="jp" href="../player/%E6%9D%BE%E6%BE%A4%E6%B5%B7%E6%96%97/">松澤海斗</a><br><span><a href="../team/st-truiden/" class="pp-dim">シント＝トロイデン</a>（ジュピラー・プロ・リーグ）</span></td><td><b>4</b></td><td>19</td></tr>
+                    <tr><td>17</td><td class="pl"><a class="jp" href="../player/%E4%B8%89%E5%A5%BD%E5%BA%B7%E5%85%90/">三好康児</a><br><span><a href="../team/vfl-bochum/" class="pp-dim">ボーフム</a>（2. ブンデスリーガ）</span></td><td><b>4</b></td><td>18</td></tr>
+                    <tr><td>17</td><td class="pl"><a class="jp" href="../player/%E4%BD%90%E9%87%8E%E8%88%AA%E5%A4%A7/">佐野航大</a><br><span><a href="../team/psv-eindhoven/" class="pp-dim">PSV</a>（エールディヴィジ）</span></td><td><b>4</b></td><td>22</td></tr>
                 </table>
             </div>
             <div class="pp-note">ほかに5人が得点関与3です。</div>
@@ -168,26 +175,26 @@
             <div class="pp-table-wrap">
                 <table class="pp-table">
                     <tr><th style="white-space:nowrap;">順位</th><th>選手</th><th style="white-space:nowrap;">90分あたり</th><th style="white-space:nowrap;">試合</th></tr>
-                    <tr><td>1</td><td class="pl"><a href="../player/%E4%B8%8A%E7%94%B0%E7%B6%BA%E4%B8%96/">上田綺世</a><br><span><a href="../team/lille/" style="color:#666;">リール</a>（リーグ・アン）</span></td><td><b>0.86</b></td><td>16</td></tr>
-                    <tr><td>2</td><td class="pl"><a href="../player/%E5%8C%97%E9%87%8E%E9%A2%AF%E5%A4%AA/">北野颯太</a><br><span><a href="../team/red-bull-salzburg/" style="color:#666;">ザルツブルク</a>（ブンデスリーガ）</span></td><td><b>0.75</b></td><td>13</td></tr>
-                    <tr><td>3</td><td class="pl"><a href="../player/%E4%BC%8A%E6%9D%B1%E7%B4%94%E4%B9%9F/">伊東純也</a><br><span><a href="../team/genk/" style="color:#666;">ヘンク</a>（ジュピラー・プロ・リーグ）</span></td><td><b>0.69</b></td><td>14</td></tr>
-                    <tr><td>4</td><td class="pl"><a href="../player/%E9%BD%8B%E8%97%A4%E4%BF%8A%E8%BC%94/">齋藤俊輔</a><br><span><a href="../team/kvc-westerlo/" style="color:#666;">ウェステルロー</a>（ジュピラー・プロ・リーグ）</span></td><td><b>0.61</b></td><td>14</td></tr>
-                    <tr><td>5</td><td class="pl"><a href="../player/%E4%B9%85%E4%BF%9D%E5%BB%BA%E8%8B%B1/">久保建英</a><br><span><a href="../team/real-sociedad/" style="color:#666;">レアル・ソシエダ</a>（ラ・リーガ）</span></td><td><b>0.60</b></td><td>16</td></tr>
-                    <tr><td>6</td><td class="pl"><a href="../player/%E5%8E%9F%E5%A4%A7%E6%99%BA/">原大智</a><br><span><a href="../team/fc-st-pauli/" style="color:#666;">ザンクトパウリ</a>（2. ブンデスリーガ）</span></td><td><b>0.59</b></td><td>13</td></tr>
-                    <tr><td>7</td><td class="pl"><a href="../player/%E5%A1%A9%E8%B2%9D%E5%81%A5%E4%BA%BA/">塩貝健人</a><br><span><a href="../team/vfl-wolfsburg/" style="color:#666;">ヴォルフスブルク</a>（2. ブンデスリーガ）</span></td><td><b>0.53</b></td><td>13</td></tr>
-                    <tr><td>8</td><td class="pl"><a href="../player/%E6%9D%BE%E6%BE%A4%E6%B5%B7%E6%96%97/">松澤海斗</a><br><span><a href="../team/st-truiden/" style="color:#666;">シント＝トロイデン</a>（ジュピラー・プロ・リーグ）</span></td><td><b>0.51</b></td><td>19</td></tr>
-                    <tr><td>9</td><td class="pl"><a href="../player/%E6%B0%B4%E5%A4%9A%E6%B5%B7%E6%96%97/">水多海斗</a><br><span><a href="../team/le-havre/" style="color:#666;">ル・アーヴル</a>（リーグ・アン）</span></td><td><b>0.49</b></td><td>11</td></tr>
-                    <tr><td>10</td><td class="pl"><a href="../player/%E5%AE%AE%E4%BB%A3%E5%A4%A7%E8%81%96/">宮代大聖</a><br><span><a href="../team/las-palmas/" style="color:#666;">ラス・パルマス</a>（セグンダ・ディビシオン）</span></td><td><b>0.48</b></td><td>16</td></tr>
-                    <tr><td>11</td><td class="pl"><a href="../player/%E9%88%B4%E6%9C%A8%E5%94%AF%E4%BA%BA/">鈴木唯人</a><br><span><a href="../team/sc-freiburg/" style="color:#666;">フライブルク</a>（ブンデスリーガ）</span></td><td><b>0.46</b></td><td>22</td></tr>
-                    <tr><td>12</td><td class="pl"><a href="../player/%E4%B8%AD%E6%9D%91%E6%95%AC%E6%96%97/">中村敬斗</a><br><span><a href="../team/lyon/" style="color:#666;">リヨン</a>（リーグ・アン）</span></td><td><b>0.45</b></td><td>16</td></tr>
-                    <tr><td>12</td><td class="pl"><a href="../player/%E5%9D%82%E6%9C%AC%E4%B8%80%E5%BD%A9/">坂本一彩</a><br><span><a href="../team/kvc-westerlo/" style="color:#666;">ウェステルロー</a>（ジュピラー・プロ・リーグ）</span></td><td><b>0.45</b></td><td>14</td></tr>
-                    <tr><td>14</td><td class="pl"><a href="../player/%E7%9F%B3%E6%B8%A1%E3%83%8D%E3%83%AB%E3%82%BD%E3%83%B3/">石渡ネルソン</a><br><span><a href="../team/st-truiden/" style="color:#666;">シント＝トロイデン</a>（ジュピラー・プロ・リーグ）</span></td><td><b>0.40</b></td><td>19</td></tr>
-                    <tr><td>15</td><td class="pl"><a href="../player/%E6%97%97%E6%89%8B%E6%80%9C%E5%A4%AE/">旗手怜央</a><br><span><a href="../team/burnley/" style="color:#666;">バーンリー</a>（チャンピオンシップ）</span></td><td><b>0.39</b></td><td>18</td></tr>
-                    <tr><td>15</td><td class="pl"><a href="../player/%E7%A6%8F%E7%94%B0%E5%B8%AB%E7%8E%8B/">福田師王</a><br><span><a href="../team/karlsruher-sc/" style="color:#666;">カールスルーエ</a>（2. ブンデスリーガ）</span></td><td><b>0.39</b></td><td>14</td></tr>
-                    <tr><td>17</td><td class="pl"><a href="../player/%E4%B8%89%E6%88%B8%E8%88%9C%E4%BB%8B/">三戸舜介</a><br><span><a href="../team/sparta-rotterdam/" style="color:#666;">スパルタ</a>（エールディヴィジ）</span></td><td><b>0.38</b></td><td>10</td></tr>
-                    <tr><td>18</td><td class="pl"><a href="../player/%E6%96%B0%E5%B7%9D%E5%BF%97%E9%9F%B3/">新川志音</a><br><span><a href="../team/st-truiden/" style="color:#666;">シント＝トロイデン</a>（ジュピラー・プロ・リーグ）</span></td><td><b>0.37</b></td><td>14</td></tr>
-                    <tr><td>19</td><td class="pl"><a href="../player/%E6%A3%AE%E4%B8%8B%E9%BE%8D%E7%9F%A2/">森下龍矢</a><br><span><a href="../team/blackburn/" style="color:#666;">ブラックバーン</a>（チャンピオンシップ）</span></td><td><b>0.36</b></td><td>19</td></tr>
-                    <tr><td>19</td><td class="pl"><a href="../player/%E9%8E%8C%E7%94%B0%E5%A4%A7%E5%9C%B0/">鎌田大地</a><br><span><a href="../team/crystal-palace/" style="color:#666;">クリスタル・パレス</a>（プレミアリーグ）</span></td><td><b>0.36</b></td><td>24</td></tr>
+                    <tr><td>1</td><td class="pl"><a class="jp" href="../player/%E4%B8%8A%E7%94%B0%E7%B6%BA%E4%B8%96/">上田綺世</a><br><span><a href="../team/lille/" class="pp-dim">リール</a>（リーグ・アン）</span></td><td><b>0.86</b></td><td>16</td></tr>
+                    <tr><td>2</td><td class="pl"><a class="jp" href="../player/%E5%8C%97%E9%87%8E%E9%A2%AF%E5%A4%AA/">北野颯太</a><br><span><a href="../team/red-bull-salzburg/" class="pp-dim">ザルツブルク</a>（ブンデスリーガ）</span></td><td><b>0.75</b></td><td>13</td></tr>
+                    <tr><td>3</td><td class="pl"><a class="jp" href="../player/%E4%BC%8A%E6%9D%B1%E7%B4%94%E4%B9%9F/">伊東純也</a><br><span><a href="../team/genk/" class="pp-dim">ヘンク</a>（ジュピラー・プロ・リーグ）</span></td><td><b>0.69</b></td><td>14</td></tr>
+                    <tr><td>4</td><td class="pl"><a class="jp" href="../player/%E9%BD%8B%E8%97%A4%E4%BF%8A%E8%BC%94/">齋藤俊輔</a><br><span><a href="../team/kvc-westerlo/" class="pp-dim">ウェステルロー</a>（ジュピラー・プロ・リーグ）</span></td><td><b>0.61</b></td><td>14</td></tr>
+                    <tr><td>5</td><td class="pl"><a class="jp" href="../player/%E4%B9%85%E4%BF%9D%E5%BB%BA%E8%8B%B1/">久保建英</a><br><span><a href="../team/real-sociedad/" class="pp-dim">レアル・ソシエダ</a>（ラ・リーガ）</span></td><td><b>0.60</b></td><td>16</td></tr>
+                    <tr><td>6</td><td class="pl"><a class="jp" href="../player/%E5%8E%9F%E5%A4%A7%E6%99%BA/">原大智</a><br><span><a href="../team/fc-st-pauli/" class="pp-dim">ザンクトパウリ</a>（2. ブンデスリーガ）</span></td><td><b>0.59</b></td><td>13</td></tr>
+                    <tr><td>7</td><td class="pl"><a class="jp" href="../player/%E5%A1%A9%E8%B2%9D%E5%81%A5%E4%BA%BA/">塩貝健人</a><br><span><a href="../team/vfl-wolfsburg/" class="pp-dim">ヴォルフスブルク</a>（2. ブンデスリーガ）</span></td><td><b>0.53</b></td><td>13</td></tr>
+                    <tr><td>8</td><td class="pl"><a class="jp" href="../player/%E6%9D%BE%E6%BE%A4%E6%B5%B7%E6%96%97/">松澤海斗</a><br><span><a href="../team/st-truiden/" class="pp-dim">シント＝トロイデン</a>（ジュピラー・プロ・リーグ）</span></td><td><b>0.51</b></td><td>19</td></tr>
+                    <tr><td>9</td><td class="pl"><a class="jp" href="../player/%E6%B0%B4%E5%A4%9A%E6%B5%B7%E6%96%97/">水多海斗</a><br><span><a href="../team/le-havre/" class="pp-dim">ル・アーヴル</a>（リーグ・アン）</span></td><td><b>0.49</b></td><td>11</td></tr>
+                    <tr><td>10</td><td class="pl"><a class="jp" href="../player/%E5%AE%AE%E4%BB%A3%E5%A4%A7%E8%81%96/">宮代大聖</a><br><span><a href="../team/las-palmas/" class="pp-dim">ラス・パルマス</a>（セグンダ・ディビシオン）</span></td><td><b>0.48</b></td><td>16</td></tr>
+                    <tr><td>11</td><td class="pl"><a class="jp" href="../player/%E9%88%B4%E6%9C%A8%E5%94%AF%E4%BA%BA/">鈴木唯人</a><br><span><a href="../team/sc-freiburg/" class="pp-dim">フライブルク</a>（ブンデスリーガ）</span></td><td><b>0.46</b></td><td>22</td></tr>
+                    <tr><td>12</td><td class="pl"><a class="jp" href="../player/%E4%B8%AD%E6%9D%91%E6%95%AC%E6%96%97/">中村敬斗</a><br><span><a href="../team/lyon/" class="pp-dim">リヨン</a>（リーグ・アン）</span></td><td><b>0.45</b></td><td>16</td></tr>
+                    <tr><td>12</td><td class="pl"><a class="jp" href="../player/%E5%9D%82%E6%9C%AC%E4%B8%80%E5%BD%A9/">坂本一彩</a><br><span><a href="../team/kvc-westerlo/" class="pp-dim">ウェステルロー</a>（ジュピラー・プロ・リーグ）</span></td><td><b>0.45</b></td><td>14</td></tr>
+                    <tr><td>14</td><td class="pl"><a class="jp" href="../player/%E7%9F%B3%E6%B8%A1%E3%83%8D%E3%83%AB%E3%82%BD%E3%83%B3/">石渡ネルソン</a><br><span><a href="../team/st-truiden/" class="pp-dim">シント＝トロイデン</a>（ジュピラー・プロ・リーグ）</span></td><td><b>0.40</b></td><td>19</td></tr>
+                    <tr><td>15</td><td class="pl"><a class="jp" href="../player/%E6%97%97%E6%89%8B%E6%80%9C%E5%A4%AE/">旗手怜央</a><br><span><a href="../team/burnley/" class="pp-dim">バーンリー</a>（チャンピオンシップ）</span></td><td><b>0.39</b></td><td>18</td></tr>
+                    <tr><td>15</td><td class="pl"><a class="jp" href="../player/%E7%A6%8F%E7%94%B0%E5%B8%AB%E7%8E%8B/">福田師王</a><br><span><a href="../team/karlsruher-sc/" class="pp-dim">カールスルーエ</a>（2. ブンデスリーガ）</span></td><td><b>0.39</b></td><td>14</td></tr>
+                    <tr><td>17</td><td class="pl"><a class="jp" href="../player/%E4%B8%89%E6%88%B8%E8%88%9C%E4%BB%8B/">三戸舜介</a><br><span><a href="../team/sparta-rotterdam/" class="pp-dim">スパルタ</a>（エールディヴィジ）</span></td><td><b>0.38</b></td><td>10</td></tr>
+                    <tr><td>18</td><td class="pl"><a class="jp" href="../player/%E6%96%B0%E5%B7%9D%E5%BF%97%E9%9F%B3/">新川志音</a><br><span><a href="../team/st-truiden/" class="pp-dim">シント＝トロイデン</a>（ジュピラー・プロ・リーグ）</span></td><td><b>0.37</b></td><td>14</td></tr>
+                    <tr><td>19</td><td class="pl"><a class="jp" href="../player/%E6%A3%AE%E4%B8%8B%E9%BE%8D%E7%9F%A2/">森下龍矢</a><br><span><a href="../team/blackburn/" class="pp-dim">ブラックバーン</a>（チャンピオンシップ）</span></td><td><b>0.36</b></td><td>19</td></tr>
+                    <tr><td>19</td><td class="pl"><a class="jp" href="../player/%E9%8E%8C%E7%94%B0%E5%A4%A7%E5%9C%B0/">鎌田大地</a><br><span><a href="../team/crystal-palace/" class="pp-dim">クリスタル・パレス</a>（プレミアリーグ）</span></td><td><b>0.36</b></td><td>24</td></tr>
                 </table>
             </div>
         </section>
@@ -196,26 +203,26 @@
             <div class="pp-table-wrap">
                 <table class="pp-table">
                     <tr><th style="white-space:nowrap;">順位</th><th>選手</th><th style="white-space:nowrap;">出場(分)</th><th style="white-space:nowrap;">試合</th></tr>
-                    <tr><td>1</td><td class="pl"><a href="../player/%E5%B2%A9%E7%94%B0%E6%99%BA%E8%BC%9D/">岩田智輝</a><br><span><a href="../team/birmingham/" style="color:#666;">バーミンガム</a>（チャンピオンシップ）</span></td><td><b>1936</b></td><td>23</td></tr>
-                    <tr><td>2</td><td class="pl"><a href="../player/%E5%B0%8F%E4%B9%85%E4%BF%9D%E7%8E%B2%E5%A4%AE%E3%83%96%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3/">小久保玲央ブライアン</a><br><span><a href="../team/st-truiden/" style="color:#666;">シント＝トロイデン</a>（ジュピラー・プロ・リーグ）</span></td><td><b>1905</b></td><td>21</td></tr>
-                    <tr><td>3</td><td class="pl"><a href="../player/%E9%88%B4%E6%9C%A8%E5%BD%A9%E8%89%B6/">鈴木彩艶</a><br><span><a href="../team/aston-villa/" style="color:#666;">アストン・ヴィラ</a>（プレミアリーグ）</span></td><td><b>1855</b></td><td>21</td></tr>
-                    <tr><td>4</td><td class="pl"><a href="../player/%E4%BD%90%E9%87%8E%E8%88%AA%E5%A4%A7/">佐野航大</a><br><span><a href="../team/psv-eindhoven/" style="color:#666;">PSV</a>（エールディヴィジ）</span></td><td><b>1810</b></td><td>22</td></tr>
-                    <tr><td>5</td><td class="pl"><a href="../player/%E9%8E%8C%E7%94%B0%E5%A4%A7%E5%9C%B0/">鎌田大地</a><br><span><a href="../team/crystal-palace/" style="color:#666;">クリスタル・パレス</a>（プレミアリーグ）</span></td><td><b>1772</b></td><td>24</td></tr>
-                    <tr><td>6</td><td class="pl"><a href="../player/%E9%96%A2%E6%A0%B9%E5%A4%A7%E8%BC%9D/">関根大輝</a><br><span><a href="../team/holstein-kiel/" style="color:#666;">キール</a>（2. ブンデスリーガ）</span></td><td><b>1559</b></td><td>17</td></tr>
-                    <tr><td>7</td><td class="pl"><a href="../player/%E9%88%B4%E6%9C%A8%E5%94%AF%E4%BA%BA/">鈴木唯人</a><br><span><a href="../team/sc-freiburg/" style="color:#666;">フライブルク</a>（ブンデスリーガ）</span></td><td><b>1558</b></td><td>22</td></tr>
-                    <tr><td>8</td><td class="pl"><a href="../player/%E6%9D%BE%E6%9C%A8%E7%8E%96%E7%94%9F/">松木玖生</a><br><span><a href="../team/southampton/" style="color:#666;">サウサンプトン</a>（チャンピオンシップ）</span></td><td><b>1534</b></td><td>22</td></tr>
-                    <tr><td>9</td><td class="pl"><a href="../player/%E9%88%B4%E6%9C%A8%E6%B7%B3%E4%B9%8B%E4%BB%8B/">鈴木淳之介</a><br><span><a href="../team/fc-copenhagen/" style="color:#666;">コペンハーゲン</a>（スーペルリーガ）</span></td><td><b>1427</b></td><td>21</td></tr>
-                    <tr><td>10</td><td class="pl"><a href="../player/%E7%94%BA%E7%94%B0%E6%B5%A9%E6%A8%B9/">町田浩樹</a><br><span><a href="../team/1899-hoffenheim/" style="color:#666;">ホッフェンハイム</a>（ブンデスリーガ）</span></td><td><b>1426</b></td><td>18</td></tr>
-                    <tr><td>11</td><td class="pl"><a href="../player/%E7%9F%B3%E6%B8%A1%E3%83%8D%E3%83%AB%E3%82%BD%E3%83%B3/">石渡ネルソン</a><br><span><a href="../team/st-truiden/" style="color:#666;">シント＝トロイデン</a>（ジュピラー・プロ・リーグ）</span></td><td><b>1359</b></td><td>19</td></tr>
-                    <tr><td>12</td><td class="pl"><a href="../player/%E8%B0%B7%E5%8F%A3%E5%BD%B0%E6%82%9F/">谷口彰悟</a><br><span><a href="../team/st-truiden/" style="color:#666;">シント＝トロイデン</a>（ジュピラー・プロ・リーグ）</span></td><td><b>1351</b></td><td>17</td></tr>
-                    <tr><td>13</td><td class="pl"><a href="../player/%E4%BD%90%E9%87%8E%E6%B5%B7%E8%88%9F/">佐野海舟</a><br><span><a href="../team/fsv-mainz-05/" style="color:#666;">マインツ</a>（ブンデスリーガ）</span></td><td><b>1325</b></td><td>15</td></tr>
-                    <tr><td>14</td><td class="pl"><a href="../player/%E5%96%9C%E5%A4%9A%E5%A3%B1%E4%B9%9F/">喜多壱也</a><br><span><a href="../team/real-sociedad-ii/" style="color:#666;">レアル・ソシエダB</a>（セグンダ・ディビシオン）</span></td><td><b>1314</b></td><td>15</td></tr>
-                    <tr><td>15</td><td class="pl"><a href="../player/%E5%AE%AE%E4%BB%A3%E5%A4%A7%E8%81%96/">宮代大聖</a><br><span><a href="../team/las-palmas/" style="color:#666;">ラス・パルマス</a>（セグンダ・ディビシオン）</span></td><td><b>1307</b></td><td>16</td></tr>
-                    <tr><td>16</td><td class="pl"><a href="../player/%E6%A3%AE%E4%B8%8B%E9%BE%8D%E7%9F%A2/">森下龍矢</a><br><span><a href="../team/blackburn/" style="color:#666;">ブラックバーン</a>（チャンピオンシップ）</span></td><td><b>1253</b></td><td>19</td></tr>
-                    <tr><td>16</td><td class="pl"><a href="../player/%E6%9C%A8%E6%9D%91%E8%AA%A0%E4%BA%8C/">木村誠二</a><br><span><a href="../team/kvc-westerlo/" style="color:#666;">ウェステルロー</a>（ジュピラー・プロ・リーグ）</span></td><td><b>1253</b></td><td>14</td></tr>
-                    <tr><td>18</td><td class="pl"><a href="../player/%E9%87%8E%E6%BE%A4%E5%A4%A7%E5%BF%97%E3%83%96%E3%83%A9%E3%83%B3%E3%83%89%E3%83%B3/">野澤大志ブランドン</a><br><span><a href="../team/antwerp/" style="color:#666;">アントワープ</a>（ジュピラー・プロ・リーグ）</span></td><td><b>1249</b></td><td>14</td></tr>
-                    <tr><td>19</td><td class="pl"><a href="../player/%E4%B8%89%E5%A5%BD%E5%BA%B7%E5%85%90/">三好康児</a><br><span><a href="../team/vfl-bochum/" style="color:#666;">ボーフム</a>（2. ブンデスリーガ）</span></td><td><b>1231</b></td><td>18</td></tr>
-                    <tr><td>20</td><td class="pl"><a href="../player/%E7%A6%8F%E4%BA%95%E5%A4%AA%E6%99%BA/">福井太智</a><br><span><a href="../team/arouca/" style="color:#666;">アロウカ</a>（プリメイラ・リーガ）</span></td><td><b>1180</b></td><td>14</td></tr>
+                    <tr><td>1</td><td class="pl"><a class="jp" href="../player/%E5%B2%A9%E7%94%B0%E6%99%BA%E8%BC%9D/">岩田智輝</a><br><span><a href="../team/birmingham/" class="pp-dim">バーミンガム</a>（チャンピオンシップ）</span></td><td><b>1936</b></td><td>23</td></tr>
+                    <tr><td>2</td><td class="pl"><a class="jp" href="../player/%E5%B0%8F%E4%B9%85%E4%BF%9D%E7%8E%B2%E5%A4%AE%E3%83%96%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3/">小久保玲央ブライアン</a><br><span><a href="../team/st-truiden/" class="pp-dim">シント＝トロイデン</a>（ジュピラー・プロ・リーグ）</span></td><td><b>1905</b></td><td>21</td></tr>
+                    <tr><td>3</td><td class="pl"><a class="jp" href="../player/%E9%88%B4%E6%9C%A8%E5%BD%A9%E8%89%B6/">鈴木彩艶</a><br><span><a href="../team/aston-villa/" class="pp-dim">アストン・ヴィラ</a>（プレミアリーグ）</span></td><td><b>1855</b></td><td>21</td></tr>
+                    <tr><td>4</td><td class="pl"><a class="jp" href="../player/%E4%BD%90%E9%87%8E%E8%88%AA%E5%A4%A7/">佐野航大</a><br><span><a href="../team/psv-eindhoven/" class="pp-dim">PSV</a>（エールディヴィジ）</span></td><td><b>1810</b></td><td>22</td></tr>
+                    <tr><td>5</td><td class="pl"><a class="jp" href="../player/%E9%8E%8C%E7%94%B0%E5%A4%A7%E5%9C%B0/">鎌田大地</a><br><span><a href="../team/crystal-palace/" class="pp-dim">クリスタル・パレス</a>（プレミアリーグ）</span></td><td><b>1772</b></td><td>24</td></tr>
+                    <tr><td>6</td><td class="pl"><a class="jp" href="../player/%E9%96%A2%E6%A0%B9%E5%A4%A7%E8%BC%9D/">関根大輝</a><br><span><a href="../team/holstein-kiel/" class="pp-dim">キール</a>（2. ブンデスリーガ）</span></td><td><b>1559</b></td><td>17</td></tr>
+                    <tr><td>7</td><td class="pl"><a class="jp" href="../player/%E9%88%B4%E6%9C%A8%E5%94%AF%E4%BA%BA/">鈴木唯人</a><br><span><a href="../team/sc-freiburg/" class="pp-dim">フライブルク</a>（ブンデスリーガ）</span></td><td><b>1558</b></td><td>22</td></tr>
+                    <tr><td>8</td><td class="pl"><a class="jp" href="../player/%E6%9D%BE%E6%9C%A8%E7%8E%96%E7%94%9F/">松木玖生</a><br><span><a href="../team/southampton/" class="pp-dim">サウサンプトン</a>（チャンピオンシップ）</span></td><td><b>1534</b></td><td>22</td></tr>
+                    <tr><td>9</td><td class="pl"><a class="jp" href="../player/%E9%88%B4%E6%9C%A8%E6%B7%B3%E4%B9%8B%E4%BB%8B/">鈴木淳之介</a><br><span><a href="../team/fc-copenhagen/" class="pp-dim">コペンハーゲン</a>（スーペルリーガ）</span></td><td><b>1427</b></td><td>21</td></tr>
+                    <tr><td>10</td><td class="pl"><a class="jp" href="../player/%E7%94%BA%E7%94%B0%E6%B5%A9%E6%A8%B9/">町田浩樹</a><br><span><a href="../team/1899-hoffenheim/" class="pp-dim">ホッフェンハイム</a>（ブンデスリーガ）</span></td><td><b>1426</b></td><td>18</td></tr>
+                    <tr><td>11</td><td class="pl"><a class="jp" href="../player/%E7%9F%B3%E6%B8%A1%E3%83%8D%E3%83%AB%E3%82%BD%E3%83%B3/">石渡ネルソン</a><br><span><a href="../team/st-truiden/" class="pp-dim">シント＝トロイデン</a>（ジュピラー・プロ・リーグ）</span></td><td><b>1359</b></td><td>19</td></tr>
+                    <tr><td>12</td><td class="pl"><a class="jp" href="../player/%E8%B0%B7%E5%8F%A3%E5%BD%B0%E6%82%9F/">谷口彰悟</a><br><span><a href="../team/st-truiden/" class="pp-dim">シント＝トロイデン</a>（ジュピラー・プロ・リーグ）</span></td><td><b>1351</b></td><td>17</td></tr>
+                    <tr><td>13</td><td class="pl"><a class="jp" href="../player/%E4%BD%90%E9%87%8E%E6%B5%B7%E8%88%9F/">佐野海舟</a><br><span><a href="../team/fsv-mainz-05/" class="pp-dim">マインツ</a>（ブンデスリーガ）</span></td><td><b>1325</b></td><td>15</td></tr>
+                    <tr><td>14</td><td class="pl"><a class="jp" href="../player/%E5%96%9C%E5%A4%9A%E5%A3%B1%E4%B9%9F/">喜多壱也</a><br><span><a href="../team/real-sociedad-ii/" class="pp-dim">レアル・ソシエダB</a>（セグンダ・ディビシオン）</span></td><td><b>1314</b></td><td>15</td></tr>
+                    <tr><td>15</td><td class="pl"><a class="jp" href="../player/%E5%AE%AE%E4%BB%A3%E5%A4%A7%E8%81%96/">宮代大聖</a><br><span><a href="../team/las-palmas/" class="pp-dim">ラス・パルマス</a>（セグンダ・ディビシオン）</span></td><td><b>1307</b></td><td>16</td></tr>
+                    <tr><td>16</td><td class="pl"><a class="jp" href="../player/%E6%A3%AE%E4%B8%8B%E9%BE%8D%E7%9F%A2/">森下龍矢</a><br><span><a href="../team/blackburn/" class="pp-dim">ブラックバーン</a>（チャンピオンシップ）</span></td><td><b>1253</b></td><td>19</td></tr>
+                    <tr><td>16</td><td class="pl"><a class="jp" href="../player/%E6%9C%A8%E6%9D%91%E8%AA%A0%E4%BA%8C/">木村誠二</a><br><span><a href="../team/kvc-westerlo/" class="pp-dim">ウェステルロー</a>（ジュピラー・プロ・リーグ）</span></td><td><b>1253</b></td><td>14</td></tr>
+                    <tr><td>18</td><td class="pl"><a class="jp" href="../player/%E9%87%8E%E6%BE%A4%E5%A4%A7%E5%BF%97%E3%83%96%E3%83%A9%E3%83%B3%E3%83%89%E3%83%B3/">野澤大志ブランドン</a><br><span><a href="../team/antwerp/" class="pp-dim">アントワープ</a>（ジュピラー・プロ・リーグ）</span></td><td><b>1249</b></td><td>14</td></tr>
+                    <tr><td>19</td><td class="pl"><a class="jp" href="../player/%E4%B8%89%E5%A5%BD%E5%BA%B7%E5%85%90/">三好康児</a><br><span><a href="../team/vfl-bochum/" class="pp-dim">ボーフム</a>（2. ブンデスリーガ）</span></td><td><b>1231</b></td><td>18</td></tr>
+                    <tr><td>20</td><td class="pl"><a class="jp" href="../player/%E7%A6%8F%E4%BA%95%E5%A4%AA%E6%99%BA/">福井太智</a><br><span><a href="../team/arouca/" class="pp-dim">アロウカ</a>（プリメイラ・リーガ）</span></td><td><b>1180</b></td><td>14</td></tr>
                 </table>
             </div>
         </section>
@@ -224,35 +231,35 @@
             <div class="pp-table-wrap">
                 <table class="pp-table">
                     <tr><th style="white-space:nowrap;">順位</th><th>選手</th><th style="white-space:nowrap;">平均評価点</th><th style="white-space:nowrap;">試合</th></tr>
-                    <tr><td>1</td><td class="pl"><a href="../player/%E4%BC%8A%E6%9D%B1%E7%B4%94%E4%B9%9F/">伊東純也</a><br><span><a href="../team/genk/" style="color:#666;">ヘンク</a>（ジュピラー・プロ・リーグ）</span></td><td><b>7.21</b></td><td>14</td></tr>
-                    <tr><td>2</td><td class="pl"><a href="../player/%E7%9F%B3%E6%B8%A1%E3%83%8D%E3%83%AB%E3%82%BD%E3%83%B3/">石渡ネルソン</a><br><span><a href="../team/st-truiden/" style="color:#666;">シント＝トロイデン</a>（ジュピラー・プロ・リーグ）</span></td><td><b>7.16</b></td><td>19</td></tr>
-                    <tr><td>3</td><td class="pl"><a href="../player/%E9%BD%8B%E8%97%A4%E4%BF%8A%E8%BC%94/">齋藤俊輔</a><br><span><a href="../team/kvc-westerlo/" style="color:#666;">ウェステルロー</a>（ジュピラー・プロ・リーグ）</span></td><td><b>7.15</b></td><td>14</td></tr>
-                    <tr><td>4</td><td class="pl"><a href="../player/%E3%83%8F%E3%83%BC%E3%83%95%E3%83%8A%E3%83%BC%E3%83%BB%E3%83%8B%E3%83%83%E3%82%AD/">ハーフナー・ニッキ</a><br><span><a href="../team/union-st-gilloise/" style="color:#666;">サン＝ジロワーズ</a>（ジュピラー・プロ・リーグ）</span></td><td><b>7.12</b></td><td>14</td></tr>
-                    <tr><td>5</td><td class="pl"><a href="../player/%E4%B8%8A%E7%94%B0%E7%B6%BA%E4%B8%96/">上田綺世</a><br><span><a href="../team/lille/" style="color:#666;">リール</a>（リーグ・アン）</span></td><td><b>7.07</b></td><td>16</td></tr>
-                    <tr><td>6</td><td class="pl"><a href="../player/%E9%87%8E%E6%BE%A4%E5%A4%A7%E5%BF%97%E3%83%96%E3%83%A9%E3%83%B3%E3%83%89%E3%83%B3/">野澤大志ブランドン</a><br><span><a href="../team/antwerp/" style="color:#666;">アントワープ</a>（ジュピラー・プロ・リーグ）</span></td><td><b>7.07</b></td><td>14</td></tr>
-                    <tr><td>7</td><td class="pl"><a href="../player/%E7%A6%8F%E4%BA%95%E5%A4%AA%E6%99%BA/">福井太智</a><br><span><a href="../team/arouca/" style="color:#666;">アロウカ</a>（プリメイラ・リーガ）</span></td><td><b>6.96</b></td><td>14</td></tr>
-                    <tr><td>8</td><td class="pl"><a href="../player/%E6%9D%BE%E6%BE%A4%E6%B5%B7%E6%96%97/">松澤海斗</a><br><span><a href="../team/st-truiden/" style="color:#666;">シント＝トロイデン</a>（ジュピラー・プロ・リーグ）</span></td><td><b>6.93</b></td><td>19</td></tr>
-                    <tr><td>9</td><td class="pl"><a href="../player/%E8%B0%B7%E5%8F%A3%E5%BD%B0%E6%82%9F/">谷口彰悟</a><br><span><a href="../team/st-truiden/" style="color:#666;">シント＝トロイデン</a>（ジュピラー・プロ・リーグ）</span></td><td><b>6.90</b></td><td>17</td></tr>
-                    <tr><td>10</td><td class="pl"><a href="../player/%E9%88%B4%E6%9C%A8%E5%94%AF%E4%BA%BA/">鈴木唯人</a><br><span><a href="../team/sc-freiburg/" style="color:#666;">フライブルク</a>（ブンデスリーガ）</span></td><td><b>6.90</b></td><td>22</td></tr>
-                    <tr><td>11</td><td class="pl"><a href="../player/%E4%B8%AD%E6%9D%91%E6%95%AC%E6%96%97/">中村敬斗</a><br><span><a href="../team/lyon/" style="color:#666;">リヨン</a>（リーグ・アン）</span></td><td><b>6.89</b></td><td>16</td></tr>
-                    <tr><td>11</td><td class="pl"><a href="../player/%E4%BD%90%E9%87%8E%E8%88%AA%E5%A4%A7/">佐野航大</a><br><span><a href="../team/psv-eindhoven/" style="color:#666;">PSV</a>（エールディヴィジ）</span></td><td><b>6.89</b></td><td>22</td></tr>
-                    <tr><td>13</td><td class="pl"><a href="../player/%E5%B8%B8%E6%9C%AC%E4%BD%B3%E5%90%BE/">常本佳吾</a><br><span><a href="../team/fc-basel-1893/" style="color:#666;">バーゼル</a>（スーパーリーグ）</span></td><td><b>6.88</b></td><td>11</td></tr>
-                    <tr><td>14</td><td class="pl"><a href="../player/%E9%88%B4%E6%9C%A8%E6%B7%B3%E4%B9%8B%E4%BB%8B/">鈴木淳之介</a><br><span><a href="../team/fc-copenhagen/" style="color:#666;">コペンハーゲン</a>（スーペルリーガ）</span></td><td><b>6.86</b></td><td>21</td></tr>
-                    <tr><td>15</td><td class="pl"><a href="../player/%E6%A8%AA%E7%94%B0%E5%A4%A7%E7%A5%90/">横田大祐</a><br><span><a href="../team/rangers/" style="color:#666;">レンジャーズ</a>（スコティッシュ・プレミアシップ）</span></td><td><b>6.83</b></td><td>6</td></tr>
-                    <tr><td>16</td><td class="pl"><a href="../player/%E9%88%B4%E6%9C%A8%E5%BD%A9%E8%89%B6/">鈴木彩艶</a><br><span><a href="../team/aston-villa/" style="color:#666;">アストン・ヴィラ</a>（プレミアリーグ）</span></td><td><b>6.82</b></td><td>21</td></tr>
-                    <tr><td>17</td><td class="pl"><a href="../player/%E5%A0%82%E5%AE%89%E5%BE%8B/">堂安律</a><br><span><a href="../team/eintracht-frankfurt/" style="color:#666;">フランクフルト</a>（ブンデスリーガ）</span></td><td><b>6.81</b></td><td>12</td></tr>
-                    <tr><td>18</td><td class="pl"><a href="../player/%E5%A1%A9%E8%B2%9D%E5%81%A5%E4%BA%BA/">塩貝健人</a><br><span><a href="../team/vfl-wolfsburg/" style="color:#666;">ヴォルフスブルク</a>（2. ブンデスリーガ）</span></td><td><b>6.80</b></td><td>13</td></tr>
-                    <tr><td>19</td><td class="pl"><a href="../player/%E5%8E%9F%E5%A4%A7%E6%99%BA/">原大智</a><br><span><a href="../team/fc-st-pauli/" style="color:#666;">ザンクトパウリ</a>（2. ブンデスリーガ）</span></td><td><b>6.80</b></td><td>13</td></tr>
-                    <tr><td>20</td><td class="pl"><a href="../player/%E4%B9%85%E4%BF%9D%E5%BB%BA%E8%8B%B1/">久保建英</a><br><span><a href="../team/real-sociedad/" style="color:#666;">レアル・ソシエダ</a>（ラ・リーガ）</span></td><td><b>6.80</b></td><td>16</td></tr>
+                    <tr><td>1</td><td class="pl"><a class="jp" href="../player/%E4%BC%8A%E6%9D%B1%E7%B4%94%E4%B9%9F/">伊東純也</a><br><span><a href="../team/genk/" class="pp-dim">ヘンク</a>（ジュピラー・プロ・リーグ）</span></td><td><b>7.21</b></td><td>14</td></tr>
+                    <tr><td>2</td><td class="pl"><a class="jp" href="../player/%E7%9F%B3%E6%B8%A1%E3%83%8D%E3%83%AB%E3%82%BD%E3%83%B3/">石渡ネルソン</a><br><span><a href="../team/st-truiden/" class="pp-dim">シント＝トロイデン</a>（ジュピラー・プロ・リーグ）</span></td><td><b>7.16</b></td><td>19</td></tr>
+                    <tr><td>3</td><td class="pl"><a class="jp" href="../player/%E9%BD%8B%E8%97%A4%E4%BF%8A%E8%BC%94/">齋藤俊輔</a><br><span><a href="../team/kvc-westerlo/" class="pp-dim">ウェステルロー</a>（ジュピラー・プロ・リーグ）</span></td><td><b>7.15</b></td><td>14</td></tr>
+                    <tr><td>4</td><td class="pl"><a class="jp" href="../player/%E3%83%8F%E3%83%BC%E3%83%95%E3%83%8A%E3%83%BC%E3%83%BB%E3%83%8B%E3%83%83%E3%82%AD/">ハーフナー・ニッキ</a><br><span><a href="../team/union-st-gilloise/" class="pp-dim">サン＝ジロワーズ</a>（ジュピラー・プロ・リーグ）</span></td><td><b>7.12</b></td><td>14</td></tr>
+                    <tr><td>5</td><td class="pl"><a class="jp" href="../player/%E4%B8%8A%E7%94%B0%E7%B6%BA%E4%B8%96/">上田綺世</a><br><span><a href="../team/lille/" class="pp-dim">リール</a>（リーグ・アン）</span></td><td><b>7.07</b></td><td>16</td></tr>
+                    <tr><td>6</td><td class="pl"><a class="jp" href="../player/%E9%87%8E%E6%BE%A4%E5%A4%A7%E5%BF%97%E3%83%96%E3%83%A9%E3%83%B3%E3%83%89%E3%83%B3/">野澤大志ブランドン</a><br><span><a href="../team/antwerp/" class="pp-dim">アントワープ</a>（ジュピラー・プロ・リーグ）</span></td><td><b>7.07</b></td><td>14</td></tr>
+                    <tr><td>7</td><td class="pl"><a class="jp" href="../player/%E7%A6%8F%E4%BA%95%E5%A4%AA%E6%99%BA/">福井太智</a><br><span><a href="../team/arouca/" class="pp-dim">アロウカ</a>（プリメイラ・リーガ）</span></td><td><b>6.96</b></td><td>14</td></tr>
+                    <tr><td>8</td><td class="pl"><a class="jp" href="../player/%E6%9D%BE%E6%BE%A4%E6%B5%B7%E6%96%97/">松澤海斗</a><br><span><a href="../team/st-truiden/" class="pp-dim">シント＝トロイデン</a>（ジュピラー・プロ・リーグ）</span></td><td><b>6.93</b></td><td>19</td></tr>
+                    <tr><td>9</td><td class="pl"><a class="jp" href="../player/%E8%B0%B7%E5%8F%A3%E5%BD%B0%E6%82%9F/">谷口彰悟</a><br><span><a href="../team/st-truiden/" class="pp-dim">シント＝トロイデン</a>（ジュピラー・プロ・リーグ）</span></td><td><b>6.90</b></td><td>17</td></tr>
+                    <tr><td>10</td><td class="pl"><a class="jp" href="../player/%E9%88%B4%E6%9C%A8%E5%94%AF%E4%BA%BA/">鈴木唯人</a><br><span><a href="../team/sc-freiburg/" class="pp-dim">フライブルク</a>（ブンデスリーガ）</span></td><td><b>6.90</b></td><td>22</td></tr>
+                    <tr><td>11</td><td class="pl"><a class="jp" href="../player/%E4%B8%AD%E6%9D%91%E6%95%AC%E6%96%97/">中村敬斗</a><br><span><a href="../team/lyon/" class="pp-dim">リヨン</a>（リーグ・アン）</span></td><td><b>6.89</b></td><td>16</td></tr>
+                    <tr><td>11</td><td class="pl"><a class="jp" href="../player/%E4%BD%90%E9%87%8E%E8%88%AA%E5%A4%A7/">佐野航大</a><br><span><a href="../team/psv-eindhoven/" class="pp-dim">PSV</a>（エールディヴィジ）</span></td><td><b>6.89</b></td><td>22</td></tr>
+                    <tr><td>13</td><td class="pl"><a class="jp" href="../player/%E5%B8%B8%E6%9C%AC%E4%BD%B3%E5%90%BE/">常本佳吾</a><br><span><a href="../team/fc-basel-1893/" class="pp-dim">バーゼル</a>（スーパーリーグ）</span></td><td><b>6.88</b></td><td>11</td></tr>
+                    <tr><td>14</td><td class="pl"><a class="jp" href="../player/%E9%88%B4%E6%9C%A8%E6%B7%B3%E4%B9%8B%E4%BB%8B/">鈴木淳之介</a><br><span><a href="../team/fc-copenhagen/" class="pp-dim">コペンハーゲン</a>（スーペルリーガ）</span></td><td><b>6.86</b></td><td>21</td></tr>
+                    <tr><td>15</td><td class="pl"><a class="jp" href="../player/%E6%A8%AA%E7%94%B0%E5%A4%A7%E7%A5%90/">横田大祐</a><br><span><a href="../team/rangers/" class="pp-dim">レンジャーズ</a>（スコティッシュ・プレミアシップ）</span></td><td><b>6.83</b></td><td>6</td></tr>
+                    <tr><td>16</td><td class="pl"><a class="jp" href="../player/%E9%88%B4%E6%9C%A8%E5%BD%A9%E8%89%B6/">鈴木彩艶</a><br><span><a href="../team/aston-villa/" class="pp-dim">アストン・ヴィラ</a>（プレミアリーグ）</span></td><td><b>6.82</b></td><td>21</td></tr>
+                    <tr><td>17</td><td class="pl"><a class="jp" href="../player/%E5%A0%82%E5%AE%89%E5%BE%8B/">堂安律</a><br><span><a href="../team/eintracht-frankfurt/" class="pp-dim">フランクフルト</a>（ブンデスリーガ）</span></td><td><b>6.81</b></td><td>12</td></tr>
+                    <tr><td>18</td><td class="pl"><a class="jp" href="../player/%E5%A1%A9%E8%B2%9D%E5%81%A5%E4%BA%BA/">塩貝健人</a><br><span><a href="../team/vfl-wolfsburg/" class="pp-dim">ヴォルフスブルク</a>（2. ブンデスリーガ）</span></td><td><b>6.80</b></td><td>13</td></tr>
+                    <tr><td>19</td><td class="pl"><a class="jp" href="../player/%E5%8E%9F%E5%A4%A7%E6%99%BA/">原大智</a><br><span><a href="../team/fc-st-pauli/" class="pp-dim">ザンクトパウリ</a>（2. ブンデスリーガ）</span></td><td><b>6.80</b></td><td>13</td></tr>
+                    <tr><td>20</td><td class="pl"><a class="jp" href="../player/%E4%B9%85%E4%BF%9D%E5%BB%BA%E8%8B%B1/">久保建英</a><br><span><a href="../team/real-sociedad/" class="pp-dim">レアル・ソシエダ</a>（ラ・リーガ）</span></td><td><b>6.80</b></td><td>16</td></tr>
                 </table>
             </div>
         </section>
         <section class="pp-card">
             <h2>このランキングについて</h2>
-            <div class="pp-note" style="margin-top:0;">試合の記録は API-Football（API-Sports）のデータで、当サイトに掲載している日本人選手90人が対象です。同じ数字の選手は同じ順位とし、出場時間の短い順に並べています。評価点は同サービスの数値です。リーグごとの成績は<a href="../player/" style="color:#8b4513;">選手一覧</a>から各リーグのページで、並べ替えのできる表は<a href="../dashboard.html" style="color:#8b4513;">シーズン成績</a>で見られます。</div>
+            <div class="pp-note" style="margin-top:0;">試合の記録は API-Football（API-Sports）のデータで、当サイトに掲載している日本人選手90人が対象です。同じ数字の選手は同じ順位とし、出場時間の短い順に並べています。評価点は同サービスの数値です。リーグごとの成績は<a href="../player/">選手一覧</a>から各リーグのページで、並べ替えのできる表は<a href="../dashboard.html">シーズン成績</a>で見られます。</div>
         </section>
         <div class="pp-back"><a href="../index.html">今日の日本人選手の試合日程を見る</a></div>
-        <div class="pp-note"><a href="../results/" style="color:#8b4513;">直近1週間の結果</a> ／ <a href="../standings/" style="color:#8b4513;">順位表</a> ／ <a href="../europe/" style="color:#8b4513;">CL・ELの日本人</a> ／ <a href="../ranking/" style="color:#8b4513;">得点ランキング</a> ／ <a href="../about/" style="color:#8b4513;">このサイトについて</a> ／ <a href="../watch/" style="color:#8b4513;">日本で観る方法</a> ／ 運営：<a href="https://shioya-soft.com/" style="color:#8b4513;">しおやソフト</a></div>
+        <div class="pp-note"><a href="../results/">直近1週間の結果</a> ／ <a href="../standings/">順位表</a> ／ <a href="../europe/">CL・ELの日本人</a> ／ <a href="../ranking/">得点ランキング</a> ／ <a href="../about/">このサイトについて</a> ／ <a href="../watch/">日本で観る方法</a> ／ 運営：<a href="https://shioya-soft.com/">しおやソフト</a></div>
     </main>
     <!-- 下部メニュー（ほかのページと同じ） -->
     <div class="bottom-menu">

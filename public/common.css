@@ -39,298 +39,347 @@
     box-sizing: border-box;
 }
 
-/* ▼ デフォルトのテーマ変数を :root に定義（未ログイン時・初期状態の適用） ▼ */
+/* ============================================================
+   色（2026-12-17〜）
+   使ってよいのは、しおやソフトの19色だけ（元の一覧：companion/reference/design-palette.md）。
+   ページでは --c1 などを直接使わず、下の「役割の色」（--bg・--text など）を使う。
+   ライト＝1番の地、ダーク＝2番の地。端末の設定に合わせ、☰ のメニューで切り替えもできる（theme.js）。
+   着せ替え（ショップ）を使っている間は、着せ替えの色が優先。
+   ============================================================ */
 :root {
-    --bg-color: #ECDBBF;          /* 全体の背景 */
-    --text-color: #432517;        /* 基本の文字色 */
-    --bar-bg: rgba(67, 37, 23, 0.9); /* バーの背景 */
-    --btn-text: #ECDBBF;          /* ボタン内の文字 */
+    --c1:  #D5CBB7; /* 白の代わり */
+    --c2:  #290F0E; /* 黒の代わり */
+    --c3:  #7E9963; /* 緑 */
+    --c4:  #BFA75F; /* 黄色 */
+    --c5:  #876399; /* 紫 */
+    --c6:  #639995; /* 水色 */
+    --c7:  #994C4C; /* 赤 */
+    --c8:  #576637; /* 緑の暗い色 */
+    --c9:  #9B8030; /* 黄色の暗い色 */
+    --c10: #573866; /* 紫の暗い色 */
+    --c11: #336662; /* 水色の暗い色 */
+    --c12: #812727; /* 赤の暗い色 */
+    --c13: #B4A380; /* 1番の系譜 */
+    --c14: #84795A; /* 1番の系譜 */
+    --c15: #655534; /* 1番の系譜 */
+    --c16: #202020; /* 1番の系譜 */
+    --c17: #BD8311; /* 2番の系譜 */
+    --c18: #96430F; /* 2番の系譜 */
+    --c19: #CA2524; /* 重要な文の赤字だけ */
+
+    /* 役割の色：ライト（初めの値） */
+    --bg: var(--c1);          /* 地 */
+    --text: var(--c2);        /* 文字 */
+    --sub: var(--c15);        /* 補足の文字（大会名・配信・日付など） */
+    --line: var(--c13);       /* 区切りの線 */
+    --accent: var(--c18);     /* 日本人選手の名前 */
+    --mark: var(--c18);       /* 選んでいる所の印 */
+    --link: var(--c11);       /* ふつうのリンク */
+    --good: var(--c8);        /* 無料・勝ちなど、よい知らせ */
+    --live: var(--c12);       /* 試合中の印の地（文字は --on-color） */
+    --alert: var(--c19);      /* 重要な文の赤字（読み込みの失敗など）だけ */
+    --fav: var(--c10);        /* 最推しの選手の名前 */
+    --fav-line: var(--c17);   /* 最推しの印の線 */
+    --btn-bg: var(--c2);      /* ボタンの地 */
+    --btn-text: var(--c1);    /* ボタンの文字 */
+    --on-color: var(--c1);    /* 色の付いた地の上の文字 */
+    --overlay: rgba(41, 15, 14, 0.7); /* 窓の後ろを暗くする（2番を透かしたもの。19色の例外として塩谷さんが認めた） */
+
+    /* 昔の名前（ほかのページが使っている）→ 新しい役割へ */
+    --bg-color: var(--bg);
+    --text-color: var(--text);
+    --bar-bg: var(--bg);
+}
+
+/* ダーク：2番の地 */
+html[data-mode="dark"] {
+    --bg: var(--c2);
+    --text: var(--c1);
+    --sub: var(--c13);
+    --line: var(--c15);
+    --accent: var(--c4);
+    --mark: var(--c17);
+    --link: var(--c6);
+    --good: var(--c3);
+    --live: var(--c7);
+    --fav: var(--c5);
+    --fav-line: var(--c17);
+    --btn-bg: var(--c1);
+    --btn-text: var(--c2);
+}
+
+/* 着せ替え：スタジアム・グリーン（1,000G）。芝の緑の地 */
+html[data-theme="theme-grass"] {
+    --bg: var(--c3);
+    --text: var(--c2);
+    --sub: var(--c16);
+    --line: var(--c8);
+    --accent: var(--c2);
+    --mark: var(--c2);
+    --link: var(--c10);
+    --good: var(--c2);
+    --live: var(--c12);
+    --fav: var(--c10);
+    --fav-line: var(--c2);
+    --btn-bg: var(--c2);
+    --btn-text: var(--c1);
+}
+html[data-theme="theme-grass"] .jp-name { font-weight: bold; }
+
+/* 着せ替え：ミッドナイト（2,000G）。夜のスタジアム */
+html[data-theme="theme-midnight"] {
+    --bg: var(--c16);
+    --text: var(--c1);
+    --sub: var(--c13);
+    --line: var(--c10);
+    --accent: var(--c6);
+    --mark: var(--c6);
+    --link: var(--c6);
+    --good: var(--c3);
+    --live: var(--c7);
+    --fav: var(--c4);
+    --fav-line: var(--c4);
+    --btn-bg: var(--c1);
+    --btn-text: var(--c16);
 }
 
 html, body {
-    margin: 0; padding: 0; width: 100%; height: 100%;
-    background-color: var(--bg-color);
-    color: var(--text-color);
+    margin: 0; padding: 0; width: 100%; min-height: 100%;
+    background-color: var(--bg);
+    color: var(--text);
     -webkit-user-select: none; user-select: none;
-    transition: background-color 0.5s, color 0.5s;
 }
+a { color: var(--link); }
 
-body.theme-default {
-    --bg-color: #ECDBBF;
-    --text-color: #432517;
-    --bar-bg: rgba(67, 37, 23, 0.9);
-    --btn-text: #ECDBBF;
-}
-
-/* 芝生テーマ（1000G：スタジアム風） */
-body.theme-grass {
-    --bg-color: #2d5a27;
-    --text-color: #ffffff;
-    --bar-bg: rgba(20, 40, 15, 0.95);
-    --btn-text: #ffffff;
-}
-
-/* ミッドナイト（2000G：夜のスタジアム） */
-body.theme-midnight {
-    --bg-color: #1a1a2e;
-    --text-color: #e2e2e2;
-    --bar-bg: rgba(10, 10, 25, 0.95);
-    --btn-text: #ffffff;
-}
-
-/* 上部タイトルバー */
+/* 上のバー：地と同じ色で、下に線を1本 */
 .top-bar {
     position: sticky; top: 0; width: 100%;
     padding-top: calc(10px + env(safe-area-inset-top));
     padding-left: calc(20px + env(safe-area-inset-left));
     padding-right: calc(20px + env(safe-area-inset-right));
     padding-bottom: 10px;
-    background: var(--bar-bg); /* 変数に変更 */
-    color: var(--btn-text);    /* 変数に変更 */
+    background: var(--bg);
+    color: var(--text);
+    border-bottom: 1px solid var(--line);
     display: flex; align-items: center; justify-content: center;
     z-index: 100;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.5);
 }
 
 .menu-icon-btn {
     position: absolute;
     left: calc(15px + env(safe-area-inset-left));
-    background: transparent; border: none; color: #ECDBBF;
+    background: transparent; border: none; color: var(--sub);
     font-size: 1.5rem; cursor: pointer; padding: 5px;
 }
 
-.top-bar h1 { margin: 0; font-size: 1.5rem; text-shadow: 1px 1px 2px #000; text-align: center; line-height: 1.35; padding: 0 44px; } /* 左右のメニュー・アイコンと重ならないよう余白 */
+.top-bar h1 { margin: 0; font-size: 1.25rem; font-weight: normal; text-align: center; line-height: 1.35; padding: 0 44px; } /* 左右のメニュー・アイコンと重ならないよう余白 */
 
 /* 広告と下部メニューの余白確保 */
-main { padding-bottom: 140px; }
+main { padding-bottom: calc(160px + env(safe-area-inset-bottom)); } /* 下のメニュー（約52px）＋広告の場所（55px）＋iPhone の下の余白 */
 
-
-
-/* 下部メニュー */
+/* 下のメニュー：文字だけ。今いるページに印の線 */
 .bottom-menu {
-    position: fixed; bottom: calc(55px + env(safe-area-inset-bottom));
-    left: calc(2% + env(safe-area-inset-left)); right: calc(2% + env(safe-area-inset-right));
-    display: flex; justify-content: space-around; align-items: flex-end; gap: 5px;
+    /* 下の 55px は広告（アプリの AdMob・Web の広告）の場所。すき間から下の文字が見えないよう、地の色で埋める */
+    position: fixed; bottom: 0;
+    padding-bottom: calc(55px + env(safe-area-inset-bottom));
+    left: 0; right: 0;
+    padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right);
+    display: flex; justify-content: space-around; align-items: stretch;
+    background: var(--bg);
+    border-top: 1px solid var(--line);
     z-index: 100;
 }
 
 .menu-btn {
-    flex: 1; height: 60px;
-    border: 2px solid #432517; border-radius: 10px;
-    color: #ECDBBF; font-weight: bold; font-size: 0.9rem;
+    flex: 1; height: 52px;
+    border: none; background: none;
+    color: var(--sub); font-size: 0.8rem;
     cursor: pointer; display: flex; justify-content: center; align-items: center;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
-    text-shadow: 1px 1px 2px #432517;
-    /* リンク（a）でも、これまでのボタンと同じ見た目・さわり心地にする */
-    text-align: center; text-decoration: none; line-height: normal; box-sizing: border-box;
+    text-align: center; text-decoration: none; line-height: 1.3; box-sizing: border-box;
     -webkit-touch-callout: none; -webkit-user-select: none; user-select: none;
 }
-.menu-btn:active { transform: scale(0.95); }
+.menu-btn.is-current { color: var(--text); box-shadow: inset 0 3px 0 var(--mark); }
 
-/* ボタンカラー */
-.btn-schedule { background: linear-gradient(to bottom, #7B9C4B 0%, #ECDBBF 100%); }
-.btn-results  { background: linear-gradient(to bottom, #4facfe 0%, #00f2fe 100%); }
-.btn-calendar { background: linear-gradient(to bottom, #6C4B9C 0%, #ECDBBF 100%); }
-.btn-transfer { background: linear-gradient(to bottom, #9C4B52 0%, #ECDBBF 100%); }
-.btn-notes    { background: linear-gradient(to bottom, #9C804B 0%, #ECDBBF 100%); }
-
-/* モーダル */
+/* 窓（メニュー・アカウントなど） */
 .modal-overlay {
     display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-    background: rgba(0, 0, 0, 0.6); z-index: 200; justify-content: center; align-items: center;
+    background: var(--overlay); z-index: 200; justify-content: center; align-items: center;
 }
 .modal-content {
-    background: #ECDBBF; border: 4px solid #432517; border-radius: 15px; padding: 20px;
-    width: 80%; max-width: 300px; text-align: center;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.5); position: relative;
+    background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 12px; padding: 20px;
+    width: 80%; max-width: 300px; text-align: center; position: relative;
 }
 .modal-close-btn {
     position: absolute; top: 5px; right: 10px; background: transparent; border: none;
-    font-size: 1.5rem; color: #432517; cursor: pointer; font-weight: bold;
+    font-size: 1.5rem; color: var(--sub); cursor: pointer;
 }
 .modal-link {
-    display: block; margin: 15px 0; padding: 10px; background: #432517; color: #ECDBBF;
-    text-decoration: none; border-radius: 8px; font-weight: bold;
+    display: block; margin: 12px 0; padding: 10px; background: var(--btn-bg); color: var(--btn-text);
+    text-decoration: none; border-radius: 8px;
 }
 
-/* --- アカウントアイコン用スタイル --- */
+/* 表示の切り替え（☰ のメニューの中。theme.js が入れる） */
+.mode-switch { margin: 6px 0 16px; text-align: left; }
+.mode-switch-title { font-size: 0.85rem; color: var(--sub); margin-bottom: 6px; }
+.mode-switch-row { display: flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.mode-switch-row button {
+    flex: 1; padding: 8px 0; border: none; background: none; color: var(--sub);
+    font-size: 0.8rem; cursor: pointer; white-space: nowrap; font-family: inherit;
+}
+.mode-switch-row button:first-child { flex: 1.7; }
+.mode-switch-row button + button { border-left: 1px solid var(--line); }
+.mode-switch-row button.on { background: var(--btn-bg); color: var(--btn-text); }
+.mode-switch-note { font-size: 0.75rem; color: var(--sub); margin-top: 6px; line-height: 1.4; }
+
+/* アカウントのボタン（右上） */
 .account-icon-btn {
     position: absolute;
     right: calc(15px + env(safe-area-inset-right));
-    background: #ECDBBF;
-    color: #432517;
-    border: 2px solid #432517;
-    border-radius: 50%; /* 丸くする */
-    width: 36px;
-    height: 36px;
+    background: transparent;
+    color: var(--sub);
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    width: 34px;
+    height: 34px;
     display: flex;
     justify-content: center;
     align-items: center;
-    font-size: 1.2rem;
+    font-size: 1.1rem;
     cursor: pointer;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
-    font-weight: bold;
     padding: 0;
 }
-
-/* ログイン状態（goldなどポイントを持っている状態）を視覚的にアピール */
+.account-icon-btn svg { width: 18px; height: 18px; }
+/* ログイン中 */
 .account-icon-btn.logged-in {
-    background: #FFB347; /* オレンジ色にしてログイン済みをアピール */
-    border-color: #fff;
-    color: #fff;
+    color: var(--mark);
+    border-color: var(--mark);
 }
 
-/* --- 最推し選手専用：黄金の輝きエフェクト（決定版） --- */
-
-/* 1. 基本：カード形式（index.html / performance.html 等） */
+/* ============================================================
+   最推しの選手（光らせる代わりに、印の線と名前の色で示す）
+   ============================================================ */
 .favorite-shine {
-    background: linear-gradient(145deg, #fff3e0, #ffecb3) !important;
-    border: 3px solid #ffd700 !important;
     position: relative;
-    overflow: hidden;
-    box-shadow: 0 0 15px rgba(255, 215, 0, 0.6) !important;
+    box-shadow: inset 4px 0 0 var(--fav-line) !important;
+}
+.favorite-shine .player-name,
+.favorite-shine .jp-player-list b,
+.favorite-shine .player-info b,
+.favorite-shine .jp-name.is-fav {
+    color: var(--fav) !important;
 }
 
-/* 2. 基本：カードの上を走る光の筋 */
-.favorite-shine::after {
-    content: "";
-    position: absolute;
-    top: -50%; left: -50%; width: 200%; height: 200%;
-    background: linear-gradient(
-        to bottom right,
-        rgba(255, 255, 255, 0) 0%,
-        rgba(255, 255, 255, 0.5) 50%,
-        rgba(255, 255, 255, 0) 100%
-    );
-    transform: rotate(25deg);
-    animation: shine-sweep 3s infinite;
-    z-index: 1;
-}
-
-/* 3. 特殊：ピッチ上のノード（best11.html）の調整 */
-/* ノード本体の四角い背景と枠を消す */
+/* ピッチ上のノード（best11.html）：評価点の丸に印の線 */
 .player-node.favorite-shine {
+    box-shadow: none !important;
     background: none !important;
     border: none !important;
-    box-shadow: none !important;
     overflow: visible !important;
 }
-/* ピッチ上では本体の光の筋（四角）を消す */
-.player-node.favorite-shine::after { display: none; }
-
-/* 4. ピッチ用：丸い評価点アイコンを個別に光らせる */
 .player-node.favorite-shine .rating-icon {
-    /* background の上書きを消す（または非常に薄い黄金を重ねる） */
-    /* 背景色は .rank-orange などのクラスに任せるため、ここでは指定しない */
-    
-    border: 3px solid #ffd700 !important; /* 外枠を豪華な金にする */
-    box-shadow: 0 0 15px #ffd700, inset 0 0 10px rgba(255, 215, 0, 0.5) !important; /* 外と内側に光を放つ */
-    animation: pulse-gold 2s infinite alternate;
-    position: relative;
-    overflow: hidden;
+    border: 3px solid var(--fav-line) !important;
+    box-shadow: none !important;
 }
-
-/* 5. ピッチ用：丸いアイコンの中だけで光を走らせる */
-.player-node.favorite-shine .rating-icon::after {
-    content: "";
-    position: absolute;
-    top: -50%; left: -50%; width: 200%; height: 200%;
-    /* 少しだけ白を強めて、元の色の上でも光が見えるようにする */
-    background: linear-gradient(
-        to bottom right,
-        rgba(255, 255, 255, 0) 0%,
-        rgba(255, 255, 255, 0.8) 50%,
-        rgba(255, 255, 255, 0) 100%
-    ) !important;
-    transform: rotate(25deg);
-    animation: shine-sweep 3s infinite;
-}
-/* 6. ピッチ用：名前ラベルの装飾 */
 .player-node.favorite-shine .player-name-label {
-    background: rgba(233, 30, 99, 0.9) !important;
-    border: 1.5px solid #ffd700 !important;
-    color: #fff !important;
-    box-shadow: 0 0 8px rgba(255, 215, 0, 0.5) !important;
+    background: var(--fav) !important;
+    border: 1px solid var(--fav-line) !important;
+    color: var(--on-color) !important;
+    box-shadow: none !important;
     z-index: 3;
 }
 
-/* --- アニメーション共通 --- */
-@keyframes shine-sweep {
-    0% { transform: translateX(-150%) rotate(25deg); }
-    20% { transform: translateX(150%) rotate(25deg); }
-    100% { transform: translateX(150%) rotate(25deg); }
-}
-
-@keyframes pulse-gold {
-    from { transform: scale(1); filter: brightness(1); }
-    to { transform: scale(1.1); filter: brightness(1.2); }
-}
-
-/* 文字色強調（全ページ共通） */
-.favorite-shine .player-name, 
-.favorite-shine .jp-player-list b,
-.favorite-shine .player-info b {
-    color: #e91e63 !important;
-    text-shadow: 1px 1px 1px rgba(0,0,0,0.1);
-}
-
-/* --- 7. ダッシュボードのテーブル行専用（暴走しない設定） --- */
+/* ダッシュボードの表の行 */
 .favorite-row td {
-    background: linear-gradient(145deg, #fff3e0, #ffecb3) !important;
-    border-top: 2px solid #ffd700 !important;
-    border-bottom: 2px solid #ffd700 !important;
-    color: #e91e63 !important; /* 文字を推し色に */
+    color: var(--fav) !important;
     font-weight: bold;
+    border-top: 2px solid var(--fav-line) !important;
+    border-bottom: 2px solid var(--fav-line) !important;
 }
+.favorite-row td:first-child { border-left: 3px solid var(--fav-line) !important; }
+.favorite-row td:last-child { border-right: 3px solid var(--fav-line) !important; }
 
-/* 左右の端のセルにだけ縦線を入れる */
-.favorite-row td:first-child {
-    border-left: 3px solid #ffd700 !important;
-}
-.favorite-row td:last-child {
-    border-right: 3px solid #ffd700 !important;
-}
-
-/* --- 昨日の日本人レポート用：最推し選手が含まれる試合の枠 --- */
+/* 昨日の日本人：最推しのいる試合 */
 .report-card.favorite-match-border {
-    border: 4px solid #ffd700 !important;
-    box-shadow: 0 0 10px rgba(255, 215, 0, 0.4) !important;
+    box-shadow: inset 4px 0 0 var(--fav-line) !important;
 }
-
-/* 選手行（player-row）が光る際のデザイン調整 */
 .player-row.favorite-shine {
-    margin: 5px -5px; /* 少しはみ出させて目立たせる */
-    padding: 12px 15px !important;
+    padding-left: 12px !important;
 }
 
-/* 試合進行中・終了時の背景スタイル */
+/* ============================================================
+   試合（トップなど）：箱にせず、線で区切る
+   ============================================================ */
 .match-card {
-    border: 3px solid #8b4513;
-    padding: 15px;
-    margin: 15px auto;
-    width: 95%;
-    max-width: 500px;
-    border-radius: 12px;
-    background: #fff8dc;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
-    color: #333;
+    padding: 12px 18px 14px;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 560px;
+    border-bottom: 1px solid var(--line);
+    color: var(--text);
     position: relative;
 }
-
-.match-in-play {
-    background-color: #ffebee !important; /* 薄い赤 */
+.live-badge {
+    display: inline-block; margin-left: 8px; padding: 0 8px; border-radius: 4px;
+    background: var(--live); color: var(--on-color); font-size: 0.8rem; line-height: 1.6;
 }
-
-.match-finished {
-    background-color: #ebebeb !important; /* 薄い灰色 */
+.m-top { display: flex; align-items: baseline; gap: 8px; font-size: 0.85rem; color: var(--sub); }
+.m-time { color: var(--text); font-size: 1.05rem; }
+.m-comp { margin-left: auto; text-align: right; }
+.m-team { display: flex; align-items: baseline; margin-top: 4px; font-size: 1.05rem; }
+.m-name { flex: 0 0 auto; max-width: 64%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.m-name a { color: inherit; text-decoration: none; }
+.m-jp { flex: 1 1 0; min-width: 0; margin-left: auto; padding-left: 10px; text-align: right; font-size: 0.9rem; color: var(--accent); }
+.m-jp .jp-name { color: var(--accent); text-decoration: none; white-space: nowrap; display: inline-block; margin-left: 6px; }
+.m-solo { max-width: none; white-space: normal; flex: 0 1 auto; }
+.m-score { display: none; min-width: 1.8em; margin-left: auto; padding-left: 10px; text-align: right; font-size: 1.15rem; font-weight: bold; }
+.show-score .m-score { display: inline-block; }
+.m-foot { display: flex; align-items: center; gap: 10px; margin-top: 6px; font-size: 0.8rem; color: var(--sub); }
+.m-foot .spoiler-btn, .m-foot .m-state { margin-left: auto; white-space: nowrap; }
+.m-tv .free { color: var(--good); font-weight: bold; }
+.spoiler-btn {
+    background: none; border: 1px solid var(--line); color: var(--text); border-radius: 6px;
+    padding: 4px 10px; font-size: 0.8rem; cursor: pointer; font-family: inherit;
 }
+.match-day { font-size: 1rem; font-weight: normal; color: var(--sub); margin: 16px 18px 2px; text-align: left; }
+.match-day .tz { display: block; font-size: 0.75rem; }
+.empty-note { text-align: center; padding: 30px 16px; color: var(--sub); }
+.empty-note.is-error { color: var(--alert); }
 
-/* 最推し × 試合中の両立（金枠・光の筋を保ちつつ背景を薄い赤系グラデーションに） */
-.favorite-shine.match-in-play {
-    background: linear-gradient(145deg, #ffebee, #ffcdd2) !important;
+/* ボタン（ページの中・窓の中で共通） */
+.btn-main, .btn-sub, .btn-danger, .btn-apple, .btn-google {
+    width: 100%; min-height: 40px; border-radius: 8px; font-size: 14px; cursor: pointer; font-family: inherit;
+    display: flex; align-items: center; justify-content: center; padding: 0 10px;
 }
+.btn-main { background: var(--btn-bg); color: var(--btn-text); border: none; }
+.btn-sub { background: none; color: var(--text); border: 1px solid var(--line); }
+.btn-danger { background: none; color: var(--alert); border: 1px solid var(--alert); }
+.btn-text { margin-top: 10px; background: none; border: none; color: var(--sub); text-decoration: underline; font-size: 12px; cursor: pointer; font-family: inherit; }
+/* Apple・Google のボタンは各社の決まりの色（19色の例外。2026-12-17 塩谷さんが認めた） */
+.btn-apple { background: #000; color: #fff; border: none; }
+.btn-google { background: #fff; color: #757575; border: 1px solid #ccc; }
 
-/* 最推し × 終了の組み合わせ */
-.favorite-shine.match-finished {
-    background: linear-gradient(145deg, #f5f5f5, #e0e0e0) !important;
+/* ログインの窓 */
+.auth-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: var(--overlay); z-index: 9999; justify-content: center; align-items: center;
 }
+.auth-box {
+    background: var(--bg); color: var(--text); padding: 20px; border: 1px solid var(--line); border-radius: 12px;
+    text-align: center; width: 320px; max-width: 92vw; max-height: 90vh; overflow-y: auto;
+}
+.auth-title { margin: 0 0 14px; font-size: 1.15rem; }
+.auth-points { border: 1px solid var(--line); border-radius: 8px; padding: 10px; margin-bottom: 15px; }
+.auth-points span { color: var(--mark); font-size: 1.2rem; }
+.auth-buttons { flex-direction: column; gap: 10px; margin-top: 15px; }
+.auth-email { margin-top: 15px; border-top: 1px solid var(--line); padding-top: 15px; }
+.auth-field {
+    width: 100%; padding: 8px; font-size: 16px; margin-bottom: 10px;
+    background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 6px; font-family: inherit;
+}
+.auth-field-big { font-size: 1.2rem; padding: 10px; text-align: center; margin-bottom: 16px; }
+.auth-row { display: flex; gap: 6px; }
+.auth-status { margin: 15px 0 10px; padding: 10px; border: 1px solid var(--line); border-radius: 8px; }
+.auth-note { margin-top: 15px; font-size: 0.75rem; color: var(--sub); line-height: 1.5; text-align: left; }
+.auth-lead { font-size: 0.95rem; text-align: left; line-height: 1.6; }
+.auth-hint { font-size: 0.8rem; color: var(--sub); }
+.auth-foot { margin-top: 15px; border-top: 1px solid var(--line); padding-top: 12px; display: flex; flex-direction: column; gap: 8px; }

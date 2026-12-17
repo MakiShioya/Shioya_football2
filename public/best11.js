@@ -5,14 +5,15 @@ let NAME_TO_ID_MAP = {}; // 名前からIDを引くための辞書
 // 最推しかどうか（auth.js の共通の判定。フルネームで比べる）
 var isFav = (key, full) => (window.isFavoritePlayer ? window.isFavoritePlayer(key, full) : (!!key && key === window.currentFavoriteId));
 
+// 評点の段階（色は best11.html の rank-*。2026-12-17 作り直しで19色に）
 function getRankClass(score, isDummy) {
-    if (isDummy) return 'rank-grey';
-    if (score >= 10) return 'rank-rainbow';
-    if (score >= 9)  return 'rank-orange';
-    if (score >= 8)  return 'rank-purple';
-    if (score >= 7)  return 'rank-blue';
-    if (score >= 6)  return 'rank-green';
-    return 'rank-grey';
+    if (isDummy) return 'rank-low';
+    if (score >= 10) return 'rank-10';
+    if (score >= 9)  return 'rank-9';
+    if (score >= 8)  return 'rank-8';
+    if (score >= 7)  return 'rank-7';
+    if (score >= 6)  return 'rank-6';
+    return 'rank-low';
 }
 
 async function loadBest11(targetFile = null) {
@@ -76,7 +77,7 @@ async function loadBest11(targetFile = null) {
         if (subMembers.length > 0) {
             listContainer.innerHTML = `
                 <div class="sub-members-section">
-                    <div class="sub-members-title">控え選手 (ベンチ入り)</div>
+                    <h2 class="sub-members-title">控え選手（ベンチ入り）</h2>
                     <div class="sub-list">
                         ${subMembers.map((m, i) => {
                             const score = m.baseScore || m.finalScore || 0;
@@ -90,7 +91,7 @@ async function loadBest11(targetFile = null) {
                             
                             return `
                                 <div class="sub-item ${isFavoriteSub ? 'favorite-shine' : ''}" onclick="showPlayerDetail(${globalIndex})">
-                                    ${isTop(m, true) ? TOP_STAR : ''}${m.name} <span class="sub-rating ${rankClass}">${displayScore.toFixed(1)}</span>
+                                    ${isTop(m, true) ? TOP_STAR : ''}<span class="player-name">${m.name}</span><span class="sub-rating ${rankClass}">${displayScore.toFixed(1)}</span>
                                 </div>
                             `;
                         }).join('')}
@@ -103,7 +104,7 @@ async function loadBest11(targetFile = null) {
 
     } catch (error) {
         console.error("表示エラー:", error);
-        container.innerHTML = '<p style="text-align:center; padding: 40px; color:#fff;">データ集計中です。</p>';
+        container.innerHTML = '<p class="empty-note">データ集計中です。</p>';
         listContainer.innerHTML = ''; 
     }
 }
@@ -121,7 +122,7 @@ function showPlayerDetail(index) {
     content.innerHTML = `
         <div class="detail-header">
             <div class="detail-name">${p.name}</div>
-            <div style="font-size: 0.9rem; color: #8b4513;">総合評価点</div>
+            <div class="detail-label">総合評価点</div>
             <div class="total-score-box">${totalEval}</div>
         </div>
         <table class="score-table">

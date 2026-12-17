@@ -7,197 +7,107 @@
     <meta name="robots" content="noindex">
     
     
+    <script src="theme.js"></script>
     <link rel="stylesheet" href="common.css">
 
     <style>
-        /* マイページ専用の豪華なスタイル */
+        /* mypage.html だけのスタイル（2026-12-17 作り直し：箱の入れ子をやめ、線で区切る） */
+        .back-btn svg { width: 22px; height: 22px; display: block; }
         .mypage-container {
-            padding: 15px;
-            max-width: 500px;
+            max-width: 560px;
             margin: 0 auto;
-            padding-bottom: 120px; /* 下部メニューとかぶらないように */
+            padding-bottom: calc(160px + env(safe-area-inset-bottom)); /* 下部メニュー（広告の場所を含む）とかぶらないように */
         }
+        .my-section { padding: 16px 18px; border-bottom: 1px solid var(--line); }
 
-        .card {
-            background: linear-gradient(145deg, #fff8dc, #fdf5e6);
-            border: 3px solid #8b4513;
-            border-radius: 15px;
-            padding: 20px;
-            margin-bottom: 20px;
-            box-shadow: 0 6px 10px rgba(0,0,0,0.3);
-            color: #432517;
-        }
-
-        /* プロフィールエリア */
-        .profile-header {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            border-bottom: 2px dashed #8b4513;
-            padding-bottom: 15px;
-            margin-bottom: 15px;
-        }
-
+        /* プロフィール */
+        .profile-header { display: flex; align-items: center; gap: 14px; }
         .profile-icon {
-            width: 70px;
-            height: 70px;
-            background: #FFB347;
-            border: 3px solid #8b4513;
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 2.5rem;
-            color: white;
-            box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+            flex: 0 0 auto; width: 52px; height: 52px; border: 1px solid var(--line); border-radius: 50%;
+            display: flex; justify-content: center; align-items: center; color: var(--sub);
         }
+        .profile-icon svg { width: 28px; height: 28px; }
+        .profile-info h2 { margin: 0 0 4px; font-size: 1.25rem; font-weight: normal; }
+        .gold-line { font-size: 0.9rem; color: var(--sub); }
+        .gold-line b { font-size: 1.3rem; color: var(--text); margin: 0 2px 0 6px; }
 
-        .profile-info h2 {
-            margin: 0 0 5px 0;
-            font-size: 1.4rem;
-        }
+        /* 最推しの選手 */
+        .my-label { margin: 0; font-size: 0.85rem; color: var(--sub); }
+        .favorite-player-name { font-size: 1.3rem; font-weight: bold; color: var(--fav); margin: 6px 0 12px; }
 
-        .gold-badge {
-            display: inline-block;
-            background: linear-gradient(to right, #ffd700, #daa520);
-            color: #fff;
-            padding: 5px 12px;
-            border-radius: 20px;
-            font-weight: bold;
-            font-size: 1rem;
-            border: 1px solid #b8860b;
-            text-shadow: 1px 1px 1px rgba(0,0,0,0.5);
-        }
-
-        /* 最推し選手エリア */
-        .favorite-section {
-            text-align: center;
-            background: rgba(236, 219, 191, 0.5);
-            border-radius: 10px;
-            padding: 15px;
-        }
-
-        .favorite-player-name {
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: #e91e63;
-            margin: 10px 0;
-        }
-
-        .btn-action {
-            background: linear-gradient(to bottom, #ff9800, #f57c00);
-            color: #fff;
-            border: 2px solid #e65100;
-            padding: 12px 20px;
-            border-radius: 10px;
-            font-size: 1.1rem;
-            font-weight: bold;
-            cursor: pointer;
-            width: 100%;
-            box-shadow: 0 4px 0 #e65100;
-            transition: all 0.1s;
-        }
-        .btn-action:active {
-            transform: translateY(4px);
-            box-shadow: none;
-        }
-
-        /* メニューリスト */
-        .menu-list {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-
-        .menu-list li {
-            background: #ECDBBF;
-            border: 2px solid #8b4513;
-            margin-bottom: 10px;
-            border-radius: 8px;
-        }
-
+        /* メニュー（1行ずつ線で区切る） */
+        .menu-list { list-style: none; padding: 0; margin: 0; }
+        .menu-list li { border-bottom: 1px solid var(--line); }
         .menu-list button {
-            width: 100%;
-            padding: 15px;
-            background: transparent;
-            border: none;
-            text-align: left;
-            font-size: 1.1rem;
-            color: #432517;
-            font-weight: bold;
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
+            width: 100%; padding: 14px 18px; background: none; border: none; text-align: left;
+            font-size: 1rem; color: var(--text); cursor: pointer; font-family: inherit;
+            display: flex; justify-content: space-between; align-items: center;
         }
-        
+        /* 右の小さな矢印（線の絵） */
         .menu-list button::after {
-            content: '▶';
-            color: #8b4513;
+            content: ''; width: 7px; height: 7px; margin-right: 4px;
+            border-top: 1.5px solid var(--sub); border-right: 1.5px solid var(--sub); transform: rotate(45deg);
         }
+
+        /* ログアウト・退会 */
+        .my-foot { padding: 24px 18px 0; display: flex; flex-direction: column; gap: 10px; }
+        .danger-zone { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line); }
+        .danger-note { margin: 0 0 8px; text-align: center; font-size: 0.85rem; color: var(--alert); }
+
+        /* ヘルプの窓 */
+        .help-title { margin: 0.4em 0 10px; padding-bottom: 10px; border-bottom: 1px solid var(--line); font-size: 1.15rem; font-weight: normal; }
+        .help-body { text-align: left; font-size: 0.95rem; line-height: 1.6; max-height: 300px; overflow-y: auto; }
+        .help-body b { font-weight: bold; }
     </style>
     <script src="/ga.js" defer></script>
 </head>
 <body>
-    <script>
-        const savedTheme = localStorage.getItem('shioya_theme');
-        if (savedTheme) document.body.className = savedTheme;
-    </script>
 
     <header class="top-bar">
-        <button class="menu-icon-btn" onclick="location.href='index.html'">◀</button>
+        <button class="menu-icon-btn back-btn" onclick="location.href='index.html'" aria-label="戻る"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
         <h1>マイページ</h1>
     </header>
 
     <div class="mypage-container">
-        <div class="card" id="profile-card" style="display: none;">
-            <div class="profile-header">
-                <div class="profile-icon">👤</div>
+        <div id="profile-card" style="display: none;">
+            <div class="my-section profile-header">
+                <div class="profile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></div>
                 <div class="profile-info">
                     <h2 id="my-name">読み込み中...</h2>
-                    <div class="gold-badge">所持: <span id="my-gold">0</span> G</div>
+                    <div class="gold-line">所持<b id="my-gold">0</b>G</div>
                 </div>
             </div>
 
-            <div class="favorite-section">
-                <p style="margin: 0; font-size: 0.9rem; font-weight: bold; color: #8b4513;">あなたの最推し選手</p>
+            <div class="my-section">
+                <p class="my-label">あなたの最推し選手</p>
                 <div id="my-favorite-player" class="favorite-player-name">未設定</div>
-                <button class="btn-action" onclick="location.href='players.html'">最推し選手を設定・変更する</button>
+                <button class="btn-main" onclick="location.href='players.html'">最推し選手を設定・変更する</button>
             </div>
         </div>
 
-        <div class="card">
-            <ul class="menu-list">
-                <li><button onclick="openHelpModal()">ヘルプ</button></li>
-                <li><button onclick="location.href='shop.html'">着せ替え・ショップ</button></li>
-            </ul>
-        </div>
+        <ul class="menu-list">
+            <li><button onclick="openHelpModal()">ヘルプ</button></li>
+            <li><button onclick="location.href='shop.html'">着せ替え・ショップ</button></li>
+        </ul>
 
-        <div class="card" style="background: transparent; border: none; box-shadow: none; padding: 0;">
-            <button onclick="logoutFromMyPage()" style="width: 100%; padding: 15px; background: #6c757d; color: white; border: none; border-radius: 8px; font-weight: bold; font-size: 1rem;">ログアウト</button>
-        </div>
+        <div class="my-foot">
+            <button class="btn-sub" onclick="logoutFromMyPage()">ログアウト</button>
 
-        <div class="card" style="margin-top: 40px; border: 2px solid #d32f2f; background: #ffebee;">
-            <p style="color: #d32f2f; font-weight: bold; text-align: center; font-size: 0.9rem; margin-top: 0; margin-bottom: 10px;">
-                ※アカウントを完全に削除します
-            </p>
-            <button onclick="deleteUserAccount()" style="width: 100%; padding: 15px; background: #d32f2f; color: white; border: none; border-radius: 8px; font-weight: bold; font-size: 1.1rem; box-shadow: 0 4px 0 #b71c1c;">
-                退会（アカウントを削除）
-            </button>
+            <div class="danger-zone">
+                <p class="danger-note">※アカウントを完全に削除します</p>
+                <button class="btn-danger" onclick="deleteUserAccount()">退会（アカウントを削除）</button>
+            </div>
         </div>
-        
-        <!-- 下部メニューとの被り防止用の確実な余白スペース -->
-        <div style="height: 80px;"></div>
-        
     </div>
 
     <div id="helpModal" class="modal-overlay" onclick="closeHelpModal()">
         <div class="modal-content" onclick="event.stopPropagation()">
             <button class="modal-close-btn" onclick="closeHelpModal()">×</button>
-            <h2 style="color:#432517; border-bottom: 2px solid #8b4513; padding-bottom: 10px;">ヘルプ・遊び方</h2>
-            <div style="text-align: left; color: #432517; font-size: 0.95rem; line-height: 1.6; max-height: 300px; overflow-y: auto;">
-                <p><b>⚽ 最推し選手とは？</b><br>
-                設定すると、各ページで該当の試合・選手カードや名前表示が光り輝きます。変更には100Gかかります。</p>
-                <p><b>💰 ポイント（G）の貯め方</b><br>
+            <h2 class="help-title">ヘルプ・遊び方</h2>
+            <div class="help-body">
+                <p><b>最推し選手とは？</b><br>
+                設定すると、各ページで該当の試合・選手の名前に印の線と色が付きます。変更には100Gかかります。</p>
+                <p><b>ポイント（G）の貯め方</b><br>
                 毎日の試合予定・結果を確認したり、今後実装予定の予想を当てる機能で獲得できます。</p>
             </div>
         </div>

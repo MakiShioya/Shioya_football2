@@ -11,6 +11,8 @@ const { isThinDate, applyArchiveRobots } = require('./archive_quality');
 
 // --- 2. 辞書データ（生成スクリプト共通。site_dicts.js） ---
 const { LEAGUE_INFO, COMPETITION_LABELS, TEAM_DISPLAYS } = require('./site_dicts');
+// 試合の並びはトップ画面と同じ形（public/match_card.js。2026-12-17〜）
+const { matchCardHtml } = require('./public/match_card');
 
 // --- 3. ヘルパー関数 ---
 function formatJST(utcDateString) {
@@ -37,7 +39,7 @@ function writeIfChanged(file, content) {
 // 選手ページ（generate_player_pages.js が作る）がある選手は名前をリンクにする
 function playerNameHtml(name) {
     return fs.existsSync(path.join(BASE_DIR, 'player', name, 'index.html'))
-        ? `<a href="../../player/${encodeURIComponent(name)}/" style="color: inherit;">${name}</a>` : name;
+        ? `<a class="jp-name" href="../../player/${encodeURIComponent(name)}/">${name}</a>` : `<span class="jp-name">${name}</span>`;
 }
 
 function getTeamName(englishName) {
@@ -142,40 +144,30 @@ validDates.forEach((targetDate, index) => {
     </script>
     
     <link rel="preload" href="../../font/split/shioya-hand.0.woff2" as="font" type="font/woff2" crossorigin>
+    <script src="../../theme.js"></script>
     <link rel="stylesheet" href="../../common.css">
 
     <style>
-        .breadcrumb-nav { width: 95%; max-width: 500px; margin: 10px auto 0; font-size: 0.8rem; color: #666; }
-        .breadcrumb-nav a { color: #8b4513; text-decoration: underline; }
-        
-        .archive-header-nav { display: flex; justify-content: space-between; align-items: center; padding: 15px; margin: 5px auto 15px; width: 95%; max-width: 500px; }
-        .nav-btn { background: #8b4513; color: #ECDBBF; padding: 10px 15px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 0.9rem; }
-        .nav-btn.disabled { background: #ccc; color: #666; pointer-events: none; }
-        .date-title { font-size: 1.2rem; font-weight: bold; color: var(--text-color); }
-        
-        .archive-match-card { background: #fff8dc; border: 3px solid #8b4513; border-radius: 12px; margin: 15px auto; padding: 15px; width: 95%; max-width: 500px; box-shadow: 0 4px 6px rgba(0,0,0,0.3); color: #333; }
-        .archive-info { font-size: 0.85em; color: #666; margin-bottom: 10px; text-align: center; font-weight: bold; }
-        .archive-score-board { display: flex; justify-content: space-between; align-items: flex-start; }
-        .archive-team { width: 38%; text-align: center; font-weight: bold; font-size: 1rem; line-height: 1.4; }
-        .archive-score { width: 24%; text-align: center; margin-top: 5px; font-size: 1.3em; font-weight: 900; color: #432517; }
-        
-        .archive-players { margin-top: 15px; border-top: 1px dashed #ccc; padding-top: 10px; }
-        .player-row { display: flex; justify-content: space-between; font-size: 0.9em; padding: 4px 0; align-items: center; }
-        
-        .status-badge { font-size: 0.7em; color: #ECDBBF; padding: 2px 4px; border-radius: 4px; }
-        .badge-starter { background: #8b4513; }
-        .badge-sub { background: #4facfe; }
-        .badge-none { background: #6c757d; }
-
-        .favorite-shine { background: linear-gradient(145deg, #fff3e0, #ffecb3) !important; border: 3px solid #ffd700 !important; box-shadow: 0 0 15px rgba(255, 215, 0, 0.6) !important; }
-        .favorite-shine .player-name-text { color: #e91e63 !important; font-weight: bold; }
-        
-        .static-back-link { text-align: center; margin: 20px auto 40px; }
-        .static-back-link a { color: #8b4513; font-weight: bold; text-decoration: underline; font-size: 0.95rem; }
+        /* 日別ページだけのスタイル（2026-12-17 作り直し：箱をやめ、線で区切る。試合は common.css の .match-card） */
+        .breadcrumb-nav { max-width: 560px; margin: 0 auto; padding: 8px 18px; font-size: 0.8rem; color: var(--sub); }
+        .breadcrumb-nav a { color: var(--link); }
+        .archive-header-nav { max-width: 560px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 18px 10px; border-bottom: 1px solid var(--line); }
+        .nav-btn.btn-sub { width: auto; display: inline-flex; min-height: 34px; padding: 0 10px; font-size: 0.8rem; text-decoration: none; white-space: nowrap; }
+        .nav-btn.disabled { color: var(--sub); pointer-events: none; }
+        .date-title { margin: 0; font-size: 1.1rem; font-weight: normal; text-align: center; }
+        .date-title .tz { display: block; font-size: 0.75rem; color: var(--sub); }
+        /* 日本人選手の成績（試合の下に1人1行） */
+        .a-players { margin-top: 8px; }
+        .a-player { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 3px 0; font-size: 0.9rem; }
+        .a-player .jp-name { color: var(--accent); text-decoration: none; }
+        .a-state { margin-left: 6px; font-size: 0.75rem; color: var(--sub); }
+        .a-stats { white-space: nowrap; color: var(--sub); font-size: 0.85rem; }
+        .a-ga { color: var(--good); font-weight: bold; margin-left: 4px; }
+        .static-back-link { max-width: 560px; margin: 0 auto; padding: 20px 18px 40px; text-align: center; font-size: 0.95rem; }
     </style>
     <script src="/ga.js" defer></script>
 </head>
-<body class="theme-default">
+<body>
 
     <header class="top-bar">
         <h1>過去の試合結果</h1>
@@ -187,9 +179,9 @@ validDates.forEach((targetDate, index) => {
 
     <main id="match-list">
         <div class="archive-header-nav">
-            ${prevDate ? `<a href="../${prevDate}/index.html" class="nav-btn">前の試合日</a>` : `<span class="nav-btn disabled">前の試合日</span>`}
-            <h2 class="date-title" style="margin:0; font-size:1.2rem;">${currentDisplayDate}</h2>
-            ${nextDate ? `<a href="../${nextDate}/index.html" class="nav-btn">次の試合日</a>` : `<span class="nav-btn disabled">次の試合日</span>`}
+            ${prevDate ? `<a href="../${prevDate}/index.html" class="nav-btn btn-sub">前の試合日</a>` : `<span class="nav-btn btn-sub disabled">前の試合日</span>`}
+            <h2 class="date-title">${currentDisplayDate}<span class="tz">時刻は日本時間</span></h2>
+            ${nextDate ? `<a href="../${nextDate}/index.html" class="nav-btn btn-sub">次の試合日</a>` : `<span class="nav-btn btn-sub disabled">次の試合日</span>`}
         </div>
 `;
 
@@ -198,59 +190,56 @@ validDates.forEach((targetDate, index) => {
         if (japanesePlayersInThisMatch.length === 0) return;
 
         const compCode = match.competition.code || "OTHER";
-        const leagueName = LEAGUE_INFO[compCode] ? LEAGUE_INFO[compCode].jp : ((COMPETITION_LABELS[match.competition.name] || {}).jp || match.competition.name);
-        const jstTime = formatJST(match.utcDate);
+        const info = LEAGUE_INFO[compCode];
+        const leagueName = info ? info.jp : ((COMPETITION_LABELS[match.competition.name] || {}).jp || match.competition.name);
+        const jstTime = formatJST(match.utcDate); // 2026/12/16 29:00
         const homeName = getTeamName(match.homeTeam.name);
         const awayName = getTeamName(match.awayTeam.name);
-        
-        let scoreText = "VS";
-        if (match.status === "FT" || match.status === "AET" || match.status === "PEN") {
-            scoreText = `${match.score.fullTime.home} - ${match.score.fullTime.away}`;
-        } else if (match.status === "CANC" || match.status === "PST") {
-            scoreText = "延期";
-        }
+
+        let state = "ns";
+        if (match.status === "FT" || match.status === "AET" || match.status === "PEN") state = "finished";
+        else if (match.status === "CANC" || match.status === "PST") state = "postponed";
 
         let playersHtml = "";
-        let matchPlayerIdsStr = ""; 
+        let matchPlayerIdsStr = "";
 
         japanesePlayersInThisMatch.forEach(player => {
             const pName = player.name;
-            matchPlayerIdsStr += pName + ","; 
+            matchPlayerIdsStr += pName + ",";
 
             // API の先発フラグ（starter）は当てにならないので、出場したかどうかだけを出す
-            let statusText = "出場";
-            let badgeClass = "badge-starter";
-            if (player.minutes === 0) {
-                statusText = "出場なし";
-                badgeClass = "badge-none";
-            }
+            const statusText = player.minutes === 0 ? "出場なし" : "出場";
 
             let events = [];
             if (player.goals > 0) events.push(`${player.goals}G`);
             if (player.assists > 0) events.push(`${player.assists}A`);
-            const eventsHtml = events.length > 0 ? ` <span style="color:#d9534f; font-weight:bold;">${events.join(' ')}</span>` : '';
+            const eventsHtml = events.length > 0 ? `<span class="a-ga">${events.join(' ')}</span>` : '';
 
             playersHtml += `
-                <div class="player-row" data-player-name="${pName}">
-                    <div class="player-name-text">${playerNameHtml(pName)} <span class="status-badge ${badgeClass}">${statusText}</span></div>
-                    <div>${player.minutes}分 評価:${player.rating} ${eventsHtml}</div>
-                </div>
-            `;
+                <div class="a-player" data-player-name="${pName}">
+                    <div class="player-name-text">${playerNameHtml(pName)}<span class="a-state">${statusText}</span></div>
+                    <div class="a-stats">${player.minutes}分 評価:${player.rating == null ? '-' : player.rating}${eventsHtml}</div>
+                </div>`;
         });
 
+        // トップと同じ試合の形（match_card.js）に、日別ページの分を足す：
+        //   過去の結果なのでスコアは初めから見せる（show-score・「結果を見る」のボタンは外す）、
+        //   最推しの判定用の data-match-players、試合の下に日本人選手の成績
+        let card = matchCardHtml({
+            time: jstTime.slice(5), // 12/16 29:00（ページの日付と日がずれる試合もあるので日付も書く）
+            comp: (info && info.flag ? info.flag + ' ' : '') + leagueName,
+            home: homeName, away: awayName,
+            state, hs: match.score.fullTime.home, as: match.score.fullTime.away
+        });
+        card = card
+            .replace(/<button type="button" class="spoiler-btn"[\s\S]*?<\/button>/, '')
+            .replace('<div class="m-foot"><span class="m-tv"></span></div>', '')
+            .replace(/^<div class="([^"]*)">/, (_, c) => `<article class="${c} show-score archive-match-card" data-match-players="${matchPlayerIdsStr}">`)
+            .replace(/<\/div>$/, () => `<div class="a-players">${playersHtml}
+                </div></article>`);
         htmlContent += `
-            <article class="archive-match-card" data-match-players="${matchPlayerIdsStr}">
-                <div class="archive-info">${leagueName} | ${jstTime} (日本時間)</div>
-                <div class="archive-score-board">
-                    <div class="archive-team">${homeName}</div>
-                    <div class="archive-score">${scoreText}</div>
-                    <div class="archive-team">${awayName}</div>
-                </div>
-                <div class="archive-players">
-                    ${playersHtml}
-                </div>
-            </article>
-        `;
+        ${card}
+`;
     });
 
     htmlContent += `
@@ -273,9 +262,6 @@ validDates.forEach((targetDate, index) => {
     <script src="../../auth.js"></script> <!-- Firebase の初期化と、ログイン中の最推しの判定（isFavoritePlayer） -->
     <script>
         document.addEventListener("DOMContentLoaded", () => {
-            const savedTheme = localStorage.getItem('shioya_theme');
-            if (savedTheme) document.body.className = savedTheme;
-
             fetch('../../japanese_players.json').then(res => res.json()).then(playerDict => {
                 firebase.auth().onAuthStateChanged(async (user) => {
                     if (user) {
@@ -299,6 +285,10 @@ validDates.forEach((targetDate, index) => {
                                     document.querySelectorAll('.archive-match-card').forEach(card => {
                                         if (card.getAttribute('data-match-players').includes(favFullName)) {
                                             card.classList.add('favorite-shine');
+                                            // 最推しの選手の名前だけ色を変える（common.css の .jp-name.is-fav）
+                                            card.querySelectorAll('.a-player').forEach(row => {
+                                                if (row.getAttribute('data-player-name') === favFullName) row.querySelector('.jp-name').classList.add('is-fav');
+                                            });
                                         }
                                     });
                                 }
@@ -340,8 +330,8 @@ const calendarHtmlPath = path.join(BASE_DIR, 'archive', 'index.html');
 const datesByMonth = {};
 [...validDates].reverse().forEach(d => (datesByMonth[d.slice(0, 6)] = datesByMonth[d.slice(0, 6)] || []).push(d));
 const monthLinksHtml = Object.entries(datesByMonth).sort((a, b) => b[0].localeCompare(a[0])).map(([ym, ds]) => `
-            <h3 style="font-size: 0.95rem; margin: 12px 0 2px; color: #432517;">${ym.slice(0, 4)}年${+ym.slice(4)}月</h3>
-            <div style="font-size: 0.85rem; line-height: 2;">${ds.reverse().map(d => `<a href="${d}/index.html" style="color: #8b4513; margin-right: 10px; white-space: nowrap;">${+d.slice(4, 6)}/${+d.slice(6)}</a>`).join(' ')}</div>`).join('');
+            <h3 class="month-links-h">${ym.slice(0, 4)}年${+ym.slice(4)}月</h3>
+            <div class="month-links">${ds.reverse().map(d => `<a href="${d}/index.html">${+d.slice(4, 6)}/${+d.slice(6)}</a>`).join(' ')}</div>`).join('');
 let calendarHtmlContent = `<!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -350,40 +340,46 @@ let calendarHtmlContent = `<!DOCTYPE html>
     <meta name="description" content="海外で活躍する日本人サッカー選手の過去の試合結果・成績をカレンダーから確認できます。">
     <title>海外サッカー日本人選手の過去の試合結果（日付別） | しおやフットボール</title>
     <link rel="canonical" href="https://football.shioya-soft.com/archive/">
+    <script src="../theme.js"></script>
     <link rel="stylesheet" href="../common.css">
     <style>
-        .calendar-container { width: 95%; max-width: 600px; margin: 20px auto 40px; background: rgba(255,255,255,0.8); border: 4px solid #8b4513; border-radius: 12px; padding: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
-        .month-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; font-weight: bold; color: #432517; font-size: 1.3rem; }
-        .month-btn { background: #8b4513; color: #ECDBBF; border: none; padding: 8px 15px; border-radius: 8px; cursor: pointer; font-weight: bold; font-family: inherit; }
-        .month-btn:active { transform: scale(0.95); }
-        .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; text-align: center; margin-bottom: 10px; }
-        .day-header { font-weight: bold; color: #8b4513; padding: 5px 0; border-bottom: 2px dashed #8b4513; margin-bottom: 5px; }
-        .day-cell { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; border-radius: 8px; font-weight: bold; color: #333; position: relative; }
-        .day-empty { background: transparent; }
-        .day-active { background: #fff8dc; border: 2px solid #8b4513; color: #432517; cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.2); text-decoration: none; display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
-        .day-active:hover { background: #ffecb3; }
-        .day-active:active { transform: scale(0.95); }
-        .day-inactive { background: rgba(0,0,0,0.05); color: #999; border: 1px dashed #ccc; }
-        .favorite-shine-day { background: linear-gradient(145deg, #fff3e0, #ffecb3) !important; border: 3px solid #ffd700 !important; color: #e91e63 !important; font-weight: 900 !important; box-shadow: 0 0 10px rgba(255, 215, 0, 0.8) !important; z-index: 10; transform: scale(1.05); }
-        .favorite-shine-day::after { content: '★'; position: absolute; top: -8px; right: -5px; font-size: 0.8rem; color: #e91e63; text-shadow: 1px 1px 0 #ffd700; }
+        /* カレンダーだけのスタイル（2026-12-17 作り直し：箱をやめ、線で区切る） */
+        .calendar-container { max-width: 560px; margin: 0 auto; padding: 14px 18px 18px; border-bottom: 1px solid var(--line); }
+        .month-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 1.15rem; }
+        .month-btn.btn-sub { width: auto; display: inline-flex; min-height: 34px; padding: 0 12px; font-size: 0.8rem; }
+        .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+        .day-header { color: var(--sub); font-size: 0.8rem; padding: 4px 0 6px; border-bottom: 1px solid var(--line); margin-bottom: 4px; }
+        .day-cell { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; position: relative; }
+        .day-empty { background: none; }
+        /* 日本人選手の出場があった日：数字を太く、下に印の点（押すとその日のページへ） */
+        .day-active { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; position: relative; border-radius: 50%; color: var(--text); font-weight: bold; text-decoration: none; cursor: pointer; }
+        .day-active::after { content: ''; position: absolute; bottom: 12%; left: 50%; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: var(--mark); }
+        .day-inactive { color: var(--sub); }
+        /* 最推しの選手が出場した日：印の線の丸と、最推しの色 */
+        .favorite-shine-day { color: var(--fav); border: 2px solid var(--fav-line); }
+        .favorite-shine-day::after { background: var(--fav-line); }
+        .month-links-box h2 { font-size: 1rem; font-weight: normal; margin: 0; }
+        .month-links-h { font-size: 0.9rem; font-weight: normal; color: var(--sub); margin: 12px 0 2px; }
+        .month-links { font-size: 0.85rem; line-height: 2; }
+        .month-links a { margin-right: 10px; white-space: nowrap; }
     </style>
     <script src="/ga.js" defer></script>
 </head>
-<body class="theme-default">
+<body>
     <header class="top-bar">
         <h1>試合結果アーカイブ</h1>
     </header>
     <main>
         <div class="calendar-container">
             <div class="month-header">
-                <button id="prevMonthBtn" class="month-btn">◀ 前月</button>
+                <button id="prevMonthBtn" class="month-btn btn-sub">前の月</button>
                 <div id="currentMonthLabel"></div>
-                <button id="nextMonthBtn" class="month-btn">次月 ▶</button>
+                <button id="nextMonthBtn" class="month-btn btn-sub">次の月</button>
             </div>
             <div class="calendar-grid" id="calendarGrid"></div>
         </div>
-        <div class="calendar-container" style="color: #333;">
-            <h2 style="font-size: 1rem; margin: 0; color: #432517;">日付から探す</h2>${monthLinksHtml}
+        <div class="calendar-container month-links-box">
+            <h2>日付から探す</h2>${monthLinksHtml}
         </div>
     </main>
     <div class="bottom-menu">
@@ -402,8 +398,6 @@ let calendarHtmlContent = `<!DOCTYPE html>
         const playerAppearanceMap = ${JSON.stringify(playerAppearanceMap)};
         let currentYear = 0, currentMonth = 0, favoritePlayerName = "";
         document.addEventListener("DOMContentLoaded", () => {
-            const savedTheme = localStorage.getItem('shioya_theme');
-            if (savedTheme) document.body.className = savedTheme;
             if (validDates.length > 0) {
                 const latestDateStr = validDates[validDates.length - 1];
                 currentYear = parseInt(latestDateStr.substring(0, 4), 10);
@@ -465,7 +459,7 @@ let calendarHtmlContent = `<!DOCTYPE html>
                     }
                     cell.appendChild(link);
                 } else {
-                    const div = document.createElement('div'); div.className = 'day-inactive day-cell'; div.style.width = '100%'; div.textContent = day; cell.appendChild(div);
+                    const div = document.createElement('div'); div.className = 'day-inactive'; div.textContent = day; cell.appendChild(div);
                 }
                 grid.appendChild(cell);
             }

@@ -7,91 +7,53 @@
     <title>日本人選手一覧 | しおやフットボール</title>
     
     
+    <script src="theme.js"></script>
     <link rel="stylesheet" href="common.css">
 
     <style>
+        /* players.html だけのスタイル（2026-12-17 作り直し：箱をやめ、線で区切る。最推しは common.css の .favorite-shine） */
+        .back-btn svg { width: 22px; height: 22px; display: block; }
         .players-container {
-            padding: 15px;
-            padding-bottom: 120px; /* 下部メニューの余白 */
-            max-width: 500px;
+            padding-bottom: calc(160px + env(safe-area-inset-bottom)); /* 下部メニュー（広告の場所を含む）とかぶらないように */
+            max-width: 560px;
             margin: 0 auto;
         }
+        .players-lead {
+            margin: 0; padding: 14px 18px; border-bottom: 1px solid var(--line);
+            text-align: center; color: var(--sub); font-size: 0.9rem; line-height: 1.6;
+        }
+        .players-lead small { font-size: 0.8rem; }
 
         .player-card {
-            background: #ECDBBF;
-            border: 2px solid #8b4513;
-            border-radius: 10px;
-            padding: 15px;
-            margin-bottom: 12px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            display: flex; justify-content: space-between; align-items: center; gap: 12px;
+            padding: 10px 18px; border-bottom: 1px solid var(--line);
         }
-
-        .club-name {
-            color: #8b4513;
-            font-size: 0.85rem;
-            font-weight: bold;
-        }
-
-        .player-name {
-            font-size: 1.3rem;
-            font-weight: bold;
-            color: #432517;
-            margin-top: 3px;
-        }
+        .club-name { color: var(--sub); font-size: 0.8rem; }
+        .player-name { font-size: 1.1rem; color: var(--text); margin-top: 2px; }
 
         .fav-button {
-            background: linear-gradient(to bottom, #e91e63, #c2185b);
-            color: white;
-            border: 2px solid #880e4f;
-            padding: 10px 15px;
-            border-radius: 20px;
-            font-weight: bold;
-            font-size: 0.9rem;
-            cursor: pointer;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.4);
+            flex: 0 0 auto; background: none; color: var(--text); border: 1px solid var(--line);
+            padding: 6px 12px; border-radius: 8px; font-size: 0.85rem; cursor: pointer; font-family: inherit;
         }
-        .fav-button:active {
-            transform: scale(0.95);
-        }
-
-        /* --- ここから追加：最推し用の特別スタイル --- */
-        .player-card.active-favorite {
-            background: #FFF8E7; /* 少し明るい背景色 */
-            border: 3px solid #e91e63; /* 推しカラー（ピンク）の太枠 */
-            box-shadow: 0 0 10px rgba(233, 30, 99, 0.4); /* ぼんやり光らせる */
-        }
-
-        .fav-button.current-btn {
-            background: #8b4513; /* 茶色にして落ち着かせる */
-            border: 2px solid #5D4037;
-            pointer-events: none; /* クリック不可にする */
-            box-shadow: none;
-        }
-        /* --- 追加ここまで --- */
+        /* 今の最推し：押せない印 */
+        .fav-button.current-btn { border-color: var(--fav-line); color: var(--fav); pointer-events: none; }
     </style>
     <script src="/ga.js" defer></script>
 </head>
 <body>
-    <script>
-        const savedTheme = localStorage.getItem('shioya_theme');
-        if (savedTheme) document.body.className = savedTheme;
-    </script>
 
     <header class="top-bar">
-        <button class="menu-icon-btn" onclick="location.href='mypage.html'">◀</button>
+        <button class="menu-icon-btn back-btn" onclick="location.href='mypage.html'" aria-label="戻る"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
         <h1>選手一覧</h1>
     </header>
 
     <main class="players-container">
-        <p style="text-align: center; color: #ECDBBF; font-size: 0.9rem; font-weight: bold;">
+        <p class="players-lead">
             最推しに設定する選手を選んでください。<br>
-            <span style="font-size: 0.8rem;">（初回は無料、2回目以降は 100G 消費します）</span>
+            <small>（初回は無料、2回目以降は 100G 消費します）</small>
         </p>
-        
-        <div id="player-list" style="text-align: center; color: #ECDBBF;">読み込み中...</div>
+
+        <div id="player-list"><p class="empty-note">読み込み中...</p></div>
     </main>
 
     <div class="bottom-menu">

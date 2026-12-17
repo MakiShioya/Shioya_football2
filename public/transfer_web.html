@@ -12,112 +12,57 @@
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adscontainers.js?client=ca-pub-4686002256203931" crossorigin="anonymous"></script>
     <link rel="preload" href="font/split/shioya-hand.0.woff2" as="font" type="font/woff2" crossorigin>
     
+    <script src="theme.js"></script>
     <link rel="stylesheet" href="common.css">
 
     <style>
-        /* transfer.html 固有のスタイル（フィルター、移籍カード） */
-        main {
-    /* 移籍情報のリストが最後まできれいに見えるように余白を確保 */
-    padding-bottom: 250px !important;
-}
-
-/* 移籍カード同士の余白を整える */
-.transfer-card {
-    border: 3px solid #8b4513; 
-    padding: 15px; 
-    margin: 15px auto; /* 上下のマージンを15pxで統一 */
-    width: 95%; 
-    max-width: 500px; 
-    border-radius: 12px; 
-    box-shadow: 0 4px 6px rgba(0,0,0,0.3); 
-    color: #333; 
-    position: relative;
-}
-        
+        /* transfer.html だけのスタイル（2026-12-17 作り直し：箱をやめ、線で区切る） */
         .control-panel {
-            background: #fff8dc; border: 3px solid #8b4513; border-radius: 12px;
-            margin: 15px auto; padding: 15px; width: 95%; max-width: 500px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.3); display: flex; flex-direction: column; gap: 10px;
+            max-width: 560px; margin: 0 auto; padding: 10px 18px;
+            border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px;
         }
-
-        .control-select {
-            padding: 10px; border-radius: 8px; border: 2px solid #8b4513; font-size: 1rem;
-            width: 100%; background-color: #ECDBBF; color: #333; font-weight: bold;
+        .control-select, .control-select-three {
+            background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 6px;
+            font-family: inherit;
         }
+        .control-select { width: 100%; padding: 8px 10px; font-size: 16px; } /* 16px 未満だと iPhone で拡大されるため */
+        .control-select::placeholder { color: var(--sub); }
+        .filter-row-three { display: flex; gap: 6px; width: 100%; }
+        .control-select-three { flex: 1; min-width: 0; padding: 5px 4px; font-size: 0.85rem; }
 
-        /* 移籍カードのスタイル */
-        .transfer-card {
-            border: 3px solid #8b4513; padding: 15px; margin: 15px auto;
-            width: 95%; max-width: 500px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.3);
-            color: #333; position: relative;
-        }
+        #transfer-list { max-width: 560px; margin: 0 auto; }
 
-        /* ステータスによる背景色の出し分け */
-        .status-rumor { background-color: #fdf5e6; } 
-        .status-confirmed { background-color: #e6fdf5; } 
+        /* 移籍1件：箱にせず、下の線で区切る */
+        .transfer-card { padding: 12px 18px 14px; border-bottom: 1px solid var(--line); }
+        .card-header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+        .player-name { font-size: 1.15rem; color: var(--accent); }
+        .update-time { margin-left: auto; font-size: 0.75rem; color: var(--sub); white-space: nowrap; }
 
-        .card-header {
-            display: flex; justify-content: space-between; align-items: center;
-            border-bottom: 2px dashed rgba(139, 69, 19, 0.3); padding-bottom: 8px; margin-bottom: 12px;
-        }
-
-        .player-name { font-size: 1.3rem; font-weight: bold; color: #432517; }
-
-        /* 噂・確定のバッジ */
+        /* 確定・噂の印：確定は「よい知らせ」の色の線、噂は点線 */
         .status-badge {
-            font-size: 0.8rem; padding: 4px 10px; border-radius: 12px; font-weight: bold;
-            color: white; text-shadow: 1px 1px 1px rgba(0,0,0,0.5);
+            flex: 0 0 auto; font-size: 0.75rem; line-height: 1.6; padding: 0 8px; border-radius: 4px; white-space: nowrap;
         }
-        .badge-rumor { background-color: #d35400; } 
-        .badge-confirmed { background-color: #27ae60; } 
+        .badge-confirmed { color: var(--good); border: 1px solid var(--good); }
+        .badge-rumor { color: var(--sub); border: 1px dashed var(--sub); }
 
-        .update-time { font-size: 0.75rem; color: #666; text-align: right; margin-bottom: 8px; }
-
-        .club-list { list-style: none; padding: 0; margin: 0; }
-        .club-item { font-size: 1.1rem; font-weight: bold; margin-bottom: 5px; display: flex; align-items: center; gap: 8px; }
-
-        /* アクティブボタンの強調 */
-        .btn-transfer { border-color: white !important; }
-
-        /* 3列横並び用のコンテナ */
-.filter-row-three {
-    display: flex;
-    justify-content: space-between;
-    gap: 5px;
-    width: 100%;
-}
-
-/* 3列横並び用のセレクトボックススタイル */
-.control-select-three {
-    flex: 1;
-    min-width: 0; /* 幅がはみ出るのを防ぐ */
-    padding: 8px 2px;
-    border-radius: 8px;
-    border: 2px solid #8b4513;
-    font-size: 0.85rem;
-    background-color: #ECDBBF;
-    color: #333;
-    font-weight: bold;
-    text-align: center;
-}
+        .club-list { list-style: none; padding: 0; margin: 6px 0 0; }
+        .club-item { font-size: 1.05rem; margin-top: 2px; }
+        .club-league { margin-left: 8px; font-size: 0.8rem; color: var(--sub); }
+        .transfer-comment { margin-top: 6px; font-size: 0.85rem; color: var(--sub); line-height: 1.5; }
     </style>
     <script src="/ga.js" defer></script>
 </head>
 <body>
-    <script>
-        const savedTheme = localStorage.getItem('shioya_theme');
-        if (savedTheme) document.body.className = savedTheme;
-    </script>
 
     <header class="top-bar">
         <button class="menu-icon-btn" onclick="openNavModal()">☰</button>
         <h1>移籍情報</h1>
         <!-- ▼ アカウントアイコンを追加 ▼ -->
-        <button id="accountIconBtn" class="account-icon-btn" onclick="handleAccountClick()">👤</button>
+        <button id="accountIconBtn" class="account-icon-btn" onclick="handleAccountClick()" aria-label="アカウント"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></button>
     </header>
 
     <div class="control-panel">
-        <input type="text" id="player-search" class="control-select" placeholder="選手名で検索..." style="background-color: #ffffff; font-weight: normal; box-sizing: border-box; margin-bottom: 5px;">
+        <input type="text" id="player-search" class="control-select" placeholder="選手名で検索">
         
         <div class="filter-row-three">
             <select id="status-filter" class="control-select-three">
@@ -148,661 +93,415 @@
 
     <main id="transfer-list">
 
-            <div class="transfer-card status-confirmed" data-status="確定" data-leagues="スペイン２部" data-time="2026/09/29 23:59" data-player="伊藤涼太郎">
-                <div class="update-time">更新: 2026/09/29 23:59</div>
+            <div class="transfer-card" data-status="確定" data-leagues="スペイン２部" data-time="2026/09/29 23:59" data-player="伊藤涼太郎">
                 <div class="card-header">
                     <span class="player-name">🇯🇵 伊藤涼太郎</span>
                     <span class="status-badge badge-confirmed">確定</span>
+                    <span class="update-time">更新 2026/09/29 23:59</span>
                 </div>
-                <ul class="club-list">
-                    <li class="club-item">➡ バリャドリード</li>
-                </ul>
-                
-            <div class="transfer-comment" style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed rgba(139,69,19,0.2); font-size: 0.85rem; color: #555; line-height: 1.4; text-align: left;">
-                2026年09月29日、シント＝トロイデン退団後のフリーでの加入が公式発表（2027年夏まで）。
+                <ul class="club-list"><li class="club-item">→ バリャドリード<span class="club-league">スペイン２部</span></li></ul>
+                <div class="transfer-comment">2026年09月29日、シント＝トロイデン退団後のフリーでの加入が公式発表（2027年夏まで）。</div>
             </div>
-            </div>
-        
 
-            <div class="transfer-card status-confirmed" data-status="確定" data-leagues="Jリーグ" data-time="2026/09/17 23:59" data-player="藤本寛也">
-                <div class="update-time">更新: 2026/09/17 23:59</div>
+            <div class="transfer-card" data-status="確定" data-leagues="Jリーグ" data-time="2026/09/17 23:59" data-player="藤本寛也">
                 <div class="card-header">
                     <span class="player-name">🇯🇵 藤本寛也</span>
                     <span class="status-badge badge-confirmed">確定</span>
+                    <span class="update-time">更新 2026/09/17 23:59</span>
                 </div>
-                <ul class="club-list">
-                    <li class="club-item">➡ 東京ヴェルディ</li>
-                </ul>
-                
-            <div class="transfer-comment" style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed rgba(139,69,19,0.2); font-size: 0.85rem; color: #555; line-height: 1.4; text-align: left;">
-                2026年09月17日、バーミンガムから東京ヴェルディへの期限付き移籍（2027年6月30日まで）が公式発表。古巣への復帰。
+                <ul class="club-list"><li class="club-item">→ 東京ヴェルディ<span class="club-league">Jリーグ</span></li></ul>
+                <div class="transfer-comment">2026年09月17日、バーミンガムから東京ヴェルディへの期限付き移籍（2027年6月30日まで）が公式発表。古巣への復帰。</div>
             </div>
-            </div>
-        
 
-            <div class="transfer-card status-confirmed" data-status="確定" data-leagues="ベルギー１部" data-time="2026/09/03 23:59" data-player="名和田我空">
-                <div class="update-time">更新: 2026/09/03 23:59</div>
+            <div class="transfer-card" data-status="確定" data-leagues="ベルギー１部" data-time="2026/09/03 23:59" data-player="名和田我空">
                 <div class="card-header">
                     <span class="player-name">🇯🇵 名和田我空</span>
                     <span class="status-badge badge-confirmed">確定</span>
+                    <span class="update-time">更新 2026/09/03 23:59</span>
                 </div>
-                <ul class="club-list">
-                    <li class="club-item">➡ シャルルロワ</li>
-                </ul>
-                
-            <div class="transfer-comment" style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed rgba(139,69,19,0.2); font-size: 0.85rem; color: #555; line-height: 1.4; text-align: left;">
-                2026年09月03日、レンタル移籍が公式発表。
+                <ul class="club-list"><li class="club-item">→ シャルルロワ<span class="club-league">ベルギー１部</span></li></ul>
+                <div class="transfer-comment">2026年09月03日、レンタル移籍が公式発表。</div>
             </div>
-            </div>
-        
 
-            <div class="transfer-card status-confirmed" data-status="確定" data-leagues="リーグアン" data-time="2026/09/02 23:59" data-player="中村敬斗">
-                <div class="update-time">更新: 2026/09/02 23:59</div>
+            <div class="transfer-card" data-status="確定" data-leagues="リーグアン" data-time="2026/09/02 23:59" data-player="中村敬斗">
                 <div class="card-header">
                     <span class="player-name">🇯🇵 中村敬斗</span>
                     <span class="status-badge badge-confirmed">確定</span>
+                    <span class="update-time">更新 2026/09/02 23:59</span>
                 </div>
-                <ul class="club-list">
-                    <li class="club-item">➡ リヨン</li>
-                </ul>
-                
-            <div class="transfer-comment" style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed rgba(139,69,19,0.2); font-size: 0.85rem; color: #555; line-height: 1.4; text-align: left;">
-                2026年09月02日、完全移籍が公式発表。
+                <ul class="club-list"><li class="club-item">→ リヨン<span class="club-league">リーグアン</span></li></ul>
+                <div class="transfer-comment">2026年09月02日、完全移籍が公式発表。</div>
             </div>
-            </div>
-        
 
-            <div class="transfer-card status-confirmed" data-status="確定" data-leagues="イングランド２部" data-time="2026/09/01 23:59" data-player="旗手怜央">
-                <div class="update-time">更新: 2026/09/01 23:59</div>
+            <div class="transfer-card" data-status="確定" data-leagues="イングランド２部" data-time="2026/09/01 23:59" data-player="旗手怜央">
                 <div class="card-header">
                     <span class="player-name">🇯🇵 旗手怜央</span>
                     <span class="status-badge badge-confirmed">確定</span>
+                    <span class="update-time">更新 2026/09/01 23:59</span>
                 </div>
-                <ul class="club-list">
-                    <li class="club-item">➡ バーンリー</li>
-                </ul>
-                
-            <div class="transfer-comment" style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed rgba(139,69,19,0.2); font-size: 0.85rem; color: #555; line-height: 1.4; text-align: left;">
-                2026年09月01日、完全移籍が公式発表。
+                <ul class="club-list"><li class="club-item">→ バーンリー<span class="club-league">イングランド２部</span></li></ul>
+                <div class="transfer-comment">2026年09月01日、完全移籍が公式発表。</div>
             </div>
-            </div>
-        
 
-            <div class="transfer-card status-confirmed" data-status="確定" data-leagues="セリエA" data-time="2026/09/01 23:59" data-player="菅原由勢">
-                <div class="update-time">更新: 2026/09/01 23:59</div>
+            <div class="transfer-card" data-status="確定" data-leagues="セリエA" data-time="2026/09/01 23:59" data-player="菅原由勢">
                 <div class="card-header">
                     <span class="player-name">🇯🇵 菅原由勢</span>
                     <span class="status-badge badge-confirmed">確定</span>
+                    <span class="update-time">更新 2026/09/01 23:59</span>
                 </div>
-                <ul class="club-list">
-                    <li class="club-item">➡ カリアリ</li>
-                </ul>
-                
-            <div class="transfer-comment" style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed rgba(139,69,19,0.2); font-size: 0.85rem; color: #555; line-height: 1.4; text-align: left;">
-                2026年09月01日、レンタル移籍が公式発表。
+                <ul class="club-list"><li class="club-item">→ カリアリ<span class="club-league">セリエA</span></li></ul>
+                <div class="transfer-comment">2026年09月01日、レンタル移籍が公式発表。</div>
             </div>
-            </div>
-        
 
-            <div class="transfer-card status-confirmed" data-status="確定" data-leagues="ベルギー１部" data-time="2026/09/01 23:59" data-player="高井幸大">
-                <div class="update-time">更新: 2026/09/01 23:59</div>
+            <div class="transfer-card" data-status="確定" data-leagues="ベルギー１部" data-time="2026/09/01 23:59" data-player="高井幸大">
                 <div class="card-header">
                     <span class="player-name">🇯🇵 高井幸大</span>
                     <span class="status-badge badge-confirmed">確定</span>
+                    <span class="update-time">更新 2026/09/01 23:59</span>
                 </div>
-                <ul class="club-list">
-                    <li class="club-item">➡ シント・トロイデン</li>
-                </ul>
-                
-            <div class="transfer-comment" style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed rgba(139,69,19,0.2); font-size: 0.85rem; color: #555; line-height: 1.4; text-align: left;">
-                2026年09月01日、レンタル移籍が公式発表。
+                <ul class="club-list"><li class="club-item">→ シント・トロイデン<span class="club-league">ベルギー１部</span></li></ul>
+                <div class="transfer-comment">2026年09月01日、レンタル移籍が公式発表。</div>
             </div>
-            </div>
-        
 
-            <div class="transfer-card status-confirmed" data-status="確定" data-leagues="リーグアン" data-time="2026/08/31 23:59" data-player="上田綺世">
-                <div class="update-time">更新: 2026/08/31 23:59</div>
+            <div class="transfer-card" data-status="確定" data-leagues="リーグアン" data-time="2026/08/31 23:59" data-player="上田綺世">
                 <div class="card-header">
                     <span class="player-name">🇯🇵 上田綺世</span>
                     <span class="status-badge badge-confirmed">確定</span>
+                    <span class="update-time">更新 2026/08/31 23:59</span>
                 </div>
-                <ul class="club-list">
-                    <li class="club-item">➡ リール</li>
-                </ul>
-                
-            <div class="transfer-comment" style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed rgba(139,69,19,0.2); font-size: 0.85rem; color: #555; line-height: 1.4; text-align: left;">
-                2026年08月31日、完全移籍が公式発表。
+                <ul class="club-list"><li class="club-item">→ リール<span class="club-league">リーグアン</span></li></ul>
+                <div class="transfer-comment">2026年08月31日、完全移籍が公式発表。</div>
             </div>
-            </div>
-        
 
-            <div class="transfer-card status-confirmed" data-status="確定" data-leagues="イングランド２部" data-time="2026/08/20 23:59" data-player="伊藤敦樹">
-                <div class="update-time">更新: 2026/08/20 23:59</div>
+            <div class="transfer-card" data-status="確定" data-leagues="イングランド２部" data-time="2026/08/20 23:59" data-player="伊藤敦樹">
                 <div class="card-header">
                     <span class="player-name">🇯🇵 伊藤敦樹</span>
                     <span class="status-badge badge-confirmed">確定</span>
+                    <span class="update-time">更新 2026/08/20 23:59</span>
                 </div>
-                <ul class="club-list">
-                    <li class="club-item">➡ ボルトン・ワンダラーズ</li>
-                </ul>
-                
-            <div class="transfer-comment" style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed rgba(139,69,19,0.2); font-size: 0.85rem; color: #555; line-height: 1.4; text-align: left;">
-                2026年08月28日、完全移籍が公式発表。
+                <ul class="club-list"><li class="club-item">→ ボルトン・ワンダラーズ<span class="club-league">イングランド２部</span></li></ul>
+                <div class="transfer-comment">2026年08月28日、完全移籍が公式発表。</div>
             </div>
-            </div>
-        
 
-            <div class="transfer-card status-confirmed" data-status="確定" data-leagues="ブンデス" data-time="2026/08/20 23:59" data-player="板倉滉">
-                <div class="update-time">更新: 2026/08/20 23:59</div>
+            <div class="transfer-card" data-status="確定" data-leagues="ブンデス" data-time="2026/08/20 23:59" data-player="板倉滉">
                 <div class="card-header">
                     <span class="player-name">🇯🇵 板倉滉</span>
                     <span class="status-badge badge-confirmed">確定</span>
+                    <span class="update-time">更新 2026/08/20 23:59</span>
                 </div>
-                <ul class="club-list">
-                    <li class="club-item">➡ ボルシアMG</li>
-                </ul>
-                
-            <div class="transfer-comment" style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed rgba(139,69,19,0.2); font-size: 0.85rem; color: #555; line-height: 1.4; text-align: left;">
-                2026年08月20日、完全移籍が公式発表。
+                <ul class="club-list"><li class="club-item">→ ボルシアMG<span class="club-league">ブンデス</span></li></ul>
+                <div class="transfer-comment">2026年08月20日、完全移籍が公式発表。</div>
             </div>
-            </div>
-        
 
-            <div class="transfer-card status-confirmed" data-status="確定" data-leagues="プレミア" data-time="2026/08/19 23:59" data-player="鈴木彩艶">
-                <div class="update-time">更新: 2026/08/19 23:59</div>
+            <div class="transfer-card" data-status="確定" data-leagues="プレミア" data-time="2026/08/19 23:59" data-player="鈴木彩艶">
                 <div class="card-header">
                     <span class="player-name">🇯🇵 鈴木彩艶</span>
                     <span class="status-badge badge-confirmed">確定</span>
+                    <span class="update-time">更新 2026/08/19 23:59</span>
                 </div>
-                <ul class="club-list">
-                    <li class="club-item">➡ アストン・ヴィラ</li>
-                </ul>
-                
-            <div class="transfer-comment" style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed rgba(139,69,19,0.2); font-size: 0.85rem; color: #555; line-height: 1.4; text-align: left;">
-                2026年08月19日、完全移籍が公式発表。
+                <ul class="club-list"><li class="club-item">→ アストン・ヴィラ<span class="club-league">プレミア</span></li></ul>
+                <div class="transfer-comment">2026年08月19日、完全移籍が公式発表。</div>
             </div>
-            </div>
-        
 
-            <div class="transfer-card status-confirmed" data-status="確定" data-leagues="Jリーグ" data-time="2026/08/16 23:59" data-player="瀬古樹">
-                <div class="update-time">更新: 2026/08/16 23:59</div>
+            <div class="transfer-card" data-status="確定" data-leagues="Jリーグ" data-time="2026/08/16 23:59" data-player="瀬古樹">
                 <div class="card-header">
                     <span class="player-name">🇯🇵 瀬古樹</span>
                     <span class="status-badge badge-confirmed">確定</span>
+                    <span class="update-time">更新 2026/08/16 23:59</span>
                 </div>
-                <ul class="club-list">
-                    <li class="club-item">➡ 浦和レッズ</li>
-                </ul>
-                
-            <div class="transfer-comment" style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed rgba(139,69,19,0.2); font-size: 0.85rem; color: #555; line-height: 1.4; text-align: left;">
-                2026年08月16日、ストーク・シティから浦和レッズへの完全移籍が公式発表。2季ぶりのJリーグ復帰。
+                <ul class="club-list"><li class="club-item">→ 浦和レッズ<span class="club-league">Jリーグ</span></li></ul>
+                <div class="transfer-comment">2026年08月16日、ストーク・シティから浦和レッズへの完全移籍が公式発表。2季ぶりのJリーグ復帰。</div>
             </div>
-            </div>
-        
 
-            <div class="transfer-card status-confirmed" data-status="確定" data-leagues="ドイツ２部" data-time="2026/08/12 23:59" data-player="高橋仁胡">
-                <div class="update-time">更新: 2026/08/12 23:59</div>
+            <div class="transfer-card" data-status="確定" data-leagues="ドイツ２部" data-time="2026/08/12 23:59" data-player="高橋仁胡">
                 <div class="card-header">
                     <span class="player-name">🇯🇵 高橋仁胡</span>
                     <span class="status-badge badge-confirmed">確定</span>
+                    <span class="update-time">更新 2026/08/12 23:59</span>
                 </div>
-                <ul class="club-list">
-                    <li class="club-item">➡ ホルシュタイン・キール</li>
-                </ul>
-                
-            <div class="transfer-comment" style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed rgba(139,69,19,0.2); font-size: 0.85rem; color: #555; line-height: 1.4; text-align: left;">
-                2026年08月12日、レンタル移籍が公式発表。
+                <ul class="club-list"><li class="club-item">→ ホルシュタイン・キール<span class="club-league">ドイツ２部</span></li></ul>
+                <div class="transfer-comment">2026年08月12日、レンタル移籍が公式発表。</div>
             </div>
-            </div>
-        
 
-            <div class="transfer-card status-confirmed" data-status="確定" data-leagues="オランダ１部" data-time="2026/08/08 23:59" data-player="佐野航大">
-                <div class="update-time">更新: 2026/08/08 23:59</div>
+            <div class="transfer-card" data-status="確定" data-leagues="オランダ１部" data-time="2026/08/08 23:59" data-player="佐野航大">
                 <div class="card-header">
                     <span class="player-name">🇯🇵 佐野航大</span>
                     <span class="status-badge badge-confirmed">確定</span>
+                    <span class="update-time">更新 2026/08/08 23:59</span>
                 </div>
-                <ul class="club-list">
-                    <li class="club-item">➡ PSV</li>
-                </ul>
-                
-            <div class="transfer-comment" style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed rgba(139,69,19,0.2); font-size: 0.85rem; color: #555; line-height: 1.4; text-align: left;">
-                2026年08月08日、完全移籍が公式発表。
+                <ul class="club-list"><li class="club-item">→ PSV<span class="club-league">オランダ１部</span></li></ul>
+                <div class="transfer-comment">2026年08月08日、完全移籍が公式発表。</div>
             </div>
-            </div>
-        
 
-            <div class="transfer-card status-confirmed" data-status="確定" data-leagues="プレミア" data-time="2026/08/06 23:59" data-player="冨安健洋">
-                <div class="update-time">更新: 2026/08/06 23:59</div>
+            <div class="transfer-card" data-status="確定" data-leagues="プレミア" data-time="2026/08/06 23:59" data-player="冨安健洋">
                 <div class="card-header">
                     <span class="player-name">🇯🇵 冨安健洋</span>
                     <span class="status-badge badge-confirmed">確定</span>
+                    <span class="update-time">更新 2026/08/06 23:59</span>
                 </div>
-                <ul class="club-list">
-                    <li class="club-item">➡ クリスタル・パレス</li>
-                </ul>
-                
-            <div class="transfer-comment" style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed rgba(139,69,19,0.2); font-size: 0.85rem; color: #555; line-height: 1.4; text-align: left;">
-                2026年08月06日、フリーからの獲得が公式発表。
+                <ul class="club-list"><li class="club-item">→ クリスタル・パレス<span class="club-league">プレミア</span></li></ul>
+                <div class="transfer-comment">2026年08月06日、フリーからの獲得が公式発表。</div>
             </div>
-            </div>
-        
 
-            <div class="transfer-card status-confirmed" data-status="確定" data-leagues="ポルトガル１部" data-time="2026/08/05 23:59" data-player="中島翔哉">
-                <div class="update-time">更新: 2026/08/05 23:59</div>
+            <div class="transfer-card" data-status="確定" data-leagues="ポルトガル１部" data-time="2026/08/05 23:59" data-player="中島翔哉">
                 <div class="card-header">
                     <span class="player-name">🇯🇵 中島翔哉</span>
                     <span class="status-badge badge-confirmed">確定</span>
+                    <span class="update-time">更新 2026/08/05 23:59</span>
                 </div>
-                <ul class="club-list">
-                    <li class="club-item">➡ ポルティモネンセ</li>
-                </ul>
-                
-            <div class="transfer-comment" style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed rgba(139,69,19,0.2); font-size: 0.85rem; color: #555; line-height: 1.4; text-align: left;">
-                2026年08月05日、完全移籍が公式発表。
+                <ul class="club-list"><li class="club-item">→ ポルティモネンセ<span class="club-league">ポルトガル１部</span></li></ul>
+                <div class="transfer-comment">2026年08月05日、完全移籍が公式発表。</div>
             </div>
-            </div>
-        
 
-            <div class="transfer-card status-confirmed" data-status="確定" data-leagues="プレミア" data-time="2026/07/25 23:59" data-player="前田大然">
-                <div class="update-time">更新: 2026/07/25 23:59</div>
+            <div class="transfer-card" data-status="確定" data-leagues="プレミア" data-time="2026/07/25 23:59" data-player="前田大然">
                 <div class="card-header">
                     <span class="player-name">🇯🇵 前田大然</span>
                     <span class="status-badge badge-confirmed">確定</span>
+                    <span class="update-time">更新 2026/07/25 23:59</span>
                 </div>
-                <ul class="club-list">
-                    <li class="club-item">➡ イプスウィッチ</li>
-                </ul>
-                
-            <div class="transfer-comment" style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed rgba(139,69,19,0.2); font-size: 0.85rem; color: #555; line-height: 1.4; text-align: left;">
-                2026年07月25日、完全移籍が公式発表。
+                <ul class="club-list"><li class="club-item">→ イプスウィッチ<span class="club-league">プレミア</span></li></ul>
+                <div class="transfer-comment">2026年07月25日、完全移籍が公式発表。</div>
             </div>
-            </div>
-        
 
-            <div class="transfer-card status-confirmed" data-status="確定" data-leagues="ブンデス" data-time="2026/07/24 23:59" data-player="橋岡大樹">
-                <div class="update-time">更新: 2026/07/24 23:59</div>
+            <div class="transfer-card" data-status="確定" data-leagues="ブンデス" data-time="2026/07/24 23:59" data-player="橋岡大樹">
                 <div class="card-header">
                     <span class="player-name">🇯🇵 橋岡大樹</span>
                     <span class="status-badge badge-confirmed">確定</span>
+                    <span class="update-time">更新 2026/07/24 23:59</span>
                 </div>
-                <ul class="club-list">
-                    <li class="club-item">➡ ボルシアMG</li>
-                </ul>
-                
-            <div class="transfer-comment" style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed rgba(139,69,19,0.2); font-size: 0.85rem; color: #555; line-height: 1.4; text-align: left;">
-                2026年07月30日、レンタル移籍が公式発表。
+                <ul class="club-list"><li class="club-item">→ ボルシアMG<span class="club-league">ブンデス</span></li></ul>
+                <div class="transfer-comment">2026年07月30日、レンタル移籍が公式発表。</div>
             </div>
-            </div>
-        
 
-            <div class="transfer-card status-confirmed" data-status="確定" data-leagues="プレミア" data-time="2026/07/24 23:59" data-player="守田英正">
-                <div class="update-time">更新: 2026/07/24 23:59</div>
+            <div class="transfer-card" data-status="確定" data-leagues="プレミア" data-time="2026/07/24 23:59" data-player="守田英正">
                 <div class="card-header">
                     <span class="player-name">🇯🇵 守田英正</span>
                     <span class="status-badge badge-confirmed">確定</span>
+                    <span class="update-time">更新 2026/07/24 23:59</span>
                 </div>
-                <ul class="club-list">
-                    <li class="club-item">➡ ハル・シティ</li>
-                </ul>
-                
-            <div class="transfer-comment" style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed rgba(139,69,19,0.2); font-size: 0.85rem; color: #555; line-height: 1.4; text-align: left;">
-                2026年07月24日、完全移籍が公式発表。
+                <ul class="club-list"><li class="club-item">→ ハル・シティ<span class="club-league">プレミア</span></li></ul>
+                <div class="transfer-comment">2026年07月24日、完全移籍が公式発表。</div>
             </div>
-            </div>
-        
 
-            <div class="transfer-card status-confirmed" data-status="確定" data-leagues="ベルギー１部" data-time="2026/07/20 23:59" data-player="荒木遼太郎">
-                <div class="update-time">更新: 2026/07/20 23:59</div>
+            <div class="transfer-card" data-status="確定" data-leagues="ベルギー１部" data-time="2026/07/20 23:59" data-player="荒木遼太郎">
                 <div class="card-header">
                     <span class="player-name">🇯🇵 荒木遼太郎</span>
                     <span class="status-badge badge-confirmed">確定</span>
+                    <span class="update-time">更新 2026/07/20 23:59</span>
                 </div>
-                <ul class="club-list">
-                    <li class="club-item">➡ シント・トロイデン</li>
-                </ul>
-                
-            <div class="transfer-comment" style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed rgba(139,69,19,0.2); font-size: 0.85rem; color: #555; line-height: 1.4; text-align: left;">
-                2026年07月20日、完全移籍が公式発表。
+                <ul class="club-list"><li class="club-item">→ シント・トロイデン<span class="club-league">ベルギー１部</span></li></ul>
+                <div class="transfer-comment">2026年07月20日、完全移籍が公式発表。</div>
             </div>
-            </div>
-        
 
-            <div class="transfer-card status-confirmed" data-status="確定" data-leagues="リーグアン" data-time="2026/07/17 23:59" data-player="中村草太">
-                <div class="update-time">更新: 2026/07/17 23:59</div>
+            <div class="transfer-card" data-status="確定" data-leagues="リーグアン" data-time="2026/07/17 23:59" data-player="中村草太">
                 <div class="card-header">
                     <span class="player-name">🇯🇵 中村草太</span>
                     <span class="status-badge badge-confirmed">確定</span>
+                    <span class="update-time">更新 2026/07/17 23:59</span>
                 </div>
-                <ul class="club-list">
-                    <li class="club-item">➡ ル・アーヴル</li>
-                </ul>
-                
-            <div class="transfer-comment" style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed rgba(139,69,19,0.2); font-size: 0.85rem; color: #555; line-height: 1.4; text-align: left;">
-                2026年07月17日、完全移籍が公式発表。
+                <ul class="club-list"><li class="club-item">→ ル・アーヴル<span class="club-league">リーグアン</span></li></ul>
+                <div class="transfer-comment">2026年07月17日、完全移籍が公式発表。</div>
             </div>
-            </div>
-        
 
-            <div class="transfer-card status-confirmed" data-status="確定" data-leagues="ベルギー１部" data-time="2026/07/17 23:59" data-player="石渡ネルソン">
-                <div class="update-time">更新: 2026/07/17 23:59</div>
+            <div class="transfer-card" data-status="確定" data-leagues="ベルギー１部" data-time="2026/07/17 23:59" data-player="石渡ネルソン">
                 <div class="card-header">
                     <span class="player-name">🇯🇵 石渡ネルソン</span>
                     <span class="status-badge badge-confirmed">確定</span>
+                    <span class="update-time">更新 2026/07/17 23:59</span>
                 </div>
-                <ul class="club-list">
-                    <li class="club-item">➡ シント・トロイデン</li>
-                </ul>
-                
-            <div class="transfer-comment" style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed rgba(139,69,19,0.2); font-size: 0.85rem; color: #555; line-height: 1.4; text-align: left;">
-                2026年07月17日、完全移籍が公式発表。
+                <ul class="club-list"><li class="club-item">→ シント・トロイデン<span class="club-league">ベルギー１部</span></li></ul>
+                <div class="transfer-comment">2026年07月17日、完全移籍が公式発表。</div>
             </div>
-            </div>
-        
 
-            <div class="transfer-card status-confirmed" data-status="確定" data-leagues="ベルギー１部" data-time="2026/07/16 23:59" data-player="荻原拓也">
-                <div class="update-time">更新: 2026/07/16 23:59</div>
+            <div class="transfer-card" data-status="確定" data-leagues="ベルギー１部" data-time="2026/07/16 23:59" data-player="荻原拓也">
                 <div class="card-header">
                     <span class="player-name">🇯🇵 荻原拓也</span>
                     <span class="status-badge badge-confirmed">確定</span>
+                    <span class="update-time">更新 2026/07/16 23:59</span>
                 </div>
-                <ul class="club-list">
-                    <li class="club-item">➡ ルーヴェン</li>
-                </ul>
-                
-            <div class="transfer-comment" style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed rgba(139,69,19,0.2); font-size: 0.85rem; color: #555; line-height: 1.4; text-align: left;">
-                2026年07月16日、レンタル移籍が公式発表。
+                <ul class="club-list"><li class="club-item">→ ルーヴェン<span class="club-league">ベルギー１部</span></li></ul>
+                <div class="transfer-comment">2026年07月16日、レンタル移籍が公式発表。</div>
             </div>
-            </div>
-        
 
-            <div class="transfer-card status-confirmed" data-status="確定" data-leagues="ベルギー１部" data-time="2026/07/14 23:59" data-player="山田新">
-                <div class="update-time">更新: 2026/07/14 23:59</div>
+            <div class="transfer-card" data-status="確定" data-leagues="ベルギー１部" data-time="2026/07/14 23:59" data-player="山田新">
                 <div class="card-header">
                     <span class="player-name">🇯🇵 山田新</span>
                     <span class="status-badge badge-confirmed">確定</span>
+                    <span class="update-time">更新 2026/07/14 23:59</span>
                 </div>
-                <ul class="club-list">
-                    <li class="club-item">➡ ルーヴェン</li>
-                </ul>
-                
-            <div class="transfer-comment" style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed rgba(139,69,19,0.2); font-size: 0.85rem; color: #555; line-height: 1.4; text-align: left;">
-                2026年07月14日、レンタル移籍が公式発表。
+                <ul class="club-list"><li class="club-item">→ ルーヴェン<span class="club-league">ベルギー１部</span></li></ul>
+                <div class="transfer-comment">2026年07月14日、レンタル移籍が公式発表。</div>
             </div>
-            </div>
-        
 
-            <div class="transfer-card status-confirmed" data-status="確定" data-leagues="リーグアン" data-time="2026/07/07 23:59" data-player="水多海斗">
-                <div class="update-time">更新: 2026/07/07 23:59</div>
+            <div class="transfer-card" data-status="確定" data-leagues="リーグアン" data-time="2026/07/07 23:59" data-player="水多海斗">
                 <div class="card-header">
                     <span class="player-name">🇯🇵 水多海斗</span>
                     <span class="status-badge badge-confirmed">確定</span>
+                    <span class="update-time">更新 2026/07/07 23:59</span>
                 </div>
-                <ul class="club-list">
-                    <li class="club-item">➡ ル・アーヴル</li>
-                </ul>
-                
-            <div class="transfer-comment" style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed rgba(139,69,19,0.2); font-size: 0.85rem; color: #555; line-height: 1.4; text-align: left;">
-                2026年07月07日、フリーからの獲得が公式発表。
+                <ul class="club-list"><li class="club-item">→ ル・アーヴル<span class="club-league">リーグアン</span></li></ul>
+                <div class="transfer-comment">2026年07月07日、フリーからの獲得が公式発表。</div>
             </div>
-            </div>
-        
 
-            <div class="transfer-card status-confirmed" data-status="確定" data-leagues="ラ・リーガ" data-time="2026/07/07 23:59" data-player="佐藤龍之介">
-                <div class="update-time">更新: 2026/07/07 23:59</div>
+            <div class="transfer-card" data-status="確定" data-leagues="ラ・リーガ" data-time="2026/07/07 23:59" data-player="佐藤龍之介">
                 <div class="card-header">
                     <span class="player-name">🇯🇵 佐藤龍之介</span>
                     <span class="status-badge badge-confirmed">確定</span>
+                    <span class="update-time">更新 2026/07/07 23:59</span>
                 </div>
-                <ul class="club-list">
-                    <li class="club-item">➡ バレンシア</li>
-                </ul>
-                
-            <div class="transfer-comment" style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed rgba(139,69,19,0.2); font-size: 0.85rem; color: #555; line-height: 1.4; text-align: left;">
-                2026年07月07日、完全移籍が公式発表。
+                <ul class="club-list"><li class="club-item">→ バレンシア<span class="club-league">ラ・リーガ</span></li></ul>
+                <div class="transfer-comment">2026年07月07日、完全移籍が公式発表。</div>
             </div>
-            </div>
-        
 
-            <div class="transfer-card status-confirmed" data-status="確定" data-leagues="スペイン２部" data-time="2026/06/30 23:59" data-player="喜多壱也">
-                <div class="update-time">更新: 2026/06/30 23:59</div>
+            <div class="transfer-card" data-status="確定" data-leagues="スペイン２部" data-time="2026/06/30 23:59" data-player="喜多壱也">
                 <div class="card-header">
                     <span class="player-name">🇯🇵 喜多壱也</span>
                     <span class="status-badge badge-confirmed">確定</span>
+                    <span class="update-time">更新 2026/06/30 23:59</span>
                 </div>
-                <ul class="club-list">
-                    <li class="club-item">➡ レアル・ソシエダ</li>
-                </ul>
-                
-            <div class="transfer-comment" style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed rgba(139,69,19,0.2); font-size: 0.85rem; color: #555; line-height: 1.4; text-align: left;">
-                2026年06月30日、京都サンガからの完全移籍が公式発表（買い取りオプション行使、2030年まで）。Bチームでプレー。
+                <ul class="club-list"><li class="club-item">→ レアル・ソシエダ<span class="club-league">スペイン２部</span></li></ul>
+                <div class="transfer-comment">2026年06月30日、京都サンガからの完全移籍が公式発表（買い取りオプション行使、2030年まで）。Bチームでプレー。</div>
             </div>
-            </div>
-        
 
-            <div class="transfer-card status-confirmed" data-status="確定" data-leagues="ドイツ２部" data-time="2026/06/27 23:59" data-player="関根大輝">
-                <div class="update-time">更新: 2026/06/27 23:59</div>
+            <div class="transfer-card" data-status="確定" data-leagues="ドイツ２部" data-time="2026/06/27 23:59" data-player="関根大輝">
                 <div class="card-header">
                     <span class="player-name">🇯🇵 関根大輝</span>
                     <span class="status-badge badge-confirmed">確定</span>
+                    <span class="update-time">更新 2026/06/27 23:59</span>
                 </div>
-                <ul class="club-list">
-                    <li class="club-item">➡ ホルシュタイン・キール</li>
-                </ul>
-                
-            <div class="transfer-comment" style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed rgba(139,69,19,0.2); font-size: 0.85rem; color: #555; line-height: 1.4; text-align: left;">
-                2026年06月27日、レンタル移籍が公式発表。
+                <ul class="club-list"><li class="club-item">→ ホルシュタイン・キール<span class="club-league">ドイツ２部</span></li></ul>
+                <div class="transfer-comment">2026年06月27日、レンタル移籍が公式発表。</div>
             </div>
-            </div>
-        
 
-            <div class="transfer-card status-confirmed" data-status="確定" data-leagues="スペイン２部" data-time="2026/06/25 23:59" data-player="宮代大聖">
-                <div class="update-time">更新: 2026/06/25 23:59</div>
+            <div class="transfer-card" data-status="確定" data-leagues="スペイン２部" data-time="2026/06/25 23:59" data-player="宮代大聖">
                 <div class="card-header">
                     <span class="player-name">🇯🇵 宮代大聖</span>
                     <span class="status-badge badge-confirmed">確定</span>
+                    <span class="update-time">更新 2026/06/25 23:59</span>
                 </div>
-                <ul class="club-list">
-                    <li class="club-item">➡ ラス・パルマス</li>
-                </ul>
-                
-            <div class="transfer-comment" style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed rgba(139,69,19,0.2); font-size: 0.85rem; color: #555; line-height: 1.4; text-align: left;">
-                2026年06月25日、完全移籍が公式発表。
+                <ul class="club-list"><li class="club-item">→ ラス・パルマス<span class="club-league">スペイン２部</span></li></ul>
+                <div class="transfer-comment">2026年06月25日、完全移籍が公式発表。</div>
             </div>
-            </div>
-        
 
-            <div class="transfer-card status-confirmed" data-status="確定" data-leagues="ベルギー１部" data-time="2026/06/24 23:59" data-player="倍井謙">
-                <div class="update-time">更新: 2026/06/24 23:59</div>
+            <div class="transfer-card" data-status="確定" data-leagues="ベルギー１部" data-time="2026/06/24 23:59" data-player="倍井謙">
                 <div class="card-header">
                     <span class="player-name">🇯🇵 倍井謙</span>
                     <span class="status-badge badge-confirmed">確定</span>
+                    <span class="update-time">更新 2026/06/24 23:59</span>
                 </div>
-                <ul class="club-list">
-                    <li class="club-item">➡ コルトレイク</li>
-                </ul>
-                
-            <div class="transfer-comment" style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed rgba(139,69,19,0.2); font-size: 0.85rem; color: #555; line-height: 1.4; text-align: left;">
-                2026年06月24日、レンタル移籍が公式発表。
+                <ul class="club-list"><li class="club-item">→ コルトレイク<span class="club-league">ベルギー１部</span></li></ul>
+                <div class="transfer-comment">2026年06月24日、レンタル移籍が公式発表。</div>
             </div>
-            </div>
-        
 
-            <div class="transfer-card status-confirmed" data-status="確定" data-leagues="ベルギー１部" data-time="2026/06/23 23:59" data-player="安藤晃希">
-                <div class="update-time">更新: 2026/06/23 23:59</div>
+            <div class="transfer-card" data-status="確定" data-leagues="ベルギー１部" data-time="2026/06/23 23:59" data-player="安藤晃希">
                 <div class="card-header">
                     <span class="player-name">🇯🇵 安藤晃希</span>
                     <span class="status-badge badge-confirmed">確定</span>
+                    <span class="update-time">更新 2026/06/23 23:59</span>
                 </div>
-                <ul class="club-list">
-                    <li class="club-item">➡ アントワープ</li>
-                </ul>
-                
-            <div class="transfer-comment" style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed rgba(139,69,19,0.2); font-size: 0.85rem; color: #555; line-height: 1.4; text-align: left;">
-                2026年06月23日、完全移籍が公式発表。
+                <ul class="club-list"><li class="club-item">→ アントワープ<span class="club-league">ベルギー１部</span></li></ul>
+                <div class="transfer-comment">2026年06月23日、完全移籍が公式発表。</div>
             </div>
-            </div>
-        
 
-            <div class="transfer-card status-confirmed" data-status="確定" data-leagues="ブンデス" data-time="2026/06/18 23:59" data-player="宇野禅斗">
-                <div class="update-time">更新: 2026/06/18 23:59</div>
+            <div class="transfer-card" data-status="確定" data-leagues="ブンデス" data-time="2026/06/18 23:59" data-player="宇野禅斗">
                 <div class="card-header">
                     <span class="player-name">🇯🇵 宇野禅斗</span>
                     <span class="status-badge badge-confirmed">確定</span>
+                    <span class="update-time">更新 2026/06/18 23:59</span>
                 </div>
-                <ul class="club-list">
-                    <li class="club-item">➡ ボルシアMG</li>
-                </ul>
-                
-            <div class="transfer-comment" style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed rgba(139,69,19,0.2); font-size: 0.85rem; color: #555; line-height: 1.4; text-align: left;">
-                2026年06月18日、完全移籍が公式発表。
+                <ul class="club-list"><li class="club-item">→ ボルシアMG<span class="club-league">ブンデス</span></li></ul>
+                <div class="transfer-comment">2026年06月18日、完全移籍が公式発表。</div>
             </div>
-            </div>
-        
 
-            <div class="transfer-card status-confirmed" data-status="確定" data-leagues="ドイツ２部" data-time="2026/06/17 23:59" data-player="横田大祐">
-                <div class="update-time">更新: 2026/06/17 23:59</div>
+            <div class="transfer-card" data-status="確定" data-leagues="ドイツ２部" data-time="2026/06/17 23:59" data-player="横田大祐">
                 <div class="card-header">
                     <span class="player-name">🇯🇵 横田大祐</span>
                     <span class="status-badge badge-confirmed">確定</span>
+                    <span class="update-time">更新 2026/06/17 23:59</span>
                 </div>
-                <ul class="club-list">
-                    <li class="club-item">➡ ハノーファー</li>
-                </ul>
-                
-            <div class="transfer-comment" style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed rgba(139,69,19,0.2); font-size: 0.85rem; color: #555; line-height: 1.4; text-align: left;">
-                2026年06月17日、完全移籍が公式発表。
+                <ul class="club-list"><li class="club-item">→ ハノーファー<span class="club-league">ドイツ２部</span></li></ul>
+                <div class="transfer-comment">2026年06月17日、完全移籍が公式発表。</div>
             </div>
-            </div>
-        
 
-            <div class="transfer-card status-confirmed" data-status="確定" data-leagues="ドイツ２部" data-time="2026/06/17 23:59" data-player="アペルカンプ真大">
-                <div class="update-time">更新: 2026/06/17 23:59</div>
+            <div class="transfer-card" data-status="確定" data-leagues="ドイツ２部" data-time="2026/06/17 23:59" data-player="アペルカンプ真大">
                 <div class="card-header">
                     <span class="player-name">🇯🇵 アペルカンプ真大</span>
                     <span class="status-badge badge-confirmed">確定</span>
+                    <span class="update-time">更新 2026/06/17 23:59</span>
                 </div>
-                <ul class="club-list">
-                    <li class="club-item">➡ グロイター・フュルト</li>
-                </ul>
-                
-            <div class="transfer-comment" style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed rgba(139,69,19,0.2); font-size: 0.85rem; color: #555; line-height: 1.4; text-align: left;">
-                2026年06月17日、デュッセルドルフ退団後のフリーでの加入が公式発表（2028年6月30日まで）。
+                <ul class="club-list"><li class="club-item">→ グロイター・フュルト<span class="club-league">ドイツ２部</span></li></ul>
+                <div class="transfer-comment">2026年06月17日、デュッセルドルフ退団後のフリーでの加入が公式発表（2028年6月30日まで）。</div>
             </div>
-            </div>
-        
 
-            <div class="transfer-card status-confirmed" data-status="確定" data-leagues="ドイツ２部" data-time="2026/06/12 23:59" data-player="福田師王">
-                <div class="update-time">更新: 2026/06/12 23:59</div>
+            <div class="transfer-card" data-status="確定" data-leagues="ドイツ２部" data-time="2026/06/12 23:59" data-player="福田師王">
                 <div class="card-header">
                     <span class="player-name">🇯🇵 福田師王</span>
                     <span class="status-badge badge-confirmed">確定</span>
+                    <span class="update-time">更新 2026/06/12 23:59</span>
                 </div>
-                <ul class="club-list">
-                    <li class="club-item">➡ カールスルーエ</li>
-                </ul>
-                
-            <div class="transfer-comment" style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed rgba(139,69,19,0.2); font-size: 0.85rem; color: #555; line-height: 1.4; text-align: left;">
-                2026年06月12日、完全移籍が公式発表。
+                <ul class="club-list"><li class="club-item">→ カールスルーエ<span class="club-league">ドイツ２部</span></li></ul>
+                <div class="transfer-comment">2026年06月12日、完全移籍が公式発表。</div>
             </div>
-            </div>
-        
 
-            <div class="transfer-card status-confirmed" data-status="確定" data-leagues="ブンデス" data-time="2026/06/11 23:59" data-player="後藤啓介">
-                <div class="update-time">更新: 2026/06/11 23:59</div>
+            <div class="transfer-card" data-status="確定" data-leagues="ブンデス" data-time="2026/06/11 23:59" data-player="後藤啓介">
                 <div class="card-header">
                     <span class="player-name">🇯🇵 後藤啓介</span>
                     <span class="status-badge badge-confirmed">確定</span>
+                    <span class="update-time">更新 2026/06/11 23:59</span>
                 </div>
-                <ul class="club-list">
-                    <li class="club-item">➡ フライブルク</li>
-                </ul>
-                
-            <div class="transfer-comment" style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed rgba(139,69,19,0.2); font-size: 0.85rem; color: #555; line-height: 1.4; text-align: left;">
-                2026年06月11日、完全移籍が公式発表。
+                <ul class="club-list"><li class="club-item">→ フライブルク<span class="club-league">ブンデス</span></li></ul>
+                <div class="transfer-comment">2026年06月11日、完全移籍が公式発表。</div>
             </div>
-            </div>
-        
 
-            <div class="transfer-card status-confirmed" data-status="確定" data-leagues="ブンデス" data-time="2026/06/10 23:59" data-player="田中聡">
-                <div class="update-time">更新: 2026/06/10 23:59</div>
+            <div class="transfer-card" data-status="確定" data-leagues="ブンデス" data-time="2026/06/10 23:59" data-player="田中聡">
                 <div class="card-header">
                     <span class="player-name">🇯🇵 田中聡</span>
                     <span class="status-badge badge-confirmed">確定</span>
+                    <span class="update-time">更新 2026/06/10 23:59</span>
                 </div>
-                <ul class="club-list">
-                    <li class="club-item">➡ シャルケ</li>
-                </ul>
-                
-            <div class="transfer-comment" style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed rgba(139,69,19,0.2); font-size: 0.85rem; color: #555; line-height: 1.4; text-align: left;">
-                2026年06月10日、完全移籍が公式発表。
+                <ul class="club-list"><li class="club-item">→ シャルケ<span class="club-league">ブンデス</span></li></ul>
+                <div class="transfer-comment">2026年06月10日、完全移籍が公式発表。</div>
             </div>
-            </div>
-        
 
-            <div class="transfer-card status-confirmed" data-status="確定" data-leagues="ベルギー１部" data-time="2026/05/28 23:59" data-player="ハーフナー・ニッキ">
-                <div class="update-time">更新: 2026/05/28 23:59</div>
+            <div class="transfer-card" data-status="確定" data-leagues="ベルギー１部" data-time="2026/05/28 23:59" data-player="ハーフナー・ニッキ">
                 <div class="card-header">
                     <span class="player-name">🇯🇵 ハーフナー・ニッキ</span>
                     <span class="status-badge badge-confirmed">確定</span>
+                    <span class="update-time">更新 2026/05/28 23:59</span>
                 </div>
-                <ul class="club-list">
-                    <li class="club-item">➡ ユニオンSG</li>
-                </ul>
-                
-            <div class="transfer-comment" style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed rgba(139,69,19,0.2); font-size: 0.85rem; color: #555; line-height: 1.4; text-align: left;">
-                2026年05月28日、フリーからの獲得が公式発表。
+                <ul class="club-list"><li class="club-item">→ ユニオンSG<span class="club-league">ベルギー１部</span></li></ul>
+                <div class="transfer-comment">2026年05月28日、フリーからの獲得が公式発表。</div>
             </div>
-            </div>
-        
 
-            <div class="transfer-card status-confirmed" data-status="確定" data-leagues="ドイツ２部" data-time="2026/05/28 23:59" data-player="秋山裕紀">
-                <div class="update-time">更新: 2026/05/28 23:59</div>
+            <div class="transfer-card" data-status="確定" data-leagues="ドイツ２部" data-time="2026/05/28 23:59" data-player="秋山裕紀">
                 <div class="card-header">
                     <span class="player-name">🇯🇵 秋山裕紀</span>
                     <span class="status-badge badge-confirmed">確定</span>
+                    <span class="update-time">更新 2026/05/28 23:59</span>
                 </div>
-                <ul class="club-list">
-                    <li class="club-item">➡ ダルムシュタット</li>
-                </ul>
-                
-            <div class="transfer-comment" style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed rgba(139,69,19,0.2); font-size: 0.85rem; color: #555; line-height: 1.4; text-align: left;">
-                2026年05月28日、新潟からの期限付き移籍が完全移籍に切り替わったと公式発表（買い取りオプション行使）。
+                <ul class="club-list"><li class="club-item">→ ダルムシュタット<span class="club-league">ドイツ２部</span></li></ul>
+                <div class="transfer-comment">2026年05月28日、新潟からの期限付き移籍が完全移籍に切り替わったと公式発表（買い取りオプション行使）。</div>
             </div>
-            </div>
-        
 
-            <div class="transfer-card status-confirmed" data-status="確定" data-leagues="ブンデス" data-time="2026/05/27 23:59" data-player="山本理仁">
-                <div class="update-time">更新: 2026/05/27 23:59</div>
+            <div class="transfer-card" data-status="確定" data-leagues="ブンデス" data-time="2026/05/27 23:59" data-player="山本理仁">
                 <div class="card-header">
                     <span class="player-name">🇯🇵 山本理仁</span>
                     <span class="status-badge badge-confirmed">確定</span>
+                    <span class="update-time">更新 2026/05/27 23:59</span>
                 </div>
-                <ul class="club-list">
-                    <li class="club-item">➡ フライブルク</li>
-                </ul>
-                
-            <div class="transfer-comment" style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed rgba(139,69,19,0.2); font-size: 0.85rem; color: #555; line-height: 1.4; text-align: left;">
-                2026年05月27日、完全移籍が公式発表。
+                <ul class="club-list"><li class="club-item">→ フライブルク<span class="club-league">ブンデス</span></li></ul>
+                <div class="transfer-comment">2026年05月27日、完全移籍が公式発表。</div>
             </div>
-            </div>
-        
 
-            <div class="transfer-card status-confirmed" data-status="確定" data-leagues="ブンデス" data-time="2026/03/27 23:59" data-player="川崎颯太">
-                <div class="update-time">更新: 2026/03/27 23:59</div>
+            <div class="transfer-card" data-status="確定" data-leagues="ブンデス" data-time="2026/03/27 23:59" data-player="川崎颯太">
                 <div class="card-header">
                     <span class="player-name">🇯🇵 川崎颯太</span>
                     <span class="status-badge badge-confirmed">確定</span>
+                    <span class="update-time">更新 2026/03/27 23:59</span>
                 </div>
-                <ul class="club-list">
-                    <li class="club-item">➡ マインツ</li>
-                </ul>
-                
-            <div class="transfer-comment" style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed rgba(139,69,19,0.2); font-size: 0.85rem; color: #555; line-height: 1.4; text-align: left;">
-                2026年03月27日、京都サンガからの期限付き移籍について、マインツが買い取りオプションの行使を公式発表（完全移籍）。
+                <ul class="club-list"><li class="club-item">→ マインツ<span class="club-league">ブンデス</span></li></ul>
+                <div class="transfer-comment">2026年03月27日、京都サンガからの期限付き移籍について、マインツが買い取りオプションの行使を公式発表（完全移籍）。</div>
             </div>
-            </div>
-        
 </main>
     
     <!-- 不要な余白150pxと、旧広告バナー枠は削除しました -->
@@ -818,74 +517,73 @@
     <div id="navModal" class="modal-overlay" onclick="closeNavModal()">
         <div class="modal-content" onclick="event.stopPropagation()">
             <button class="modal-close-btn" onclick="closeNavModal()">×</button>
-            <div style="color:#432517; font-size: 1.2rem; font-weight: bold; margin: 0.83em 0 20px; border-bottom: 2px dashed #432517; padding-bottom:10px;">メニュー</div>
-            <a href="https://shioya-soft.com/" target="_blank" rel="noopener noreferrer" class="modal-link" style="background: #ff9800;">しおやソフト公式</a>
+            <div style="font-size: 1.1rem; margin: 0.6em 0 14px;">メニュー</div>
+            <a href="https://shioya-soft.com/" target="_blank" rel="noopener noreferrer" class="modal-link">しおやソフト公式</a>
             <a href="https://shioya-soft.com/terms.html" target="_blank" rel="noopener noreferrer" class="modal-link">利用規約</a>
             <a href="https://shioya-soft.com/privacy.html" target="_blank" rel="noopener noreferrer" class="modal-link">プライバシーポリシー</a>
         </div>
     </div>
 
     <!-- ▼ アカウント関連モーダル ▼ -->
-    <div id="authModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 9999; justify-content: center; align-items: center;">
-        <div style="background: #fff8dc; padding: 20px; border: 4px solid #8b4513; border-radius: 10px; text-align: center; width: 320px; max-height: 90vh; overflow-y: auto; box-sizing: border-box;">
-          <div id="authTitle" style="margin: 0 0 0.83em; color: #8b4513; font-size: 1.2rem; font-weight: bold;">アカウント</div>
-          
-          <div id="pointsArea" style="display: none; background: #FFB347; color: #fff; padding: 10px; border-radius: 8px; margin-bottom: 15px; font-weight: bold; text-shadow: 1px 1px 2px #432517;">
-              所持ポイント: <span id="userGoldDisplay">0</span> G
+    <!-- ログインの窓（各ページで同じ。元は tools/auth_modal.html。2026-12-17 に19色へ） -->
+    <div id="authModal" class="auth-overlay" style="display: none;">
+        <div class="auth-box">
+          <div id="authTitle" class="auth-title">アカウント</div>
+
+          <!-- 所持ポイント（ログイン中だけ） -->
+          <div id="pointsArea" class="auth-points" style="display: none;">
+              所持ポイント <span id="userGoldDisplay">0</span> G
           </div>
 
-          <div id="authButtons" style="display: flex; flex-direction: column; gap: 10px; margin-top: 15px;">
-            <button id="btnEmailLogin" onclick="showEmailInputs()" style="background: #8b4513; color: #ECDBBF; width: 100%; height: 40px; border: none; border-radius: 5px; cursor: pointer; font-size: 14px;">
-              しおやアカウントでサインイン
+          <div id="authButtons" class="auth-buttons" style="display: flex;">
+            <button id="btnEmailLogin" class="btn-main" onclick="showEmailInputs()">しおやアカウントでサインイン</button>
+            <!-- Apple・Google のボタンは、各社の決まりの色のまま（19色の例外） -->
+            <button id="btnAppleLogin" class="btn-apple" onclick="loginWithApple()">
+              <span style="font-size: 18px; margin-right: 8px;"></span> Appleでサインイン
             </button>
-            <button id="btnAppleLogin" onclick="loginWithApple()" style="background: #000; color: #fff; width: 100%; height: 40px; border: none; border-radius: 5px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 14px;">
-              <span style="font-size: 18px; margin-right: 8px;"></span> Appleでサインイン
-            </button>
-            <button id="btnGoogleLogin" onclick="loginWithGoogle()" style="background: #fff; color: #757575; width: 100%; height: 40px; border: 1px solid #ccc; border-radius: 5px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 14px;">
-              <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="18" height="18" style="margin-right: 8px;"> Googleでサインイン
+            <button id="btnGoogleLogin" class="btn-google" onclick="loginWithGoogle()">
+              <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="18" height="18" style="margin-right: 8px;" alt=""> Googleでサインイン
             </button>
           </div>
-      
-          <div id="emailInputArea" style="display: none; margin-top: 15px; border-top: 1px solid #ccc; padding-top: 15px;">
-            <input type="email" id="authEmail" placeholder="メールアドレス" style="width: 100%; padding: 8px; font-size: 16px; margin-bottom: 10px; box-sizing: border-box;">
-            <input type="password" id="authPass" placeholder="パスワード" style="width: 100%; padding: 8px; font-size: 16px; margin-bottom: 10px; box-sizing: border-box;">
-            <div style="display: flex; justify-content: space-between; gap: 5px;">
-              <button onclick="loginUser()" style="background: #007bff; color: #fff; flex: 1; height: 35px; border: none; border-radius: 5px; font-size: 14px;">ログイン</button>
-              <button onclick="registerUser()" style="background: #28a745; color: #fff; flex: 1; height: 35px; border: none; border-radius: 5px; font-size: 14px;">新規登録</button>
+
+          <div id="emailInputArea" class="auth-email" style="display: none;">
+            <input type="email" id="authEmail" class="auth-field" placeholder="メールアドレス">
+            <input type="password" id="authPass" class="auth-field" placeholder="パスワード">
+            <div class="auth-row">
+              <button class="btn-main" onclick="loginUser()">ログイン</button>
+              <button class="btn-sub" onclick="registerUser()">新規登録</button>
             </div>
-            <button onclick="hideEmailInputs()" style="margin-top: 10px; background: none; border: none; color: #8b4513; text-decoration: underline; font-size: 12px; cursor: pointer;">戻る</button>
+            <button class="btn-text" onclick="hideEmailInputs()">戻る</button>
           </div>
-      
-          <div id="loggedInStatusArea" style="display: none; margin: 15px 0 10px 0; font-size: 1rem; color: #333; font-weight: bold; background: rgba(255,255,255,0.6); padding: 10px; border-radius: 5px; text-align: center;">
-            ✅ <span id="loginProviderText"></span> でログイン中
+
+          <div id="loggedInStatusArea" class="auth-status" style="display: none;">
+            <span id="loginProviderText"></span> でログイン中
           </div>
-      
-          <div id="tosPrivacyText" style="margin-top: 15px; font-size: 0.75rem; color: #555; line-height: 1.4; text-align: left;">
+
+          <div id="tosPrivacyText" class="auth-note">
            サインイン（または新規登録）をすることで、<br>
-           <a href="https://shioya-soft.com/terms.html" target="_blank" style="color: #007bff;">利用規約</a> および <a href="https://shioya-soft.com/privacy.html" target="_blank" style="color: #007bff;">プライバシーポリシー</a><br>
+           <a href="https://shioya-soft.com/terms.html" target="_blank">利用規約</a> および <a href="https://shioya-soft.com/privacy.html" target="_blank">プライバシーポリシー</a><br>
            に同意したものとみなされます。
           </div>
-      
-          <div style="margin-top:15px; border-top:1px solid #ccc; padding-top:10px;">
-             <button id="logoutBtnInModal" onclick="logoutUser()" style="display:none; background: #6c757d; border:none; border-radius:5px; color: #ECDBBF; width: 100%; height: 40px; font-size: 14px; cursor:pointer; margin-bottom: 10px;">ログアウト</button>
-             <button id="deleteAccountBtnInModal" onclick="deleteUserAccount()" style="display:none; background: transparent; border: 1px solid #dc3545; border-radius:5px; color: #dc3545; width: 100%; height: 35px; font-size: 13px; font-weight:bold; margin-bottom: 10px; cursor:pointer;">退会（アカウントを削除する）</button>
-             <button onclick="closeAuthModal()" style="margin-top: 10px; background: #ccc; border: none; color: black; width: 100%; height: 35px; font-size: 14px; border-radius: 5px; cursor:pointer;">閉じる</button>
+
+          <div class="auth-foot">
+             <button id="logoutBtnInModal" class="btn-sub" onclick="logoutUser()" style="display:none;">ログアウト</button>
+             <button id="deleteAccountBtnInModal" class="btn-danger" onclick="deleteUserAccount()" style="display:none;">退会（アカウントを削除する）</button>
+             <button class="btn-sub" onclick="closeAuthModal()">閉じる</button>
           </div>
         </div>
     </div>
 
-    <!-- ▼ 名前入力用モーダル（初回登録時） ▼ -->
-    <div id="initialNameModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 10000; justify-content: center; align-items: center;">
-        <div style="background: #fff8dc; padding: 25px; border: 4px solid #8b4513; border-radius: 10px; text-align: center; width: 300px;">
-          <div style="margin: 0 0 1em; color: #8b4513; font-size: 1.17em; font-weight: bold;">登録ありがとうございます！</div>
-          <p style="font-size: 0.9rem; color: #333; line-height: 1.5; text-align: left;">
-            まずはあなたのお名前を入力してください。<br>
-            <span style="font-size: 0.8rem; color: #666;">（8文字以内）</span>
-          </p>
-          <input type="text" id="initialNameInput" maxlength="8" placeholder="なまえ" style="width: 100%; padding: 10px; font-size: 1.2rem; border: 2px solid #8b4513; border-radius: 5px; text-align: center; box-sizing: border-box; margin-bottom: 20px;">
-          <button onclick="saveNewName()" style="background: #28a745; color: #ECDBBF; width: 100%; height: 45px; border: none; border-radius: 5px; font-size: 1.1rem; font-weight: bold; cursor: pointer;">決定</button>
+    <!-- 名前入力用の窓（初回登録時） -->
+    <div id="initialNameModal" class="auth-overlay" style="display: none;">
+        <div class="auth-box">
+          <div class="auth-title">登録ありがとうございます</div>
+          <p class="auth-lead">お名前を入力してください。<span class="auth-hint">（8文字以内）</span></p>
+          <input type="text" id="initialNameInput" class="auth-field auth-field-big" maxlength="8" placeholder="なまえ">
+          <button class="btn-main" onclick="saveNewName()">決定</button>
         </div>
     </div>
+
 
     <!-- Firebase（ログインなど）：表示を先にするため、ページの最後で読み込む（2026-12-17） -->
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>

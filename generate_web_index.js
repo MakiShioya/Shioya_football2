@@ -27,6 +27,8 @@ const competitionInfo = m => LEAGUE_INFO[m.competition.code] || COMPETITION_LABE
 // 日本人選手のいるチームの試合か（同じ名前の別の国のチームは除く。app.js の isJapaneseTeamMatch と同じ）
 const isJapaneseTeamMatch = m => !hasNamesakeTeam(m) && (JP_TEAM_PLAYERS[m.homeTeam.name] !== undefined || JP_TEAM_PLAYERS[m.awayTeam.name] !== undefined);
 const { sportsEventLd } = require('./seo_ld');
+// 試合1件の形（app.js と同じ部品）
+const { matchCardHtml, jpNamesHtml, tvHtml } = require('./public/match_card.js');
 // 日本での配信（app.js の broadcastLine と同じ決まり）
 let BROADCASTS = null;
 try { BROADCASTS = JSON.parse(fs.readFileSync(path.join(__dirname, 'public', 'data', 'broadcasts.json'), 'utf8')); } catch (e) { BROADCASTS = null; }
@@ -44,8 +46,7 @@ function broadcastLine(match) {
     const services = one ? [...one.services] : [];
     for (const sv of (e ? e.services : [])) if (!services.some(x => x.name === sv.name)) services.push(sv);
     if (!services.length) return '';
-    const text = services.map(sv => sv.type === '無料' ? `<b style="color:#d32f2f;">${sv.name}（無料）</b>` : `${sv.name}（${sv.type}）`).join('、');
-    return `<div style="font-size: 0.75em; color: #666; margin-top: 8px; text-align: center;">視聴：${text}</div>`;
+    return tvHtml(services);
 }
 
 // 日本人所属チームの試合（全リーグ・カップ戦）でHTMLを組み立てる。画面の最初の表示（app.js）と同じ絞り込み
@@ -59,8 +60,8 @@ try {
 } catch (e) { /* 日程ファイルが無ければそのまま */ }
 const { teamSlug } = require('./public/team_names.js');
 // カードのチーム名（日本人のいるチームはチームのページへ）と、選手の名前（選手ページへ）のリンク
-const teamLinkHtml = name => JP_TEAM_PLAYERS[name] ? `<a href="team/${teamSlug(name)}/" style="color: inherit; text-decoration: none;">${teamJP(name)}</a>` : teamJP(name);
-const playerLinksOf = name => Object.values(JP_TEAM_PLAYERS[name] || {}).map(p => `<a href="player/${encodeURIComponent(p.full)}/" style="color: white;">${p.short}</a>`).join(', ');
+const teamLinkHtml = name => JP_TEAM_PLAYERS[name] ? `<a href="team/${teamSlug(name)}/">${teamJP(name)}</a>` : teamJP(name);
+const playerLinksOf = name => { const ps = Object.values(JP_TEAM_PLAYERS[name] || {}); return jpNamesHtml(ps.map(p => p.short), ps.map(p => `player/${encodeURIComponent(p.full)}/`)); };
 
 const nowTime = new Date().getTime();
 
@@ -69,9 +70,9 @@ const jpDate = ymd => {
     return `${d.getUTCMonth() + 1}月${d.getUTCDate()}日（${'日月火水木金土'[d.getUTCDay()]}）`;
 };
 // data-match-date：app.js が「同じ日の中身がもう入っている」と見分けるための目印
-let matchHtml = `\n <h2 data-match-date="${dateStr}" style="font-size: 1.1rem; text-align: center;">今日 ${jpDate(dateStr)}の日本人選手の試合</h2>\n`;
+let matchHtml = `\n <h2 data-match-date="${dateStr}" class="match-day">今日 ${jpDate(dateStr)}の日本人選手の試合<span class="tz">時刻は日本時間</span></h2>\n`;
 if (filtered.length === 0) {
-    matchHtml += '<p style="text-align:center; padding: 30px 16px; color: #888;">今日は、日本人選手のいるチームの試合はありません。</p>\n';
+    matchHtml += '<p class="empty-note">今日は、日本人選手のいるチームの試合はありません。</p>\n';
 } else {
     matchHtml += filtered.map(match => {
         const info = competitionInfo(match);
@@ -92,82 +93,32 @@ if (filtered.length === 0) {
         if (jstTime.getUTCDate() !== todayObj.getUTCDate() && jstTime.getTime() > todayObj.getTime()) {
             displayHour += 24;
         }
-        let timeStr = `${displayHour}:${displayMinute} (日本時間)`;
+        const timeStr = `${displayHour}:${displayMinute}`;
 
         const finishedCodes = ["FT", "AET", "PEN"];
         const inPlayCodes = ["1H", "2H", "HT", "ET", "BT", "P", "SUSP", "INT", "LIVE"];
         const postponedCodes = ["PST", "CANC", "ABD", "AWD", "WO"];
 
-        // 試合進行中・終了の判定
-        let isMatchInProgress = false;
-        let isMatchFinished = false;
-
-        if (finishedCodes.includes(match.status) || elapsedMinutes >= 120) {
-            isMatchFinished = true;
-        } else if (inPlayCodes.includes(match.status) || (elapsedMinutes >= 0 && elapsedMinutes < 120)) {
-            isMatchInProgress = true;
-        }
-
-        if (isMatchInProgress) {
-            timeStr += ` <span style="color: #d32f2f; font-weight: bold;">試合中</span>`;
-        }
-        
-        const homeJP = teamLinkHtml(match.homeTeam.name);
-        const awayJP = teamLinkHtml(match.awayTeam.name);
-        
-        const homePlayers = playerLinksOf(match.homeTeam.name);
-        const awayPlayers = playerLinksOf(match.awayTeam.name);
-
-        const homeBadge = homePlayers ? `<div style="font-size: 0.75em; color: white; background: #0046A7; padding: 3px 8px; border-radius: 10px; margin-top: 8px; display: inline-block;">${homePlayers}</div>` : '';
-        const awayBadge = awayPlayers ? `<div style="font-size: 0.75em; color: white; background: #0046A7; padding: 3px 8px; border-radius: 10px; margin-top: 8px; display: inline-block;">${awayPlayers}</div>` : '';
-
+        // 試合の状態（app.js と同じ決まり）
+        const status = match.status;
         const hScore = match.score?.fullTime?.home;
         const aScore = match.score?.fullTime?.away;
-        const status = match.status;
+        let state = 'ns';
+        if (postponedCodes.includes(status)) state = 'postponed';
+        else if (finishedCodes.includes(status) || elapsedMinutes >= 120) state = 'finished';
+        else if (inPlayCodes.includes(status) || (elapsedMinutes >= 0 && elapsedMinutes < 120)) state = 'live';
+        if ((status === 'NS' || status === 'TBD') && hScore == null && state !== 'live') state = 'ns';
 
-        let scoreDisplay = "";
-        if (status === "NS" || status === "TBD" || (hScore === null && !isMatchFinished && !isMatchInProgress)) {
-            scoreDisplay = `<div style="font-size: 1.3em; font-weight: 900; color: #432517;">VS</div>`;
-        } else {
-            let statusJp = "試合中";
-            if (isMatchFinished) statusJp = "終了";
-            else if (postponedCodes.includes(status)) statusJp = "延期・中止";
-
-            scoreDisplay = `
-                <div class="spoiler-btn" onclick="this.style.display='none'; this.nextElementSibling.style.display='block';">
-                    ${statusJp}<br><span>結果を見る</span>
-                </div>
-                <div class="actual-score">
-                    ${hScore ?? 0} - ${aScore ?? 0}
-                </div>`;
-        }
-
-        let cardClasses = ['match-card'];
-        if (isMatchInProgress) cardClasses.push('match-in-play');
-        else if (isMatchFinished) cardClasses.push('match-finished');
-
-        return `
-            <div class="${cardClasses.join(' ')}">
-                <div style="position: relative; margin-bottom: 10px; text-align: center;">
-                    <span style="position: absolute; left: 0; top: 50%; transform: translateY(-50%); font-size: 1.1rem;">${info.flag}</span>
-                    <span style="font-size: 0.85em; color: #666; font-weight: bold;">${timeStr}</span>
-                    <div style="font-size: 0.72em; color: #666;">${info.jp}</div>
-                </div>
-                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
-                    <div style="width: 38%; text-align: center;">
-                        <div class="player-name" style="font-weight: bold; font-size: 1rem; line-height: 1.4;">${homeJP}</div>
-                        ${homeBadge}
-                    </div>
-                    <div style="width: 24%; text-align: center; margin-top: 5px; display: flex; justify-content: center; align-items: center;">
-                        ${scoreDisplay}
-                    </div>
-                    <div style="width: 38%; text-align: center;">
-                        <div class="player-name" style="font-weight: bold; font-size: 1rem; line-height: 1.4;">${awayJP}</div>
-                        ${awayBadge}
-                    </div>
-                </div>
-                ${broadcastLine(match)}
-            </div>`;
+        return matchCardHtml({
+            time: timeStr,
+            comp: `${info.flag} ${info.jp}`,
+            home: teamLinkHtml(match.homeTeam.name),
+            away: teamLinkHtml(match.awayTeam.name),
+            homeJp: playerLinksOf(match.homeTeam.name),
+            awayJp: playerLinksOf(match.awayTeam.name),
+            state, hs: hScore, as: aScore,
+            tv: broadcastLine(match)
+        });
     }).join('\n');
 }
 
@@ -183,8 +134,8 @@ indexHtml = indexHtml.replace(
 );
 
 // タブコンテナの左側に「過去の結果」ボタンをインジェクションする処理
-const targetTabContainer = '<div class="tab-container" style="margin-bottom: 12px;">';
-const injectedButtonHtml = `${targetTabContainer}\n            <a class="tab-btn" href="archive/index.html" style="background: #8b4513; color: #ECDBBF; text-align: center; text-decoration: none;">過去</a>`;
+const targetTabContainer = '<div class="tab-container">';
+const injectedButtonHtml = `${targetTabContainer}\n            <a class="tab-btn" href="archive/index.html">過去</a>`;
 
 indexHtml = indexHtml.replace(targetTabContainer, injectedButtonHtml);
 
@@ -196,10 +147,10 @@ let playerGroups;
 try { playerGroups = JSON.parse(fs.readFileSync(path.join(__dirname, 'public', 'data', 'players_by_league.json'), 'utf8')); }
 catch (e) { playerGroups = [{ label: '海外日本人選手', slug: null, players: Object.values(JP_TEAM_PLAYERS).flatMap(ps => Object.values(ps)).map(p => ({ full: p.full })) }]; }
 // 名前の途中で改行しないように、1人ずつ inline-block にする
-const nameLink = p => `<a href="player/${encodeURIComponent(p.full)}/" style="display: inline-block; white-space: nowrap; color: #8b4513; margin-right: 12px;">${p.full}</a>`;
+const nameLink = p => `<a class="sl-name" href="player/${encodeURIComponent(p.full)}/">${p.full}</a>`;
 const playerGroupsHtml = playerGroups.map(g => `
-        <h3 style="font-size: 0.9rem; margin: 10px 0 2px; color: #432517; border-bottom: 1px dashed #d2b48c; padding-bottom: 2px;">${g.slug ? `<a href="league/${g.slug}/" style="color: #432517;">${g.label}</a>` : g.label}</h3>
-        <div style="font-size: 0.85rem; line-height: 2;">
+        <h3 class="sl-h3">${g.slug ? `<a href="league/${g.slug}/">${g.label}</a>` : g.label}</h3>
+        <div class="sl-names">
             ${g.players.map(nameLink).join('\n            ')}
         </div>`).join('');
 // 昨日・明日の試合（画面のタブは JavaScript で切り替わるので、Google にも伝わるように文字でも置く）
@@ -207,7 +158,7 @@ const addDays = (ymd, n) => new Date(Date.UTC(+ymd.slice(0, 4), +ymd.slice(4, 6)
 const readDay = ymd => {
     try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'public', 'data', 'matches', `matches_${ymd}.json`), 'utf8')).response.matches.filter(isJapaneseTeamMatch); } catch (e) { return []; }
 };
-const playerLink = p => `<a href="player/${encodeURIComponent(p.full)}/" style="color: #8b4513;">${p.full}</a>`;
+const playerLink = p => `<a href="player/${encodeURIComponent(p.full)}/">${p.full}</a>`;
 function dayListHtml(title, ymd, moreHtml) {
     const ms = readDay(ymd).sort((a, b) => a.utcDate.localeCompare(b.utcDate));
     if (!ms.length) return '';
@@ -215,46 +166,46 @@ function dayListHtml(title, ymd, moreHtml) {
         const t = new Date(new Date(m.utcDate).getTime() + 9 * 3600 * 1000);
         const hour = t.toISOString().slice(0, 10).replace(/-/g, '') > ymd ? t.getUTCHours() + 24 : t.getUTCHours();
         const ps = [m.homeTeam.name, m.awayTeam.name].flatMap(n => Object.values(JP_TEAM_PLAYERS[n] || {}));
-        return `<li style="padding: 7px 0; border-top: 1px dashed #d2b48c;"><span style="color: #666;">${hour}:${String(t.getUTCMinutes()).padStart(2, '0')} ${competitionInfo(m).jp}</span><br><b>${teamJP(m.homeTeam.name)} 対 ${teamJP(m.awayTeam.name)}</b><br>${ps.map(playerLink).join('、')}</li>`;
+        return `<li><span class="sl-sub">${hour}:${String(t.getUTCMinutes()).padStart(2, '0')} ${competitionInfo(m).jp}</span><br><b>${teamJP(m.homeTeam.name)} 対 ${teamJP(m.awayTeam.name)}</b><br>${ps.map(playerLink).join('、')}</li>`;
     }).join('\n            ');
     return `
-        <h2 style="font-size: 1rem; margin: 0 0 8px; color: #432517;">${title} ${jpDate(ymd)}の日本人選手の試合</h2>
-        <ul style="list-style: none; margin: 0 0 8px; padding: 0; font-size: 0.85rem; line-height: 1.6;">
+        <h2 class="sl-h2">${title} ${jpDate(ymd)}の日本人選手の試合</h2>
+        <ul class="sl-list">
             ${rows}
         </ul>
         ${moreHtml}`;
 }
 const yesterday = addDays(dateStr, -1), tomorrow = addDays(dateStr, 1);
-const more = (href, text) => `<div style="text-align: right; margin: 0 0 16px; font-size: 0.85rem;"><a href="${href}" style="color: #8b4513; font-weight: bold;">${text}</a></div>`;
-const daysHtml = dayListHtml('明日', tomorrow, '<div style="margin-bottom: 16px;"></div>')
-    + dayListHtml('昨日', yesterday, more('performance.html', '昨日の日本人選手の成績を見る').replace('margin: 0 0 16px', 'margin: 0 0 4px')
+const more = (href, text) => `<div class="sl-more"><a href="${href}">${text}</a></div>`;
+const daysHtml = dayListHtml('明日', tomorrow, '')
+    + dayListHtml('昨日', yesterday, more('performance.html', '昨日の日本人選手の成績を見る')
     + more('results/', '直近1週間の試合結果をまとめて見る'));
 
 // サイトの説明と運営者の情報（検索エンジンと、初めて来た人のため。2026-12-17〜）
 const playerCount = Object.values(JP_TEAM_PLAYERS).reduce((n, ps) => n + Object.keys(ps).length, 0);
 const aboutHtml = `
-        <h2 style="font-size: 1rem; margin: 18px 0 6px; color: #432517; border-top: 2px dashed #d2b48c; padding-top: 12px;">しおやフットボールについて</h2>
-        <p style="font-size: 0.85rem; line-height: 1.7; margin: 0 0 8px;">しおやフットボールは、海外のクラブでプレーする日本人サッカー選手（${playerCount}人）の試合日程・結果・成績をまとめたサイトです。プレミアリーグ・ラ・リーガ・ブンデスリーガなどの欧州5大リーグに加え、ベルギー・オランダ・ポルトガルや2部リーグ、国内カップ戦・欧州カップ戦の試合も日本時間で掲載し、毎朝9時ごろに更新しています。選手ごとの次の試合・今季の成績・経歴、日本での視聴方法、移籍情報も確認できます。</p>
-        <p style="font-size: 0.75rem; color: #666; margin: 0 0 6px;">試合・成績のデータ：API-Football（API-Sports）。配信情報は各サービスの公表内容をもとに掲載しています。</p>
-        <div style="font-size: 0.8rem; line-height: 2;">
-            <a href="about/" style="color: #8b4513;">このサイトについて</a>
-            ／ 運営：<a href="https://shioya-soft.com/" style="color: #8b4513;">しおやソフト</a>
-            ／ <a href="watch/" style="color: #8b4513;">日本で観る方法</a>
-            ／ <a href="https://shioya-soft.com/football/" style="color: #8b4513;">アプリの紹介</a>
-            ／ <a href="https://shioya-soft.com/terms/" style="color: #8b4513;">利用規約</a>
-            ／ <a href="https://shioya-soft.com/privacy/" style="color: #8b4513;">プライバシーポリシー</a>
-            ／ <a href="https://shioya-soft.com/support/" style="color: #8b4513;">お問い合わせ</a>
+        <h2 class="sl-h2 sl-about">しおやフットボールについて</h2>
+        <p class="sl-p">しおやフットボールは、海外のクラブでプレーする日本人サッカー選手（${playerCount}人）の試合日程・結果・成績をまとめたサイトです。プレミアリーグ・ラ・リーガ・ブンデスリーガなどの欧州5大リーグに加え、ベルギー・オランダ・ポルトガルや2部リーグ、国内カップ戦・欧州カップ戦の試合も日本時間で掲載し、毎朝9時ごろに更新しています。選手ごとの次の試合・今季の成績・経歴、日本での視聴方法、移籍情報も確認できます。</p>
+        <p class="sl-note">試合・成績のデータ：API-Football（API-Sports）。配信情報は各サービスの公表内容をもとに掲載しています。</p>
+        <div class="sl-foot">
+            <a href="about/">このサイトについて</a>
+            ／ 運営：<a href="https://shioya-soft.com/">しおやソフト</a>
+            ／ <a href="watch/">日本で観る方法</a>
+            ／ <a href="https://shioya-soft.com/football/">アプリの紹介</a>
+            ／ <a href="https://shioya-soft.com/terms/">利用規約</a>
+            ／ <a href="https://shioya-soft.com/privacy/">プライバシーポリシー</a>
+            ／ <a href="https://shioya-soft.com/support/">お問い合わせ</a>
         </div>`;
 
 const playerLinksHtml = `
-    <section style="width: 95%; max-width: 500px; margin: -110px auto 0; background: #fff8dc; border: 3px solid #8b4513; border-radius: 12px; padding: 12px 14px; color: #333;">
-        <div style="text-align: center; margin: 0 0 14px;"><a href="schedule/" style="display: inline-block; padding: 10px 16px; background: #8b4513; color: #ECDBBF; border-radius: 10px; font-weight: bold; text-decoration: none;">今週・来週の試合日程を見る（全選手）</a>
-            <div style="margin-top: 8px; font-size: 0.85rem;"><a href="watch/" style="color: #8b4513; font-weight: bold;">海外サッカーを日本で観る方法（配信サービスまとめ）</a></div></div>${daysHtml}
-        <h2 style="font-size: 1rem; margin: 0 0 4px; color: #432517;">リーグ別・選手別の試合日程・成績</h2>${playerGroupsHtml}
-        <div style="text-align: right; margin-top: 8px;"><a href="standings/" style="color: #8b4513; font-weight: bold;">順位表（日本人選手の所属クラブは何位？）</a></div>
-        <div style="text-align: right; margin-top: 4px;"><a href="europe/" style="color: #8b4513; font-weight: bold;">CL・EL・ECLの日本人選手（日程・成績）</a></div>
-        <div style="text-align: right; margin-top: 4px;"><a href="ranking/" style="color: #8b4513; font-weight: bold;">日本人選手の得点・アシストランキング</a></div>
-        <div style="text-align: right; margin-top: 4px;"><a href="player/" style="color: #8b4513; font-weight: bold;">海外日本人選手の一覧へ</a></div>
+    <section class="site-links">
+        <div class="sl-top"><a class="btn-main" href="schedule/">今週・来週の試合日程（全選手）</a>
+            <div class="sl-more"><a href="watch/">海外サッカーを日本で観る方法（配信サービスまとめ）</a></div></div>${daysHtml}
+        <h2 class="sl-h2">リーグ別・選手別の試合日程・成績</h2>${playerGroupsHtml}
+        <div class="sl-more"><a href="standings/">順位表（日本人選手の所属クラブは何位？）</a></div>
+        <div class="sl-more"><a href="europe/">CL・EL・ECLの日本人選手（日程・成績）</a></div>
+        <div class="sl-more"><a href="ranking/">日本人選手の得点・アシストランキング</a></div>
+        <div class="sl-more"><a href="player/">海外日本人選手の一覧へ</a></div>
         ${aboutHtml}
     </section>
     <div style="height: 160px;"></div>`;

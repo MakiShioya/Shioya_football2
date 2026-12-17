@@ -1,3 +1,5 @@
+// アカウントのボタンの絵（絵文字の代わり。色は文字色に合わせる）
+window.ACCOUNT_ICON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>';
 // 最推しの判定（全ページ共通）
 // 最推しかどうか（2026-12-16〜）。保存してあるフルネーム（mostFavoriteName）で判定し、フルネームの無い古い設定だけキーで判定する。
 // 以前は辞書のキー（例：Sano）で判定していて、同じキーの別の選手（佐野海舟と佐野航大など）も光っていた
@@ -82,9 +84,9 @@ auth.onAuthStateChanged(async (user) => {
                 userGoldDisplay.innerText = data.gold;
             }
             if (data.currentTheme) {
-                // shop.html 等で保存されたテーマがあれば、bodyタグにクラスとして付与する
-                document.body.className = data.currentTheme;
-                localStorage.setItem('shioya_theme', data.currentTheme);
+                // shop.html で選んだ着せ替えを、この端末にも反映する（theme.js）
+                if (window.ShioyaTheme) window.ShioyaTheme.setTheme(data.currentTheme);
+                else localStorage.setItem('shioya_theme', data.currentTheme);
             }
         
         }
@@ -101,7 +103,7 @@ auth.onAuthStateChanged(async (user) => {
         
         // ヘッダーアイコンの変更
         if (accountIconBtn) {
-            accountIconBtn.innerText = "★"; // アイコンを星に変更
+            accountIconBtn.innerHTML = window.ACCOUNT_ICON_SVG; // ログイン中は同じ絵のまま、色（.logged-in）で示す
             accountIconBtn.classList.add("logged-in");
         }
 
@@ -127,7 +129,7 @@ auth.onAuthStateChanged(async (user) => {
         if (loggedInStatusArea) loggedInStatusArea.style.display = "none";
         
         if (accountIconBtn) {
-            accountIconBtn.innerText = "👤";
+            accountIconBtn.innerHTML = window.ACCOUNT_ICON_SVG;
             accountIconBtn.classList.remove("logged-in");
         }
     }
@@ -158,9 +160,9 @@ function loadUserStats(userId) {
             [...history].reverse().slice(0, 10).forEach(h => {
                 const li = document.createElement("li");
                 li.style.padding = "8px";
-                li.style.borderBottom = "1px solid #eee";
+                li.style.borderBottom = "1px solid var(--line)";
                 li.style.fontSize = "0.9rem";
-                li.style.color = (h.result === "WIN") ? "#d32f2f" : "#1976d2";
+                li.style.color = (h.result === "WIN") ? "var(--good)" : "var(--sub)";
                 li.textContent = `[${h.result === "WIN" ? '勝' : '負'}] vs ${h.opponent || "不明"}`;
                 historyList.appendChild(li);
             });

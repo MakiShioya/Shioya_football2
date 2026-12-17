@@ -21,58 +21,65 @@
     <link rel="icon" type="image/png" href="/favicon-192.png" sizes="192x192">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="manifest" href="/manifest.webmanifest">
-    <meta name="theme-color" content="#432517">
+    <meta name="theme-color" content="#D5CBB7">
     <link rel="alternate" type="application/rss+xml" title="しおやフットボール｜海外日本人選手のゴール・アシスト" href="https://football.shioya-soft.com/feed.xml">
     <link rel="preload" href="../../font/split/shioya-hand.0.woff2" as="font" type="font/woff2" crossorigin>
+    <script src="../../theme.js"></script>
     <link rel="stylesheet" href="../../common.css">
     <style>
         body { padding-bottom: 40px; }
-        .breadcrumb-nav { width: 95%; max-width: 560px; margin: 10px auto 0; font-size: 0.8rem; color: #666; }
-        .breadcrumb-nav a { color: #8b4513; text-decoration: underline; }
-        .pp-wrap { width: 95%; max-width: 560px; margin: 0 auto; color: #333; }
-        .pp-card { background: #fff8dc; border: 3px solid #8b4513; border-radius: 12px; margin: 15px 0; padding: 14px 16px; box-shadow: 0 4px 6px rgba(0,0,0,0.3); }
-        .pp-card h2 { font-size: 1.05rem; margin: 0 0 10px; color: #432517; border-bottom: 2px solid #d2b48c; padding-bottom: 6px; }
+        .breadcrumb-nav { max-width: 560px; margin: 10px auto 0; padding: 0 16px; font-size: 0.8rem; color: var(--sub); }
+        .breadcrumb-nav a { color: var(--sub); text-decoration: underline; }
+        .pp-wrap { max-width: 560px; margin: 0 auto; padding-left: 16px; padding-right: 16px; color: var(--text); }
+        .pp-card { padding: 16px 0; border-bottom: 1px solid var(--line); }
+        .pp-card h2 { font-size: 1.05rem; font-weight: normal; margin: 0 0 8px; color: var(--text); }
         .pp-profile { text-align: center; }
-        .pp-name { font-size: 1.5rem; font-weight: 900; color: #432517; margin: 4px 0; }
-        .pp-sub { font-size: 0.95rem; color: #555; font-weight: bold; }
-        .pp-lead { font-size: 0.85rem; color: #555; margin: 10px 0 0; line-height: 1.6; text-align: left; }
-        .pp-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
-        .pp-stat { background: #fffdf3; border: 1px solid #d2b48c; border-radius: 8px; padding: 8px 4px; }
-        .pp-stat b { display: block; font-size: 1.35rem; color: #432517; }
-        .pp-stat span { font-size: 0.75rem; color: #666; }
-        .pp-match { border-top: 1px dashed #ccc; padding: 9px 0; font-size: 0.9rem; }
+        .pp-name { font-size: 1.5rem; font-weight: bold; margin: 4px 0; }
+        .pp-sub { font-size: 0.95rem; color: var(--sub); }
+        .pp-lead { font-size: 0.85rem; margin: 10px 0 0; line-height: 1.7; text-align: left; }
+        .pp-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 8px; text-align: center; }
+        .pp-stat b { display: block; font-size: 1.35rem; }
+        .pp-stat span { font-size: 0.75rem; color: var(--sub); }
+        .pp-match { border-top: 1px solid var(--line); padding: 10px 0; font-size: 0.9rem; }
         .pp-match:first-of-type { border-top: none; }
-        .pp-match-head { font-size: 0.78rem; color: #666; font-weight: bold; }
+        .pp-match-head { font-size: 0.78rem; color: var(--sub); }
         .pp-match-main { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 3px; }
-        .pp-vs { font-weight: bold; }
-        .pp-score { font-weight: 900; color: #432517; white-space: nowrap; }
-        .pp-line { font-size: 0.82rem; color: #444; margin-top: 3px; }
-        .badge { font-size: 0.7em; color: #ECDBBF; padding: 2px 5px; border-radius: 4px; margin-right: 4px; }
-        .b-start { background: #8b4513; } .b-sub { background: #4facfe; } .b-none { background: #6c757d; }
-        .b-goal { background: #d32f2f; } .b-ast { background: #2e7d32; }
-        .pp-empty { color: #888; font-size: 0.9rem; text-align: center; padding: 10px 0; }
-        .pp-links a { display: inline-block; margin: 4px 6px 4px 0; color: #8b4513; font-weight: bold; text-decoration: underline; }
+        .pp-score { font-weight: bold; white-space: nowrap; }
+        .pp-line { font-size: 0.82rem; margin-top: 3px; }
+        .badge { font-size: 0.72em; padding: 0 5px; border: 1px solid var(--line); border-radius: 4px; margin-right: 4px; color: var(--sub); white-space: nowrap; }
+        .b-start { color: var(--text); }
+        .b-goal { color: var(--good); border-color: var(--good); }
+        .b-ast { color: var(--accent); border-color: var(--accent); }
+        .pp-empty { color: var(--sub); font-size: 0.9rem; text-align: center; padding: 10px 0; }
+        .pp-links a { display: inline-block; margin: 4px 14px 4px 0; }
         .pp-league { margin-top: 12px; }
-        .pp-league h3 { font-size: 0.95rem; margin: 0 0 4px; color: #432517; }
-        .pp-note { font-size: 0.75rem; color: #777; text-align: center; margin: 10px 0; }
+        .pp-league h3 { font-size: 0.95rem; font-weight: normal; margin: 0 0 2px; color: var(--sub); }
+        .pp-note { font-size: 0.75rem; color: var(--sub); text-align: center; margin: 10px 0; line-height: 1.6; }
         .pp-back { text-align: center; margin: 20px 0; }
-        .pp-back a { color: #8b4513; font-weight: bold; text-decoration: underline; }
         .pp-table-wrap { overflow-x: auto; }
         .pp-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-        .pp-table th { background: #8b4513; color: #ECDBBF; padding: 6px 4px; font-weight: bold; }
-        .pp-table td { padding: 6px 4px; text-align: center; border-bottom: 1px dashed #d2b48c; }
+        .pp-table th { color: var(--sub); font-weight: normal; font-size: 0.8rem; padding: 6px 4px; border-bottom: 1px solid var(--line); }
+        .pp-table td { padding: 6px 4px; text-align: center; border-bottom: 1px solid var(--line); }
+        .pp-table tbody tr:last-child td { border-bottom: none; }
         .pp-table .pl { text-align: left; }
-        .pp-table td.pl a { color: #8b4513; font-weight: bold; }
-        .pp-table td.pl span { font-size: 0.75rem; color: #666; }
+        .pp-table td.pl span { font-size: 0.75rem; color: var(--sub); }
         .pp-sub a, .pp-league h3 a { color: inherit; }
-        .pp-prof { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; text-align: center; }
-        .pp-prof div { background: #fffdf3; border: 1px solid #d2b48c; border-radius: 8px; padding: 6px 2px; }
-        .pp-prof span { display: block; font-size: 0.7rem; color: #666; }
-        .pp-prof b { font-size: 0.85rem; color: #432517; }
+        .pp-prof { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 6px; margin-top: 14px; text-align: center; }
+        .pp-prof span { display: block; font-size: 0.7rem; color: var(--sub); }
+        .pp-prof b { font-size: 0.85rem; font-weight: normal; }
+        .pp-wrap a.jp { color: var(--accent); }
+        .pp-wrap .pp-dim, .pp-wrap a.pp-dim { color: var(--sub); font-weight: normal; }
+        .pp-wrap .free { color: var(--good); }
+        /* 並べ替え・絞り込み・リーグの切り替え（選手一覧・今週の試合日程・順位表の一覧） */
+        .pl-sort button, .sf-bar button, .st-bar a {
+            font: inherit; font-size: 0.8rem; padding: 4px 10px; border-radius: 16px; cursor: pointer; text-decoration: none;
+            border: 1px solid var(--line); background: none; color: var(--sub);
+        }
+        .pl-sort button.on, .sf-bar button.on, .st-bar a.on { background: var(--btn-bg); color: var(--btn-text); border-color: var(--btn-bg); }
     </style>
     <script src="/ga.js" defer></script>
 </head>
-<body class="theme-default">
+<body>
     <header class="top-bar">
         <h1 style="font-size: 1.1rem; line-height: 1.4;">ラス・パルマスの日本人選手<br>試合日程・結果</h1>
     </header>
@@ -91,7 +98,7 @@
                 <table class="pp-table">
                     <thead><tr><th class="pl">選手</th><th>出場</th><th>G</th><th>A</th><th>分</th><th>評価</th></tr></thead>
                     <tbody>
-                    <tr><td class="pl"><a href="../../player/%E5%AE%AE%E4%BB%A3%E5%A4%A7%E8%81%96/">宮代大聖</a><br><span>FW</span></td><td>16</td><td>5</td><td>2</td><td>1307</td><td>6.79</td></tr>
+                    <tr><td class="pl"><a class="jp" href="../../player/%E5%AE%AE%E4%BB%A3%E5%A4%A7%E8%81%96/">宮代大聖</a><br><span>FW</span></td><td>16</td><td>5</td><td>2</td><td>1307</td><td>6.79</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -132,60 +139,60 @@
                 <div class="pp-match-head">スペイン2部</div>
                 <div class="pp-match-main"><span class="pp-vs">vs エイバル（ホーム）</span><span class="pp-score">2/14(日) 25:00（予定）</span></div>
             </div><div class="pp-note">「予定」の時刻は仮のもので、リーグの発表で変わることがあります。</div>
-            <div class="pp-note"><a href="../../schedule/" style="color:#8b4513;">海外日本人選手の今週の試合日程（全チーム）</a></div>
+            <div class="pp-note"><a href="../../schedule/">海外日本人選手の今週の試合日程（全チーム）</a></div>
         </section>
 
         <section class="pp-card">
             <h2>ラス・パルマスの試合を日本で観るには</h2>
             <div class="pp-match">
                 <div class="pp-match-head">コパ・デル・レイ</div>
-                <div class="pp-line"><b><a href="https://video.unext.jp/" target="_blank" rel="noopener" style="color:#8b4513;">U-NEXT サッカーパック</a></b>：有料（月額2,600円）</div>
+                <div class="pp-line"><b><a href="https://video.unext.jp/" target="_blank" rel="noopener">U-NEXT サッカーパック</a></b>：有料（月額2,600円）</div>
             </div>
             <div class="pp-note">放送・配信の予定は変わることがあります。最新の情報は各サービスでご確認ください。（2026-12-16 時点）</div>
-            <div class="pp-note"><a href="../../watch/" style="color:#8b4513;">ほかのリーグ・大会も含めた「海外サッカーを日本で観る方法」</a></div>
+            <div class="pp-note"><a href="../../watch/">ほかのリーグ・大会も含めた「海外サッカーを日本で観る方法」</a></div>
         </section>
 
         <section class="pp-card">
             <h2>ラス・パルマスの直近の結果と日本人選手の出場</h2>
             <div class="pp-match">
-                <div class="pp-match-head">2026/12/12(土) ・ スペイン2部 ・ <a href="../../archive/20261212/index.html" style="color:#8b4513;">この日の結果一覧</a></div>
+                <div class="pp-match-head">2026/12/12(土) ・ スペイン2部 ・ <a href="../../archive/20261212/index.html">この日の結果一覧</a></div>
                 <div class="pp-match-main"><span class="pp-vs">vs セルタB（ホーム）</span><span class="pp-score">1 - 1</span></div>
                 
             </div>
             <div class="pp-match">
-                <div class="pp-match-head">2026/12/7(月) ・ スペイン2部 ・ <a href="../../archive/20261207/index.html" style="color:#8b4513;">この日の結果一覧</a></div>
+                <div class="pp-match-head">2026/12/7(月) ・ スペイン2部 ・ <a href="../../archive/20261207/index.html">この日の結果一覧</a></div>
                 <div class="pp-match-main"><span class="pp-vs">vs コルドバ（アウェイ）</span><span class="pp-score">4 - 1</span></div>
                 
             </div>
             <div class="pp-match">
-                <div class="pp-match-head">2026/12/1(火) ・ コパ・デル・レイ ・ <a href="../../archive/20261201/index.html" style="color:#8b4513;">この日の結果一覧</a></div>
+                <div class="pp-match-head">2026/12/1(火) ・ コパ・デル・レイ ・ <a href="../../archive/20261201/index.html">この日の結果一覧</a></div>
                 <div class="pp-match-main"><span class="pp-vs">vs アルバセテ（アウェイ）</span><span class="pp-score">2 - 1</span></div>
                 
             </div>
             <div class="pp-match">
-                <div class="pp-match-head">2026/11/28(土) ・ スペイン2部 ・ <a href="../../archive/20261128/index.html" style="color:#8b4513;">この日の結果一覧</a></div>
+                <div class="pp-match-head">2026/11/28(土) ・ スペイン2部 ・ <a href="../../archive/20261128/index.html">この日の結果一覧</a></div>
                 <div class="pp-match-main"><span class="pp-vs">vs アンドラ（ホーム）</span><span class="pp-score">4 - 1</span></div>
-                <div class="pp-line"><a href="../../player/%E5%AE%AE%E4%BB%A3%E5%A4%A7%E8%81%96/">宮代大聖</a>：85分 <span class="badge b-goal">1ゴール</span></div>
+                <div class="pp-line"><a class="jp" href="../../player/%E5%AE%AE%E4%BB%A3%E5%A4%A7%E8%81%96/">宮代大聖</a>：85分 <span class="badge b-goal">1ゴール</span></div>
             </div>
             <div class="pp-match">
-                <div class="pp-match-head">2026/11/22(日) ・ スペイン2部 ・ <a href="../../archive/20261122/index.html" style="color:#8b4513;">この日の結果一覧</a></div>
+                <div class="pp-match-head">2026/11/22(日) ・ スペイン2部 ・ <a href="../../archive/20261122/index.html">この日の結果一覧</a></div>
                 <div class="pp-match-main"><span class="pp-vs">vs スポルティング・ヒホン（アウェイ）</span><span class="pp-score">0 - 2</span></div>
-                <div class="pp-line"><a href="../../player/%E5%AE%AE%E4%BB%A3%E5%A4%A7%E8%81%96/">宮代大聖</a>：83分 <span class="badge b-goal">1ゴール</span></div>
+                <div class="pp-line"><a class="jp" href="../../player/%E5%AE%AE%E4%BB%A3%E5%A4%A7%E8%81%96/">宮代大聖</a>：83分 <span class="badge b-goal">1ゴール</span></div>
             </div>
             <div class="pp-match">
-                <div class="pp-match-head">2026/11/15(日) ・ スペイン2部 ・ <a href="../../archive/20261115/index.html" style="color:#8b4513;">この日の結果一覧</a></div>
+                <div class="pp-match-head">2026/11/15(日) ・ スペイン2部 ・ <a href="../../archive/20261115/index.html">この日の結果一覧</a></div>
                 <div class="pp-match-main"><span class="pp-vs">vs グラナダ（アウェイ）</span><span class="pp-score">1 - 0</span></div>
-                <div class="pp-line"><a href="../../player/%E5%AE%AE%E4%BB%A3%E5%A4%A7%E8%81%96/">宮代大聖</a>：83分</div>
+                <div class="pp-line"><a class="jp" href="../../player/%E5%AE%AE%E4%BB%A3%E5%A4%A7%E8%81%96/">宮代大聖</a>：83分</div>
             </div>
             <div class="pp-match">
-                <div class="pp-match-head">2026/11/9(月) ・ スペイン2部 ・ <a href="../../archive/20261109/index.html" style="color:#8b4513;">この日の結果一覧</a></div>
+                <div class="pp-match-head">2026/11/9(月) ・ スペイン2部 ・ <a href="../../archive/20261109/index.html">この日の結果一覧</a></div>
                 <div class="pp-match-main"><span class="pp-vs">vs エルデンセ（ホーム）</span><span class="pp-score">2 - 0</span></div>
-                <div class="pp-line"><a href="../../player/%E5%AE%AE%E4%BB%A3%E5%A4%A7%E8%81%96/">宮代大聖</a>：84分</div>
+                <div class="pp-line"><a class="jp" href="../../player/%E5%AE%AE%E4%BB%A3%E5%A4%A7%E8%81%96/">宮代大聖</a>：84分</div>
             </div>
             <div class="pp-match">
-                <div class="pp-match-head">2026/11/2(月) ・ スペイン2部 ・ <a href="../../archive/20261102/index.html" style="color:#8b4513;">この日の結果一覧</a></div>
+                <div class="pp-match-head">2026/11/2(月) ・ スペイン2部 ・ <a href="../../archive/20261102/index.html">この日の結果一覧</a></div>
                 <div class="pp-match-main"><span class="pp-vs">vs オビエド（アウェイ）</span><span class="pp-score">2 - 3</span></div>
-                <div class="pp-line"><a href="../../player/%E5%AE%AE%E4%BB%A3%E5%A4%A7%E8%81%96/">宮代大聖</a>：73分 <span class="badge b-goal">1ゴール</span></div>
+                <div class="pp-line"><a class="jp" href="../../player/%E5%AE%AE%E4%BB%A3%E5%A4%A7%E8%81%96/">宮代大聖</a>：73分 <span class="badge b-goal">1ゴール</span></div>
             </div>
         </section>
 
@@ -195,7 +202,7 @@
         </section>
         <div class="pp-back"><a href="../../player/">海外日本人選手の一覧へ</a></div>
         <div class="pp-back"><a href="../../index.html">今日の日本人選手の試合日程を見る</a></div>
-        <div class="pp-note"><a href="../../results/" style="color:#8b4513;">直近1週間の結果</a> ／ <a href="../../standings/" style="color:#8b4513;">順位表</a> ／ <a href="../../europe/" style="color:#8b4513;">CL・ELの日本人</a> ／ <a href="../../ranking/" style="color:#8b4513;">得点ランキング</a> ／ <a href="../../about/" style="color:#8b4513;">このサイトについて</a> ／ <a href="../../watch/" style="color:#8b4513;">日本で観る方法</a> ／ 運営：<a href="https://shioya-soft.com/" style="color:#8b4513;">しおやソフト</a></div>
+        <div class="pp-note"><a href="../../results/">直近1週間の結果</a> ／ <a href="../../standings/">順位表</a> ／ <a href="../../europe/">CL・ELの日本人</a> ／ <a href="../../ranking/">得点ランキング</a> ／ <a href="../../about/">このサイトについて</a> ／ <a href="../../watch/">日本で観る方法</a> ／ 運営：<a href="https://shioya-soft.com/">しおやソフト</a></div>
     </main>
     <!-- 下部メニュー（ほかのページと同じ） -->
     <div class="bottom-menu">
