@@ -5,7 +5,7 @@
 //   ┃ 29:00 🇪🇺 ECL              WOWOW（有料） ← 左の縦の帯は大会の種類の色（欧州＝6、リーグ＝3、カップなど＝4）
 //   ┃   カウノ・ジャルギリス  [VS]  フライブルク    ← チーム名は左右それぞれの半分の真ん中。VS の列は幅が決まっている
 //   ┃                          [唯人][後藤][山本] ← 日本人選手の名札は、そのチームの下に
-//   長いチーム名は、入る大きさまで字を小さくする。10px より小さくなるなら2行にする（fitMatchNames）。
+//   長いチーム名は、入る大きさまで字を小さくする。10px より小さくなるなら2行にする（fitMatchNames。文字を大きくしているときは、その大きさの 72% が境目）。
 (function (root) {
     var EURO = { CL: 1, EL: 1, ECL: 1 };
     // 大会の種類：欧州カップ／リーグ戦（コードのある大会）／それ以外（国内カップ・ユースなど）
@@ -95,11 +95,14 @@
             e.style.fontSize = '';
             if (!e.clientWidth) continue; // 見えていない
             var base = parseFloat(getComputedStyle(e).fontSize), size = base;
-            while (e.scrollWidth > e.clientWidth + 0.5 && size > 10) { size -= 0.5; e.style.fontSize = size + 'px'; }
+            // 2行にする境目：標準の字（14px）では 10px（塩谷さんの決めた値）。文字を大きくしている人には、その大きさの 72% で
+            // （大きく見たい人のチーム名が小さくなりすぎないように）
+            var min = Math.max(10, base * 0.72);
+            while (e.scrollWidth > e.clientWidth + 0.5 && size > min) { size -= 0.5; e.style.fontSize = size + 'px'; }
             if (e.scrollWidth > e.clientWidth + 0.5) {
                 e.classList.add('two-line');
                 size = base; e.style.fontSize = '';
-                while ((e.scrollWidth > e.clientWidth + 0.5 || e.scrollHeight > e.clientHeight + 0.5) && size > 10) { size -= 0.5; e.style.fontSize = size + 'px'; }
+                while ((e.scrollWidth > e.clientWidth + 0.5 || e.scrollHeight > e.clientHeight + 0.5) && size > min) { size -= 0.5; e.style.fontSize = size + 'px'; }
             }
         }
     }

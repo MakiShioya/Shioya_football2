@@ -391,8 +391,8 @@ function pageShell({ title, description, canonical, depth, h1, breadcrumbHtml, j
     <meta name="theme-color" content="#D5CBB7">
     <link rel="alternate" type="application/rss+xml" title="しおやフットボール｜海外日本人選手のゴール・アシスト" href="${SITE}/feed.xml">
     <link rel="preload" href="${up}font/split/shioya-hand.0.woff2" as="font" type="font/woff2" crossorigin>
-    <script src="${up}theme.js?v=2026121705"></script>
-    <link rel="stylesheet" href="${up}common.css?v=2026121705">
+    <script src="${up}theme.js?v=2026121707"></script>
+    <link rel="stylesheet" href="${up}common.css?v=2026121707">
     <style>${STYLE}
     </style>
     <script src="/ga.js" defer></script>
@@ -714,7 +714,7 @@ function indexPage() {
     }).join('');
     const tableHtml = `
         <style>
-            .pl-tools input { width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; padding: 8px 10px; border: 2px solid var(--frame); border-radius: 6px; background: var(--bg); color: var(--text); }
+            .pl-tools input { width: 100%; box-sizing: border-box; font: inherit; font-size: max(16px, 1rem); padding: 8px 10px; border: 2px solid var(--frame); border-radius: 6px; background: var(--bg); color: var(--text); }
             .pl-sort { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; font-size: 0.8rem; align-items: center; color: var(--sub); }
             .pl-row[hidden], #pl-empty[hidden] { display: none !important; }
             .pl-table td, .pl-table th { padding: 6px 3px; }
