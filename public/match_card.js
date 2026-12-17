@@ -1,48 +1,81 @@
-// match_card.js：試合1件の HTML（トップの試合一覧）。2026-12-17〜
-// アプリ・Web の画面（app.js）と、Web版の生成（generate_web_index.js）の両方が使う。形を変えるときはここだけ直す。
+// match_card.js：試合1件の HTML（対戦カード）。2026-12-17〜
+// アプリ・Web の画面（app.js）、Web版の生成（generate_web_index.js）、日別アーカイブ（generate_archive.js）が使う。形を変えるときはここだけ直す。
 // 見た目は common.css の .match-card / .m-〜。
+// 形（2026-12-17 塩谷さんと決めた「案A2」。見本は docs/ui-mock/density2.html）：
+//   ┃ 29:00 🇪🇺 ECL              WOWOW（有料） ← 左の縦の帯は大会の種類の色（欧州＝6、リーグ＝3、カップなど＝4）
+//   ┃   カウノ・ジャルギリス  [VS]  フライブルク    ← チーム名は左右それぞれの半分の真ん中。VS の列は幅が決まっている
+//   ┃                          [唯人][後藤][山本] ← 日本人選手の名札は、そのチームの下に
+//   長いチーム名は、入る大きさまで字を小さくする。10px より小さくなるなら2行にする（fitMatchNames）。
 (function (root) {
+    var EURO = { CL: 1, EL: 1, ECL: 1 };
+    // 大会の種類：欧州カップ／リーグ戦（コードのある大会）／それ以外（国内カップ・ユースなど）
+    function compKind(code) {
+        if (EURO[code]) return 'eu';
+        if (code && code !== 'OTHER') return 'lg';
+        return 'cup';
+    }
+
+    // チーム名を「・」「＝」の後ろで区切った塊にする（2行になるとき、言葉の途中ではなく区切りで折り返すように）。
+    // リンク（<a>…</a>）の中の文字にも効くよう、タグの外の文字だけを区切る（古い iPhone でも動くよう、後読みの正規表現は使わない）
+    function segName(html) {
+        return String(html).replace(/(^|>)([^<]+)/g, function (m, p, t) {
+            return p + t.replace(/([・＝])/g, '$1\n').split('\n').map(function (x) { return '<span class="seg">' + x + '</span>'; }).join('');
+        });
+    }
+
     // o = {
-    //   time: '29:00', comp: '🇪🇺 ECL',
-    //   home: 'チーム名（HTML可）', away: '…', homeJp: '選手名の HTML', awayJp: '…',
+    //   time: '29:00', comp: '🇪🇺 ECL', code: 'ECL'（大会のコード。色の帯に使う）,
+    //   home: 'チーム名（HTML可）', away: '…', homeJp: '名札の HTML', awayJp: '…',
     //   state: 'ns'（これから）| 'live'（試合中）| 'finished'（終了）| 'postponed'（延期・中止）,
-    //   hs: 1, as: 0（スコア。無ければ null）, tv: '配信の HTML', fav: true/false
+    //   hs: 1, as: 0（スコア。無ければ null）, tv: '配信の HTML', fav: true/false,
+    //   revealed: true（スコアを初めから見せる。日別アーカイブなど）,
+    //   cls: '外側に足す class', attrs: '外側のタグに足す属性', extra: 'カードの最後に足す HTML'
     // }
     function matchCardHtml(o) {
         var cls = ['match-card'];
         if (o.fav) cls.push('favorite-shine');
         if (o.state === 'live') cls.push('match-in-play');
         if (o.state === 'finished') cls.push('match-finished');
+        if (o.revealed) cls.push('show-score');
+        if (o.cls) cls.push(o.cls);
         var hasScore = o.state === 'live' || o.state === 'finished';
-        var score = function (v) { return hasScore ? '<span class="m-score">' + (v == null ? 0 : v) + '</span>' : ''; };
-        // チーム名の行：日本人選手がいれば右に名前（いなければチーム名を1行いっぱいに使う）
-        var team = function (name, jp, sc) {
-            return jp
-                ? '<div class="m-team"><span class="m-name player-name">' + name + '</span><span class="m-jp">' + jp + '</span>' + sc + '</div>'
-                : '<div class="m-team"><span class="m-name m-solo player-name">' + name + '</span>' + sc + '</div>';
-        };
-        var foot = '';
+
+        var center;
         if (hasScore) {
-            foot = '<button type="button" class="spoiler-btn" onclick="this.closest(\'.match-card\').classList.add(\'show-score\'); this.remove();">'
-                + (o.state === 'live' ? 'スコアを見る' : '終了・結果を見る') + '</button>';
+            center = '<span class="m-chip m-score">' + (o.hs == null ? 0 : o.hs) + ' - ' + (o.as == null ? 0 : o.as) + '</span>'
+                + (o.revealed ? '' : '<button type="button" class="spoiler-btn" onclick="this.closest(\'.match-card\').classList.add(\'show-score\');">'
+                    + (o.state === 'live' ? 'スコア' : '結果') + '</button>');
         } else if (o.state === 'postponed') {
-            foot = '<span class="m-state">延期・中止</span>';
+            center = '<span class="m-state">延期</span>';
+        } else {
+            center = '<span class="m-chip">VS</span>';
         }
-        return '<div class="' + cls.join(' ') + '">'
+        return '<div class="' + cls.join(' ') + '"' + (o.attrs ? ' ' + o.attrs : '') + '>'
+            + '<div class="m-strip m-' + compKind(o.code) + '"></div>'
+            + '<div class="m-in">'
             + '<div class="m-top"><span class="m-time">' + o.time + '</span>'
             + (o.state === 'live' ? '<span class="live-badge">試合中</span>' : '')
-            + '<span class="m-comp">' + o.comp + '</span></div>'
-            + team(o.home, o.homeJp, score(o.hs))
-            + team(o.away, o.awayJp, score(o.as))
-            + ((o.tv || foot) ? '<div class="m-foot"><span class="m-tv">' + (o.tv || '') + '</span>' + foot + '</div>' : '')
-            + '</div>';
+            + '<span class="m-comp">' + o.comp + '</span>'
+            + (o.tv ? '<span class="m-tv">' + o.tv + '</span>' : '') + '</div>'
+            + '<div class="m-row"><span class="m-name player-name">' + segName(o.home) + '</span>'
+            + '<span class="m-center">' + center + '</span>'
+            + '<span class="m-name player-name">' + segName(o.away) + '</span></div>'
+            + ((o.homeJp || o.awayJp) ? '<div class="m-pls"><div class="m-jp">' + (o.homeJp || '') + '</div><div></div><div class="m-jp">' + (o.awayJp || '') + '</div></div>' : '')
+            + (o.extra || '')
+            + '</div></div>';
     }
 
-    // 選手名を並べる（Web はリンク、アプリは文字だけ）
-    function jpNamesHtml(names, hrefs) {
-        return names.map(function (n, i) {
+    // 日本人選手の名札（Web はリンク、アプリは文字だけ）。4人以上なら2人＋「ほか○人」（moreHref があればリンク）
+    function jpNamesHtml(names, hrefs, moreHref) {
+        var shown = names.length > 3 ? 2 : names.length;
+        var html = names.slice(0, shown).map(function (n, i) {
             return hrefs && hrefs[i] ? '<a class="jp-name" href="' + hrefs[i] + '">' + n + '</a>' : '<span class="jp-name">' + n + '</span>';
         }).join('');
+        if (names.length > shown) {
+            var more = 'ほか' + (names.length - shown) + '人';
+            html += moreHref ? '<a class="jp-name jp-more" href="' + moreHref + '">' + more + '</a>' : '<span class="jp-name jp-more">' + more + '</span>';
+        }
+        return html;
     }
 
     // 配信：無料は印を付ける
@@ -52,8 +85,37 @@
         }).join('、');
     }
 
+    // 長いチーム名：入る大きさまで字を小さくし、10px より小さくなるなら2行にする（2行でも入らなければ 10px まで小さく）
+    function fitMatchNames(scope) {
+        if (typeof document === 'undefined') return;
+        var els = (scope || document).querySelectorAll('.match-card .m-name');
+        for (var i = 0; i < els.length; i++) {
+            var e = els[i];
+            e.classList.remove('two-line');
+            e.style.fontSize = '';
+            if (!e.clientWidth) continue; // 見えていない
+            var base = parseFloat(getComputedStyle(e).fontSize), size = base;
+            while (e.scrollWidth > e.clientWidth + 0.5 && size > 10) { size -= 0.5; e.style.fontSize = size + 'px'; }
+            if (e.scrollWidth > e.clientWidth + 0.5) {
+                e.classList.add('two-line');
+                size = base; e.style.fontSize = '';
+                while ((e.scrollWidth > e.clientWidth + 0.5 || e.scrollHeight > e.clientHeight + 0.5) && size > 10) { size -= 0.5; e.style.fontSize = size + 'px'; }
+            }
+        }
+    }
+
     root.matchCardHtml = matchCardHtml;
     root.jpNamesHtml = jpNamesHtml;
     root.tvHtml = tvHtml;
-    if (typeof module !== 'undefined' && module.exports) module.exports = { matchCardHtml: matchCardHtml, jpNamesHtml: jpNamesHtml, tvHtml: tvHtml };
+    root.fitMatchNames = fitMatchNames;
+    if (typeof module !== 'undefined' && module.exports) module.exports = { matchCardHtml: matchCardHtml, jpNamesHtml: jpNamesHtml, tvHtml: tvHtml, compKind: compKind };
+
+    // ブラウザでは、最初から入っている試合（Web版・日別アーカイブ）にも当てる。字が読み込まれた後・画面の幅が変わった後にも
+    if (typeof document !== 'undefined' && typeof window !== 'undefined') {
+        var run = function () { fitMatchNames(document); };
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(run);
+        var timer = null;
+        window.addEventListener('resize', function () { clearTimeout(timer); timer = setTimeout(run, 150); });
+    }
 })(typeof window !== 'undefined' ? window : globalThis);

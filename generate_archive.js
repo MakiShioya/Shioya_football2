@@ -144,8 +144,8 @@ validDates.forEach((targetDate, index) => {
     </script>
     
     <link rel="preload" href="../../font/split/shioya-hand.0.woff2" as="font" type="font/woff2" crossorigin>
-    <script src="../../theme.js?v=20261217"></script>
-    <link rel="stylesheet" href="../../common.css?v=20261217">
+    <script src="../../theme.js?v=2026121704"></script>
+    <link rel="stylesheet" href="../../common.css?v=2026121704">
 
     <style>
         /* 日別ページだけのスタイル（2026-12-17 作り直し：箱をやめ、線で区切る。試合は common.css の .match-card） */
@@ -157,8 +157,8 @@ validDates.forEach((targetDate, index) => {
         .date-title { margin: 0; font-size: 1.1rem; font-weight: normal; text-align: center; }
         .date-title .tz { display: block; font-size: 0.75rem; color: var(--sub); }
         /* 日本人選手の成績（試合の下に1人1行） */
-        .a-players { margin-top: 8px; }
-        .a-player { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 3px 0; font-size: 0.9rem; }
+        .a-players { margin-top: 3px; border-top: 1px solid var(--line); padding-top: 2px; }
+        .a-player { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 1px 0; font-size: 0.8rem; }
         .a-player .jp-name { color: var(--accent); text-decoration: none; }
         .a-state { margin-left: 6px; font-size: 0.75rem; color: var(--sub); }
         .a-stats { white-space: nowrap; color: var(--sub); font-size: 0.85rem; }
@@ -222,21 +222,20 @@ validDates.forEach((targetDate, index) => {
                 </div>`;
         });
 
-        // トップと同じ試合の形（match_card.js）に、日別ページの分を足す：
-        //   過去の結果なのでスコアは初めから見せる（show-score・「結果を見る」のボタンは外す）、
-        //   最推しの判定用の data-match-players、試合の下に日本人選手の成績
-        let card = matchCardHtml({
+        // トップと同じ対戦カード（match_card.js）。過去の結果なのでスコアは初めから見せる。
+        // 最推しの判定用の data-match-players と、試合の下の日本人選手の成績を足す
+        const card = matchCardHtml({
             time: jstTime.slice(5), // 12/16 29:00（ページの日付と日がずれる試合もあるので日付も書く）
             comp: (info && info.flag ? info.flag + ' ' : '') + leagueName,
+            code: compCode,
             home: homeName, away: awayName,
-            state, hs: match.score.fullTime.home, as: match.score.fullTime.away
+            state, hs: match.score.fullTime.home, as: match.score.fullTime.away,
+            revealed: true,
+            cls: 'archive-match-card',
+            attrs: `data-match-players="${matchPlayerIdsStr}"`,
+            extra: `<div class="a-players">${playersHtml}
+                </div>`
         });
-        card = card
-            .replace(/<button type="button" class="spoiler-btn"[\s\S]*?<\/button>/, '')
-            .replace('<div class="m-foot"><span class="m-tv"></span></div>', '')
-            .replace(/^<div class="([^"]*)">/, (_, c) => `<article class="${c} show-score archive-match-card" data-match-players="${matchPlayerIdsStr}">`)
-            .replace(/<\/div>$/, () => `<div class="a-players">${playersHtml}
-                </div></article>`);
         htmlContent += `
         ${card}
 `;
@@ -259,7 +258,7 @@ validDates.forEach((targetDate, index) => {
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
-    <script src="../../auth.js?v=20261217"></script> <!-- Firebase の初期化と、ログイン中の最推しの判定（isFavoritePlayer） -->
+    <script src="../../auth.js?v=2026121704"></script> <!-- Firebase の初期化と、ログイン中の最推しの判定（isFavoritePlayer） -->
     <script>
         document.addEventListener("DOMContentLoaded", () => {
             fetch('../../japanese_players.json').then(res => res.json()).then(playerDict => {
@@ -340,8 +339,8 @@ let calendarHtmlContent = `<!DOCTYPE html>
     <meta name="description" content="海外で活躍する日本人サッカー選手の過去の試合結果・成績をカレンダーから確認できます。">
     <title>海外サッカー日本人選手の過去の試合結果（日付別） | しおやフットボール</title>
     <link rel="canonical" href="https://football.shioya-soft.com/archive/">
-    <script src="../theme.js?v=20261217"></script>
-    <link rel="stylesheet" href="../common.css?v=20261217">
+    <script src="../theme.js?v=2026121704"></script>
+    <link rel="stylesheet" href="../common.css?v=2026121704">
     <style>
         /* カレンダーだけのスタイル（2026-12-17 作り直し：箱をやめ、線で区切る） */
         .calendar-container { max-width: 560px; margin: 0 auto; padding: 14px 18px 18px; border-bottom: 1px solid var(--line); }
@@ -392,7 +391,7 @@ let calendarHtmlContent = `<!DOCTYPE html>
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
-    <script src="../auth.js?v=20261217"></script>
+    <script src="../auth.js?v=2026121704"></script>
     <script>
         const validDates = ${JSON.stringify(validDates)};
         const playerAppearanceMap = ${JSON.stringify(playerAppearanceMap)};

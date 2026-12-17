@@ -61,7 +61,7 @@ try {
 const { teamSlug } = require('./public/team_names.js');
 // カードのチーム名（日本人のいるチームはチームのページへ）と、選手の名前（選手ページへ）のリンク
 const teamLinkHtml = name => JP_TEAM_PLAYERS[name] ? `<a href="team/${teamSlug(name)}/">${teamJP(name)}</a>` : teamJP(name);
-const playerLinksOf = name => { const ps = Object.values(JP_TEAM_PLAYERS[name] || {}); return jpNamesHtml(ps.map(p => p.short), ps.map(p => `player/${encodeURIComponent(p.full)}/`)); };
+const playerLinksOf = name => { const ps = Object.values(JP_TEAM_PLAYERS[name] || {}); return ps.length ? jpNamesHtml(ps.map(p => p.short), ps.map(p => `player/${encodeURIComponent(p.full)}/`), `team/${teamSlug(name)}/`) : ''; };
 
 const nowTime = new Date().getTime();
 
@@ -112,6 +112,7 @@ if (filtered.length === 0) {
         return matchCardHtml({
             time: timeStr,
             comp: `${info.flag} ${info.jp}`,
+            code: match.competition && match.competition.code,
             home: teamLinkHtml(match.homeTeam.name),
             away: teamLinkHtml(match.awayTeam.name),
             homeJp: playerLinksOf(match.homeTeam.name),
@@ -130,7 +131,7 @@ indexHtml = indexHtml.replace(regex, `$1${matchHtml}$2`);
 // 改行タグ（<br>）と行高（line-height）を追加
 indexHtml = indexHtml.replace(
     '<h1>予定確認</h1>',
-    '<h1 style="font-size: 1.2rem; line-height: 1.4;">海外サッカー 日本人選手<br>試合日程・結果</h1>'
+    '<h1><span>海外サッカー</span> <span>日本人選手</span> <span>試合日程・結果</span></h1>'
 );
 
 // タブコンテナの左側に「過去の結果」ボタンをインジェクションする処理

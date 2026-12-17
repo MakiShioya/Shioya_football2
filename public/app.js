@@ -233,20 +233,22 @@ function renderMatches() {
 
         // Web 版では、日本人のいるチームの名前をチームのページへ、選手の名前を選手ページへのリンクにする（アプリの中ではリンクにしない）
         const teamLink = (raw, jp) => (IS_WEB && JAPANESE_PLAYERS[raw] && window.teamSlug) ? `<a href="team/${window.teamSlug(raw)}/">${jp}</a>` : jp;
-        const jpOf = d => jpNamesHtml(d.names, IS_WEB ? d.fulls.map(f => `player/${encodeURIComponent(f)}/`) : null);
+        const jpOf = (d, raw) => jpNamesHtml(d.names, IS_WEB ? d.fulls.map(f => `player/${encodeURIComponent(f)}/`) : null, (IS_WEB && window.teamSlug) ? `team/${window.teamSlug(raw)}/` : null);
 
         return matchCardHtml({
             time: timeStr,
             comp: `${info.flag} ${info.jp}`,
+            code: match.competition && match.competition.code,
             home: teamLink(homeNameRaw, homeJP),
             away: teamLink(awayNameRaw, awayJP),
-            homeJp: jpOf(homeData),
-            awayJp: jpOf(awayData),
+            homeJp: jpOf(homeData, homeNameRaw),
+            awayJp: jpOf(awayData, awayNameRaw),
             state, hs: hScore, as: aScore,
             tv: broadcastLine(match),
             fav: isFavInHome || isFavInAway
         });
     }).join('');
+    if (window.fitMatchNames) window.fitMatchNames(container); // 長いチーム名を入る大きさに（match_card.js）
 }
 
 window.addEventListener('DOMContentLoaded', async () => {

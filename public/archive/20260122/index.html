@@ -21,8 +21,8 @@
     </script>
     
     <link rel="preload" href="../../font/split/shioya-hand.0.woff2" as="font" type="font/woff2" crossorigin>
-    <script src="../../theme.js?v=20261217"></script>
-    <link rel="stylesheet" href="../../common.css?v=20261217">
+    <script src="../../theme.js?v=2026121704"></script>
+    <link rel="stylesheet" href="../../common.css?v=2026121704">
 
     <style>
         /* 日別ページだけのスタイル（2026-12-17 作り直し：箱をやめ、線で区切る。試合は common.css の .match-card） */
@@ -34,8 +34,8 @@
         .date-title { margin: 0; font-size: 1.1rem; font-weight: normal; text-align: center; }
         .date-title .tz { display: block; font-size: 0.75rem; color: var(--sub); }
         /* 日本人選手の成績（試合の下に1人1行） */
-        .a-players { margin-top: 8px; }
-        .a-player { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 3px 0; font-size: 0.9rem; }
+        .a-players { margin-top: 3px; border-top: 1px solid var(--line); padding-top: 2px; }
+        .a-player { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 1px 0; font-size: 0.8rem; }
         .a-player .jp-name { color: var(--accent); text-decoration: none; }
         .a-state { margin-left: 6px; font-size: 0.75rem; color: var(--sub); }
         .a-stats { white-space: nowrap; color: var(--sub); font-size: 0.85rem; }
@@ -61,7 +61,7 @@
             <a href="../20260123/index.html" class="nav-btn btn-sub">次の試合日</a>
         </div>
 
-        <article class="match-card match-finished show-score archive-match-card" data-match-players="渡辺剛,上田綺世,"><div class="m-top"><span class="m-time">01/22 26:45</span><span class="m-comp">🇪🇺 EL</span></div><div class="m-team"><span class="m-name m-solo player-name">フェイエノールト</span><span class="m-score">3</span></div><div class="m-team"><span class="m-name m-solo player-name">シュトゥルム・グラーツ</span><span class="m-score">0</span></div><div class="a-players">
+        <div class="match-card match-finished show-score archive-match-card" data-match-players="渡辺剛,上田綺世,"><div class="m-strip m-eu"></div><div class="m-in"><div class="m-top"><span class="m-time">01/22 26:45</span><span class="m-comp">🇪🇺 EL</span></div><div class="m-row"><span class="m-name player-name"><span class="seg">フェイエノールト</span></span><span class="m-center"><span class="m-chip m-score">3 - 0</span></span><span class="m-name player-name"><span class="seg">シュトゥルム・</span><span class="seg">グラーツ</span></span></div><div class="a-players">
                 <div class="a-player" data-player-name="渡辺剛">
                     <div class="player-name-text"><a class="jp-name" href="../../player/%E6%B8%A1%E8%BE%BA%E5%89%9B/">渡辺剛</a><span class="a-state">出場</span></div>
                     <div class="a-stats">90分 評価:8.6<span class="a-ga">1G</span></div>
@@ -70,9 +70,9 @@
                     <div class="player-name-text"><a class="jp-name" href="../../player/%E4%B8%8A%E7%94%B0%E7%B6%BA%E4%B8%96/">上田綺世</a><span class="a-state">出場</span></div>
                     <div class="a-stats">61分 評価:6.3</div>
                 </div>
-                </div></article>
+                </div></div></div>
 
-        <article class="match-card match-finished show-score archive-match-card" data-match-players="旗手怜央,前田大然,"><div class="m-top"><span class="m-time">01/22 26:45</span><span class="m-comp">🇪🇺 EL</span></div><div class="m-team"><span class="m-name m-solo player-name">ボローニャ</span><span class="m-score">2</span></div><div class="m-team"><span class="m-name m-solo player-name">セルティック</span><span class="m-score">2</span></div><div class="a-players">
+        <div class="match-card match-finished show-score archive-match-card" data-match-players="旗手怜央,前田大然,"><div class="m-strip m-eu"></div><div class="m-in"><div class="m-top"><span class="m-time">01/22 26:45</span><span class="m-comp">🇪🇺 EL</span></div><div class="m-row"><span class="m-name player-name"><span class="seg">ボローニャ</span></span><span class="m-center"><span class="m-chip m-score">2 - 2</span></span><span class="m-name player-name"><span class="seg">セルティック</span></span></div><div class="a-players">
                 <div class="a-player" data-player-name="旗手怜央">
                     <div class="player-name-text"><a class="jp-name" href="../../player/%E6%97%97%E6%89%8B%E6%80%9C%E5%A4%AE/">旗手怜央</a><span class="a-state">出場</span></div>
                     <div class="a-stats">34分 評価:6.3<span class="a-ga">1G</span></div>
@@ -81,21 +81,21 @@
                     <div class="player-name-text"><a class="jp-name" href="../../player/%E5%89%8D%E7%94%B0%E5%A4%A7%E7%84%B6/">前田大然</a><span class="a-state">出場</span></div>
                     <div class="a-stats">90分 評価:6.9<span class="a-ga">1A</span></div>
                 </div>
-                </div></article>
+                </div></div></div>
 
-        <article class="match-card match-finished show-score archive-match-card" data-match-players="鈴木唯人,"><div class="m-top"><span class="m-time">01/22 26:45</span><span class="m-comp">🇪🇺 EL</span></div><div class="m-team"><span class="m-name m-solo player-name">フライブルク</span><span class="m-score">1</span></div><div class="m-team"><span class="m-name m-solo player-name">マッカビ・テルアビブ</span><span class="m-score">0</span></div><div class="a-players">
+        <div class="match-card match-finished show-score archive-match-card" data-match-players="鈴木唯人,"><div class="m-strip m-eu"></div><div class="m-in"><div class="m-top"><span class="m-time">01/22 26:45</span><span class="m-comp">🇪🇺 EL</span></div><div class="m-row"><span class="m-name player-name"><span class="seg">フライブルク</span></span><span class="m-center"><span class="m-chip m-score">1 - 0</span></span><span class="m-name player-name"><span class="seg">マッカビ・</span><span class="seg">テルアビブ</span></span></div><div class="a-players">
                 <div class="a-player" data-player-name="鈴木唯人">
                     <div class="player-name-text"><a class="jp-name" href="../../player/%E9%88%B4%E6%9C%A8%E5%94%AF%E4%BA%BA/">鈴木唯人</a><span class="a-state">出場</span></div>
                     <div class="a-stats">79分 評価:6.9</div>
                 </div>
-                </div></article>
+                </div></div></div>
 
-        <article class="match-card match-finished show-score archive-match-card" data-match-players="伊東純也,"><div class="m-top"><span class="m-time">01/22 29:00</span><span class="m-comp">🇪🇺 EL</span></div><div class="m-team"><span class="m-name m-solo player-name">ユトレヒト</span><span class="m-score">0</span></div><div class="m-team"><span class="m-name m-solo player-name">ヘンク</span><span class="m-score">2</span></div><div class="a-players">
+        <div class="match-card match-finished show-score archive-match-card" data-match-players="伊東純也,"><div class="m-strip m-eu"></div><div class="m-in"><div class="m-top"><span class="m-time">01/22 29:00</span><span class="m-comp">🇪🇺 EL</span></div><div class="m-row"><span class="m-name player-name"><span class="seg">ユトレヒト</span></span><span class="m-center"><span class="m-chip m-score">0 - 2</span></span><span class="m-name player-name"><span class="seg">ヘンク</span></span></div><div class="a-players">
                 <div class="a-player" data-player-name="伊東純也">
                     <div class="player-name-text"><a class="jp-name" href="../../player/%E4%BC%8A%E6%9D%B1%E7%B4%94%E4%B9%9F/">伊東純也</a><span class="a-state">出場</span></div>
                     <div class="a-stats">90分 評価:6.9</div>
                 </div>
-                </div></article>
+                </div></div></div>
 
         <div class="static-back-link">
             <a href="../../index.html">海外日本人サッカー選手 試合日程予定表トップへ戻る</a>
@@ -113,7 +113,7 @@
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
-    <script src="../../auth.js?v=20261217"></script> <!-- Firebase の初期化と、ログイン中の最推しの判定（isFavoritePlayer） -->
+    <script src="../../auth.js?v=2026121704"></script> <!-- Firebase の初期化と、ログイン中の最推しの判定（isFavoritePlayer） -->
     <script>
         document.addEventListener("DOMContentLoaded", () => {
             fetch('../../japanese_players.json').then(res => res.json()).then(playerDict => {

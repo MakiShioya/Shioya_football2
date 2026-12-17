@@ -83,12 +83,20 @@
     --btn-bg: var(--c2);      /* ボタンの地 */
     --btn-text: var(--c1);    /* ボタンの文字 */
     --on-color: var(--c1);    /* 色の付いた地の上の文字 */
+    --frame: var(--c2);       /* 太い枠（Refind Self の面を囲む線） */
+    --chip-bg: var(--c2);     /* VS・スコア・選んでいるボタンの塗り */
+    --chip-text: var(--c1);
+    --band-bg: var(--c2);     /* 上のバー・下のメニューの帯 */
+    --band-text: var(--c1);
+    --plate-bg: var(--c17);   /* 日本人選手の名札 */
+    --plate-text: var(--c2);
+    --plate-line: var(--c2);
     --overlay: rgba(41, 15, 14, 0.7); /* 窓の後ろを暗くする（2番を透かしたもの。19色の例外として塩谷さんが認めた） */
 
     /* 昔の名前（ほかのページが使っている）→ 新しい役割へ */
     --bg-color: var(--bg);
     --text-color: var(--text);
-    --bar-bg: var(--bg);
+    --bar-bg: var(--band-bg);
 }
 
 /* ダーク：2番の地 */
@@ -106,6 +114,10 @@ html[data-mode="dark"] {
     --fav-line: var(--c17);
     --btn-bg: var(--c1);
     --btn-text: var(--c2);
+    --frame: var(--c13);
+    --chip-bg: var(--c1);
+    --chip-text: var(--c2);
+    --band-bg: var(--c16);
 }
 
 /* 着せ替え：スタジアム・グリーン（1,000G）。芝の緑の地 */
@@ -123,8 +135,11 @@ html[data-theme="theme-grass"] {
     --fav-line: var(--c2);
     --btn-bg: var(--c2);
     --btn-text: var(--c1);
+    --frame: var(--c2);
+    --chip-bg: var(--c2);
+    --chip-text: var(--c1);
+    --band-bg: var(--c8);
 }
-html[data-theme="theme-grass"] .jp-name { font-weight: bold; }
 
 /* 着せ替え：ミッドナイト（2,000G）。夜のスタジアム */
 html[data-theme="theme-midnight"] {
@@ -141,6 +156,10 @@ html[data-theme="theme-midnight"] {
     --fav-line: var(--c4);
     --btn-bg: var(--c1);
     --btn-text: var(--c16);
+    --frame: var(--c13);
+    --chip-bg: var(--c1);
+    --chip-text: var(--c16);
+    --band-bg: var(--c10);
 }
 
 html, body {
@@ -151,54 +170,56 @@ html, body {
 }
 a { color: var(--link); }
 
-/* 上のバー：地と同じ色で、下に線を1本 */
+/* 上のバー：こげ茶の帯に紙色の字（Refind Self の「COPY ID」の帯。2026-12-17） */
 .top-bar {
     position: sticky; top: 0; width: 100%;
-    padding-top: calc(10px + env(safe-area-inset-top));
-    padding-left: calc(20px + env(safe-area-inset-left));
-    padding-right: calc(20px + env(safe-area-inset-right));
-    padding-bottom: 10px;
-    background: var(--bg);
-    color: var(--text);
-    border-bottom: 1px solid var(--line);
+    padding-top: calc(9px + env(safe-area-inset-top));
+    padding-left: calc(14px + env(safe-area-inset-left));
+    padding-right: calc(14px + env(safe-area-inset-right));
+    padding-bottom: 9px;
+    background: var(--band-bg);
+    color: var(--band-text);
     display: flex; align-items: center; justify-content: center;
     z-index: 100;
 }
+.top-bar a { color: var(--band-text); }
 
 .menu-icon-btn {
     position: absolute;
-    left: calc(15px + env(safe-area-inset-left));
-    background: transparent; border: none; color: var(--sub);
-    font-size: 1.5rem; cursor: pointer; padding: 5px;
+    left: calc(12px + env(safe-area-inset-left));
+    width: 30px; height: 30px; padding: 0;
+    background: transparent; border: 2px solid var(--band-text); border-radius: 6px; color: var(--band-text);
+    font-size: 1rem; line-height: 1; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
 }
 
-.top-bar h1 { margin: 0; font-size: 1.25rem; font-weight: normal; text-align: center; line-height: 1.35; padding: 0 44px; } /* 左右のメニュー・アイコンと重ならないよう余白 */
+.top-bar h1 span { display: inline-block; } /* 言葉の途中で折り返さないよう、塊ごとに */
+.top-bar h1 { margin: 0; font-size: 1rem; font-weight: normal; text-align: center; line-height: 1.35; padding: 0 40px; } /* 左右のボタンと重ならないよう余白 */
 
 /* 広告と下部メニューの余白確保 */
 main { padding-bottom: calc(160px + env(safe-area-inset-bottom)); } /* 下のメニュー（約52px）＋広告の場所（55px）＋iPhone の下の余白 */
 
-/* 下のメニュー：文字だけ。今いるページに印の線 */
+/* 下のメニュー：こげ茶の帯に、枠のボタン。今いるページは紙色で塗る（2026-12-17） */
 .bottom-menu {
-    /* 下の 55px は広告（アプリの AdMob・Web の広告）の場所。すき間から下の文字が見えないよう、地の色で埋める */
+    /* 下の 55px は広告（アプリの AdMob・Web の広告）の場所。すき間から下の文字が見えないよう、帯の色で埋める */
     position: fixed; bottom: 0;
-    padding-bottom: calc(55px + env(safe-area-inset-bottom));
+    padding: 8px calc(8px + env(safe-area-inset-right)) calc(55px + env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-left));
     left: 0; right: 0;
-    padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right);
-    display: flex; justify-content: space-around; align-items: stretch;
-    background: var(--bg);
-    border-top: 1px solid var(--line);
+    display: flex; gap: 6px; justify-content: space-around; align-items: stretch;
+    background: var(--band-bg);
     z-index: 100;
 }
 
 .menu-btn {
-    flex: 1; height: 52px;
-    border: none; background: none;
-    color: var(--sub); font-size: 0.8rem;
+    flex: 1; min-height: 40px; padding: 2px 0;
+    border: 2px solid var(--band-text); border-radius: 6px; background: none;
+    color: var(--band-text); font-size: 0.7rem; white-space: nowrap;
     cursor: pointer; display: flex; justify-content: center; align-items: center;
-    text-align: center; text-decoration: none; line-height: 1.3; box-sizing: border-box;
+    text-align: center; text-decoration: none; line-height: 1.25; box-sizing: border-box;
     -webkit-touch-callout: none; -webkit-user-select: none; user-select: none;
 }
-.menu-btn.is-current { color: var(--text); box-shadow: inset 0 3px 0 var(--mark); }
+.menu-btn br { display: none; }
+.menu-btn.is-current { background: var(--band-text); color: var(--band-bg); }
 
 /* 窓（メニュー・アカウントなど） */
 .modal-overlay {
@@ -236,11 +257,11 @@ main { padding-bottom: calc(160px + env(safe-area-inset-bottom)); } /* 下のメ
     position: absolute;
     right: calc(15px + env(safe-area-inset-right));
     background: transparent;
-    color: var(--sub);
-    border: 1px solid var(--line);
-    border-radius: 50%;
-    width: 34px;
-    height: 34px;
+    color: var(--band-text);
+    border: 2px solid var(--band-text);
+    border-radius: 6px;
+    width: 30px;
+    height: 30px;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -251,8 +272,8 @@ main { padding-bottom: calc(160px + env(safe-area-inset-bottom)); } /* 下のメ
 .account-icon-btn svg { width: 18px; height: 18px; }
 /* ログイン中 */
 .account-icon-btn.logged-in {
-    color: var(--mark);
-    border-color: var(--mark);
+    background: var(--band-text);
+    color: var(--band-bg);
 }
 
 /* ============================================================
@@ -307,41 +328,52 @@ main { padding-bottom: calc(160px + env(safe-area-inset-bottom)); } /* 下のメ
 }
 
 /* ============================================================
-   試合（トップなど）：箱にせず、線で区切る
+   試合（トップ・日別アーカイブ）：対戦カード（match_card.js。2026-12-17 塩谷さんと決めた「案A2」）
+   太い枠、左に大会の種類の色の縦の帯（欧州＝6・リーグ＝3・カップなど＝4）、
+   チーム名は左右それぞれの半分の真ん中、真ん中に VS の列、日本人選手は名札
    ============================================================ */
 .match-card {
-    padding: 12px 18px 14px;
-    margin: 0 auto;
-    width: 100%;
-    max-width: 560px;
-    border-bottom: 1px solid var(--line);
-    color: var(--text);
-    position: relative;
+    display: flex; margin: 6px 10px; overflow: hidden;
+    border: 2px solid var(--frame); border-radius: 7px;
+    color: var(--text); position: relative;
 }
+.match-card.favorite-shine { border-color: var(--fav-line); box-shadow: inset 0 0 0 1px var(--fav-line) !important; }
+.m-strip { width: 8px; flex: none; border-right: 2px solid var(--frame); }
+.m-eu { background: var(--c6); } .m-lg { background: var(--c3); } .m-cup { background: var(--c4); }
+.m-in { flex: 1; min-width: 0; padding: 3px 8px 5px; }
 .live-badge {
-    display: inline-block; margin-left: 8px; padding: 0 8px; border-radius: 4px;
-    background: var(--live); color: var(--on-color); font-size: 0.8rem; line-height: 1.6;
+    display: inline-block; padding: 0 6px; border-radius: 4px;
+    background: var(--live); color: var(--on-color); font-size: 0.72rem; line-height: 1.5;
 }
-.m-top { display: flex; align-items: baseline; gap: 8px; font-size: 0.85rem; color: var(--sub); }
-.m-time { color: var(--text); font-size: 1.05rem; }
-.m-comp { margin-left: auto; text-align: right; }
-.m-team { display: flex; align-items: baseline; margin-top: 4px; font-size: 1.05rem; }
-.m-name { flex: 0 0 auto; max-width: 64%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.m-name a { color: inherit; text-decoration: none; }
-.m-jp { flex: 1 1 0; min-width: 0; margin-left: auto; padding-left: 10px; text-align: right; font-size: 0.9rem; color: var(--accent); }
-.m-jp .jp-name { color: var(--accent); text-decoration: none; white-space: nowrap; display: inline-block; margin-left: 6px; }
-.m-solo { max-width: none; white-space: normal; flex: 0 1 auto; }
-.m-score { display: none; min-width: 1.8em; margin-left: auto; padding-left: 10px; text-align: right; font-size: 1.15rem; font-weight: bold; }
-.show-score .m-score { display: inline-block; }
-.m-foot { display: flex; align-items: center; gap: 10px; margin-top: 6px; font-size: 0.8rem; color: var(--sub); }
-.m-foot .spoiler-btn, .m-foot .m-state { margin-left: auto; white-space: nowrap; }
+.m-top { display: flex; align-items: baseline; gap: 8px; font-size: 0.75rem; color: var(--sub); line-height: 1.5; }
+.m-time { color: var(--text); min-width: 34px; flex: none; }
+.m-comp { flex: none; white-space: nowrap; }
+.m-tv { flex: 1 1 auto; margin-left: auto; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .m-tv .free { color: var(--good); font-weight: bold; }
+.m-row { display: grid; grid-template-columns: minmax(0, 1fr) 56px minmax(0, 1fr); align-items: center; }
+.m-name { text-align: center; white-space: nowrap; overflow: hidden; font-size: 0.875rem; line-height: 1.35; padding: 0 2px; }
+.m-name.two-line { white-space: normal; }
+.m-name .seg { display: inline-block; }
+.m-name a { color: inherit; text-decoration: none; }
+.m-center { text-align: center; }
+.m-chip { display: inline-block; background: var(--chip-bg); color: var(--chip-text); border-radius: 5px; font-size: 0.8rem; padding: 0 6px; line-height: 1.5; white-space: nowrap; }
+.m-score { display: none; }
+.show-score .m-score { display: inline-block; }
+.show-score .spoiler-btn { display: none; }
+.m-state { font-size: 0.75rem; color: var(--sub); white-space: nowrap; }
 .spoiler-btn {
-    background: none; border: 1px solid var(--line); color: var(--text); border-radius: 6px;
-    padding: 4px 10px; font-size: 0.8rem; cursor: pointer; font-family: inherit;
+    background: none; border: 2px solid var(--frame); color: var(--text); border-radius: 6px;
+    padding: 0 6px; font-size: 0.7rem; line-height: 1.4; cursor: pointer; font-family: inherit;
 }
-.match-day { font-size: 1rem; font-weight: normal; color: var(--sub); margin: 16px 18px 2px; text-align: left; }
-.match-day .tz { display: block; font-size: 0.75rem; }
+.m-pls { display: grid; grid-template-columns: minmax(0, 1fr) 56px minmax(0, 1fr); margin-top: 2px; }
+.m-jp { display: flex; flex-wrap: wrap; gap: 3px; justify-content: center; }
+.m-jp .jp-name {
+    font-size: 0.68rem; line-height: 1.3; padding: 0 3px; white-space: nowrap;
+    background: var(--plate-bg); color: var(--plate-text); border: 2px solid var(--plate-line); border-radius: 4px; text-decoration: none;
+}
+.match-card.favorite-shine .m-jp .jp-name.is-fav { background: var(--fav); color: var(--on-color); }
+.match-day { font-size: 0.85rem; font-weight: normal; color: var(--sub); margin: 10px 12px 0; text-align: left; }
+.match-day .tz { font-size: 0.75rem; margin-left: 8px; }
 .empty-note { text-align: center; padding: 30px 16px; color: var(--sub); }
 .empty-note.is-error { color: var(--alert); }
 

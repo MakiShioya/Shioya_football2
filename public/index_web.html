@@ -34,29 +34,30 @@
     <link rel="preload" href="font/split/shioya-hand.0.woff2" as="font" type="font/woff2" crossorigin>
     
     <!-- ▼ 新しく作った common.css を読み込む ▼ -->
-    <script src="theme.js?v=20261217"></script>
-    <link rel="stylesheet" href="common.css?v=20261217">
+    <script src="theme.js?v=2026121704"></script>
+    <link rel="stylesheet" href="common.css?v=2026121704">
 
     <style>
         /* index.html だけのスタイル（2026-12-17 作り直し：箱をやめ、線で区切る） */
         .control-panel { max-width: 560px; margin: 0 auto; }
-        .tab-container { display: flex; border-bottom: 1px solid var(--line); padding: 0 6px; }
+        /* タブ：枠のボタン。選んでいる日はこげ茶で塗る（Refind Self の「性格を比べる」のボタン。2026-12-17） */
+        .tab-container { display: flex; gap: 5px; padding: 8px 10px 4px; }
         .tab-btn {
-            flex: 1; padding: 10px 0 9px; border: none; border-bottom: 3px solid transparent;
-            background: none; color: var(--sub); font-size: 1rem; cursor: pointer;
+            flex: 1; padding: 4px 0; border: 2px solid var(--frame); border-radius: 6px;
+            background: none; color: var(--text); font-size: 0.875rem; cursor: pointer;
             text-align: center; text-decoration: none; font-family: inherit;
         }
-        .tab-btn.active { color: var(--text); border-bottom-color: var(--mark); }
+        .tab-btn.active { background: var(--chip-bg); color: var(--chip-text); }
         .filter-row {
-            display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 10px 18px;
-            border-bottom: 1px solid var(--line); font-size: 0.85rem; color: var(--sub);
+            display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 4px 12px 2px;
+            font-size: 0.8rem; color: var(--sub);
         }
         .filter-select {
-            background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 6px;
-            padding: 5px 6px; font-size: 0.85rem; font-family: inherit;
+            background: var(--bg); color: var(--text); border: 2px solid var(--frame); border-radius: 6px;
+            padding: 2px 4px; font-size: 0.8rem; font-family: inherit;
         }
         .filter-toggle { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; color: var(--text); white-space: nowrap; }
-        .filter-toggle input[type="checkbox"] { accent-color: var(--mark); margin: 0; }
+        .filter-toggle input[type="checkbox"] { accent-color: var(--chip-bg); margin: 0; }
         #match-list { max-width: 560px; margin: 0 auto; }
         /* Web版だけ：試合の下の案内（generate_web_index.js が入れる） */
         .site-links { max-width: 560px; margin: -110px auto 0; padding: 18px; border-top: 1px solid var(--line); font-size: 0.9rem; }
@@ -84,7 +85,7 @@
 <body>
     <header class="top-bar">
         <button class="menu-icon-btn" onclick="openNavModal()">☰</button>
-        <h1 style="font-size: 1.2rem; line-height: 1.4;">海外サッカー 日本人選手<br>試合日程・結果</h1>
+        <h1><span>海外サッカー</span> <span>日本人選手</span> <span>試合日程・結果</span></h1>
 
         <!-- 追加: 右上のアカウントアイコン -->
         <button id="accountIconBtn" class="account-icon-btn" onclick="handleAccountClick()" aria-label="アカウント"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></button>
@@ -133,11 +134,11 @@
 
     <main id="match-list">
  <h2 data-match-date="20261217" class="match-day">今日 12月17日（木）の日本人選手の試合<span class="tz">時刻は日本時間</span></h2>
-<div class="match-card"><div class="m-top"><span class="m-time">29:00</span><span class="m-comp">🇪🇺 ECL</span></div><div class="m-team"><span class="m-name m-solo player-name">カウノ・ジャルギリス</span></div><div class="m-team"><span class="m-name player-name"><a href="team/sc-freiburg/">フライブルク</a></span><span class="m-jp"><a class="jp-name" href="player/%E9%88%B4%E6%9C%A8%E5%94%AF%E4%BA%BA/">唯人</a><a class="jp-name" href="player/%E5%BE%8C%E8%97%A4%E5%95%93%E4%BB%8B/">後藤</a><a class="jp-name" href="player/%E5%B1%B1%E6%9C%AC%E7%90%86%E4%BB%81/">山本</a></span></div><div class="m-foot"><span class="m-tv">WOWOWオンデマンド（有料）</span></div></div>
-<div class="match-card"><div class="m-top"><span class="m-time">29:00</span><span class="m-comp">🇪🇺 ECL</span></div><div class="m-team"><span class="m-name m-solo player-name">ルガーノ</span></div><div class="m-team"><span class="m-name player-name"><a href="team/st-truiden/">シント＝トロイデン</a></span><span class="m-jp"><a class="jp-name" href="player/%E6%96%B0%E5%B7%9D%E5%BF%97%E9%9F%B3/">新川</a><a class="jp-name" href="player/%E6%9D%BE%E6%BE%A4%E6%B5%B7%E6%96%97/">松澤</a><a class="jp-name" href="player/%E8%8D%92%E6%9C%A8%E9%81%BC%E5%A4%AA%E9%83%8E/">荒木</a><a class="jp-name" href="player/%E7%9F%B3%E6%B8%A1%E3%83%8D%E3%83%AB%E3%82%BD%E3%83%B3/">石渡</a><a class="jp-name" href="player/%E7%95%91%E5%A4%A7%E9%9B%85/">畑</a><a class="jp-name" href="player/%E5%B0%8F%E4%B9%85%E4%BF%9D%E7%8E%B2%E5%A4%AE%E3%83%96%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3/">小久保</a><a class="jp-name" href="player/%E8%B0%B7%E5%8F%A3%E5%BD%B0%E6%82%9F/">谷口</a><a class="jp-name" href="player/%E9%AB%98%E4%BA%95%E5%B9%B8%E5%A4%A7/">高井</a></span></div><div class="m-foot"><span class="m-tv">WOWOWオンデマンド（有料）</span></div></div>
-<div class="match-card"><div class="m-top"><span class="m-time">29:00</span><span class="m-comp">🇪🇺 ECL</span></div><div class="m-team"><span class="m-name player-name"><a href="team/monaco/">モナコ</a></span><span class="m-jp"><a class="jp-name" href="player/%E5%8D%97%E9%87%8E%E6%8B%93%E5%AE%9F/">南野</a></span></div><div class="m-team"><span class="m-name m-solo player-name">リンカーン・レッド・インプス</span></div><div class="m-foot"><span class="m-tv">WOWOWオンデマンド（有料）</span></div></div>
-<div class="match-card"><div class="m-top"><span class="m-time">29:00</span><span class="m-comp">🇪🇺 ECL</span></div><div class="m-team"><span class="m-name m-solo player-name">パナシナイコス</span></div><div class="m-team"><span class="m-name player-name"><a href="team/brighton/">ブライトン</a></span><span class="m-jp"><a class="jp-name" href="player/%E4%B8%89%E7%AC%98%E8%96%AB/">三笘</a></span></div><div class="m-foot"><span class="m-tv">WOWOWオンデマンド（有料）</span></div></div>
-<div class="match-card"><div class="m-top"><span class="m-time">29:00</span><span class="m-comp">🇪🇺 ECL</span></div><div class="m-team"><span class="m-name m-solo player-name">クラヨーヴァ</span></div><div class="m-team"><span class="m-name player-name"><a href="team/fc-copenhagen/">コペンハーゲン</a></span><span class="m-jp"><a class="jp-name" href="player/%E9%88%B4%E6%9C%A8%E6%B7%B3%E4%B9%8B%E4%BB%8B/">淳之介</a></span></div><div class="m-foot"><span class="m-tv">WOWOWオンデマンド（有料）</span></div></div></main>
+<div class="match-card"><div class="m-strip m-eu"></div><div class="m-in"><div class="m-top"><span class="m-time">29:00</span><span class="m-comp">🇪🇺 ECL</span><span class="m-tv">WOWOWオンデマンド（有料）</span></div><div class="m-row"><span class="m-name player-name"><span class="seg">カウノ・</span><span class="seg">ジャルギリス</span></span><span class="m-center"><span class="m-chip">VS</span></span><span class="m-name player-name"><a href="team/sc-freiburg/"><span class="seg">フライブルク</span></a></span></div><div class="m-pls"><div class="m-jp"></div><div></div><div class="m-jp"><a class="jp-name" href="player/%E9%88%B4%E6%9C%A8%E5%94%AF%E4%BA%BA/">唯人</a><a class="jp-name" href="player/%E5%BE%8C%E8%97%A4%E5%95%93%E4%BB%8B/">後藤</a><a class="jp-name" href="player/%E5%B1%B1%E6%9C%AC%E7%90%86%E4%BB%81/">山本</a></div></div></div></div>
+<div class="match-card"><div class="m-strip m-eu"></div><div class="m-in"><div class="m-top"><span class="m-time">29:00</span><span class="m-comp">🇪🇺 ECL</span><span class="m-tv">WOWOWオンデマンド（有料）</span></div><div class="m-row"><span class="m-name player-name"><span class="seg">ルガーノ</span></span><span class="m-center"><span class="m-chip">VS</span></span><span class="m-name player-name"><a href="team/st-truiden/"><span class="seg">シント＝</span><span class="seg">トロイデン</span></a></span></div><div class="m-pls"><div class="m-jp"></div><div></div><div class="m-jp"><a class="jp-name" href="player/%E6%96%B0%E5%B7%9D%E5%BF%97%E9%9F%B3/">新川</a><a class="jp-name" href="player/%E6%9D%BE%E6%BE%A4%E6%B5%B7%E6%96%97/">松澤</a><a class="jp-name jp-more" href="team/st-truiden/">ほか6人</a></div></div></div></div>
+<div class="match-card"><div class="m-strip m-eu"></div><div class="m-in"><div class="m-top"><span class="m-time">29:00</span><span class="m-comp">🇪🇺 ECL</span><span class="m-tv">WOWOWオンデマンド（有料）</span></div><div class="m-row"><span class="m-name player-name"><a href="team/monaco/"><span class="seg">モナコ</span></a></span><span class="m-center"><span class="m-chip">VS</span></span><span class="m-name player-name"><span class="seg">リンカーン・</span><span class="seg">レッド・</span><span class="seg">インプス</span></span></div><div class="m-pls"><div class="m-jp"><a class="jp-name" href="player/%E5%8D%97%E9%87%8E%E6%8B%93%E5%AE%9F/">南野</a></div><div></div><div class="m-jp"></div></div></div></div>
+<div class="match-card"><div class="m-strip m-eu"></div><div class="m-in"><div class="m-top"><span class="m-time">29:00</span><span class="m-comp">🇪🇺 ECL</span><span class="m-tv">WOWOWオンデマンド（有料）</span></div><div class="m-row"><span class="m-name player-name"><span class="seg">パナシナイコス</span></span><span class="m-center"><span class="m-chip">VS</span></span><span class="m-name player-name"><a href="team/brighton/"><span class="seg">ブライトン</span></a></span></div><div class="m-pls"><div class="m-jp"></div><div></div><div class="m-jp"><a class="jp-name" href="player/%E4%B8%89%E7%AC%98%E8%96%AB/">三笘</a></div></div></div></div>
+<div class="match-card"><div class="m-strip m-eu"></div><div class="m-in"><div class="m-top"><span class="m-time">29:00</span><span class="m-comp">🇪🇺 ECL</span><span class="m-tv">WOWOWオンデマンド（有料）</span></div><div class="m-row"><span class="m-name player-name"><span class="seg">クラヨーヴァ</span></span><span class="m-center"><span class="m-chip">VS</span></span><span class="m-name player-name"><a href="team/fc-copenhagen/"><span class="seg">コペンハーゲン</span></a></span></div><div class="m-pls"><div class="m-jp"></div><div></div><div class="m-jp"><a class="jp-name" href="player/%E9%88%B4%E6%9C%A8%E6%B7%B3%E4%B9%8B%E4%BB%8B/">淳之介</a></div></div></div></div></main>
     <section class="site-links">
         <div class="sl-top"><a class="btn-main" href="schedule/">今週・来週の試合日程（全選手）</a>
             <div class="sl-more"><a href="watch/">海外サッカーを日本で観る方法（配信サービスまとめ）</a></div></div>
@@ -403,7 +404,7 @@
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-functions-compat.js"></script>
-    <script src="auth.js?v=20261217"></script>
+    <script src="auth.js?v=2026121704"></script>
     <script>
         function showEmailInputs() {
             document.getElementById('authButtons').style.display = 'none';
@@ -421,7 +422,7 @@
     </script>
 
     <script src="team_names.js"></script>
-    <script src="match_card.js?v=20261217"></script>
-    <script src="app.js?v=20261217"></script>
+    <script src="match_card.js?v=2026121704"></script>
+    <script src="app.js?v=2026121704"></script>
 </body>
 </html>

@@ -21,8 +21,8 @@
     </script>
     
     <link rel="preload" href="../../font/split/shioya-hand.0.woff2" as="font" type="font/woff2" crossorigin>
-    <script src="../../theme.js?v=20261217"></script>
-    <link rel="stylesheet" href="../../common.css?v=20261217">
+    <script src="../../theme.js?v=2026121704"></script>
+    <link rel="stylesheet" href="../../common.css?v=2026121704">
 
     <style>
         /* 日別ページだけのスタイル（2026-12-17 作り直し：箱をやめ、線で区切る。試合は common.css の .match-card） */
@@ -34,8 +34,8 @@
         .date-title { margin: 0; font-size: 1.1rem; font-weight: normal; text-align: center; }
         .date-title .tz { display: block; font-size: 0.75rem; color: var(--sub); }
         /* 日本人選手の成績（試合の下に1人1行） */
-        .a-players { margin-top: 8px; }
-        .a-player { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 3px 0; font-size: 0.9rem; }
+        .a-players { margin-top: 3px; border-top: 1px solid var(--line); padding-top: 2px; }
+        .a-player { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 1px 0; font-size: 0.8rem; }
         .a-player .jp-name { color: var(--accent); text-decoration: none; }
         .a-state { margin-left: 6px; font-size: 0.75rem; color: var(--sub); }
         .a-stats { white-space: nowrap; color: var(--sub); font-size: 0.85rem; }
@@ -61,7 +61,7 @@
             <a href="../20261026/index.html" class="nav-btn btn-sub">次の試合日</a>
         </div>
 
-        <article class="match-card match-finished show-score archive-match-card" data-match-players="伊東純也,横山歩夢,"><div class="m-top"><span class="m-time">10/25 21:30</span><span class="m-comp">🇧🇪 ベルギー</span></div><div class="m-team"><span class="m-name m-solo player-name">ヘンク</span><span class="m-score">2</span></div><div class="m-team"><span class="m-name m-solo player-name">S・リエージュ</span><span class="m-score">1</span></div><div class="a-players">
+        <div class="match-card match-finished show-score archive-match-card" data-match-players="伊東純也,横山歩夢,"><div class="m-strip m-lg"></div><div class="m-in"><div class="m-top"><span class="m-time">10/25 21:30</span><span class="m-comp">🇧🇪 ベルギー</span></div><div class="m-row"><span class="m-name player-name"><span class="seg">ヘンク</span></span><span class="m-center"><span class="m-chip m-score">2 - 1</span></span><span class="m-name player-name"><span class="seg">S・</span><span class="seg">リエージュ</span></span></div><div class="a-players">
                 <div class="a-player" data-player-name="伊東純也">
                     <div class="player-name-text"><a class="jp-name" href="../../player/%E4%BC%8A%E6%9D%B1%E7%B4%94%E4%B9%9F/">伊東純也</a><span class="a-state">出場</span></div>
                     <div class="a-stats">86分 評価:8.5<span class="a-ga">1G</span></div>
@@ -70,30 +70,30 @@
                     <div class="player-name-text"><a class="jp-name" href="../../player/%E6%A8%AA%E5%B1%B1%E6%AD%A9%E5%A4%A2/">横山歩夢</a><span class="a-state">出場</span></div>
                     <div class="a-stats">26分 評価:7.3</div>
                 </div>
-                </div></article>
+                </div></div></div>
 
-        <article class="match-card match-finished show-score archive-match-card" data-match-players="松田隼風,"><div class="m-top"><span class="m-time">10/25 21:30</span><span class="m-comp">ドイツ2部</span></div><div class="m-team"><span class="m-name m-solo player-name">ブラウンシュヴァイク</span><span class="m-score">2</span></div><div class="m-team"><span class="m-name m-solo player-name">ハノーファー</span><span class="m-score">0</span></div><div class="a-players">
+        <div class="match-card match-finished show-score archive-match-card" data-match-players="松田隼風,"><div class="m-strip m-cup"></div><div class="m-in"><div class="m-top"><span class="m-time">10/25 21:30</span><span class="m-comp">ドイツ2部</span></div><div class="m-row"><span class="m-name player-name"><span class="seg">ブラウンシュヴァイク</span></span><span class="m-center"><span class="m-chip m-score">2 - 0</span></span><span class="m-name player-name"><span class="seg">ハノーファー</span></span></div><div class="a-players">
                 <div class="a-player" data-player-name="松田隼風">
                     <div class="player-name-text"><a class="jp-name" href="../../player/%E6%9D%BE%E7%94%B0%E9%9A%BC%E9%A2%A8/">松田隼風</a><span class="a-state">出場</span></div>
                     <div class="a-stats">45分 評価:6.3</div>
                 </div>
-                </div></article>
+                </div></div></div>
 
-        <article class="match-card match-finished show-score archive-match-card" data-match-players="関根大輝,"><div class="m-top"><span class="m-time">10/25 21:30</span><span class="m-comp">ドイツ2部</span></div><div class="m-team"><span class="m-name m-solo player-name">キール</span><span class="m-score">3</span></div><div class="m-team"><span class="m-name m-solo player-name">ディナモ・ドレスデン</span><span class="m-score">0</span></div><div class="a-players">
+        <div class="match-card match-finished show-score archive-match-card" data-match-players="関根大輝,"><div class="m-strip m-cup"></div><div class="m-in"><div class="m-top"><span class="m-time">10/25 21:30</span><span class="m-comp">ドイツ2部</span></div><div class="m-row"><span class="m-name player-name"><span class="seg">キール</span></span><span class="m-center"><span class="m-chip m-score">3 - 0</span></span><span class="m-name player-name"><span class="seg">ディナモ・</span><span class="seg">ドレスデン</span></span></div><div class="a-players">
                 <div class="a-player" data-player-name="関根大輝">
                     <div class="player-name-text"><a class="jp-name" href="../../player/%E9%96%A2%E6%A0%B9%E5%A4%A7%E8%BC%9D/">関根大輝</a><span class="a-state">出場</span></div>
                     <div class="a-stats">90分 評価:7.16</div>
                 </div>
-                </div></article>
+                </div></div></div>
 
-        <article class="match-card match-finished show-score archive-match-card" data-match-players="アペルカンプ真大,"><div class="m-top"><span class="m-time">10/25 21:30</span><span class="m-comp">ドイツ2部</span></div><div class="m-team"><span class="m-name m-solo player-name">オスナブリュック</span><span class="m-score">3</span></div><div class="m-team"><span class="m-name m-solo player-name">グロイター・フュルト</span><span class="m-score">0</span></div><div class="a-players">
+        <div class="match-card match-finished show-score archive-match-card" data-match-players="アペルカンプ真大,"><div class="m-strip m-cup"></div><div class="m-in"><div class="m-top"><span class="m-time">10/25 21:30</span><span class="m-comp">ドイツ2部</span></div><div class="m-row"><span class="m-name player-name"><span class="seg">オスナブリュック</span></span><span class="m-center"><span class="m-chip m-score">3 - 0</span></span><span class="m-name player-name"><span class="seg">グロイター・</span><span class="seg">フュルト</span></span></div><div class="a-players">
                 <div class="a-player" data-player-name="アペルカンプ真大">
                     <div class="player-name-text"><a class="jp-name" href="../../player/%E3%82%A2%E3%83%9A%E3%83%AB%E3%82%AB%E3%83%B3%E3%83%97%E7%9C%9F%E5%A4%A7/">アペルカンプ真大</a><span class="a-state">出場</span></div>
                     <div class="a-stats">56分 評価:6.6</div>
                 </div>
-                </div></article>
+                </div></div></div>
 
-        <article class="match-card match-finished show-score archive-match-card" data-match-players="佐野航大,渡辺剛,"><div class="m-top"><span class="m-time">10/25 22:30</span><span class="m-comp">🇳🇱 オランダ</span></div><div class="m-team"><span class="m-name m-solo player-name">PSV</span><span class="m-score">1</span></div><div class="m-team"><span class="m-name m-solo player-name">フェイエノールト</span><span class="m-score">1</span></div><div class="a-players">
+        <div class="match-card match-finished show-score archive-match-card" data-match-players="佐野航大,渡辺剛,"><div class="m-strip m-lg"></div><div class="m-in"><div class="m-top"><span class="m-time">10/25 22:30</span><span class="m-comp">🇳🇱 オランダ</span></div><div class="m-row"><span class="m-name player-name"><span class="seg">PSV</span></span><span class="m-center"><span class="m-chip m-score">1 - 1</span></span><span class="m-name player-name"><span class="seg">フェイエノールト</span></span></div><div class="a-players">
                 <div class="a-player" data-player-name="佐野航大">
                     <div class="player-name-text"><a class="jp-name" href="../../player/%E4%BD%90%E9%87%8E%E8%88%AA%E5%A4%A7/">佐野航大</a><span class="a-state">出場</span></div>
                     <div class="a-stats">76分 評価:6.19</div>
@@ -102,44 +102,44 @@
                     <div class="player-name-text"><a class="jp-name" href="../../player/%E6%B8%A1%E8%BE%BA%E5%89%9B/">渡辺剛</a><span class="a-state">出場</span></div>
                     <div class="a-stats">89分 評価:6.53</div>
                 </div>
-                </div></article>
+                </div></div></div>
 
-        <article class="match-card match-finished show-score archive-match-card" data-match-players="南野拓実,"><div class="m-top"><span class="m-time">10/25 23:00</span><span class="m-comp">🇫🇷 リーグアン</span></div><div class="m-team"><span class="m-name m-solo player-name">モナコ</span><span class="m-score">1</span></div><div class="m-team"><span class="m-name m-solo player-name">リール</span><span class="m-score">1</span></div><div class="a-players">
+        <div class="match-card match-finished show-score archive-match-card" data-match-players="南野拓実,"><div class="m-strip m-lg"></div><div class="m-in"><div class="m-top"><span class="m-time">10/25 23:00</span><span class="m-comp">🇫🇷 リーグアン</span></div><div class="m-row"><span class="m-name player-name"><span class="seg">モナコ</span></span><span class="m-center"><span class="m-chip m-score">1 - 1</span></span><span class="m-name player-name"><span class="seg">リール</span></span></div><div class="a-players">
                 <div class="a-player" data-player-name="南野拓実">
                     <div class="player-name-text"><a class="jp-name" href="../../player/%E5%8D%97%E9%87%8E%E6%8B%93%E5%AE%9F/">南野拓実</a><span class="a-state">出場なし</span></div>
                     <div class="a-stats">0分 評価:0</div>
                 </div>
-                </div></article>
+                </div></div></div>
 
-        <article class="match-card match-finished show-score archive-match-card" data-match-players="鎌田大地,"><div class="m-top"><span class="m-time">10/25 23:00</span><span class="m-comp">🏴󠁧󠁢󠁥󠁮󠁧󠁿 プレミア</span></div><div class="m-team"><span class="m-name m-solo player-name">クリスタル・パレス</span><span class="m-score">0</span></div><div class="m-team"><span class="m-name m-solo player-name">ニューカッスル</span><span class="m-score">2</span></div><div class="a-players">
+        <div class="match-card match-finished show-score archive-match-card" data-match-players="鎌田大地,"><div class="m-strip m-lg"></div><div class="m-in"><div class="m-top"><span class="m-time">10/25 23:00</span><span class="m-comp">🏴󠁧󠁢󠁥󠁮󠁧󠁿 プレミア</span></div><div class="m-row"><span class="m-name player-name"><span class="seg">クリスタル・</span><span class="seg">パレス</span></span><span class="m-center"><span class="m-chip m-score">0 - 2</span></span><span class="m-name player-name"><span class="seg">ニューカッスル</span></span></div><div class="a-players">
                 <div class="a-player" data-player-name="鎌田大地">
                     <div class="player-name-text"><a class="jp-name" href="../../player/%E9%8E%8C%E7%94%B0%E5%A4%A7%E5%9C%B0/">鎌田大地</a><span class="a-state">出場</span></div>
                     <div class="a-stats">90分 評価:6.27</div>
                 </div>
-                </div></article>
+                </div></div></div>
 
-        <article class="match-card match-finished show-score archive-match-card" data-match-players="守田英正,"><div class="m-top"><span class="m-time">10/25 23:00</span><span class="m-comp">🏴󠁧󠁢󠁥󠁮󠁧󠁿 プレミア</span></div><div class="m-team"><span class="m-name m-solo player-name">ハル・シティ</span><span class="m-score">1</span></div><div class="m-team"><span class="m-name m-solo player-name">ブレントフォード</span><span class="m-score">1</span></div><div class="a-players">
+        <div class="match-card match-finished show-score archive-match-card" data-match-players="守田英正,"><div class="m-strip m-lg"></div><div class="m-in"><div class="m-top"><span class="m-time">10/25 23:00</span><span class="m-comp">🏴󠁧󠁢󠁥󠁮󠁧󠁿 プレミア</span></div><div class="m-row"><span class="m-name player-name"><span class="seg">ハル・</span><span class="seg">シティ</span></span><span class="m-center"><span class="m-chip m-score">1 - 1</span></span><span class="m-name player-name"><span class="seg">ブレントフォード</span></span></div><div class="a-players">
                 <div class="a-player" data-player-name="守田英正">
                     <div class="player-name-text"><a class="jp-name" href="../../player/%E5%AE%88%E7%94%B0%E8%8B%B1%E6%AD%A3/">守田英正</a><span class="a-state">出場</span></div>
                     <div class="a-stats">18分 評価:6.27</div>
                 </div>
-                </div></article>
+                </div></div></div>
 
-        <article class="match-card match-finished show-score archive-match-card" data-match-players="遠藤航,"><div class="m-top"><span class="m-time">10/25 23:00</span><span class="m-comp">🏴󠁧󠁢󠁥󠁮󠁧󠁿 プレミア</span></div><div class="m-team"><span class="m-name m-solo player-name">リヴァプール</span><span class="m-score">2</span></div><div class="m-team"><span class="m-name m-solo player-name">ブライトン</span><span class="m-score">0</span></div><div class="a-players">
+        <div class="match-card match-finished show-score archive-match-card" data-match-players="遠藤航,"><div class="m-strip m-lg"></div><div class="m-in"><div class="m-top"><span class="m-time">10/25 23:00</span><span class="m-comp">🏴󠁧󠁢󠁥󠁮󠁧󠁿 プレミア</span></div><div class="m-row"><span class="m-name player-name"><span class="seg">リヴァプール</span></span><span class="m-center"><span class="m-chip m-score">2 - 0</span></span><span class="m-name player-name"><span class="seg">ブライトン</span></span></div><div class="a-players">
                 <div class="a-player" data-player-name="遠藤航">
                     <div class="player-name-text"><a class="jp-name" href="../../player/%E9%81%A0%E8%97%A4%E8%88%AA/">遠藤航</a><span class="a-state">出場なし</span></div>
                     <div class="a-stats">0分 評価:0</div>
                 </div>
-                </div></article>
+                </div></div></div>
 
-        <article class="match-card match-finished show-score archive-match-card" data-match-players="町田浩樹,"><div class="m-top"><span class="m-time">10/25 23:30</span><span class="m-comp">🇩🇪 ブンデス</span></div><div class="m-team"><span class="m-name m-solo player-name">ホッフェンハイム</span><span class="m-score">3</span></div><div class="m-team"><span class="m-name m-solo player-name">レヴァークーゼン</span><span class="m-score">0</span></div><div class="a-players">
+        <div class="match-card match-finished show-score archive-match-card" data-match-players="町田浩樹,"><div class="m-strip m-lg"></div><div class="m-in"><div class="m-top"><span class="m-time">10/25 23:30</span><span class="m-comp">🇩🇪 ブンデス</span></div><div class="m-row"><span class="m-name player-name"><span class="seg">ホッフェンハイム</span></span><span class="m-center"><span class="m-chip m-score">3 - 0</span></span><span class="m-name player-name"><span class="seg">レヴァークーゼン</span></span></div><div class="a-players">
                 <div class="a-player" data-player-name="町田浩樹">
                     <div class="player-name-text"><a class="jp-name" href="../../player/%E7%94%BA%E7%94%B0%E6%B5%A9%E6%A8%B9/">町田浩樹</a><span class="a-state">出場</span></div>
                     <div class="a-stats">90分 評価:6.78</div>
                 </div>
-                </div></article>
+                </div></div></div>
 
-        <article class="match-card match-finished show-score archive-match-card" data-match-players="小久保玲央ブライアン,畑大雅,高井幸大,谷口彰悟,石渡ネルソン,新川志音,松澤海斗,荒木遼太郎,"><div class="m-top"><span class="m-time">10/25 24:00</span><span class="m-comp">🇧🇪 ベルギー</span></div><div class="m-team"><span class="m-name m-solo player-name">クラブ・ブルッヘ</span><span class="m-score">3</span></div><div class="m-team"><span class="m-name m-solo player-name">シント＝トロイデン</span><span class="m-score">2</span></div><div class="a-players">
+        <div class="match-card match-finished show-score archive-match-card" data-match-players="小久保玲央ブライアン,畑大雅,高井幸大,谷口彰悟,石渡ネルソン,新川志音,松澤海斗,荒木遼太郎,"><div class="m-strip m-lg"></div><div class="m-in"><div class="m-top"><span class="m-time">10/25 24:00</span><span class="m-comp">🇧🇪 ベルギー</span></div><div class="m-row"><span class="m-name player-name"><span class="seg">クラブ・</span><span class="seg">ブルッヘ</span></span><span class="m-center"><span class="m-chip m-score">3 - 2</span></span><span class="m-name player-name"><span class="seg">シント＝</span><span class="seg">トロイデン</span></span></div><div class="a-players">
                 <div class="a-player" data-player-name="小久保玲央ブライアン">
                     <div class="player-name-text"><a class="jp-name" href="../../player/%E5%B0%8F%E4%B9%85%E4%BF%9D%E7%8E%B2%E5%A4%AE%E3%83%96%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3/">小久保玲央ブライアン</a><span class="a-state">出場</span></div>
                     <div class="a-stats">90分 評価:6</div>
@@ -172,23 +172,23 @@
                     <div class="player-name-text"><a class="jp-name" href="../../player/%E8%8D%92%E6%9C%A8%E9%81%BC%E5%A4%AA%E9%83%8E/">荒木遼太郎</a><span class="a-state">出場なし</span></div>
                     <div class="a-stats">0分 評価:-</div>
                 </div>
-                </div></article>
+                </div></div></div>
 
-        <article class="match-card match-finished show-score archive-match-card" data-match-players="常本佳吾,"><div class="m-top"><span class="m-time">10/25 24:30</span><span class="m-comp">Super League</span></div><div class="m-team"><span class="m-name m-solo player-name">バーゼル</span><span class="m-score">0</span></div><div class="m-team"><span class="m-name m-solo player-name">グラスホッパー</span><span class="m-score">0</span></div><div class="a-players">
+        <div class="match-card match-finished show-score archive-match-card" data-match-players="常本佳吾,"><div class="m-strip m-cup"></div><div class="m-in"><div class="m-top"><span class="m-time">10/25 24:30</span><span class="m-comp">Super League</span></div><div class="m-row"><span class="m-name player-name"><span class="seg">バーゼル</span></span><span class="m-center"><span class="m-chip m-score">0 - 0</span></span><span class="m-name player-name"><span class="seg">グラスホッパー</span></span></div><div class="a-players">
                 <div class="a-player" data-player-name="常本佳吾">
                     <div class="player-name-text"><a class="jp-name" href="../../player/%E5%B8%B8%E6%9C%AC%E4%BD%B3%E5%90%BE/">常本佳吾</a><span class="a-state">出場なし</span></div>
                     <div class="a-stats">0分 評価:-</div>
                 </div>
-                </div></article>
+                </div></div></div>
 
-        <article class="match-card match-finished show-score archive-match-card" data-match-players="北野颯太,"><div class="m-top"><span class="m-time">10/25 25:00</span><span class="m-comp">オーストリア</span></div><div class="m-team"><span class="m-name m-solo player-name">LASKリンツ</span><span class="m-score">1</span></div><div class="m-team"><span class="m-name m-solo player-name">ザルツブルク</span><span class="m-score">3</span></div><div class="a-players">
+        <div class="match-card match-finished show-score archive-match-card" data-match-players="北野颯太,"><div class="m-strip m-cup"></div><div class="m-in"><div class="m-top"><span class="m-time">10/25 25:00</span><span class="m-comp">オーストリア</span></div><div class="m-row"><span class="m-name player-name"><span class="seg">LASKリンツ</span></span><span class="m-center"><span class="m-chip m-score">1 - 3</span></span><span class="m-name player-name"><span class="seg">ザルツブルク</span></span></div><div class="a-players">
                 <div class="a-player" data-player-name="北野颯太">
                     <div class="player-name-text"><a class="jp-name" href="../../player/%E5%8C%97%E9%87%8E%E9%A2%AF%E5%A4%AA/">北野颯太</a><span class="a-state">出場</span></div>
                     <div class="a-stats">83分 評価:6.5<span class="a-ga">1A</span></div>
                 </div>
-                </div></article>
+                </div></div></div>
 
-        <article class="match-card match-finished show-score archive-match-card" data-match-players="水多海斗,中村草太,瀬古歩夢,"><div class="m-top"><span class="m-time">10/25 25:15</span><span class="m-comp">🇫🇷 リーグアン</span></div><div class="m-team"><span class="m-name m-solo player-name">マルセイユ</span><span class="m-score">4</span></div><div class="m-team"><span class="m-name m-solo player-name">ル・アーヴル</span><span class="m-score">3</span></div><div class="a-players">
+        <div class="match-card match-finished show-score archive-match-card" data-match-players="水多海斗,中村草太,瀬古歩夢,"><div class="m-strip m-lg"></div><div class="m-in"><div class="m-top"><span class="m-time">10/25 25:15</span><span class="m-comp">🇫🇷 リーグアン</span></div><div class="m-row"><span class="m-name player-name"><span class="seg">マルセイユ</span></span><span class="m-center"><span class="m-chip m-score">4 - 3</span></span><span class="m-name player-name"><span class="seg">ル・</span><span class="seg">アーヴル</span></span></div><div class="a-players">
                 <div class="a-player" data-player-name="水多海斗">
                     <div class="player-name-text"><a class="jp-name" href="../../player/%E6%B0%B4%E5%A4%9A%E6%B5%B7%E6%96%97/">水多海斗</a><span class="a-state">出場</span></div>
                     <div class="a-stats">6分 評価:6.28<span class="a-ga">1A</span></div>
@@ -201,16 +201,16 @@
                     <div class="player-name-text"><a class="jp-name" href="../../player/%E7%80%AC%E5%8F%A4%E6%AD%A9%E5%A4%A2/">瀬古歩夢</a><span class="a-state">出場</span></div>
                     <div class="a-stats">90分 評価:6.02</div>
                 </div>
-                </div></article>
+                </div></div></div>
 
-        <article class="match-card match-finished show-score archive-match-card" data-match-players="田中碧,"><div class="m-top"><span class="m-time">10/25 25:30</span><span class="m-comp">🏴󠁧󠁢󠁥󠁮󠁧󠁿 プレミア</span></div><div class="m-team"><span class="m-name m-solo player-name">サンダーランド</span><span class="m-score">0</span></div><div class="m-team"><span class="m-name m-solo player-name">リーズ</span><span class="m-score">0</span></div><div class="a-players">
+        <div class="match-card match-finished show-score archive-match-card" data-match-players="田中碧,"><div class="m-strip m-lg"></div><div class="m-in"><div class="m-top"><span class="m-time">10/25 25:30</span><span class="m-comp">🏴󠁧󠁢󠁥󠁮󠁧󠁿 プレミア</span></div><div class="m-row"><span class="m-name player-name"><span class="seg">サンダーランド</span></span><span class="m-center"><span class="m-chip m-score">0 - 0</span></span><span class="m-name player-name"><span class="seg">リーズ</span></span></div><div class="a-players">
                 <div class="a-player" data-player-name="田中碧">
                     <div class="player-name-text"><a class="jp-name" href="../../player/%E7%94%B0%E4%B8%AD%E7%A2%A7/">田中碧</a><span class="a-state">出場</span></div>
                     <div class="a-stats">89分 評価:6.56</div>
                 </div>
-                </div></article>
+                </div></div></div>
 
-        <article class="match-card match-finished show-score archive-match-card" data-match-players="鈴木唯人,山本理仁,後藤啓介,伊藤洋輝,"><div class="m-top"><span class="m-time">10/25 25:30</span><span class="m-comp">🇩🇪 ブンデス</span></div><div class="m-team"><span class="m-name m-solo player-name">フライブルク</span><span class="m-score">1</span></div><div class="m-team"><span class="m-name m-solo player-name">バイエルン</span><span class="m-score">3</span></div><div class="a-players">
+        <div class="match-card match-finished show-score archive-match-card" data-match-players="鈴木唯人,山本理仁,後藤啓介,伊藤洋輝,"><div class="m-strip m-lg"></div><div class="m-in"><div class="m-top"><span class="m-time">10/25 25:30</span><span class="m-comp">🇩🇪 ブンデス</span></div><div class="m-row"><span class="m-name player-name"><span class="seg">フライブルク</span></span><span class="m-center"><span class="m-chip m-score">1 - 3</span></span><span class="m-name player-name"><span class="seg">バイエルン</span></span></div><div class="a-players">
                 <div class="a-player" data-player-name="鈴木唯人">
                     <div class="player-name-text"><a class="jp-name" href="../../player/%E9%88%B4%E6%9C%A8%E5%94%AF%E4%BA%BA/">鈴木唯人</a><span class="a-state">出場</span></div>
                     <div class="a-stats">90分 評価:6.9</div>
@@ -227,23 +227,23 @@
                     <div class="player-name-text"><a class="jp-name" href="../../player/%E4%BC%8A%E8%97%A4%E6%B4%8B%E8%BC%9D/">伊藤洋輝</a><span class="a-state">出場</span></div>
                     <div class="a-stats">10分 評価:6.6</div>
                 </div>
-                </div></article>
+                </div></div></div>
 
-        <article class="match-card match-finished show-score archive-match-card" data-match-players="久保建英,"><div class="m-top"><span class="m-time">10/25 26:30</span><span class="m-comp">🇪🇸 ラ・リーガ</span></div><div class="m-team"><span class="m-name m-solo player-name">レアル・ソシエダ</span><span class="m-score">2</span></div><div class="m-team"><span class="m-name m-solo player-name">レバンテ</span><span class="m-score">1</span></div><div class="a-players">
+        <div class="match-card match-finished show-score archive-match-card" data-match-players="久保建英,"><div class="m-strip m-lg"></div><div class="m-in"><div class="m-top"><span class="m-time">10/25 26:30</span><span class="m-comp">🇪🇸 ラ・リーガ</span></div><div class="m-row"><span class="m-name player-name"><span class="seg">レアル・</span><span class="seg">ソシエダ</span></span><span class="m-center"><span class="m-chip m-score">2 - 1</span></span><span class="m-name player-name"><span class="seg">レバンテ</span></span></div><div class="a-players">
                 <div class="a-player" data-player-name="久保建英">
                     <div class="player-name-text"><a class="jp-name" href="../../player/%E4%B9%85%E4%BF%9D%E5%BB%BA%E8%8B%B1/">久保建英</a><span class="a-state">出場なし</span></div>
                     <div class="a-stats">0分 評価:0</div>
                 </div>
-                </div></article>
+                </div></div></div>
 
-        <article class="match-card match-finished show-score archive-match-card" data-match-players="ハーフナー・ニッキ,"><div class="m-top"><span class="m-time">10/25 27:15</span><span class="m-comp">🇧🇪 ベルギー</span></div><div class="m-team"><span class="m-name m-solo player-name">サン＝ジロワーズ</span><span class="m-score">5</span></div><div class="m-team"><span class="m-name m-solo player-name">セルクル・ブルッヘ</span><span class="m-score">2</span></div><div class="a-players">
+        <div class="match-card match-finished show-score archive-match-card" data-match-players="ハーフナー・ニッキ,"><div class="m-strip m-lg"></div><div class="m-in"><div class="m-top"><span class="m-time">10/25 27:15</span><span class="m-comp">🇧🇪 ベルギー</span></div><div class="m-row"><span class="m-name player-name"><span class="seg">サン＝</span><span class="seg">ジロワーズ</span></span><span class="m-center"><span class="m-chip m-score">5 - 2</span></span><span class="m-name player-name"><span class="seg">セルクル・</span><span class="seg">ブルッヘ</span></span></div><div class="a-players">
                 <div class="a-player" data-player-name="ハーフナー・ニッキ">
                     <div class="player-name-text"><a class="jp-name" href="../../player/%E3%83%8F%E3%83%BC%E3%83%95%E3%83%8A%E3%83%BC%E3%83%BB%E3%83%8B%E3%83%83%E3%82%AD/">ハーフナー・ニッキ</a><span class="a-state">出場</span></div>
                     <div class="a-stats">90分 評価:7<span class="a-ga">1A</span></div>
                 </div>
-                </div></article>
+                </div></div></div>
 
-        <article class="match-card match-finished show-score archive-match-card" data-match-players="毎熊晟矢,市原吏音,"><div class="m-top"><span class="m-time">10/25 28:00</span><span class="m-comp">🇳🇱 オランダ</span></div><div class="m-team"><span class="m-name m-solo player-name">AZ</span><span class="m-score">0</span></div><div class="m-team"><span class="m-name m-solo player-name">トゥウェンテ</span><span class="m-score">2</span></div><div class="a-players">
+        <div class="match-card match-finished show-score archive-match-card" data-match-players="毎熊晟矢,市原吏音,"><div class="m-strip m-lg"></div><div class="m-in"><div class="m-top"><span class="m-time">10/25 28:00</span><span class="m-comp">🇳🇱 オランダ</span></div><div class="m-row"><span class="m-name player-name"><span class="seg">AZ</span></span><span class="m-center"><span class="m-chip m-score">0 - 2</span></span><span class="m-name player-name"><span class="seg">トゥウェンテ</span></span></div><div class="a-players">
                 <div class="a-player" data-player-name="毎熊晟矢">
                     <div class="player-name-text"><a class="jp-name" href="../../player/%E6%AF%8E%E7%86%8A%E6%99%9F%E7%9F%A2/">毎熊晟矢</a><span class="a-state">出場なし</span></div>
                     <div class="a-stats">0分 評価:0</div>
@@ -252,7 +252,7 @@
                     <div class="player-name-text"><a class="jp-name" href="../../player/%E5%B8%82%E5%8E%9F%E5%90%8F%E9%9F%B3/">市原吏音</a><span class="a-state">出場なし</span></div>
                     <div class="a-stats">0分 評価:0</div>
                 </div>
-                </div></article>
+                </div></div></div>
 
         <div class="static-back-link">
             <a href="../../index.html">海外日本人サッカー選手 試合日程予定表トップへ戻る</a>
@@ -270,7 +270,7 @@
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
-    <script src="../../auth.js?v=20261217"></script> <!-- Firebase の初期化と、ログイン中の最推しの判定（isFavoritePlayer） -->
+    <script src="../../auth.js?v=2026121704"></script> <!-- Firebase の初期化と、ログイン中の最推しの判定（isFavoritePlayer） -->
     <script>
         document.addEventListener("DOMContentLoaded", () => {
             fetch('../../japanese_players.json').then(res => res.json()).then(playerDict => {
