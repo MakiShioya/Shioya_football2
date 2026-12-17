@@ -42,11 +42,14 @@ function buildPerformance() {
 
     const cards = Object.entries(byMatch).map(([id, ps]) => {
         const m = matches[id];
-        const comp = (LEAGUE_INFO[m.competition.code] || COMPETITION_LABELS[m.competition.name] || { jp: m.competition.name }).jp;
+        // 試合の行の頭に大会の国旗と大会名（performance.js と同じ形。2026-12-18）
+        const ci = LEAGUE_INFO[m.competition.code] || COMPETITION_LABELS[m.competition.name] || { jp: m.competition.name };
+        const comp = `${ci.flag ? ci.flag + ' ' : ''}${ci.jp}`;
         return `
         <div class="report-card">
+            <div class="match-comp">${comp}</div>
             <div class="match-info">
-                <span>${teamJP(m.homeTeam.name)} vs ${teamJP(m.awayTeam.name)}（${comp}）</span>
+                <span>${teamJP(m.homeTeam.name)} vs ${teamJP(m.awayTeam.name)}</span>
                 <span>スコア: ${m.score?.fullTime?.home ?? '-'} - ${m.score?.fullTime?.away ?? '-'}</span>
             </div>${ps.map(s => `
             <div class="player-row">

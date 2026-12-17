@@ -239,6 +239,7 @@ function renderMatches() {
             time: timeStr,
             comp: `${info.flag} ${info.jp}`,
             code: match.competition && match.competition.code,
+            raw: { code: match.competition && match.competition.code, comp: match.competition && match.competition.name, home: homeNameRaw, away: awayNameRaw },
             home: teamLink(homeNameRaw, homeJP),
             away: teamLink(awayNameRaw, awayJP),
             homeJp: jpOf(homeData, homeNameRaw),
@@ -249,6 +250,7 @@ function renderMatches() {
         });
     }).join('');
     if (window.fitMatchNames) window.fitMatchNames(container); // 長いチーム名を入る大きさに（match_card.js）
+    if (window.markStandingsLinks) window.markStandingsLinks(container); // カードを押すと順位表へ（match_card.js）
 }
 
 window.addEventListener('DOMContentLoaded', async () => {

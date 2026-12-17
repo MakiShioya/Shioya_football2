@@ -21,8 +21,8 @@
     </script>
     
     <link rel="preload" href="../../font/split/shioya-hand.0.woff2" as="font" type="font/woff2" crossorigin>
-    <script src="../../theme.js?v=2026121710"></script>
-    <link rel="stylesheet" href="../../common.css?v=2026121710">
+    <script src="../../theme.js?v=2026121804"></script>
+    <link rel="stylesheet" href="../../common.css?v=2026121804">
 
     <style>
         /* 日別ページだけのスタイル（2026-12-17 作り直し：箱をやめ、線で区切る。試合は common.css の .match-card） */
@@ -61,14 +61,14 @@
             <a href="../20260101/index.html" class="nav-btn btn-sub">次の試合日</a>
         </div>
 
-        <div class="match-card match-finished show-score archive-match-card" data-match-players="三笘薫,"><div class="m-strip m-lg"></div><div class="m-in"><div class="m-top"><span class="m-time">12/30 28:30</span><span class="m-comp">🏴󠁧󠁢󠁥󠁮󠁧󠁿 プレミア</span></div><div class="m-row"><span class="m-name player-name"><span class="seg">ウェストハム</span></span><span class="m-center"><span class="m-chip m-score">2 - 2</span></span><span class="m-name player-name"><span class="seg">ブライトン</span></span></div><div class="a-players">
+        <div class="match-card match-finished show-score archive-match-card" data-code="PL" data-comp="Premier League" data-home="West Ham" data-away="Brighton" data-match-players="三笘薫,"><div class="m-strip m-lg"></div><div class="m-in"><div class="m-top"><span class="m-time">12/30 28:30</span><span class="m-comp">🏴󠁧󠁢󠁥󠁮󠁧󠁿 プレミア</span></div><div class="m-row"><span class="m-name player-name"><span class="seg">ウェストハム</span></span><span class="m-center"><span class="m-chip m-score">2 - 2</span></span><span class="m-name player-name"><span class="seg">ブライトン</span></span></div><div class="a-players">
                 <div class="a-player" data-player-name="三笘薫">
                     <div class="player-name-text"><a class="jp-name" href="../../player/%E4%B8%89%E7%AC%98%E8%96%AB/">三笘薫</a><span class="a-state">出場</span></div>
                     <div class="a-stats">32分 評価:7</div>
                 </div>
                 </div></div></div>
 
-        <div class="match-card match-finished show-score archive-match-card" data-match-players="旗手怜央,前田大然,"><div class="m-strip m-lg"></div><div class="m-in"><div class="m-top"><span class="m-time">12/30 29:00</span><span class="m-comp">🏴󠁧󠁢󠁳󠁣󠁴󠁿 スコットランド</span></div><div class="m-row"><span class="m-name player-name"><span class="seg">マザーウェル</span></span><span class="m-center"><span class="m-chip m-score">2 - 0</span></span><span class="m-name player-name"><span class="seg">セルティック</span></span></div><div class="a-players">
+        <div class="match-card match-finished show-score archive-match-card" data-code="SPL" data-comp="Premiership" data-home="Motherwell" data-away="Celtic" data-match-players="旗手怜央,前田大然,"><div class="m-strip m-lg"></div><div class="m-in"><div class="m-top"><span class="m-time">12/30 29:00</span><span class="m-comp">🏴󠁧󠁢󠁳󠁣󠁴󠁿 スコットランド</span></div><div class="m-row"><span class="m-name player-name"><span class="seg">マザーウェル</span></span><span class="m-center"><span class="m-chip m-score">2 - 0</span></span><span class="m-name player-name"><span class="seg">セルティック</span></span></div><div class="a-players">
                 <div class="a-player" data-player-name="旗手怜央">
                     <div class="player-name-text"><a class="jp-name" href="../../player/%E6%97%97%E6%89%8B%E6%80%9C%E5%A4%AE/">旗手怜央</a><span class="a-state">出場</span></div>
                     <div class="a-stats">90分 評価:6.7</div>
@@ -88,6 +88,7 @@
         <a class="menu-btn btn-schedule" href="../../index.html">試合日程</a>
         <a class="menu-btn btn-results" href="../../performance.html">昨日の<br>日本人</a>
         <a class="menu-btn btn-calendar" href="../../best11.html">今週の<br>日本代表</a>
+        <a class="menu-btn btn-players" href="../../player/">選手<br>一覧</a>
         <a class="menu-btn btn-transfer" href="../../transfer.html">移籍情報</a>
     </div>
 
@@ -95,7 +96,7 @@
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
-    <script src="../../auth.js?v=2026121710"></script> <!-- Firebase の初期化と、ログイン中の最推しの判定（isFavoritePlayer） -->
+    <script src="../../auth.js?v=2026121804"></script> <!-- Firebase の初期化と、ログイン中の最推しの判定（isFavoritePlayer） -->
     <script>
         document.addEventListener("DOMContentLoaded", () => {
             fetch('../../japanese_players.json').then(res => res.json()).then(playerDict => {

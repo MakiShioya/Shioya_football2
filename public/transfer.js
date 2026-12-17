@@ -88,7 +88,7 @@ function transferCardHtml(data) {
     return `
             <div class="transfer-card">
                 <div class="card-header">
-                    <span class="player-name">🇯🇵 ${data.player}</span>
+                    <span class="player-name">${data.player}</span>
                     <span class="status-badge ${badgeClass}">${data.status}</span>
                     <span class="update-time">更新 ${data.lastUpdated}</span>
                 </div>

@@ -35,7 +35,7 @@ if (transferData.length === 0) {
         return `
             <div class="transfer-card" data-status="${data.status}" data-leagues="${leaguesAttr}" data-time="${data.lastUpdated}" data-player="${data.player}">
                 <div class="card-header">
-                    <span class="player-name">🇯🇵 ${playerNameHtml(data.player)}</span>
+                    <span class="player-name">${playerNameHtml(data.player)}</span>
                     <span class="status-badge ${badgeClass}">${data.status}</span>
                     <span class="update-time">更新 ${data.lastUpdated}</span>
                 </div>

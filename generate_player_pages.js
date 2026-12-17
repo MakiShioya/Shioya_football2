@@ -391,8 +391,8 @@ function pageShell({ title, description, canonical, depth, h1, breadcrumbHtml, j
     <meta name="theme-color" content="#D5CBB7">
     <link rel="alternate" type="application/rss+xml" title="しおやフットボール｜海外日本人選手のゴール・アシスト" href="${SITE}/feed.xml">
     <link rel="preload" href="${up}font/split/shioya-hand.0.woff2" as="font" type="font/woff2" crossorigin>
-    <script src="${up}theme.js?v=2026121710"></script>
-    <link rel="stylesheet" href="${up}common.css?v=2026121710">
+    <script src="${up}theme.js?v=2026121804"></script>
+    <link rel="stylesheet" href="${up}common.css?v=2026121804">
     <style>${STYLE}
     </style>
     <script src="/ga.js" defer></script>
@@ -412,6 +412,7 @@ ${body}
         <a class="menu-btn btn-schedule" href="${up}index.html">試合日程</a>
         <a class="menu-btn btn-results" href="${up}performance.html">昨日の<br>日本人</a>
         <a class="menu-btn btn-calendar" href="${up}best11.html">今週の<br>日本代表</a>
+        <a class="menu-btn btn-players" href="${up}player/">選手<br>一覧</a>
         <a class="menu-btn btn-transfer" href="${up}transfer.html">移籍情報</a>
     </div>
 </body>
@@ -757,9 +758,7 @@ function indexPage() {
     })();
     </script>`;
     const body = `
-        <section class="pp-card">
-            <p class="pp-lead" style="margin-top:0;">海外のクラブでプレーする日本人サッカー選手${built.length}人の一覧です（当サイトの掲載選手。多いのは${countText}）。選手名を選ぶと、その選手の次の試合日程（日本時間）と、${SEASON_LABEL}シーズンの出場・ゴール・アシスト・評価点を見られます。毎日更新しています。全選手の日程をまとめた<a href="../schedule/">今週の試合日程</a>、所属クラブの<a href="../standings/">順位表</a>もあります。</p>
-        </section>
+        <!-- 選手一覧の上の説明文は無し（2026-12-18 塩谷さん「全部いらない」） -->
 ${tableHtml}
         <section class="pp-card">
             <h2>リーグ別の日本人選手</h2>
@@ -1065,7 +1064,7 @@ function watchPage() {
     const body = `
         <section class="pp-card pp-profile">
             <div class="pp-name" style="font-size:1.3rem;">海外サッカーを日本で観る方法</div>
-            <p class="pp-lead">日本人選手が所属するチームの試合を、日本で観られる配信サービスをリーグ・大会ごとにまとめました（${esc(BROADCASTS.season || '')}シーズン、${esc(BROADCASTS.checked || '')} 時点）。プレミアリーグとエールディヴィジは U-NEXT、ラ・リーガ・ブンデスリーガ・セリエA・リーグ・アンなどは DAZN（ABEMA de DAZN）、チャンピオンズリーグとヨーロッパリーグは WOWOW と Lemino で配信されています。ブンデスリーガは ABEMA で注目試合の無料中継があります。</p>
+            <!-- 説明文は無し（2026-12-18 塩谷さん「いらない」） -->
             <div class="pp-note">${esc(BROADCASTS.note || '')}</div>
         </section>
 
@@ -1218,11 +1217,12 @@ function schedulePage() {
         });
     })();
     </script>`;
+    // 説明は「今週の試合は○試合です。」だけ（2026-12-18 塩谷さん「冗長」）
     const body = `
         <section class="pp-card pp-profile">
             <div class="pp-name" style="font-size:1.3rem;">今週の試合日程</div>
-            <p class="pp-lead">海外のクラブでプレーする日本人選手（${built.length}人）が所属するチームの、今週（${label(todayKey)}〜${label(lastDay)}）の試合は${weekCount}試合です。リーグ戦・国内カップ戦・欧州大会の試合を、日本時間で日ごとにまとめています。深夜の試合は前の日の夜の試合として「26:30」のように書いています。毎朝更新。</p>
-            ${ms.some(m => m.tentative) ? `<div class="pp-note">${TENTATIVE_NOTE}</div>` : ''}${ms.length ? filterHtml : ''}
+            <p class="pp-lead">今週の試合は${weekCount}試合です。</p>
+            ${ms.length ? filterHtml : ''}
         </section>
 ${thisWeek || '<section class="pp-card"><div class="pp-empty">今週の試合予定はありません。</div></section>'}
 ${nextWeek ? `
@@ -1426,11 +1426,8 @@ function rankingPage() {
     const top = t => t.rows.filter(r => r.rank === 1);
     const names = t => top(t).map(r => `${r.p.full}（${teamJP(r.p.team)}）`).join('と');
     const [G, A, I] = tables; // 先頭の3つ（ゴール・アシスト・得点関与）
-    const lead = `海外のクラブでプレーする日本人選手の、${SEASON_LABEL}シーズンの公式戦（リーグ戦・国内カップ戦・欧州カップ戦の合計）の成績ランキングです。`
-        + (top(G).length ? `${asOf}時点で、ゴールがいちばん多いのは${names(G)}の${G.rows[0].value}ゴール` : '')
-        + (top(A).length ? `、アシストは${names(A)}の${A.rows[0].value}` : '')
-        + (top(I).length ? `、得点関与（ゴール＋アシスト）は${names(I)}の${I.rows[0].value}です。` : (top(G).length ? 'です。' : ''))
-        + `今季出場した${ps.length}人を対象に、毎朝更新しています。`;
+    // 説明は1文だけ（2026-12-18 塩谷さん「冗長」）
+    const lead = '公式戦（リーグ戦・国内カップ戦・欧州カップ戦の合計）の成績ランキングです。';
     const partialNote = PARTIAL_RECORDS.length ? `<div class="pp-note">${esc(PARTIAL_RECORDS.join('・'))}選手は、データの取り込み中のため、今季の記録の一部がまだ入っていません。</div>` : '';
     const body = `
         <section class="pp-card pp-profile">
@@ -1470,6 +1467,21 @@ ${tables.map(t => `
 // ---------- 順位表（public/standings/。2026-12-17〜。数字は update_standings.js が全試合の結果から計算したもの） ----------
 const standingsCodes = [...LEAGUE_ORDER.map(l => l[0]), 'CL', 'EL', 'ECL'].filter(c => STND[c] && STND[c].rows.some(r => built.some(p => p.team === r.team)));
 const STANDINGS_DAYS = 14; // 順位表のページに出す「これからの試合」の範囲
+// 順位表の一覧のボタンの名前（2026-12-18 塩谷さん）：五大リーグは正式名、ほかは知名度が低いので「国名＋何部」
+// （イングランドは長いので「英」）、欧州カップは CL・EL・ECL。下の見出しは正式名（standingsInfo の name）のまま
+const STANDINGS_BUTTON = {
+    ELC: '英２部', EL1: '英３部', BL2: 'ドイツ２部', SD: 'スペイン２部', SB: 'イタリア２部', FL2: 'フランス２部',
+    PPL: 'ポルトガル１部', DED: 'オランダ１部', BSA: 'ベルギー１部', BE2: 'ベルギー２部', SPL: 'スコットランド１部',
+    DSL: 'デンマーク１部', SSL: 'スイス１部', ABL: 'オーストリア１部', CL: 'CL', EL: 'EL', ECL: 'ECL'
+};
+const standingsButtonName = c => STANDINGS_BUTTON[c] || standingsInfo(c).name;
+// 対戦カードを押したときの行き先（public/data/standings/links.json。2026-12-18 塩谷さん「対戦カードを押すと各リーグの順位表に」）。
+// 大会のコード（OTHER なら大会名から）で順位表を選び、ホームかアウェイがその表にいるときだけ飛ぶ（match_card.js が読む）
+writeIfChanged(path.join(__dirname, 'public', 'data', 'standings', 'links.json'), JSON.stringify({
+    slugs: Object.fromEntries(standingsCodes.map(c => [c, standingsInfo(c).slug])),
+    nameToCode: COMPETITION_NAME_TO_KEY,
+    teams: Object.fromEntries(standingsCodes.map(c => [c, STND[c].rows.map(r => r.team)]))
+}));
 const formHtml = form => form.map(x => x === 'W' ? '<b class="fw">○</b>' : x === 'D' ? '<b class="fd">△</b>' : '<b class="fl">●</b>').join('');
 const signed = n => n > 0 ? `+${n}` : `${n}`;
 const moveHtml = r => !r.prev || r.prev === r.rank ? '' : r.prev > r.rank ? `<span class="mu">↑${r.prev - r.rank}</span>` : `<span class="md">↓${r.rank - r.prev}</span>`;
@@ -1588,8 +1600,8 @@ function standingsIndexPage() {
         const S = STND[c], info = standingsInfo(c), jp = S.rows.filter(r => playersOf(r.team).length), zs = zonesOf(c), adj = adjustsOf(c);
         return `
         <section class="pp-card st-league" id="${info.slug}" data-lg="${info.slug}"${i ? ' hidden' : ''}>
-            <h2>${esc(info.name)} 順位表（${SEASON_LABEL}）</h2>
-            <div class="pp-note" style="text-align:left; margin-top:0;">日本時間${mdJP(mjst(S.last))}までの結果。日本人選手の所属クラブは${jp.length}つ（クラブ名の前に四角の印が付いた行）。</div>
+            <h2>${esc(info.name)}</h2>
+            <div class="pp-note" style="text-align:left; margin-top:0;">${esc(info.name)}には現在${jp.length}つのクラブに日本人が所属しています。</div>
             <div class="pp-table-wrap">
                 <table class="pp-table st-table">
                     <thead><tr><th>順</th><th class="pl">クラブ</th><th>試</th><th>点</th><th>勝-分-敗</th><th>差</th><th>直近5試合</th></tr></thead>
@@ -1602,12 +1614,11 @@ function standingsIndexPage() {
             <div class="pp-note"><a href="${info.slug}/">${esc(info.name)}の順位表のページ（日本人所属クラブのこれからの試合も）</a></div>
         </section>`;
     };
-    const lead = `日本人選手がプレーする${domestic.length}リーグと、CL・EL・ECLの順位表です（日本時間${mdJP(mjst(last))}までの試合の結果）。下のボタンでリーグを選ぶと、全クラブの順位表に切り替わります。日本人選手の所属クラブ（${clubs.length}クラブ）には印と選手名を付けています。所属クラブで首位に立っているのは${firsts.length ? firsts.map(r => `${teamJP(r.team)}（${playersOf(r.team).map(p => p.full).join('・')}）`).join('、') + 'です。' : 'まだありません。'}毎朝更新。`;
+    // 上の説明文は無し（2026-12-18 塩谷さん「この説明は冗長。全ていらない」）
     const body = `${STANDINGS_STYLE}
         <section class="pp-card pp-profile">
-            <div class="pp-name" style="font-size:1.3rem;">海外サッカーの順位表</div>
-            <p class="pp-lead">${esc(lead)}</p>
-            <div class="sf-bar st-bar" role="group" aria-label="リーグを選ぶ">${standingsCodes.map((c, i) => `<a href="#${standingsInfo(c).slug}" data-lg="${standingsInfo(c).slug}"${i ? '' : ' class="on"'}>${esc(standingsInfo(c).name)}</a>`).join('')}</div>
+            <div class="pp-name" style="font-size:1.3rem;">海外サッカー 順位表</div>
+            <div class="sf-bar st-bar" role="group" aria-label="リーグを選ぶ">${standingsCodes.map((c, i) => `<a href="#${standingsInfo(c).slug}" data-lg="${standingsInfo(c).slug}"${i ? '' : ' class="on"'}>${esc(standingsButtonName(c))}</a>`).join('')}</div>
         </section>
         <style>
             .st-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
@@ -1739,9 +1750,8 @@ function europePage() {
     const recentRound = c => { if (!c.recent.length) return []; const from = new Date(c.recent[0].utcDate).getTime() - 4 * 86400000; return c.recent.filter(m => new Date(m.utcDate).getTime() >= from); };
     const scorers = comps.flatMap(c => c.rows.filter(r => r.goals > 0).map(r => ({ ...r, code: c.code }))).sort((a, b) => b.goals - a.goals);
     const countText = active.map(c => `${c.code}に${c.members.length}人`).join('、');
-    const lead = `${SEASON_LABEL}シーズンの欧州カップ戦の本大会に出ているクラブには、${countText}の日本人選手が所属しています（${asOf}時点、当サイトの掲載選手）。`
-        + (scorers.length ? `本大会では、${scorers.slice(0, 5).map(r => `${r.p.full}が${r.code}で${r.goals}ゴール`).join('、')}${scorers.length > 5 ? 'など' : ''}です。` : '')
-        + '次の試合は日本時間で、日本での視聴方法もまとめています。毎朝更新。';
+    // 説明は1文だけ（2026-12-18 塩谷さん：括弧の中とその後ろはいらない）
+    const lead = `${SEASON_LABEL}シーズンの欧州カップ戦の本大会に出ているクラブには、${countText}の日本人選手が所属しています。`;
     const compHtml = active.map(c => {
         const b = BROADCASTS.byCode[c.code], nx = nextRound(c), rc = recentRound(c);
         return `

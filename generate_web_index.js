@@ -113,6 +113,7 @@ if (filtered.length === 0) {
             time: timeStr,
             comp: `${info.flag} ${info.jp}`,
             code: match.competition && match.competition.code,
+            raw: { code: match.competition && match.competition.code, comp: match.competition && match.competition.name, home: match.homeTeam.name, away: match.awayTeam.name },
             home: teamLinkHtml(match.homeTeam.name),
             away: teamLinkHtml(match.awayTeam.name),
             homeJp: playerLinksOf(match.homeTeam.name),

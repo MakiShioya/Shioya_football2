@@ -29,7 +29,8 @@
     //   state: 'ns'（これから）| 'live'（試合中）| 'finished'（終了）| 'postponed'（延期・中止）,
     //   hs: 1, as: 0（スコア。無ければ null）, tv: '配信の HTML', fav: true/false,
     //   revealed: true（スコアを初めから見せる。日別アーカイブなど）,
-    //   cls: '外側に足す class', attrs: '外側のタグに足す属性', extra: 'カードの最後に足す HTML'
+    //   cls: '外側に足す class', attrs: '外側のタグに足す属性', extra: 'カードの最後に足す HTML',
+    //   raw: { code, comp, home, away }（API のままの大会コード・大会名・チーム名。押すと順位表へ飛ぶのに使う）
     // }
     function matchCardHtml(o) {
         var cls = ['match-card'];
@@ -50,7 +51,9 @@
         } else {
             center = '<span class="m-chip">VS</span>';
         }
-        return '<div class="' + cls.join(' ') + '"' + (o.attrs ? ' ' + o.attrs : '') + '>'
+        var q = function (v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/"/g, '&quot;'); };
+        var raw = o.raw ? ' data-code="' + q(o.raw.code) + '" data-comp="' + q(o.raw.comp) + '" data-home="' + q(o.raw.home) + '" data-away="' + q(o.raw.away) + '"' : '';
+        return '<div class="' + cls.join(' ') + '"' + raw + (o.attrs ? ' ' + o.attrs : '') + '>'
             + '<div class="m-strip m-' + compKind(o.code) + '"></div>'
             + '<div class="m-in">'
             + '<div class="m-top"><span class="m-time">' + o.time + '</span>'
@@ -107,7 +110,43 @@
         }
     }
 
+    // 対戦カードを押すと、その大会の順位表へ（2026-12-18）。行き先は public/data/standings/links.json
+    // （generate_player_pages.js が書く）。順位表のある大会で、どちらかのチームがその表にいるときだけ。
+    // カードの中のリンク（チーム・選手）とボタン（結果を見る）は、今までどおりそれぞれの動き
+    var linksPromise = null;
+    function loadLinks() {
+        if (!linksPromise) {
+            linksPromise = fetch('/data/standings/links.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+        }
+        return linksPromise;
+    }
+    function markStandingsLinks(scope) {
+        if (typeof document === 'undefined') return;
+        var cards = (scope || document).querySelectorAll('.match-card[data-home]');
+        if (!cards.length) return;
+        loadLinks().then(function (L) {
+            if (!L) return;
+            for (var i = 0; i < cards.length; i++) {
+                var c = cards[i], d = c.dataset;
+                var code = (d.code && d.code !== 'OTHER') ? d.code : (L.nameToCode || {})[d.comp];
+                var teams = code && L.teams && L.teams[code];
+                if (code && L.slugs[code] && teams && (teams.indexOf(d.home) >= 0 || teams.indexOf(d.away) >= 0)) {
+                    c.setAttribute('data-href', '/standings/#' + L.slugs[code]);
+                    c.classList.add('has-standings');
+                }
+            }
+        });
+    }
+    if (typeof document !== 'undefined') {
+        document.addEventListener('click', function (e) {
+            var card = e.target.closest && e.target.closest('.match-card.has-standings');
+            if (!card || e.target.closest('a, button')) return;
+            location.href = card.getAttribute('data-href');
+        });
+    }
+
     root.matchCardHtml = matchCardHtml;
+    root.markStandingsLinks = markStandingsLinks;
     root.jpNamesHtml = jpNamesHtml;
     root.tvHtml = tvHtml;
     root.fitMatchNames = fitMatchNames;
@@ -115,7 +154,7 @@
 
     // ブラウザでは、最初から入っている試合（Web版・日別アーカイブ）にも当てる。字が読み込まれた後・画面の幅が変わった後にも
     if (typeof document !== 'undefined' && typeof window !== 'undefined') {
-        var run = function () { fitMatchNames(document); };
+        var run = function () { fitMatchNames(document); markStandingsLinks(document); };
         if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
         if (document.fonts && document.fonts.ready) document.fonts.ready.then(run);
         var timer = null;

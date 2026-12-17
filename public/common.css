@@ -165,8 +165,6 @@ html[data-theme="theme-midnight"] {
 /* 文字の大きさ（theme.js の shioya_text。☰ のメニューで切り替える。2026-12-17） */
 html[data-text="l"] { font-size: 115%; }
 html[data-text="xl"] { font-size: 130%; }
-html[data-text] .menu-btn { white-space: normal; }
-html[data-text] .menu-btn br { display: inline; }
 
 html, body {
     margin: 0; padding: 0; width: 100%; min-height: 100%;
@@ -219,13 +217,15 @@ main { padding-bottom: calc(10rem + env(safe-area-inset-bottom)); } /* 下のメ
 .menu-btn {
     flex: 1; min-height: 2.5rem; padding: 2px 0;
     border: 2px solid var(--band-text); border-radius: 6px; background: none;
-    color: var(--band-text); font-size: 0.7rem; white-space: nowrap;
+    color: var(--band-text); font-size: 0.7rem;
     cursor: pointer; display: flex; justify-content: center; align-items: center;
     text-align: center; text-decoration: none; line-height: 1.25; box-sizing: border-box;
     -webkit-touch-callout: none; -webkit-user-select: none; user-select: none;
 }
-.menu-btn br { display: none; }
+/* 2026-12-18 から5つ（試合日程・昨日の日本人・今週の日本代表・選手一覧・移籍情報）。幅が狭いので2行で書く */
 .menu-btn.is-current { background: var(--band-text); color: var(--band-bg); }
+.bottom-menu { justify-content: center; }
+.menu-btn { max-width: 8.5rem; } /* 広い画面でボタンが横に伸びすぎないように */
 
 /* 窓（メニュー・アカウントなど） */
 .modal-overlay {
@@ -351,11 +351,15 @@ main { padding-bottom: calc(10rem + env(safe-area-inset-bottom)); } /* 下のメ
    チーム名は左右それぞれの半分の真ん中、真ん中に VS の列、日本人選手は名札
    ============================================================ */
 .match-card {
-    display: flex; margin: 6px 10px; overflow: hidden;
+    display: flex; overflow: hidden;
+    /* 広い画面（パソコン）でも横に伸びすぎないよう、幅は 540px まで・真ん中に（2026-12-18） */
+    width: calc(100% - 20px); max-width: 540px; margin: 6px auto;
     border: 2px solid var(--frame); border-radius: 7px;
     color: var(--text); position: relative;
 }
 .match-card.favorite-shine { border-color: var(--fav-line); box-shadow: inset 0 0 0 1px var(--fav-line) !important; }
+.match-card.has-standings { cursor: pointer; } /* 押すと順位表へ（match_card.js） */
+.match-card.has-standings .m-comp { text-decoration: underline dotted; text-underline-offset: 3px; }
 .m-strip { width: 8px; flex: none; border-right: 2px solid var(--frame); }
 .m-eu { background: var(--c6); } .m-lg { background: var(--c3); } .m-cup { background: var(--c4); }
 .m-in { flex: 1; min-width: 0; padding: 3px 8px 5px; }

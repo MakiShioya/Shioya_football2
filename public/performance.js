@@ -116,6 +116,12 @@ async function loadPerformance() {
             reportByMatch[s.fixtureId].players.push(s);
         });
 
+        // 試合の行の頭に大会の国旗（欧州カップは EU の旗）と大会名（2026-12-18 塩谷さん：選手名の前の日本の国旗は自明なのでやめ、使うなら大会の旗）
+        const compLabel = m => {
+            if (!m || !m.competition || typeof competitionInfo !== 'function') return '';
+            const ci = competitionInfo(m);
+            return ci && ci.jp ? `<div class="match-comp">${ci.flag ? ci.flag + ' ' : ''}${ci.jp}</div>` : '';
+        };
         const heading = `<h2 class="perf-day">${targetDate.getUTCMonth() + 1}月${targetDate.getUTCDate()}日（${'日月火水木金土'[targetDate.getUTCDay()]}）の日本人選手の成績</h2>`;
         container.innerHTML = heading + Object.keys(reportByMatch).map(fId => {
             const item = reportByMatch[fId];
@@ -127,7 +133,7 @@ async function loadPerformance() {
                 return isFav(pId, s.name);
             });
             
-            const matchHeader = match ? `
+            const matchHeader = match ? `${compLabel(match)}
                 <div class="match-info">
                     <span>${teamJP(match.homeTeam?.name || match.teams?.home?.name || 'Home')} vs ${teamJP(match.awayTeam?.name || match.teams?.away?.name || 'Away')}</span>
                     <span>スコア: ${match.score?.fullTime?.home ?? '-'} - ${match.score?.fullTime?.away ?? '-'}</span>
@@ -146,7 +152,7 @@ async function loadPerformance() {
                 return `
                     <div class="player-row ${shineClass}">
                         <div class="player-header">
-                            <span class="player-name">🇯🇵 ${playerNameHtml(s.name)}</span>
+                            <span class="player-name">${playerNameHtml(s.name)}</span>
                             ${ratingHtml(s.rating)}
                         </div>
                         <div class="stat-details">

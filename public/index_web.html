@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content, viewport-fit=cover">
-    <meta name="description" content="海外サッカーでプレーする日本人選手の試合日程（日本時間）・結果・成績を毎朝更新。今日12月17日は日本人選手のいるチームの試合が5試合（鈴木唯人・後藤啓介・山本理仁・新川志音ほか）。選手別・リーグ別・チーム別の日程や移籍情報も。">
+    <meta name="description" content="海外サッカーでプレーする日本人選手の試合日程（日本時間）・結果・成績を毎朝更新。今日12月18日は日本人選手のいるチームの試合が3試合（関根大輝・安部大晴・高橋仁胡・伊藤洋輝ほか）。選手別・リーグ別・チーム別の日程や移籍情報も。">
     <meta property="og:title" content="海外サッカー 日本人選手の試合日程・結果 | しおやフットボール">
-<meta property="og:description" content="海外サッカーでプレーする日本人選手の試合日程（日本時間）・結果・成績を毎朝更新。今日12月17日は日本人選手のいるチームの試合が5試合（鈴木唯人・後藤啓介・山本理仁・新川志音ほか）。選手別・リーグ別・チーム別の日程や移籍情報も。">
+<meta property="og:description" content="海外サッカーでプレーする日本人選手の試合日程（日本時間）・結果・成績を毎朝更新。今日12月18日は日本人選手のいるチームの試合が3試合（関根大輝・安部大晴・高橋仁胡・伊藤洋輝ほか）。選手別・リーグ別・チーム別の日程や移籍情報も。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://football.shioya-soft.com/">
 <meta property="og:image" content="https://football.shioya-soft.com/ogp.png">
@@ -34,8 +34,8 @@
     <link rel="preload" href="font/split/shioya-hand.0.woff2" as="font" type="font/woff2" crossorigin>
     
     <!-- ▼ 新しく作った common.css を読み込む ▼ -->
-    <script src="theme.js?v=2026121710"></script>
-    <link rel="stylesheet" href="common.css?v=2026121710">
+    <script src="theme.js?v=2026121804"></script>
+    <link rel="stylesheet" href="common.css?v=2026121804">
 
     <style>
         /* index.html だけのスタイル（2026-12-17 作り直し：箱をやめ、線で区切る） */
@@ -49,15 +49,17 @@
         }
         .tab-btn.active { background: var(--chip-bg); color: var(--chip-text); }
         .filter-row {
-            display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 4px 12px 2px;
+            display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; padding: 4px 10px 2px; /* スマホでも1行に（2026-12-18） */
             font-size: 0.8rem; color: var(--sub);
         }
         .filter-select {
             background: var(--bg); color: var(--text); border: 2px solid var(--frame); border-radius: 6px;
-            padding: 2px 4px; font-size: 0.8rem; font-family: inherit;
+            padding: 2px 2px; font-size: 0.8rem; font-family: inherit; width: 5rem; flex: 0 1 5rem; min-width: 3.6rem;
         }
         .filter-toggle { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; color: var(--text); white-space: nowrap; }
         .filter-toggle input[type="checkbox"] { accent-color: var(--chip-bg); margin: 0; }
+        .standings-link { margin-left: auto; padding: 2px 8px; font-size: 0.8rem; flex: none; }
+        html[data-text] .filter-row { flex-wrap: wrap; } /* 文字を大きくしているときは、入らなければ折り返す */
         #match-list { max-width: 560px; margin: 0 auto; }
         /* Web版だけ：試合の下の案内（generate_web_index.js が入れる） */
         .site-links { max-width: 560px; margin: -110px auto 0; padding: 18px; border-top: 1px solid var(--line); font-size: 0.9rem; }
@@ -79,7 +81,7 @@
     </style>
     <script src="/ga.js" defer></script>
     <script type="application/ld+json">
-[{"@context":"https://schema.org","@type":"SportsEvent","name":"カウノ・ジャルギリス vs フライブルク","description":"ECL：カウノ・ジャルギリス 対 フライブルク（日本人選手が所属するチームの試合）","startDate":"2026-12-17T20:00:00+00:00","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","sport":"サッカー","location":{"@type":"Place","name":"Darius and Girėnas Stadium","address":{"@type":"PostalAddress","addressLocality":"Kaunas"}},"homeTeam":{"@type":"SportsTeam","name":"カウノ・ジャルギリス"},"awayTeam":{"@type":"SportsTeam","name":"フライブルク"},"competitor":[{"@type":"SportsTeam","name":"カウノ・ジャルギリス"},{"@type":"SportsTeam","name":"フライブルク"}],"url":"https://football.shioya-soft.com/"},{"@context":"https://schema.org","@type":"SportsEvent","name":"ルガーノ vs シント＝トロイデン","description":"ECL：ルガーノ 対 シント＝トロイデン（日本人選手が所属するチームの試合）","startDate":"2026-12-17T20:00:00+00:00","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","sport":"サッカー","location":{"@type":"Place","name":"AIL Arena","address":{"@type":"PostalAddress","addressLocality":"Lugano"}},"homeTeam":{"@type":"SportsTeam","name":"ルガーノ"},"awayTeam":{"@type":"SportsTeam","name":"シント＝トロイデン"},"competitor":[{"@type":"SportsTeam","name":"ルガーノ"},{"@type":"SportsTeam","name":"シント＝トロイデン"}],"url":"https://football.shioya-soft.com/"},{"@context":"https://schema.org","@type":"SportsEvent","name":"モナコ vs リンカーン・レッド・インプス","description":"ECL：モナコ 対 リンカーン・レッド・インプス（日本人選手が所属するチームの試合）","startDate":"2026-12-17T20:00:00+00:00","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","sport":"サッカー","location":{"@type":"Place","name":"Stade Louis II","address":{"@type":"PostalAddress","addressLocality":"Monaco"}},"homeTeam":{"@type":"SportsTeam","name":"モナコ"},"awayTeam":{"@type":"SportsTeam","name":"リンカーン・レッド・インプス"},"competitor":[{"@type":"SportsTeam","name":"モナコ"},{"@type":"SportsTeam","name":"リンカーン・レッド・インプス"}],"url":"https://football.shioya-soft.com/"},{"@context":"https://schema.org","@type":"SportsEvent","name":"パナシナイコス vs ブライトン","description":"ECL：パナシナイコス 対 ブライトン（日本人選手が所属するチームの試合）","startDate":"2026-12-17T20:00:00+00:00","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","sport":"サッカー","location":{"@type":"Place","name":"Apostolos Nikolaidis Stadium","address":{"@type":"PostalAddress","addressLocality":"Athens"}},"homeTeam":{"@type":"SportsTeam","name":"パナシナイコス"},"awayTeam":{"@type":"SportsTeam","name":"ブライトン"},"competitor":[{"@type":"SportsTeam","name":"パナシナイコス"},{"@type":"SportsTeam","name":"ブライトン"}],"url":"https://football.shioya-soft.com/"},{"@context":"https://schema.org","@type":"SportsEvent","name":"クラヨーヴァ vs コペンハーゲン","description":"ECL：クラヨーヴァ 対 コペンハーゲン（日本人選手が所属するチームの試合）","startDate":"2026-12-17T20:00:00+00:00","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","sport":"サッカー","location":{"@type":"Place","name":"Stadionul Ion Oblemenco","address":{"@type":"PostalAddress","addressLocality":"Craiova"}},"homeTeam":{"@type":"SportsTeam","name":"クラヨーヴァ"},"awayTeam":{"@type":"SportsTeam","name":"コペンハーゲン"},"competitor":[{"@type":"SportsTeam","name":"クラヨーヴァ"},{"@type":"SportsTeam","name":"コペンハーゲン"}],"url":"https://football.shioya-soft.com/"}]
+[{"@context":"https://schema.org","@type":"SportsEvent","name":"コットブス vs キール","description":"ドイツ2部：コットブス 対 キール（日本人選手が所属するチームの試合）","startDate":"2026-12-18T17:30:00+00:00","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","sport":"サッカー","location":{"@type":"Place","name":"Stadion der Freundschaft","address":{"@type":"PostalAddress","addressLocality":"Cottbus"}},"homeTeam":{"@type":"SportsTeam","name":"コットブス"},"awayTeam":{"@type":"SportsTeam","name":"キール"},"competitor":[{"@type":"SportsTeam","name":"コットブス"},{"@type":"SportsTeam","name":"キール"}],"url":"https://football.shioya-soft.com/"},{"@context":"https://schema.org","@type":"SportsEvent","name":"バイエルン vs ブレーメン","description":"ブンデス：バイエルン 対 ブレーメン（日本人選手が所属するチームの試合）","startDate":"2026-12-18T19:30:00+00:00","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","sport":"サッカー","location":{"@type":"Place","name":"Allianz Arena","address":{"@type":"PostalAddress","addressLocality":"Munich"}},"homeTeam":{"@type":"SportsTeam","name":"バイエルン"},"awayTeam":{"@type":"SportsTeam","name":"ブレーメン"},"competitor":[{"@type":"SportsTeam","name":"バイエルン"},{"@type":"SportsTeam","name":"ブレーメン"}],"url":"https://football.shioya-soft.com/"},{"@context":"https://schema.org","@type":"SportsEvent","name":"アントワープ vs OHルーヴェン","description":"ベルギー：アントワープ 対 OHルーヴェン（日本人選手が所属するチームの試合）","startDate":"2026-12-18T19:45:00+00:00","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","sport":"サッカー","location":{"@type":"Place","name":"Bosuilstadion","address":{"@type":"PostalAddress","addressLocality":"Antwerp"}},"homeTeam":{"@type":"SportsTeam","name":"アントワープ"},"awayTeam":{"@type":"SportsTeam","name":"OHルーヴェン"},"competitor":[{"@type":"SportsTeam","name":"アントワープ"},{"@type":"SportsTeam","name":"OHルーヴェン"}],"url":"https://football.shioya-soft.com/"}]
     </script>
 </head>
 <body>
@@ -129,36 +131,26 @@
                 <input type="checkbox" id="major-league-filter">
                 五大リーグ
             </label>
+            <!-- 順位表への入口（2026-12-18 塩谷さん：対戦カードの右上、「五大リーグ」の右に） -->
+            <a class="btn-frame standings-link" href="standings/">順位表</a>
         </div>
     </div>
 
     <main id="match-list">
- <h2 data-match-date="20261217" class="match-day">今日 12月17日（木）の日本人選手の試合<span class="tz">時刻は日本時間</span></h2>
-<div class="match-card"><div class="m-strip m-eu"></div><div class="m-in"><div class="m-top"><span class="m-time">29:00</span><span class="m-comp">🇪🇺 ECL</span><span class="m-tv">WOWOWオンデマンド（有料）</span></div><div class="m-row"><span class="m-name player-name"><span class="seg">カウノ・</span><span class="seg">ジャルギリス</span></span><span class="m-center"><span class="m-chip">VS</span></span><span class="m-name player-name"><a href="team/sc-freiburg/"><span class="seg">フライブルク</span></a></span></div><div class="m-pls"><div class="m-jp"></div><div></div><div class="m-jp"><a class="jp-name" href="player/%E9%88%B4%E6%9C%A8%E5%94%AF%E4%BA%BA/">唯人</a><a class="jp-name" href="player/%E5%BE%8C%E8%97%A4%E5%95%93%E4%BB%8B/">後藤</a><a class="jp-name" href="player/%E5%B1%B1%E6%9C%AC%E7%90%86%E4%BB%81/">山本</a></div></div></div></div>
-<div class="match-card"><div class="m-strip m-eu"></div><div class="m-in"><div class="m-top"><span class="m-time">29:00</span><span class="m-comp">🇪🇺 ECL</span><span class="m-tv">WOWOWオンデマンド（有料）</span></div><div class="m-row"><span class="m-name player-name"><span class="seg">ルガーノ</span></span><span class="m-center"><span class="m-chip">VS</span></span><span class="m-name player-name"><a href="team/st-truiden/"><span class="seg">シント＝</span><span class="seg">トロイデン</span></a></span></div><div class="m-pls"><div class="m-jp"></div><div></div><div class="m-jp"><a class="jp-name" href="player/%E6%96%B0%E5%B7%9D%E5%BF%97%E9%9F%B3/">新川</a><a class="jp-name" href="player/%E6%9D%BE%E6%BE%A4%E6%B5%B7%E6%96%97/">松澤</a><a class="jp-name jp-more" href="team/st-truiden/">ほか6人</a></div></div></div></div>
-<div class="match-card"><div class="m-strip m-eu"></div><div class="m-in"><div class="m-top"><span class="m-time">29:00</span><span class="m-comp">🇪🇺 ECL</span><span class="m-tv">WOWOWオンデマンド（有料）</span></div><div class="m-row"><span class="m-name player-name"><a href="team/monaco/"><span class="seg">モナコ</span></a></span><span class="m-center"><span class="m-chip">VS</span></span><span class="m-name player-name"><span class="seg">リンカーン・</span><span class="seg">レッド・</span><span class="seg">インプス</span></span></div><div class="m-pls"><div class="m-jp"><a class="jp-name" href="player/%E5%8D%97%E9%87%8E%E6%8B%93%E5%AE%9F/">南野</a></div><div></div><div class="m-jp"></div></div></div></div>
-<div class="match-card"><div class="m-strip m-eu"></div><div class="m-in"><div class="m-top"><span class="m-time">29:00</span><span class="m-comp">🇪🇺 ECL</span><span class="m-tv">WOWOWオンデマンド（有料）</span></div><div class="m-row"><span class="m-name player-name"><span class="seg">パナシナイコス</span></span><span class="m-center"><span class="m-chip">VS</span></span><span class="m-name player-name"><a href="team/brighton/"><span class="seg">ブライトン</span></a></span></div><div class="m-pls"><div class="m-jp"></div><div></div><div class="m-jp"><a class="jp-name" href="player/%E4%B8%89%E7%AC%98%E8%96%AB/">三笘</a></div></div></div></div>
-<div class="match-card"><div class="m-strip m-eu"></div><div class="m-in"><div class="m-top"><span class="m-time">29:00</span><span class="m-comp">🇪🇺 ECL</span><span class="m-tv">WOWOWオンデマンド（有料）</span></div><div class="m-row"><span class="m-name player-name"><span class="seg">クラヨーヴァ</span></span><span class="m-center"><span class="m-chip">VS</span></span><span class="m-name player-name"><a href="team/fc-copenhagen/"><span class="seg">コペンハーゲン</span></a></span></div><div class="m-pls"><div class="m-jp"></div><div></div><div class="m-jp"><a class="jp-name" href="player/%E9%88%B4%E6%9C%A8%E6%B7%B3%E4%B9%8B%E4%BB%8B/">淳之介</a></div></div></div></div></main>
+ <h2 data-match-date="20261218" class="match-day">今日 12月18日（金）の日本人選手の試合<span class="tz">時刻は日本時間</span></h2>
+<div class="match-card" data-code="OTHER" data-comp="2. Bundesliga" data-home="Energie Cottbus" data-away="Holstein Kiel"><div class="m-strip m-cup"></div><div class="m-in"><div class="m-top"><span class="m-time">26:30</span><span class="m-comp">🇩🇪 ドイツ2部</span></div><div class="m-row"><span class="m-name player-name"><span class="seg">コットブス</span></span><span class="m-center"><span class="m-chip">VS</span></span><span class="m-name player-name"><a href="team/holstein-kiel/"><span class="seg">キール</span></a></span></div><div class="m-pls"><div class="m-jp"></div><div></div><div class="m-jp"><a class="jp-name" href="player/%E9%96%A2%E6%A0%B9%E5%A4%A7%E8%BC%9D/">関根</a><a class="jp-name" href="player/%E5%AE%89%E9%83%A8%E5%A4%A7%E6%99%B4/">安部</a><a class="jp-name" href="player/%E9%AB%98%E6%A9%8B%E4%BB%81%E8%83%A1/">高橋</a></div></div></div></div>
+<div class="match-card" data-code="BL1" data-comp="Bundesliga" data-home="Bayern München" data-away="Werder Bremen"><div class="m-strip m-lg"></div><div class="m-in"><div class="m-top"><span class="m-time">28:30</span><span class="m-comp">🇩🇪 ブンデス</span><span class="m-tv">DAZN（有料）、ABEMA de DAZN（有料）、ABEMA（一部無料）</span></div><div class="m-row"><span class="m-name player-name"><a href="team/bayern-munchen/"><span class="seg">バイエルン</span></a></span><span class="m-center"><span class="m-chip">VS</span></span><span class="m-name player-name"><span class="seg">ブレーメン</span></span></div><div class="m-pls"><div class="m-jp"><a class="jp-name" href="player/%E4%BC%8A%E8%97%A4%E6%B4%8B%E8%BC%9D/">伊藤洋</a></div><div></div><div class="m-jp"></div></div></div></div>
+<div class="match-card" data-code="BSA" data-comp="Jupiler Pro League" data-home="Antwerp" data-away="OH Leuven"><div class="m-strip m-lg"></div><div class="m-in"><div class="m-top"><span class="m-time">28:45</span><span class="m-comp">🇧🇪 ベルギー</span><span class="m-tv">DAZN（有料）、ABEMA de DAZN（有料）</span></div><div class="m-row"><span class="m-name player-name"><a href="team/antwerp/"><span class="seg">アントワープ</span></a></span><span class="m-center"><span class="m-chip">VS</span></span><span class="m-name player-name"><a href="team/oh-leuven/"><span class="seg">OHルーヴェン</span></a></span></div><div class="m-pls"><div class="m-jp"><a class="jp-name" href="player/%E9%87%8E%E6%BE%A4%E5%A4%A7%E5%BF%97%E3%83%96%E3%83%A9%E3%83%B3%E3%83%89%E3%83%B3/">野澤</a><a class="jp-name" href="player/%E7%B6%B1%E5%B3%B6%E6%82%A0%E6%96%97/">綱島</a><a class="jp-name" href="player/%E5%AE%89%E8%97%A4%E6%99%83%E5%B8%8C/">安藤晃希</a></div><div></div><div class="m-jp"><a class="jp-name" href="player/%E5%B1%B1%E7%94%B0%E6%96%B0/">山田</a><a class="jp-name" href="player/%E8%8D%BB%E5%8E%9F%E6%8B%93%E4%B9%9F/">荻原</a></div></div></div></div></main>
     <section class="site-links">
         <div class="sl-top"><a class="btn-main" href="schedule/">今週・来週の試合日程（全選手）</a>
             <div class="sl-more"><a href="watch/">海外サッカーを日本で観る方法（配信サービスまとめ）</a></div></div>
-        <h2 class="sl-h2">明日 12月18日（金）の日本人選手の試合</h2>
+        <h2 class="sl-h2">昨日 12月17日（木）の日本人選手の試合</h2>
         <ul class="sl-list">
-            <li><span class="sl-sub">26:30 ドイツ2部</span><br><b>コットブス 対 キール</b><br><a href="player/%E9%96%A2%E6%A0%B9%E5%A4%A7%E8%BC%9D/">関根大輝</a>、<a href="player/%E5%AE%89%E9%83%A8%E5%A4%A7%E6%99%B4/">安部大晴</a>、<a href="player/%E9%AB%98%E6%A9%8B%E4%BB%81%E8%83%A1/">高橋仁胡</a></li>
-            <li><span class="sl-sub">28:30 ブンデス</span><br><b>バイエルン 対 ブレーメン</b><br><a href="player/%E4%BC%8A%E8%97%A4%E6%B4%8B%E8%BC%9D/">伊藤洋輝</a></li>
-            <li><span class="sl-sub">28:45 ベルギー</span><br><b>アントワープ 対 OHルーヴェン</b><br><a href="player/%E9%87%8E%E6%BE%A4%E5%A4%A7%E5%BF%97%E3%83%96%E3%83%A9%E3%83%B3%E3%83%89%E3%83%B3/">野澤大志ブランドン</a>、<a href="player/%E7%B6%B1%E5%B3%B6%E6%82%A0%E6%96%97/">綱島悠斗</a>、<a href="player/%E5%AE%89%E8%97%A4%E6%99%83%E5%B8%8C/">安藤晃希</a>、<a href="player/%E5%B1%B1%E7%94%B0%E6%96%B0/">山田新</a>、<a href="player/%E8%8D%BB%E5%8E%9F%E6%8B%93%E4%B9%9F/">荻原拓也</a></li>
-        </ul>
-        
-        <h2 class="sl-h2">昨日 12月16日（水）の日本人選手の試合</h2>
-        <ul class="sl-list">
-            <li><span class="sl-sub">26:45 KNVBカップ</span><br><b>GVVV 対 フェイエノールト</b><br><a href="player/%E6%B8%A1%E8%BE%BA%E5%89%9B/">渡辺剛</a></li>
-            <li><span class="sl-sub">27:00 コパ・デル・レイ</span><br><b>レウス 対 レアル・ソシエダ</b><br><a href="player/%E4%B9%85%E4%BF%9D%E5%BB%BA%E8%8B%B1/">久保建英</a></li>
-            <li><span class="sl-sub">28:00 PLインターナショナルカップ（U21）</span><br><b>ノッティンガム・フォレストU21 対 レアル・ソシエダB</b><br><a href="player/%E5%96%9C%E5%A4%9A%E5%A3%B1%E4%B9%9F/">喜多壱也</a></li>
-            <li><span class="sl-sub">28:00 KNVBカップ</span><br><b>ホーク 対 AZ</b><br><a href="player/%E6%AF%8E%E7%86%8A%E6%99%9F%E7%9F%A2/">毎熊晟矢</a>、<a href="player/%E5%B8%82%E5%8E%9F%E5%90%8F%E9%9F%B3/">市原吏音</a></li>
-            <li><span class="sl-sub">28:30 リーグカップ</span><br><b>クリスタル・パレス 対 サンダーランド</b><br><a href="player/%E9%8E%8C%E7%94%B0%E5%A4%A7%E5%9C%B0/">鎌田大地</a>、<a href="player/%E5%86%A8%E5%AE%89%E5%81%A5%E6%B4%8B/">冨安健洋</a></li>
-            <li><span class="sl-sub">29:00 リーグカップ</span><br><b>リヴァプール 対 ボーンマス</b><br><a href="player/%E9%81%A0%E8%97%A4%E8%88%AA/">遠藤航</a></li>
-            <li><span class="sl-sub">29:00 KNVBカップ</span><br><b>PSV 対 フィテッセ</b><br><a href="player/%E4%BD%90%E9%87%8E%E8%88%AA%E5%A4%A7/">佐野航大</a></li>
-            <li><span class="sl-sub">29:00 コパ・デル・レイ</span><br><b>サン・アンドレウ 対 バレンシア</b><br><a href="player/%E4%BD%90%E8%97%A4%E9%BE%8D%E4%B9%8B%E4%BB%8B/">佐藤龍之介</a></li>
+            <li><span class="sl-sub">29:00 ECL</span><br><b>カウノ・ジャルギリス 対 フライブルク</b><br><a href="player/%E9%88%B4%E6%9C%A8%E5%94%AF%E4%BA%BA/">鈴木唯人</a>、<a href="player/%E5%BE%8C%E8%97%A4%E5%95%93%E4%BB%8B/">後藤啓介</a>、<a href="player/%E5%B1%B1%E6%9C%AC%E7%90%86%E4%BB%81/">山本理仁</a></li>
+            <li><span class="sl-sub">29:00 ECL</span><br><b>ルガーノ 対 シント＝トロイデン</b><br><a href="player/%E6%96%B0%E5%B7%9D%E5%BF%97%E9%9F%B3/">新川志音</a>、<a href="player/%E6%9D%BE%E6%BE%A4%E6%B5%B7%E6%96%97/">松澤海斗</a>、<a href="player/%E8%8D%92%E6%9C%A8%E9%81%BC%E5%A4%AA%E9%83%8E/">荒木遼太郎</a>、<a href="player/%E7%9F%B3%E6%B8%A1%E3%83%8D%E3%83%AB%E3%82%BD%E3%83%B3/">石渡ネルソン</a>、<a href="player/%E7%95%91%E5%A4%A7%E9%9B%85/">畑大雅</a>、<a href="player/%E5%B0%8F%E4%B9%85%E4%BF%9D%E7%8E%B2%E5%A4%AE%E3%83%96%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3/">小久保玲央ブライアン</a>、<a href="player/%E8%B0%B7%E5%8F%A3%E5%BD%B0%E6%82%9F/">谷口彰悟</a>、<a href="player/%E9%AB%98%E4%BA%95%E5%B9%B8%E5%A4%A7/">高井幸大</a></li>
+            <li><span class="sl-sub">29:00 ECL</span><br><b>モナコ 対 リンカーン・レッド・インプス</b><br><a href="player/%E5%8D%97%E9%87%8E%E6%8B%93%E5%AE%9F/">南野拓実</a></li>
+            <li><span class="sl-sub">29:00 ECL</span><br><b>パナシナイコス 対 ブライトン</b><br><a href="player/%E4%B8%89%E7%AC%98%E8%96%AB/">三笘薫</a></li>
+            <li><span class="sl-sub">29:00 ECL</span><br><b>クラヨーヴァ 対 コペンハーゲン</b><br><a href="player/%E9%88%B4%E6%9C%A8%E6%B7%B3%E4%B9%8B%E4%BB%8B/">鈴木淳之介</a></li>
         </ul>
         <div class="sl-more"><a href="performance.html">昨日の日本人選手の成績を見る</a></div><div class="sl-more"><a href="results/">直近1週間の試合結果をまとめて見る</a></div>
         <h2 class="sl-h2">リーグ別・選手別の試合日程・成績</h2>
@@ -322,8 +314,8 @@
         <a class="menu-btn btn-schedule" href="index.html">試合日程</a>
         <a class="menu-btn btn-results" href="performance.html">昨日の<br>日本人</a>
         <a class="menu-btn btn-calendar" href="best11.html">今週の<br>日本代表</a>
+        <a class="menu-btn btn-players" href="player/">選手<br>一覧</a>
         <a class="menu-btn btn-transfer" href="transfer.html">移籍情報</a>
-        <!--<a class="menu-btn btn-notes" href="dashboard.html">シーズン</a>-->
     </div>
 
 
@@ -404,7 +396,7 @@
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-functions-compat.js"></script>
-    <script src="auth.js?v=2026121710"></script>
+    <script src="auth.js?v=2026121804"></script>
     <script>
         function showEmailInputs() {
             document.getElementById('authButtons').style.display = 'none';
@@ -422,7 +414,7 @@
     </script>
 
     <script src="team_names.js"></script>
-    <script src="match_card.js?v=2026121710"></script>
-    <script src="app.js?v=2026121710"></script>
+    <script src="match_card.js?v=2026121804"></script>
+    <script src="app.js?v=2026121804"></script>
 </body>
 </html>
