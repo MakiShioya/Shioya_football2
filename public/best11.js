@@ -2,6 +2,7 @@ const container = document.getElementById('formation-nodes');
 const select = document.getElementById('edition-select');
 let currentWeeklyData = []; 
 let NAME_TO_ID_MAP = {}; // 名前からIDを引くための辞書
+const PLAYER_FULLS = new Set(); // 選手別ページのある選手（辞書のフルネーム）
 // 最推しかどうか（auth.js の共通の判定。フルネームで比べる）
 var isFav = (key, full) => (window.isFavoritePlayer ? window.isFavoritePlayer(key, full) : (!!key && key === window.currentFavoriteId));
 
@@ -130,6 +131,8 @@ function showPlayerDetail(index) {
             <tr><th>リーグ係数</th><td>× ${leagueMult}</td></tr>
             <tr><th>ポジション係数</th><td>× ${suitVal.toFixed(2)}</td></tr>
         </table>
+        ${(typeof IS_WEB === 'undefined' || IS_WEB) && PLAYER_FULLS.has(p.name)
+            ? `<a class="btn-main detail-link" href="/player/${encodeURIComponent(p.name)}/">選手のページへ（日程・成績）</a>` : ''}
     `;
     modal.style.display = 'flex';
 }
@@ -148,6 +151,7 @@ window.addEventListener('DOMContentLoaded', async () => {
             for (const team in rawData) {
                 for (const [id, pInfo] of Object.entries(rawData[team])) {
                     NAME_TO_ID_MAP[pInfo.full] = id;
+                    PLAYER_FULLS.add(pInfo.full);
                     NAME_TO_ID_MAP[pInfo.short] = id;
                 }
             }

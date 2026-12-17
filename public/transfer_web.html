@@ -12,8 +12,8 @@
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adscontainers.js?client=ca-pub-4686002256203931" crossorigin="anonymous"></script>
     <link rel="preload" href="font/split/shioya-hand.0.woff2" as="font" type="font/woff2" crossorigin>
     
-    <script src="theme.js?v=2026121708"></script>
-    <link rel="stylesheet" href="common.css?v=2026121708">
+    <script src="theme.js?v=2026121710"></script>
+    <link rel="stylesheet" href="common.css?v=2026121710">
 
     <style>
         /* transfer.html だけのスタイル（2026-12-17 作り直し：箱をやめ、線で区切る） */
@@ -36,6 +36,7 @@
         .transfer-card { padding: 12px 18px 14px; border-bottom: 1px solid var(--line); }
         .card-header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
         .player-name { font-size: 1.15rem; color: var(--accent); }
+        .player-name a { color: inherit; text-decoration: underline; text-underline-offset: 3px; } /* 選手別ページへ（Web版だけ。2026-12-17） */
         .update-time { margin-left: auto; font-size: 0.75rem; color: var(--sub); white-space: nowrap; }
 
         /* 確定・噂の印：確定は「よい知らせ」の色の線、噂は点線 */
@@ -95,7 +96,7 @@
 
             <div class="transfer-card" data-status="確定" data-leagues="スペイン２部" data-time="2026/09/29 23:59" data-player="伊藤涼太郎">
                 <div class="card-header">
-                    <span class="player-name">🇯🇵 伊藤涼太郎</span>
+                    <span class="player-name">🇯🇵 <a href="player/%E4%BC%8A%E8%97%A4%E6%B6%BC%E5%A4%AA%E9%83%8E/">伊藤涼太郎</a></span>
                     <span class="status-badge badge-confirmed">確定</span>
                     <span class="update-time">更新 2026/09/29 23:59</span>
                 </div>
@@ -115,7 +116,7 @@
 
             <div class="transfer-card" data-status="確定" data-leagues="ベルギー１部" data-time="2026/09/03 23:59" data-player="名和田我空">
                 <div class="card-header">
-                    <span class="player-name">🇯🇵 名和田我空</span>
+                    <span class="player-name">🇯🇵 <a href="player/%E5%90%8D%E5%92%8C%E7%94%B0%E6%88%91%E7%A9%BA/">名和田我空</a></span>
                     <span class="status-badge badge-confirmed">確定</span>
                     <span class="update-time">更新 2026/09/03 23:59</span>
                 </div>
@@ -125,7 +126,7 @@
 
             <div class="transfer-card" data-status="確定" data-leagues="リーグアン" data-time="2026/09/02 23:59" data-player="中村敬斗">
                 <div class="card-header">
-                    <span class="player-name">🇯🇵 中村敬斗</span>
+                    <span class="player-name">🇯🇵 <a href="player/%E4%B8%AD%E6%9D%91%E6%95%AC%E6%96%97/">中村敬斗</a></span>
                     <span class="status-badge badge-confirmed">確定</span>
                     <span class="update-time">更新 2026/09/02 23:59</span>
                 </div>
@@ -135,7 +136,7 @@
 
             <div class="transfer-card" data-status="確定" data-leagues="イングランド２部" data-time="2026/09/01 23:59" data-player="旗手怜央">
                 <div class="card-header">
-                    <span class="player-name">🇯🇵 旗手怜央</span>
+                    <span class="player-name">🇯🇵 <a href="player/%E6%97%97%E6%89%8B%E6%80%9C%E5%A4%AE/">旗手怜央</a></span>
                     <span class="status-badge badge-confirmed">確定</span>
                     <span class="update-time">更新 2026/09/01 23:59</span>
                 </div>
@@ -145,7 +146,7 @@
 
             <div class="transfer-card" data-status="確定" data-leagues="セリエA" data-time="2026/09/01 23:59" data-player="菅原由勢">
                 <div class="card-header">
-                    <span class="player-name">🇯🇵 菅原由勢</span>
+                    <span class="player-name">🇯🇵 <a href="player/%E8%8F%85%E5%8E%9F%E7%94%B1%E5%8B%A2/">菅原由勢</a></span>
                     <span class="status-badge badge-confirmed">確定</span>
                     <span class="update-time">更新 2026/09/01 23:59</span>
                 </div>
@@ -155,7 +156,7 @@
 
             <div class="transfer-card" data-status="確定" data-leagues="ベルギー１部" data-time="2026/09/01 23:59" data-player="高井幸大">
                 <div class="card-header">
-                    <span class="player-name">🇯🇵 高井幸大</span>
+                    <span class="player-name">🇯🇵 <a href="player/%E9%AB%98%E4%BA%95%E5%B9%B8%E5%A4%A7/">高井幸大</a></span>
                     <span class="status-badge badge-confirmed">確定</span>
                     <span class="update-time">更新 2026/09/01 23:59</span>
                 </div>
@@ -165,7 +166,7 @@
 
             <div class="transfer-card" data-status="確定" data-leagues="リーグアン" data-time="2026/08/31 23:59" data-player="上田綺世">
                 <div class="card-header">
-                    <span class="player-name">🇯🇵 上田綺世</span>
+                    <span class="player-name">🇯🇵 <a href="player/%E4%B8%8A%E7%94%B0%E7%B6%BA%E4%B8%96/">上田綺世</a></span>
                     <span class="status-badge badge-confirmed">確定</span>
                     <span class="update-time">更新 2026/08/31 23:59</span>
                 </div>
@@ -175,7 +176,7 @@
 
             <div class="transfer-card" data-status="確定" data-leagues="イングランド２部" data-time="2026/08/20 23:59" data-player="伊藤敦樹">
                 <div class="card-header">
-                    <span class="player-name">🇯🇵 伊藤敦樹</span>
+                    <span class="player-name">🇯🇵 <a href="player/%E4%BC%8A%E8%97%A4%E6%95%A6%E6%A8%B9/">伊藤敦樹</a></span>
                     <span class="status-badge badge-confirmed">確定</span>
                     <span class="update-time">更新 2026/08/20 23:59</span>
                 </div>
@@ -185,7 +186,7 @@
 
             <div class="transfer-card" data-status="確定" data-leagues="ブンデス" data-time="2026/08/20 23:59" data-player="板倉滉">
                 <div class="card-header">
-                    <span class="player-name">🇯🇵 板倉滉</span>
+                    <span class="player-name">🇯🇵 <a href="player/%E6%9D%BF%E5%80%89%E6%BB%89/">板倉滉</a></span>
                     <span class="status-badge badge-confirmed">確定</span>
                     <span class="update-time">更新 2026/08/20 23:59</span>
                 </div>
@@ -195,7 +196,7 @@
 
             <div class="transfer-card" data-status="確定" data-leagues="プレミア" data-time="2026/08/19 23:59" data-player="鈴木彩艶">
                 <div class="card-header">
-                    <span class="player-name">🇯🇵 鈴木彩艶</span>
+                    <span class="player-name">🇯🇵 <a href="player/%E9%88%B4%E6%9C%A8%E5%BD%A9%E8%89%B6/">鈴木彩艶</a></span>
                     <span class="status-badge badge-confirmed">確定</span>
                     <span class="update-time">更新 2026/08/19 23:59</span>
                 </div>
@@ -215,7 +216,7 @@
 
             <div class="transfer-card" data-status="確定" data-leagues="ドイツ２部" data-time="2026/08/12 23:59" data-player="高橋仁胡">
                 <div class="card-header">
-                    <span class="player-name">🇯🇵 高橋仁胡</span>
+                    <span class="player-name">🇯🇵 <a href="player/%E9%AB%98%E6%A9%8B%E4%BB%81%E8%83%A1/">高橋仁胡</a></span>
                     <span class="status-badge badge-confirmed">確定</span>
                     <span class="update-time">更新 2026/08/12 23:59</span>
                 </div>
@@ -225,7 +226,7 @@
 
             <div class="transfer-card" data-status="確定" data-leagues="オランダ１部" data-time="2026/08/08 23:59" data-player="佐野航大">
                 <div class="card-header">
-                    <span class="player-name">🇯🇵 佐野航大</span>
+                    <span class="player-name">🇯🇵 <a href="player/%E4%BD%90%E9%87%8E%E8%88%AA%E5%A4%A7/">佐野航大</a></span>
                     <span class="status-badge badge-confirmed">確定</span>
                     <span class="update-time">更新 2026/08/08 23:59</span>
                 </div>
@@ -235,7 +236,7 @@
 
             <div class="transfer-card" data-status="確定" data-leagues="プレミア" data-time="2026/08/06 23:59" data-player="冨安健洋">
                 <div class="card-header">
-                    <span class="player-name">🇯🇵 冨安健洋</span>
+                    <span class="player-name">🇯🇵 <a href="player/%E5%86%A8%E5%AE%89%E5%81%A5%E6%B4%8B/">冨安健洋</a></span>
                     <span class="status-badge badge-confirmed">確定</span>
                     <span class="update-time">更新 2026/08/06 23:59</span>
                 </div>
@@ -255,7 +256,7 @@
 
             <div class="transfer-card" data-status="確定" data-leagues="プレミア" data-time="2026/07/25 23:59" data-player="前田大然">
                 <div class="card-header">
-                    <span class="player-name">🇯🇵 前田大然</span>
+                    <span class="player-name">🇯🇵 <a href="player/%E5%89%8D%E7%94%B0%E5%A4%A7%E7%84%B6/">前田大然</a></span>
                     <span class="status-badge badge-confirmed">確定</span>
                     <span class="update-time">更新 2026/07/25 23:59</span>
                 </div>
@@ -265,7 +266,7 @@
 
             <div class="transfer-card" data-status="確定" data-leagues="ブンデス" data-time="2026/07/24 23:59" data-player="橋岡大樹">
                 <div class="card-header">
-                    <span class="player-name">🇯🇵 橋岡大樹</span>
+                    <span class="player-name">🇯🇵 <a href="player/%E6%A9%8B%E5%B2%A1%E5%A4%A7%E6%A8%B9/">橋岡大樹</a></span>
                     <span class="status-badge badge-confirmed">確定</span>
                     <span class="update-time">更新 2026/07/24 23:59</span>
                 </div>
@@ -275,7 +276,7 @@
 
             <div class="transfer-card" data-status="確定" data-leagues="プレミア" data-time="2026/07/24 23:59" data-player="守田英正">
                 <div class="card-header">
-                    <span class="player-name">🇯🇵 守田英正</span>
+                    <span class="player-name">🇯🇵 <a href="player/%E5%AE%88%E7%94%B0%E8%8B%B1%E6%AD%A3/">守田英正</a></span>
                     <span class="status-badge badge-confirmed">確定</span>
                     <span class="update-time">更新 2026/07/24 23:59</span>
                 </div>
@@ -285,7 +286,7 @@
 
             <div class="transfer-card" data-status="確定" data-leagues="ベルギー１部" data-time="2026/07/20 23:59" data-player="荒木遼太郎">
                 <div class="card-header">
-                    <span class="player-name">🇯🇵 荒木遼太郎</span>
+                    <span class="player-name">🇯🇵 <a href="player/%E8%8D%92%E6%9C%A8%E9%81%BC%E5%A4%AA%E9%83%8E/">荒木遼太郎</a></span>
                     <span class="status-badge badge-confirmed">確定</span>
                     <span class="update-time">更新 2026/07/20 23:59</span>
                 </div>
@@ -295,7 +296,7 @@
 
             <div class="transfer-card" data-status="確定" data-leagues="リーグアン" data-time="2026/07/17 23:59" data-player="中村草太">
                 <div class="card-header">
-                    <span class="player-name">🇯🇵 中村草太</span>
+                    <span class="player-name">🇯🇵 <a href="player/%E4%B8%AD%E6%9D%91%E8%8D%89%E5%A4%AA/">中村草太</a></span>
                     <span class="status-badge badge-confirmed">確定</span>
                     <span class="update-time">更新 2026/07/17 23:59</span>
                 </div>
@@ -305,7 +306,7 @@
 
             <div class="transfer-card" data-status="確定" data-leagues="ベルギー１部" data-time="2026/07/17 23:59" data-player="石渡ネルソン">
                 <div class="card-header">
-                    <span class="player-name">🇯🇵 石渡ネルソン</span>
+                    <span class="player-name">🇯🇵 <a href="player/%E7%9F%B3%E6%B8%A1%E3%83%8D%E3%83%AB%E3%82%BD%E3%83%B3/">石渡ネルソン</a></span>
                     <span class="status-badge badge-confirmed">確定</span>
                     <span class="update-time">更新 2026/07/17 23:59</span>
                 </div>
@@ -315,7 +316,7 @@
 
             <div class="transfer-card" data-status="確定" data-leagues="ベルギー１部" data-time="2026/07/16 23:59" data-player="荻原拓也">
                 <div class="card-header">
-                    <span class="player-name">🇯🇵 荻原拓也</span>
+                    <span class="player-name">🇯🇵 <a href="player/%E8%8D%BB%E5%8E%9F%E6%8B%93%E4%B9%9F/">荻原拓也</a></span>
                     <span class="status-badge badge-confirmed">確定</span>
                     <span class="update-time">更新 2026/07/16 23:59</span>
                 </div>
@@ -325,7 +326,7 @@
 
             <div class="transfer-card" data-status="確定" data-leagues="ベルギー１部" data-time="2026/07/14 23:59" data-player="山田新">
                 <div class="card-header">
-                    <span class="player-name">🇯🇵 山田新</span>
+                    <span class="player-name">🇯🇵 <a href="player/%E5%B1%B1%E7%94%B0%E6%96%B0/">山田新</a></span>
                     <span class="status-badge badge-confirmed">確定</span>
                     <span class="update-time">更新 2026/07/14 23:59</span>
                 </div>
@@ -335,7 +336,7 @@
 
             <div class="transfer-card" data-status="確定" data-leagues="リーグアン" data-time="2026/07/07 23:59" data-player="水多海斗">
                 <div class="card-header">
-                    <span class="player-name">🇯🇵 水多海斗</span>
+                    <span class="player-name">🇯🇵 <a href="player/%E6%B0%B4%E5%A4%9A%E6%B5%B7%E6%96%97/">水多海斗</a></span>
                     <span class="status-badge badge-confirmed">確定</span>
                     <span class="update-time">更新 2026/07/07 23:59</span>
                 </div>
@@ -345,7 +346,7 @@
 
             <div class="transfer-card" data-status="確定" data-leagues="ラ・リーガ" data-time="2026/07/07 23:59" data-player="佐藤龍之介">
                 <div class="card-header">
-                    <span class="player-name">🇯🇵 佐藤龍之介</span>
+                    <span class="player-name">🇯🇵 <a href="player/%E4%BD%90%E8%97%A4%E9%BE%8D%E4%B9%8B%E4%BB%8B/">佐藤龍之介</a></span>
                     <span class="status-badge badge-confirmed">確定</span>
                     <span class="update-time">更新 2026/07/07 23:59</span>
                 </div>
@@ -355,7 +356,7 @@
 
             <div class="transfer-card" data-status="確定" data-leagues="スペイン２部" data-time="2026/06/30 23:59" data-player="喜多壱也">
                 <div class="card-header">
-                    <span class="player-name">🇯🇵 喜多壱也</span>
+                    <span class="player-name">🇯🇵 <a href="player/%E5%96%9C%E5%A4%9A%E5%A3%B1%E4%B9%9F/">喜多壱也</a></span>
                     <span class="status-badge badge-confirmed">確定</span>
                     <span class="update-time">更新 2026/06/30 23:59</span>
                 </div>
@@ -365,7 +366,7 @@
 
             <div class="transfer-card" data-status="確定" data-leagues="ドイツ２部" data-time="2026/06/27 23:59" data-player="関根大輝">
                 <div class="card-header">
-                    <span class="player-name">🇯🇵 関根大輝</span>
+                    <span class="player-name">🇯🇵 <a href="player/%E9%96%A2%E6%A0%B9%E5%A4%A7%E8%BC%9D/">関根大輝</a></span>
                     <span class="status-badge badge-confirmed">確定</span>
                     <span class="update-time">更新 2026/06/27 23:59</span>
                 </div>
@@ -375,7 +376,7 @@
 
             <div class="transfer-card" data-status="確定" data-leagues="スペイン２部" data-time="2026/06/25 23:59" data-player="宮代大聖">
                 <div class="card-header">
-                    <span class="player-name">🇯🇵 宮代大聖</span>
+                    <span class="player-name">🇯🇵 <a href="player/%E5%AE%AE%E4%BB%A3%E5%A4%A7%E8%81%96/">宮代大聖</a></span>
                     <span class="status-badge badge-confirmed">確定</span>
                     <span class="update-time">更新 2026/06/25 23:59</span>
                 </div>
@@ -385,7 +386,7 @@
 
             <div class="transfer-card" data-status="確定" data-leagues="ベルギー１部" data-time="2026/06/24 23:59" data-player="倍井謙">
                 <div class="card-header">
-                    <span class="player-name">🇯🇵 倍井謙</span>
+                    <span class="player-name">🇯🇵 <a href="player/%E5%80%8D%E4%BA%95%E8%AC%99/">倍井謙</a></span>
                     <span class="status-badge badge-confirmed">確定</span>
                     <span class="update-time">更新 2026/06/24 23:59</span>
                 </div>
@@ -395,7 +396,7 @@
 
             <div class="transfer-card" data-status="確定" data-leagues="ベルギー１部" data-time="2026/06/23 23:59" data-player="安藤晃希">
                 <div class="card-header">
-                    <span class="player-name">🇯🇵 安藤晃希</span>
+                    <span class="player-name">🇯🇵 <a href="player/%E5%AE%89%E8%97%A4%E6%99%83%E5%B8%8C/">安藤晃希</a></span>
                     <span class="status-badge badge-confirmed">確定</span>
                     <span class="update-time">更新 2026/06/23 23:59</span>
                 </div>
@@ -405,7 +406,7 @@
 
             <div class="transfer-card" data-status="確定" data-leagues="ブンデス" data-time="2026/06/18 23:59" data-player="宇野禅斗">
                 <div class="card-header">
-                    <span class="player-name">🇯🇵 宇野禅斗</span>
+                    <span class="player-name">🇯🇵 <a href="player/%E5%AE%87%E9%87%8E%E7%A6%85%E6%96%97/">宇野禅斗</a></span>
                     <span class="status-badge badge-confirmed">確定</span>
                     <span class="update-time">更新 2026/06/18 23:59</span>
                 </div>
@@ -415,7 +416,7 @@
 
             <div class="transfer-card" data-status="確定" data-leagues="ドイツ２部" data-time="2026/06/17 23:59" data-player="横田大祐">
                 <div class="card-header">
-                    <span class="player-name">🇯🇵 横田大祐</span>
+                    <span class="player-name">🇯🇵 <a href="player/%E6%A8%AA%E7%94%B0%E5%A4%A7%E7%A5%90/">横田大祐</a></span>
                     <span class="status-badge badge-confirmed">確定</span>
                     <span class="update-time">更新 2026/06/17 23:59</span>
                 </div>
@@ -425,7 +426,7 @@
 
             <div class="transfer-card" data-status="確定" data-leagues="ドイツ２部" data-time="2026/06/17 23:59" data-player="アペルカンプ真大">
                 <div class="card-header">
-                    <span class="player-name">🇯🇵 アペルカンプ真大</span>
+                    <span class="player-name">🇯🇵 <a href="player/%E3%82%A2%E3%83%9A%E3%83%AB%E3%82%AB%E3%83%B3%E3%83%97%E7%9C%9F%E5%A4%A7/">アペルカンプ真大</a></span>
                     <span class="status-badge badge-confirmed">確定</span>
                     <span class="update-time">更新 2026/06/17 23:59</span>
                 </div>
@@ -435,7 +436,7 @@
 
             <div class="transfer-card" data-status="確定" data-leagues="ドイツ２部" data-time="2026/06/12 23:59" data-player="福田師王">
                 <div class="card-header">
-                    <span class="player-name">🇯🇵 福田師王</span>
+                    <span class="player-name">🇯🇵 <a href="player/%E7%A6%8F%E7%94%B0%E5%B8%AB%E7%8E%8B/">福田師王</a></span>
                     <span class="status-badge badge-confirmed">確定</span>
                     <span class="update-time">更新 2026/06/12 23:59</span>
                 </div>
@@ -445,7 +446,7 @@
 
             <div class="transfer-card" data-status="確定" data-leagues="ブンデス" data-time="2026/06/11 23:59" data-player="後藤啓介">
                 <div class="card-header">
-                    <span class="player-name">🇯🇵 後藤啓介</span>
+                    <span class="player-name">🇯🇵 <a href="player/%E5%BE%8C%E8%97%A4%E5%95%93%E4%BB%8B/">後藤啓介</a></span>
                     <span class="status-badge badge-confirmed">確定</span>
                     <span class="update-time">更新 2026/06/11 23:59</span>
                 </div>
@@ -455,7 +456,7 @@
 
             <div class="transfer-card" data-status="確定" data-leagues="ブンデス" data-time="2026/06/10 23:59" data-player="田中聡">
                 <div class="card-header">
-                    <span class="player-name">🇯🇵 田中聡</span>
+                    <span class="player-name">🇯🇵 <a href="player/%E7%94%B0%E4%B8%AD%E8%81%A1/">田中聡</a></span>
                     <span class="status-badge badge-confirmed">確定</span>
                     <span class="update-time">更新 2026/06/10 23:59</span>
                 </div>
@@ -465,7 +466,7 @@
 
             <div class="transfer-card" data-status="確定" data-leagues="ベルギー１部" data-time="2026/05/28 23:59" data-player="ハーフナー・ニッキ">
                 <div class="card-header">
-                    <span class="player-name">🇯🇵 ハーフナー・ニッキ</span>
+                    <span class="player-name">🇯🇵 <a href="player/%E3%83%8F%E3%83%BC%E3%83%95%E3%83%8A%E3%83%BC%E3%83%BB%E3%83%8B%E3%83%83%E3%82%AD/">ハーフナー・ニッキ</a></span>
                     <span class="status-badge badge-confirmed">確定</span>
                     <span class="update-time">更新 2026/05/28 23:59</span>
                 </div>
@@ -475,7 +476,7 @@
 
             <div class="transfer-card" data-status="確定" data-leagues="ドイツ２部" data-time="2026/05/28 23:59" data-player="秋山裕紀">
                 <div class="card-header">
-                    <span class="player-name">🇯🇵 秋山裕紀</span>
+                    <span class="player-name">🇯🇵 <a href="player/%E7%A7%8B%E5%B1%B1%E8%A3%95%E7%B4%80/">秋山裕紀</a></span>
                     <span class="status-badge badge-confirmed">確定</span>
                     <span class="update-time">更新 2026/05/28 23:59</span>
                 </div>
@@ -485,7 +486,7 @@
 
             <div class="transfer-card" data-status="確定" data-leagues="ブンデス" data-time="2026/05/27 23:59" data-player="山本理仁">
                 <div class="card-header">
-                    <span class="player-name">🇯🇵 山本理仁</span>
+                    <span class="player-name">🇯🇵 <a href="player/%E5%B1%B1%E6%9C%AC%E7%90%86%E4%BB%81/">山本理仁</a></span>
                     <span class="status-badge badge-confirmed">確定</span>
                     <span class="update-time">更新 2026/05/27 23:59</span>
                 </div>
@@ -495,7 +496,7 @@
 
             <div class="transfer-card" data-status="確定" data-leagues="ブンデス" data-time="2026/03/27 23:59" data-player="川崎颯太">
                 <div class="card-header">
-                    <span class="player-name">🇯🇵 川崎颯太</span>
+                    <span class="player-name">🇯🇵 <a href="player/%E5%B7%9D%E5%B4%8E%E9%A2%AF%E5%A4%AA/">川崎颯太</a></span>
                     <span class="status-badge badge-confirmed">確定</span>
                     <span class="update-time">更新 2026/03/27 23:59</span>
                 </div>
@@ -604,9 +605,9 @@
     </script>
 
     <!-- ▼ 既存・認証・広告用スクリプト ▼ -->
-    <script src="transfer.js?v=2026121708"></script>
-    <script src="auth.js?v=2026121708"></script>
+    <script src="transfer.js?v=2026121710"></script>
+    <script src="auth.js?v=2026121710"></script>
     <script src="team_names.js"></script>
-    <script src="app.js?v=2026121708"></script>
+    <script src="app.js?v=2026121710"></script>
 </body>
 </html>
