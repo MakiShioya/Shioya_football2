@@ -61,7 +61,7 @@ node check_font_chars.js || echo "[Warn] フォントの文字チェックに失
 node check_dictionary.js || echo "[Warn] 選手辞書の点検に失敗しました"
 
 # 7. GitHubへのプッシュ処理 (public/index_web.html を追加)
-git add public/data/matches/ public/data/schedule/ public/schedule/ public/team/ public/watch/ public/about/ public/ranking/ public/europe/ public/results/ public/standings/ public/data/standings/ public/data/players_by_league.json public/data/transfers.json public/data/broadcasts.json public/index_web.html public/transfer_web.html public/player/ public/league/ public/sitemap_players.xml public/feed.xml public/data/videos.json public/archive/ public/sitemap.xml
+git add public/data/matches/ public/data/schedule/ public/schedule/ public/team/ public/watch/ public/about/ public/ranking/ public/europe/ public/results/ public/standings/ public/data/standings/ public/data/players_by_league.json public/data/players_index.json public/data/transfers.json public/data/broadcasts.json public/index_web.html public/transfer_web.html public/player/ public/league/ public/sitemap_players.xml public/feed.xml public/data/videos.json public/archive/ public/sitemap.xml
 
 # 変更があった場合のみコミットとプッシュを行う
 if ! git diff --staged --quiet; then
