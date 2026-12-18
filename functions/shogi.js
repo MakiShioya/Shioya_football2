@@ -216,7 +216,7 @@ function advanceMissions(missions, type, amount) {
 
 function cleanKifuRecord(rec, mode, result) {
     const r = rec && typeof rec === "object" ? rec : {};
-    const kifu = Array.isArray(r.kifuData) ? r.kifuData.slice(0, 1000).map(x => String(x).slice(0, 80)) : [];
+    const kifu = Array.isArray(r.kifuData) ? r.kifuData.slice(0, 2000).map(x => String(x).slice(0, 200)) : [];
     return {
         date: new Date(),
         opponent: String(r.opponent || "").slice(0, 60),
