@@ -262,3 +262,84 @@ exports.removeStoredEmail = onDocumentWritten({ document: "users/{uid}", region:
     if (after.get("email") === undefined) return;
     await after.ref.update({ email: admin.firestore.FieldValue.delete() });
 });
+
+// 【Apple でサインインの連携解除】退会のときにアプリから呼ぶ（第2世代）
+// Apple の決まり（2022-06〜）：Apple でサインインできるアプリは、退会のときに Apple のトークンを取り消す（revoke）。
+// アプリは退会の直前にもう一度 Apple でサインインし、その時にもらう authorizationCode（5分だけ・1回だけ有効）を渡す。
+// ここで Apple の秘密の鍵（.p8。Secret Manager の APPLE_SIGNIN_PRIVATE_KEY）で client_secret を作り、
+// code → refresh_token に換えてから取り消す。鍵の中身はコードにもファイルにも書かない。
+const crypto = require("crypto");
+const { defineSecret } = require("firebase-functions/params");
+const APPLE_SIGNIN_PRIVATE_KEY = defineSecret("APPLE_SIGNIN_PRIVATE_KEY");
+const APPLE_TEAM_ID = "MT5W977FX5";
+const APPLE_SIGNIN_KEY_ID = "X35ZCN75B5"; // Apple Developer の Keys で作った鍵の Key ID（名札。秘密ではない）
+// 取り消しを受け付けるアプリ（Apple の client_id ＝ バンドル ID）。鍵の Primary App ID と同じグループのアプリだけが使える
+const APPLE_CLIENT_IDS = ["com.shioyasoft.music"];
+
+function base64url(buf) {
+    return Buffer.from(buf).toString("base64").replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_");
+}
+
+function appleClientSecret(clientId) {
+    const now = Math.floor(Date.now() / 1000);
+    const header = base64url(JSON.stringify({ alg: "ES256", kid: APPLE_SIGNIN_KEY_ID }));
+    const payload = base64url(JSON.stringify({
+        iss: APPLE_TEAM_ID, iat: now, exp: now + 300,
+        aud: "https://appleid.apple.com", sub: clientId
+    }));
+    const signature = crypto.sign("sha256", Buffer.from(`${header}.${payload}`), {
+        key: APPLE_SIGNIN_PRIVATE_KEY.value(), dsaEncoding: "ieee-p1363"
+    });
+    return `${header}.${payload}.${base64url(signature)}`;
+}
+
+async function applePost(path, params) {
+    const res = await fetch(`https://appleid.apple.com${path}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams(params).toString()
+    });
+    const text = await res.text();
+    let json = {};
+    try { json = text ? JSON.parse(text) : {}; } catch (e) { json = { raw: text.slice(0, 200) }; }
+    return { ok: res.ok, status: res.status, json };
+}
+
+exports.revokeAppleToken = onCall({ region: "asia-northeast1", secrets: [APPLE_SIGNIN_PRIVATE_KEY] }, async (request) => {
+    if (!request.auth) {
+        throw new HttpsError("unauthenticated", "ログインが必要です");
+    }
+    const { authorizationCode, clientId } = request.data || {};
+    if (typeof authorizationCode !== "string" || authorizationCode.length < 10 || authorizationCode.length > 2000) {
+        throw new HttpsError("invalid-argument", "authorizationCode がありません");
+    }
+    if (!APPLE_CLIENT_IDS.includes(clientId)) {
+        throw new HttpsError("invalid-argument", "このアプリは対応していません");
+    }
+    // Apple でサインインしている人だけ
+    const userRecord = await admin.auth().getUser(request.auth.uid);
+    if (!userRecord.providerData.some(p => p.providerId === "apple.com")) {
+        throw new HttpsError("failed-precondition", "Apple でサインインしていないアカウントです");
+    }
+
+    const clientSecret = appleClientSecret(clientId);
+    const tokenRes = await applePost("/auth/token", {
+        client_id: clientId, client_secret: clientSecret,
+        code: authorizationCode, grant_type: "authorization_code"
+    });
+    if (!tokenRes.ok) {
+        console.error("Apple /auth/token failed", tokenRes.status, tokenRes.json.error);
+        throw new HttpsError("failed-precondition", `Apple のトークンを取れませんでした（${tokenRes.json.error || tokenRes.status}）`);
+    }
+    const token = tokenRes.json.refresh_token || tokenRes.json.access_token;
+    const hint = tokenRes.json.refresh_token ? "refresh_token" : "access_token";
+    const revokeRes = await applePost("/auth/revoke", {
+        client_id: clientId, client_secret: clientSecret, token, token_type_hint: hint
+    });
+    if (!revokeRes.ok) {
+        console.error("Apple /auth/revoke failed", revokeRes.status, revokeRes.json.error);
+        throw new HttpsError("internal", `Apple の連携を解除できませんでした（${revokeRes.json.error || revokeRes.status}）`);
+    }
+    console.log(`Apple の連携を解除しました uid=${request.auth.uid} client=${clientId}`);
+    return { success: true };
+});
