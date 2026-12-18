@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T17:41:25.082Z",
+  "updated": "2026-12-18T05:23:46.326Z",
   "players": [
     {
       "name": "常本佳吾",
@@ -30,9 +30,9 @@
       "leagueCode": "DSL",
       "goals": 0,
       "assists": 2,
-      "rating": "6.86",
-      "minutes": 1427,
-      "appearances": 23
+      "rating": "6.87",
+      "minutes": 1517,
+      "appearances": 24
     },
     {
       "name": "毎熊晟矢",
@@ -162,9 +162,9 @@
       "leagueCode": "BSA",
       "goals": 0,
       "assists": 0,
-      "rating": "6.62",
-      "minutes": 1905,
-      "appearances": 21
+      "rating": "6.63",
+      "minutes": 1995,
+      "appearances": 22
     },
     {
       "name": "畑大雅",
@@ -173,9 +173,9 @@
       "leagueCode": "BSA",
       "goals": 0,
       "assists": 0,
-      "rating": "6.58",
-      "minutes": 995,
-      "appearances": 20
+      "rating": "6.57",
+      "minutes": 1085,
+      "appearances": 21
     },
     {
       "name": "石渡ネルソン",
@@ -184,9 +184,9 @@
       "leagueCode": "BSA",
       "goals": 3,
       "assists": 3,
-      "rating": "7.16",
-      "minutes": 1359,
-      "appearances": 20
+      "rating": "7.10",
+      "minutes": 1449,
+      "appearances": 21
     },
     {
       "name": "松澤海斗",
@@ -195,9 +195,9 @@
       "leagueCode": "BSA",
       "goals": 2,
       "assists": 2,
-      "rating": "6.93",
-      "minutes": 711,
-      "appearances": 20
+      "rating": "6.89",
+      "minutes": 742,
+      "appearances": 21
     },
     {
       "name": "新川志音",
@@ -207,8 +207,8 @@
       "goals": 2,
       "assists": 0,
       "rating": "6.32",
-      "minutes": 487,
-      "appearances": 20
+      "minutes": 559,
+      "appearances": 21
     },
     {
       "name": "谷口彰悟",
@@ -219,7 +219,7 @@
       "assists": 0,
       "rating": "6.90",
       "minutes": 1351,
-      "appearances": 20
+      "appearances": 21
     },
     {
       "name": "荒木遼太郎",
@@ -228,9 +228,9 @@
       "leagueCode": "BSA",
       "goals": 1,
       "assists": 0,
-      "rating": "6.74",
-      "minutes": 446,
-      "appearances": 20
+      "rating": "6.68",
+      "minutes": 464,
+      "appearances": 21
     },
     {
       "name": "木村誠二",
@@ -569,9 +569,9 @@
       "leagueCode": "BL1",
       "goals": 7,
       "assists": 1,
-      "rating": "6.90",
-      "minutes": 1558,
-      "appearances": 22
+      "rating": "6.87",
+      "minutes": 1615,
+      "appearances": 23
     },
     {
       "name": "後藤啓介",
@@ -580,9 +580,9 @@
       "leagueCode": "BL1",
       "goals": 5,
       "assists": 0,
-      "rating": "6.78",
-      "minutes": 372,
-      "appearances": 23
+      "rating": "6.76",
+      "minutes": 405,
+      "appearances": 24
     },
     {
       "name": "坂元達裕",
@@ -877,9 +877,9 @@
       "leagueCode": "BSA",
       "goals": 0,
       "assists": 0,
-      "rating": "6.38",
-      "minutes": 348,
-      "appearances": 13
+      "rating": "6.41",
+      "minutes": 438,
+      "appearances": 14
     },
     {
       "name": "菅原由勢",
@@ -912,7 +912,7 @@
       "assists": 1,
       "rating": "6.25",
       "minutes": 660,
-      "appearances": 14
+      "appearances": 15
     },
     {
       "name": "宇野禅斗",
@@ -931,10 +931,10 @@
       "league": "Bundesliga",
       "leagueCode": "BL1",
       "goals": 0,
-      "assists": 0,
-      "rating": "6.30",
-      "minutes": 96,
-      "appearances": 13
+      "assists": 1,
+      "rating": "6.41",
+      "minutes": 119,
+      "appearances": 14
     },
     {
       "name": "チェイス・アンリ",
