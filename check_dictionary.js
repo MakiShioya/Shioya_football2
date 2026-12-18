@@ -68,3 +68,14 @@ if (missingTeams.length === 0 && noRecord.length === 0) {
     if (missingTeams.length) console.log(`[Dict][Warn] 直近${DAYS}日の試合に出てこないチーム ${missingTeams.length}：${missingTeams.join('、')}（チーム名の表記ずれ・降格・取得していないリーグの可能性）`);
     if (noRecord.length) console.log(`[Dict][Info] チームは試合をしているのに、直近${DAYS}日のスタッツに名前が無い選手 ${noRecord.length}：${noRecord.join('、')}（けが・移籍・登録外の可能性）`);
 }
+
+// 今週の日本代表のポジション適性の表（public/player_master.js）に無い選手（2026-12-18〜）
+// 無いと API のポジションの仮の適性で選ばれる。本当の得意なポジションを表に足す
+{
+    const { PLAYER_MASTER } = require('./public/player_master.js');
+    const all = Object.values(dict).flatMap(ps => Object.values(ps).map(p => p.full));
+    const noSuit = all.filter(n => !PLAYER_MASTER[n]);
+    const stale = Object.keys(PLAYER_MASTER).filter(n => !all.includes(n));
+    if (noSuit.length) console.log(`[Best11][Warn] ポジション適性の表（player_master.js）に無い選手 ${noSuit.length}：${noSuit.join('、')}（今は API のポジションの仮の適性で計算。得意なポジションを表に足す）`);
+    if (stale.length) console.log(`[Best11][Info] 辞書にいないのに適性の表に残っている選手 ${stale.length}：${stale.join('、')}`);
+}

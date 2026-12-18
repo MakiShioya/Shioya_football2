@@ -1952,7 +1952,8 @@ const idxChanged = writeIfChanged(path.join(PLAYER_DIR, 'index.html'), indexPage
             key, full: p.full, short: p.short, team: p.team, teamJP: teamJP(p.team),
             lg: p.league || 'other', lgOrder: p.league && order.has(p.league) ? order.get(p.league) : 99,
             reading: readingOf({ full: p.full, first: p.last?.first, last: p.last?.family, key }),
-            roman: p.last?.roman || '', ga: p.total.goals + p.total.assists, age: ageOf(p)
+            roman: p.last?.roman || '', ga: p.total.goals + p.total.assists, age: ageOf(p),
+            pos: p.last?.position || null  // API のポジション（GK/DF/MF/FW）。今週の日本代表で適性の表に無い選手の仮の適性に使う
         };
     });
     const leagues = LEAGUE_ORDER.map(([c]) => [c, lgName(c), players.filter(x => x.lg === c).length]).filter(x => x[2]);

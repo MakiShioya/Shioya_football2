@@ -2,7 +2,13 @@ const fs = require('fs');
 const path = require('path');
 
 // 外部データの読み込み
-const { PLAYER_MASTER } = require('./public/player_master.js');
+const { suitOf } = require('./public/player_master.js');
+// API のポジション（GK/DF/MF/FW）。適性の表に無い選手の仮の適性に使う（generate_player_pages.js が毎朝書く。2026-12-18〜）
+const API_POS = (() => {
+    try { return Object.fromEntries(JSON.parse(fs.readFileSync(path.join(__dirname, 'public', 'data', 'players_index.json'), 'utf8')).players.map(p => [p.full, p.pos])); }
+    catch (e) { return {}; }
+})();
+const suitMapOf = name => suitOf(name, API_POS[name]);
 const { FORMATIONS } = require('./public/formations.js');
 
 const LEAGUE_MULTIPLIER = {
@@ -22,8 +28,7 @@ function solveAssignment(players, positions) {
     // matrix[i][j] = 選手iがポジションjに入った時の実効スコア
     const matrix = players.map(player => {
         return positions.map(pos => {
-            const suitMap = PLAYER_MASTER[player.name] || {};
-            const suit = suitMap[pos.reqPos] || 0.1;
+            const suit = suitMapOf(player.name)[pos.reqPos] || 0.1;
             return player.baseScore * suit;
         });
     });
@@ -146,7 +151,7 @@ async function generateBest11() {
             const assignedList = result.assignment.map((item, idx) => {
                 const p = allPlayers[item.playerIndex];
                 const pos = positions[idx];
-                const suit = (PLAYER_MASTER[p.name] || {})[pos.reqPos] || 0.1;
+                const suit = suitMapOf(p.name)[pos.reqPos] || 0.1;
                 return {
                     name: p.name,
                     posId: pos.id,
