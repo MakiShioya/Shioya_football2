@@ -343,3 +343,6 @@ exports.revokeAppleToken = onCall({ region: "asia-northeast1", secrets: [APPLE_S
     console.log(`Apple の連携を解除しました uid=${request.auth.uid} client=${clientId}`);
     return { success: true };
 });
+
+// しおや将棋（ゴールド・持ち物・ライフ・ミッション）とミュージックの有料テーマ（2026-12-19〜）
+Object.assign(exports, require("./shogi"), require("./music"));
