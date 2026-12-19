@@ -26,7 +26,7 @@
     // o = {
     //   time: '29:00', comp: '🇪🇺 ECL', code: 'ECL'（大会のコード。色の帯に使う）,
     //   home: 'チーム名（HTML可）', away: '…', homeJp: '名札の HTML', awayJp: '…',
-    //   state: 'ns'（これから）| 'live'（試合中）| 'finished'（終了）| 'postponed'（延期・中止）,
+    //   state: 'ns'（これから）| 'live'（試合中）| 'finished'（終了）| 'ended'（終わったが結果がまだ無い）| 'postponed'（延期・中止）,
     //   hs: 1, as: 0（スコア。無ければ null）, tv: '配信の HTML', fav: true/false,
     //   revealed: true（スコアを初めから見せる。日別アーカイブなど）,
     //   cls: '外側に足す class', attrs: '外側のタグに足す属性', extra: 'カードの最後に足す HTML',
@@ -36,7 +36,7 @@
         var cls = ['match-card'];
         if (o.fav) cls.push('favorite-shine');
         if (o.state === 'live') cls.push('match-in-play');
-        if (o.state === 'finished') cls.push('match-finished');
+        if (o.state === 'finished' || o.state === 'ended') cls.push('match-finished');
         if (o.revealed) cls.push('show-score');
         if (o.cls) cls.push(o.cls);
         // 試合中はスコアを出さない（データは毎朝1回の取得で、試合中の点は分からない。0-0 と出てしまうため。2026-12-19）
@@ -50,6 +50,9 @@
         } else if (o.state === 'live') {
             // 試合中は VS の場所に「試合中」の印（2026-12-19 塩谷さん）
             center = '<span class="live-badge">試合中</span>';
+        } else if (o.state === 'ended') {
+            // 時刻からは終わっているが、結果がまだ届いていない試合（データは毎朝1回の取得）
+            center = '<span class="m-state">終了</span>';
         } else if (o.state === 'postponed') {
             center = '<span class="m-state">延期</span>';
         } else {

@@ -104,7 +104,8 @@ if (filtered.length === 0) {
         if (postponedCodes.includes(status)) state = 'postponed';
         else if (finishedCodes.includes(status) || elapsedMinutes >= 120) state = 'finished';
         else if (inPlayCodes.includes(status) || (elapsedMinutes >= 0 && elapsedMinutes < 120)) state = 'live';
-        if ((status === 'NS' || status === 'TBD') && hScore == null && state !== 'live') state = 'ns';
+        // 始まる前の印のまま時間が過ぎた試合（スコアが無い＝結果がまだ届いていない）は「終了」とだけ出す（2026-12-20。前は「これから」のまま）
+        if ((status === 'NS' || status === 'TBD') && hScore == null && state === 'finished') state = 'ended';
 
         return matchCardHtml({
             time: timeStr,

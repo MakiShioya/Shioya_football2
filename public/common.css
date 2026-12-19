@@ -91,6 +91,10 @@
     --plate-bg: var(--c17);   /* 日本人選手の名札 */
     --plate-text: var(--c2);
     --plate-line: var(--c2);
+    --done-bg: var(--c13);    /* 終わった試合のカードの地（灰色っぽく。2026-12-20） */
+    --done-text: var(--c15);  /* 終わった試合の文字 */
+    --done-plate: var(--c14); /* 終わった試合の名札 */
+    --done-plate-text: var(--c1);
     --overlay: rgba(41, 15, 14, 0.7); /* 窓の後ろを暗くする（2番を透かしたもの。19色の例外として塩谷さんが認めた） */
 
     /* 昔の名前（ほかのページが使っている）→ 新しい役割へ */
@@ -118,6 +122,10 @@ html[data-mode="dark"] {
     --chip-bg: var(--c1);
     --chip-text: var(--c2);
     --band-bg: var(--c16);
+    --done-bg: var(--c16);
+    --done-text: var(--c13);
+    --done-plate: var(--c15);
+    --done-plate-text: var(--c1);
 }
 
 /* 着せ替え：スタジアム・グリーン（1,000G）。芝の緑の地 */
@@ -139,6 +147,10 @@ html[data-theme="theme-grass"] {
     --chip-bg: var(--c2);
     --chip-text: var(--c1);
     --band-bg: var(--c8);
+    --done-bg: var(--c14);
+    --done-text: var(--c2);
+    --done-plate: var(--c15);
+    --done-plate-text: var(--c1);
 }
 
 /* 着せ替え：ミッドナイト（2,000G）。夜のスタジアム */
@@ -160,6 +172,10 @@ html[data-theme="theme-midnight"] {
     --chip-bg: var(--c1);
     --chip-text: var(--c16);
     --band-bg: var(--c10);
+    --done-bg: var(--c15);
+    --done-text: var(--c13);
+    --done-plate: var(--c14);
+    --done-plate-text: var(--c1);
 }
 
 /* 文字の大きさ（theme.js の shioya_text。☰ のメニューで切り替える。2026-12-17） */
@@ -364,6 +380,10 @@ main { padding-bottom: calc(10rem + env(safe-area-inset-bottom)); } /* 下のメ
 }
 .match-card.favorite-shine { border-color: var(--fav-line); box-shadow: inset 0 0 0 1px var(--fav-line) !important; }
 .match-card.has-standings { cursor: pointer; } /* 押すと順位表へ（match_card.js） */
+ /* 試合日程（トップ）の終わった試合は灰色っぽく（2026-12-20 塩谷さん。全部終わっている日別アーカイブは今まで通り） */
+#match-list .match-card.match-finished { background: var(--done-bg); color: var(--done-text); }
+#match-list .match-finished .m-top, #match-list .match-finished .m-time { color: var(--done-text); }
+#match-list .match-finished .m-jp .jp-name:not(.is-fav) { background: var(--done-plate); color: var(--done-plate-text); }
 .match-card.has-standings .m-comp { text-decoration: underline dotted; text-underline-offset: 3px; }
 .m-strip { width: 8px; flex: none; border-right: 2px solid var(--frame); }
 .m-eu { background: var(--c6); } .m-lg { background: var(--c3); } .m-cup { background: var(--c4); }

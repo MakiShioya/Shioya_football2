@@ -397,8 +397,8 @@ function pageShell({ title, description, canonical, depth, h1, appH1, breadcrumb
     <meta name="theme-color" content="#D5CBB7">
     <link rel="alternate" type="application/rss+xml" title="しおやフットボール｜海外日本人選手のゴール・アシスト" href="${SITE}/feed.xml">
     <link rel="preload" href="${up}font/split/shioya-hand.0.woff2" as="font" type="font/woff2" crossorigin>
-    <script src="${up}theme.js?v=2026121906"></script>
-    <link rel="stylesheet" href="${up}common.css?v=2026121906">
+    <script src="${up}theme.js?v=2026122002"></script>
+    <link rel="stylesheet" href="${up}common.css?v=2026122002">
     <style>${STYLE}
     </style>
     <script src="/ga.js" defer></script>

@@ -229,7 +229,8 @@ function renderMatches() {
         // 始まる前の印のまま時間が過ぎた試合（スコアが無い）は、「これから」のまま出す
         const hScore = match.score?.fullTime?.home;
         const aScore = match.score?.fullTime?.away;
-        if ((status === 'NS' || status === 'TBD') && hScore == null && state !== 'live') state = 'ns';
+        // 始まる前の印のまま時間が過ぎた試合（スコアが無い＝結果がまだ届いていない）は「終了」とだけ出す（2026-12-20。前は「これから」のまま）
+        if ((status === 'NS' || status === 'TBD') && hScore == null && state === 'finished') state = 'ended';
 
         const homeNameRaw = match.homeTeam.name;
         const awayNameRaw = match.awayTeam.name;
