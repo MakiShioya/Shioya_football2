@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T05:23:46.326Z",
+  "updated": "2026-12-19T05:13:26.105Z",
   "players": [
     {
       "name": "常本佳吾",
@@ -305,9 +305,9 @@
       "leagueCode": "OTHER",
       "goals": 1,
       "assists": 1,
-      "rating": "6.55",
-      "minutes": 1559,
-      "appearances": 17
+      "rating": "6.57",
+      "minutes": 1649,
+      "appearances": 18
     },
     {
       "name": "福井太智",
@@ -404,9 +404,9 @@
       "leagueCode": "BSA",
       "goals": 0,
       "assists": 1,
-      "rating": "7.07",
-      "minutes": 1249,
-      "appearances": 14
+      "rating": "7.05",
+      "minutes": 1339,
+      "appearances": 15
     },
     {
       "name": "綱島悠斗",
@@ -415,9 +415,9 @@
       "leagueCode": "BSA",
       "goals": 0,
       "assists": 0,
-      "rating": "6.62",
-      "minutes": 883,
-      "appearances": 14
+      "rating": "6.63",
+      "minutes": 973,
+      "appearances": 15
     },
     {
       "name": "松田隼風",
@@ -437,9 +437,9 @@
       "leagueCode": "BSA",
       "goals": 0,
       "assists": 0,
-      "rating": "6.45",
-      "minutes": 226,
-      "appearances": 9
+      "rating": "6.37",
+      "minutes": 302,
+      "appearances": 10
     },
     {
       "name": "山田新",
@@ -449,8 +449,8 @@
       "goals": 0,
       "assists": 0,
       "rating": "6.43",
-      "minutes": 214,
-      "appearances": 12
+      "minutes": 244,
+      "appearances": 13
     },
     {
       "name": "横田大祐",
@@ -679,9 +679,9 @@
       "leagueCode": "BL1",
       "goals": 1,
       "assists": 0,
-      "rating": "6.54",
-      "minutes": 425,
-      "appearances": 23
+      "rating": "6.55",
+      "minutes": 430,
+      "appearances": 24
     },
     {
       "name": "高橋仁胡",
@@ -690,9 +690,9 @@
       "leagueCode": "OTHER",
       "goals": 0,
       "assists": 0,
-      "rating": "6.20",
-      "minutes": 11,
-      "appearances": 7
+      "rating": "6.26",
+      "minutes": 56,
+      "appearances": 8
     },
     {
       "name": "橋岡大樹",
