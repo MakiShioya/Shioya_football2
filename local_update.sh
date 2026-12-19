@@ -41,6 +41,8 @@ node refetch_stats.js || echo "[Warn] 成績の取り直しに失敗しました
 node fetch_season_data.js schedule || echo "[Warn] 今季の日程の取得に失敗しました"
 # 取った日程と前日〜翌日の試合から、これからの日程 public/data/schedule/upcoming.json を作る（API は使わない）
 node build_schedule.js || echo "[Warn] 日程のまとめに失敗しました"
+# 無料中継をサッカーキングの放送予定のページから取り込む（broadcasts.json の byMatch。2026-12-19〜）
+node fetch_free_broadcasts.js || echo "[Warn] 無料中継の取り込みに失敗しました"
 
 # 順位表の計算（public/data/standings/）。有料版の間は全試合と公式の順位を取り直して照合（44回）、無料版では抜けた試合だけ試合番号で取り直す（2026-12-17〜）
 node update_standings.js || echo "[Warn] 順位表の計算に失敗しました"
