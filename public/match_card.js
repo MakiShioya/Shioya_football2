@@ -103,12 +103,10 @@
         });
         return out;
     }
-    // 配信：有料は当たり前なので書かず、無料・一部無料のときだけ書く
+    // 配信：有料・一部無料は名前だけ。無料の試合だけ強調して「ABEMA 無料」と書く（2026-12-19 塩谷さん）
     function tvHtml(services) {
         return shortServiceList(services).map(function (sv) {
-            if (sv.type === '無料') return '<span class="free">' + sv.name + '（無料）</span>';
-            if (sv.type === '有料') return sv.name;
-            return sv.name + '（' + sv.type + '）';
+            return sv.type === '無料' ? '<span class="free">' + sv.name + ' 無料</span>' : sv.name;
         }).join('、');
     }
 

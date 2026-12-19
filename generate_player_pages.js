@@ -200,10 +200,10 @@ const serviceLink = (name, label = name) => {
     if (L && L.url) return `<a href="${esc(L.url)}" target="_blank" rel="noopener">${esc(label)}</a>`;
     return esc(label);
 };
-// 「視聴：」の行は短く：名前は U-NEXT・DAZN などに、有料は当たり前なので書かず、無料・一部無料だけ書く。同じ名前は1つに（2026-12-19 塩谷さん。
+// 「視聴：」の行は短く：名前は U-NEXT・DAZN などに、有料・一部無料は名前だけ、無料の試合だけ「ABEMA 無料」と強調。同じ名前は1つに（2026-12-19 塩谷さん。
 // 「海外サッカーを日本で観る方法」の表などはサービス名・料金を正しく書くため今まで通り）
 const servicesHtml = e => shortServiceList(e.services).map(sv => { const l = serviceLink(sv.from, sv.name);
-    return sv.type === '無料' ? `<b class="free">${l}（無料）</b>` : sv.type === '有料' ? l : `${l}（${esc(sv.type)}）`; }).join('、');
+    return sv.type === '無料' ? `<b class="free">${l} 無料</b>` : l; }).join('、');
 // 日本での配信を確かめられなかったリーグの、公式サイトへのリンク（broadcasts.json の officialLinks。2026-12-17〜）
 const officialLinkHtml = code => { const o = (BROADCASTS.officialLinks || {})[code]; return o && o.url ? `<div class="pp-line">リーグ公式：<a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.label)}</a></div>` : ''; };
 // 出典のリンク（broadcasts.json の source）
@@ -397,8 +397,8 @@ function pageShell({ title, description, canonical, depth, h1, appH1, breadcrumb
     <meta name="theme-color" content="#D5CBB7">
     <link rel="alternate" type="application/rss+xml" title="しおやフットボール｜海外日本人選手のゴール・アシスト" href="${SITE}/feed.xml">
     <link rel="preload" href="${up}font/split/shioya-hand.0.woff2" as="font" type="font/woff2" crossorigin>
-    <script src="${up}theme.js?v=2026121901"></script>
-    <link rel="stylesheet" href="${up}common.css?v=2026121901">
+    <script src="${up}theme.js?v=2026121902"></script>
+    <link rel="stylesheet" href="${up}common.css?v=2026121902">
     <style>${STYLE}
     </style>
     <script src="/ga.js" defer></script>
