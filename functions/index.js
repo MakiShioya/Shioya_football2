@@ -274,7 +274,9 @@ const APPLE_SIGNIN_PRIVATE_KEY = defineSecret("APPLE_SIGNIN_PRIVATE_KEY");
 const APPLE_TEAM_ID = "MT5W977FX5";
 const APPLE_SIGNIN_KEY_ID = "X35ZCN75B5"; // Apple Developer の Keys で作った鍵の Key ID（名札。秘密ではない）
 // 取り消しを受け付けるアプリ（Apple の client_id ＝ バンドル ID）。鍵の Primary App ID と同じグループのアプリだけが使える
-const APPLE_CLIENT_IDS = ["com.shioyasoft.music"];
+const APPLE_CLIENT_IDS = ["com.shioyasoft.music", "com.shioyasoft.music.signin"];
+// Web の画面でログインした Services ID は、/auth/token にログインのときと同じ redirect_uri が要る（Android 版ミュージック）
+const APPLE_REDIRECT_URIS = { "com.shioyasoft.music.signin": "https://music.shioya-soft.com/apple-callback.html" };
 
 function base64url(buf) {
     return Buffer.from(buf).toString("base64").replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_");
@@ -325,7 +327,8 @@ exports.revokeAppleToken = onCall({ region: "asia-northeast1", secrets: [APPLE_S
     const clientSecret = appleClientSecret(clientId);
     const tokenRes = await applePost("/auth/token", {
         client_id: clientId, client_secret: clientSecret,
-        code: authorizationCode, grant_type: "authorization_code"
+        code: authorizationCode, grant_type: "authorization_code",
+        ...(APPLE_REDIRECT_URIS[clientId] ? { redirect_uri: APPLE_REDIRECT_URIS[clientId] } : {})
     });
     if (!tokenRes.ok) {
         console.error("Apple /auth/token failed", tokenRes.status, tokenRes.json.error);
