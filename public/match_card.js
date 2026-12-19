@@ -39,13 +39,14 @@
         if (o.state === 'finished') cls.push('match-finished');
         if (o.revealed) cls.push('show-score');
         if (o.cls) cls.push(o.cls);
-        var hasScore = o.state === 'live' || o.state === 'finished';
+        // 試合中はスコアを出さない（データは毎朝1回の取得で、試合中の点は分からない。0-0 と出てしまうため。2026-12-19）
+        var hasScore = o.state === 'finished';
 
         var center;
         if (hasScore) {
             center = '<span class="m-chip m-score">' + (o.hs == null ? 0 : o.hs) + ' - ' + (o.as == null ? 0 : o.as) + '</span>'
                 + (o.revealed ? '' : '<button type="button" class="spoiler-btn" onclick="this.closest(\'.match-card\').classList.add(\'show-score\');">'
-                    + (o.state === 'live' ? 'スコア' : '結果') + '</button>');
+                    + '結果</button>');
         } else if (o.state === 'postponed') {
             center = '<span class="m-state">延期</span>';
         } else {

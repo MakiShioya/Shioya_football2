@@ -369,7 +369,7 @@ main { padding-bottom: calc(10rem + env(safe-area-inset-bottom)); } /* 下のメ
 .m-eu { background: var(--c6); } .m-lg { background: var(--c3); } .m-cup { background: var(--c4); }
 .m-in { flex: 1; min-width: 0; padding: 3px 8px 5px; }
 .live-badge {
-    display: inline-block; padding: 0 6px; border-radius: 4px;
+    display: inline-block; flex: none; white-space: nowrap; padding: 0 6px; border-radius: 4px;
     background: var(--live); color: var(--on-color); font-size: 0.72rem; line-height: 1.5;
 }
 .m-top { display: flex; align-items: baseline; gap: 8px; font-size: 0.75rem; color: var(--sub); line-height: 1.5; }
