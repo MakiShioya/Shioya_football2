@@ -95,6 +95,8 @@
     --done-text: var(--c15);  /* 終わった試合の文字 */
     --done-plate: var(--c14); /* 終わった試合の名札 */
     --done-plate-text: var(--c1);
+    --inplay-bg: var(--c7);   /* 試合中のカードの地（赤っぽく。2026-12-20） */
+    --inplay-text: var(--c1);
     --overlay: rgba(41, 15, 14, 0.7); /* 窓の後ろを暗くする（2番を透かしたもの。19色の例外として塩谷さんが認めた） */
 
     /* 昔の名前（ほかのページが使っている）→ 新しい役割へ */
@@ -126,6 +128,8 @@ html[data-mode="dark"] {
     --done-text: var(--c13);
     --done-plate: var(--c15);
     --done-plate-text: var(--c1);
+    --inplay-bg: var(--c12);
+    --inplay-text: var(--c1);
 }
 
 /* 着せ替え：スタジアム・グリーン（1,000G）。芝の緑の地 */
@@ -151,6 +155,8 @@ html[data-theme="theme-grass"] {
     --done-text: var(--c2);
     --done-plate: var(--c15);
     --done-plate-text: var(--c1);
+    --inplay-bg: var(--c7);
+    --inplay-text: var(--c1);
 }
 
 /* 着せ替え：ミッドナイト（2,000G）。夜のスタジアム */
@@ -176,6 +182,8 @@ html[data-theme="theme-midnight"] {
     --done-text: var(--c13);
     --done-plate: var(--c14);
     --done-plate-text: var(--c1);
+    --inplay-bg: var(--c12);
+    --inplay-text: var(--c1);
 }
 
 /* 文字の大きさ（theme.js の shioya_text。☰ のメニューで切り替える。2026-12-17） */
@@ -384,6 +392,10 @@ main { padding-bottom: calc(10rem + env(safe-area-inset-bottom)); } /* 下のメ
 #match-list .match-card.match-finished { background: var(--done-bg); color: var(--done-text); }
 #match-list .match-finished .m-top, #match-list .match-finished .m-time { color: var(--done-text); }
 #match-list .match-finished .m-jp .jp-name:not(.is-fav) { background: var(--done-plate); color: var(--done-plate-text); }
+ /* 試合中のカードは赤っぽく（2026-12-20 塩谷さん）。真ん中の「試合中」の印は色を逆にして目立たせる */
+#match-list .match-card.match-in-play { background: var(--inplay-bg); color: var(--inplay-text); }
+#match-list .match-in-play .m-top, #match-list .match-in-play .m-time, #match-list .match-in-play .m-tv .free { color: var(--inplay-text); }
+#match-list .match-in-play .live-badge { background: var(--inplay-text); color: var(--inplay-bg); }
 .match-card.has-standings .m-comp { text-decoration: underline dotted; text-underline-offset: 3px; }
 .m-strip { width: 8px; flex: none; border-right: 2px solid var(--frame); }
 .m-eu { background: var(--c6); } .m-lg { background: var(--c3); } .m-cup { background: var(--c4); }
