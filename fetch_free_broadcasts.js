@@ -48,8 +48,10 @@ function parseCards(html) {
     for (const p of parts) {
         const date = (p.match(/class="sk-date">\s*(\d{1,2})\/(\d{1,2})/) || []);
         const time = (p.match(/class="sk-time">\s*(\d{1,2}):(\d{2})/) || []);
-        const jp = /🇯🇵/.test(p.split('sk-match-footer')[0]);
-        const teams = [...p.matchAll(/<div class="sk-team">[\s\S]*?<span>([\s\S]*?)<\/span>/g)].map(m => text(m[1]).replace(/🇯🇵/g, '').trim());
+        const teamRaw = [...p.matchAll(/<div class="sk-team">[\s\S]*?<span>([\s\S]*?)<\/span>/g)].map(m => text(m[1]));
+        const teams = teamRaw.map(t => t.replace(/🇯🇵/g, '').trim());
+        const jpTeams = teams.filter((t, i) => /🇯🇵/.test(teamRaw[i])); // サッカーキングが 🇯🇵 を付けたチーム
+        const jp = jpTeams.length > 0;
         if (!date[1] || !time[1] || teams.length !== 2) continue;
         const free = [];
         for (const m of p.matchAll(/<a [^>]*class="sk-watch-btn([^"]*)"[^>]*>([\s\S]*?)<\/a>/g)) {
@@ -59,7 +61,7 @@ function parseCards(html) {
                 if (name && !free.includes(name)) free.push(name);
             }
         }
-        cards.push({ month: +date[1], day: +date[2], hour: +time[1], min: +time[2], teams, free, jp });
+        cards.push({ month: +date[1], day: +date[2], hour: +time[1], min: +time[2], teams, free, jp, jpTeams });
     }
     return cards;
 }
@@ -79,6 +81,12 @@ const norm = s => String(s || '').replace(/[・･\s　=＝.]/g, '')
     .replace(/ヴァ/g, 'バ').replace(/ヴィ/g, 'ビ').replace(/ヴェ/g, 'ベ').replace(/ヴォ/g, 'ボ').replace(/ヴ/g, 'ブ');
 // サッカーキングとこのサイトでチーム名の書き方が違うもの（サッカーキングの書き方 → このサイトの書き方）。
 // [Free][Warn] で「チーム名が合いません」と出て、同じチームだと確かめられたらここに足す
+// サッカーキングが 🇯🇵 を付けるが、このサイトの辞書には入れないチーム（理由の分かっているもの）。
+// ここにあるチームだけに 🇯🇵 が付いた試合は、日程に見つからなくても知らせない
+const SK_JP_KNOWN = {
+    'ドルトムント': 'ユースチームの山本選手（トップチームの選手ではない。2026-12-19 塩谷さん）',
+    'トッテナム・ホットスパー': '高井幸大の保有元（このサイトではシントトロイデンの選手。2026-12-19）',
+};
 const SK_ALIASES = {
     'フルアム': 'フラム',
     'マンチェスター・シティ': 'マンチェスター・C',
@@ -145,7 +153,7 @@ const jstDay = utc => new Date(new Date(utc).getTime() + 9 * 3600 * 1000).toISOS
                 if (r) console.log(`[Free][Warn] 無料の試合の時刻が日程と合いません（載せていません）：サッカーキング ${skLabel} ／ 日程 ${ours(r.f)}`);
                 // チームが1つも合わない：🇯🇵 の付いた試合なら、チーム名の表記ずれか辞書にいない日本人選手のチーム。
                 // 🇯🇵 の無い試合は日本人のいない試合なので、日程に無くて当たり前（知らせない）
-                else if (c.jp) console.log(`[Free][Warn] 日本人のいる無料の試合が日程に見つかりません（チーム名の表記ずれ、または辞書にいない選手のチーム。載せていません）：サッカーキング ${skLabel}`);
+                else if (c.jpTeams.some(t => !SK_JP_KNOWN[t])) console.log(`[Free][Warn] 日本人のいる無料の試合が日程に見つかりません（チーム名の表記ずれ、または辞書にいない選手のチーム。載せていません）：サッカーキング ${skLabel}`);
                 continue;
             }
             if (r.hits === 1 && future) console.log(`[Free][Warn] 無料の試合の片方のチーム名が日程と合いません（時刻ともう片方は合ったので載せました。確かめてください）：サッカーキング ${skLabel} ／ 日程 ${ours(f)}`);
