@@ -268,6 +268,8 @@ function renderMatches() {
 window.addEventListener('DOMContentLoaded', async () => {
     // トップ以外のページ（app.js の辞書だけ使うページ）では何もしない（前は見つからない要素でエラーが出ていた。2026-12-18）
     if (!document.getElementById('match-list')) return;
+    // アプリでは初めから「五大リーグ」に絞る（2026-12-19 塩谷さん。Web は今まで通り全部）
+    if (document.documentElement.hasAttribute('data-app')) document.getElementById('major-league-filter').checked = true;
     // 1. フィルターのイベント登録（最優先でUIを動かせる状態にする）
     document.getElementById('league-filter').addEventListener('change', renderMatches);
     document.getElementById('japanese-filter').addEventListener('change', renderMatches);

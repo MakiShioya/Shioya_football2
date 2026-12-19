@@ -2,7 +2,7 @@
 // アプリ・Web の画面（app.js）、Web版の生成（generate_web_index.js）、日別アーカイブ（generate_archive.js）が使う。形を変えるときはここだけ直す。
 // 見た目は common.css の .match-card / .m-〜。
 // 形（2026-12-17 塩谷さんと決めた「案A2」。見本は docs/ui-mock/density2.html）：
-//   ┃ 29:00 🇪🇺 ECL              WOWOW（有料） ← 左の縦の帯は大会の種類の色（欧州＝6、リーグ＝3、カップなど＝4）
+//   ┃ 29:00 🇪🇺 ECL              WOWOW ← 左の縦の帯は大会の種類の色（欧州＝6、リーグ＝3、カップなど＝4）
 //   ┃   カウノ・ジャルギリス  [VS]  フライブルク    ← チーム名は左右それぞれの半分の真ん中。VS の列は幅が決まっている
 //   ┃                          [唯人][後藤][山本] ← 日本人選手の名札は、そのチームの下に
 //   長いチーム名は、入る大きさまで字を小さくする。10px より小さくなるなら2行にする（fitMatchNames。文字を大きくしているときは、その大きさの 72% が境目）。
@@ -81,10 +81,34 @@
         return html;
     }
 
-    // 配信：無料は印を付ける
+    // 配信サービスの短い名前（場所を取らないように。「U-NEXT サッカーパック」→ U-NEXT。2026-12-19 塩谷さん）
+    // 「ABEMA de DAZN」は ABEMA と DAZN の2つとして数える（ABEMA・ABEMA de DAZN → ABEMA、DAZN／ABEMA de DAZN・DAZN → ABEMA、DAZN）
+    function shortServices(name) {
+        if (/^ABEMA de DAZN/.test(name)) return ['ABEMA', 'DAZN'];
+        if (/^U-NEXT/.test(name)) return ['U-NEXT'];
+        if (/DAZN/.test(name)) return ['DAZN'];
+        if (/^WOWOW/.test(name)) return ['WOWOW'];
+        if (/^Lemino/.test(name)) return ['Lemino'];
+        return [name];
+    }
+    // 短い名前の一覧 [{name, type, from}]：同じ名前は1つにし、無料 ＞ 一部無料 ＞ 有料 の順で無料寄りの種類を残す
+    var FREE_RANK = { '無料': 2, '一部無料': 1 };
+    function shortServiceList(services) {
+        var out = [], at = {};
+        services.forEach(function (sv) {
+            shortServices(sv.name).forEach(function (n) {
+                if (at[n] === undefined) { at[n] = out.length; out.push({ name: n, type: sv.type, from: sv.name }); }
+                else if ((FREE_RANK[sv.type] || 0) > (FREE_RANK[out[at[n]].type] || 0)) { out[at[n]].type = sv.type; out[at[n]].from = sv.name; }
+            });
+        });
+        return out;
+    }
+    // 配信：有料は当たり前なので書かず、無料・一部無料のときだけ書く
     function tvHtml(services) {
-        return services.map(function (sv) {
-            return sv.type === '無料' ? '<span class="free">' + sv.name + '（無料）</span>' : sv.name + '（' + sv.type + '）';
+        return shortServiceList(services).map(function (sv) {
+            if (sv.type === '無料') return '<span class="free">' + sv.name + '（無料）</span>';
+            if (sv.type === '有料') return sv.name;
+            return sv.name + '（' + sv.type + '）';
         }).join('、');
     }
 
@@ -151,7 +175,7 @@
     root.jpNamesHtml = jpNamesHtml;
     root.tvHtml = tvHtml;
     root.fitMatchNames = fitMatchNames;
-    if (typeof module !== 'undefined' && module.exports) module.exports = { matchCardHtml: matchCardHtml, jpNamesHtml: jpNamesHtml, tvHtml: tvHtml, compKind: compKind };
+    if (typeof module !== 'undefined' && module.exports) module.exports = { matchCardHtml: matchCardHtml, jpNamesHtml: jpNamesHtml, tvHtml: tvHtml, shortServiceList: shortServiceList, compKind: compKind };
 
     // ブラウザでは、最初から入っている試合（Web版・日別アーカイブ）にも当てる。字が読み込まれた後・画面の幅が変わった後にも
     if (typeof document !== 'undefined' && typeof window !== 'undefined') {
