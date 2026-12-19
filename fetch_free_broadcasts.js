@@ -77,16 +77,41 @@ function cardUtc(c, now) {
 // チーム名の照合用：中黒・空白を消し、ヴァ→バ などをそろえる
 const norm = s => String(s || '').replace(/[・･\s　=＝.]/g, '')
     .replace(/ヴァ/g, 'バ').replace(/ヴィ/g, 'ビ').replace(/ヴェ/g, 'ベ').replace(/ヴォ/g, 'ボ').replace(/ヴ/g, 'ブ');
+// サッカーキングとこのサイトでチーム名の書き方が違うもの（サッカーキングの書き方 → このサイトの書き方）。
+// [Free][Warn] で「チーム名が合いません」と出て、同じチームだと確かめられたらここに足す
+const SK_ALIASES = {
+    'フルアム': 'フラム',
+    'マンチェスター・シティ': 'マンチェスター・C',
+    'マンチェスター・ユナイテッド': 'マンチェスター・U',
+};
 function sameTeam(skName, apiName) {
+    skName = SK_ALIASES[skName] || skName;
     const a = norm(skName), b = norm(TEAM_NAMES_JA[apiName] || apiName);
     if (!a || !b) return false;
     return a === b || (a.length >= 3 && b.includes(a)) || (b.length >= 3 && a.includes(b));
 }
+// 照合：{ f: 試合, hits: 合ったチームの数(0〜2), timeOk: 時刻が前後3時間に入るか }
+// ・時刻が合い、チームが2つとも合う → そのまま使う
+// ・時刻が合い、チームが1つだけ合う → 使うが、もう1つのチーム名が合わないと知らせる
+// ・チームは合うのに時刻が合わない（前後3日の中に同じチームの試合がある）→ 使わずに知らせる
+const teamHits = (c, f) => {
+    const straight = (sameTeam(c.teams[0], f.homeTeam.name) ? 1 : 0) + (sameTeam(c.teams[1], f.awayTeam.name) ? 1 : 0);
+    const cross = (sameTeam(c.teams[0], f.awayTeam.name) ? 1 : 0) + (sameTeam(c.teams[1], f.homeTeam.name) ? 1 : 0);
+    return Math.max(straight, cross);
+};
 function findFixture(c, fixtures, now) {
     const t = cardUtc(c, now);
-    return fixtures.find(f => Math.abs(new Date(f.utcDate).getTime() - t) <= 3 * 3600 * 1000
-        && (sameTeam(c.teams[0], f.homeTeam.name) || sameTeam(c.teams[1], f.awayTeam.name)
-            || sameTeam(c.teams[0], f.awayTeam.name) || sameTeam(c.teams[1], f.homeTeam.name))) || null;
+    let best = null;
+    for (const f of fixtures) {
+        const diff = Math.abs(new Date(f.utcDate).getTime() - t);
+        if (diff > 3 * 86400000) continue;
+        const hits = teamHits(c, f);
+        if (!hits) continue;
+        const cand = { f, hits, timeOk: diff <= 3 * 3600 * 1000, diff };
+        const score = x => (x.timeOk ? 10 : 0) + x.hits;
+        if (!best || score(cand) > score(best) || (score(cand) === score(best) && cand.diff < best.diff)) best = cand;
+    }
+    return best;
 }
 const jstDay = utc => new Date(new Date(utc).getTime() + 9 * 3600 * 1000).toISOString().slice(0, 10);
 
@@ -109,13 +134,21 @@ const jstDay = utc => new Date(new Date(utc).getTime() + 9 * 3600 * 1000).toISOS
         if (!cards.length) { console.log(`[Free][Warn] ${pg.label}のページに試合が見つかりません（ページの形が変わったかもしれません）: ${pg.url}`); continue; }
         readOk++;
         for (const c of cards) {
-            const f = findFixture(c, fixtures, now);
-            if (!c.free.length) { if (f) seenPaid.push(f); continue; }
+            const r = findFixture(c, fixtures, now);
+            const f = r && r.timeOk ? r.f : null;
+            if (!c.free.length) { if (f && r.hits === 2) seenPaid.push(f); continue; }
+            const future = cardUtc(c, now) > now.getTime();
+            const skLabel = `${c.month}/${c.day} ${c.hour}:${String(c.min).padStart(2, '0')} ${c.teams.join(' 対 ')}（${c.free.join('、')}）`;
+            const ours = x => `${jstDay(x.utcDate)} ${new Date(new Date(x.utcDate).getTime() + 9 * 3600 * 1000).toISOString().slice(11, 16)} ${TEAM_NAMES_JA[x.homeTeam.name] || x.homeTeam.name} 対 ${TEAM_NAMES_JA[x.awayTeam.name] || x.awayTeam.name}`;
             if (!f) {
-                // 日本人のいない試合なら照合できなくて当たり前。🇯🇵 の付いた、これからの試合だけ知らせる（チーム名の表記ずれなど）
-                if (c.jp && cardUtc(c, now) > now.getTime()) console.log(`[Free][Warn] 無料の試合を日程と照合できませんでした：${c.month}/${c.day} ${c.hour}:${String(c.min).padStart(2, '0')} ${c.teams.join(' 対 ')}（${c.free.join('、')}）`);
+                if (!future) continue;
+                if (r) console.log(`[Free][Warn] 無料の試合の時刻が日程と合いません（載せていません）：サッカーキング ${skLabel} ／ 日程 ${ours(r.f)}`);
+                // チームが1つも合わない：🇯🇵 の付いた試合なら、チーム名の表記ずれか辞書にいない日本人選手のチーム。
+                // 🇯🇵 の無い試合は日本人のいない試合なので、日程に無くて当たり前（知らせない）
+                else if (c.jp) console.log(`[Free][Warn] 日本人のいる無料の試合が日程に見つかりません（チーム名の表記ずれ、または辞書にいない選手のチーム。載せていません）：サッカーキング ${skLabel}`);
                 continue;
             }
+            if (r.hits === 1 && future) console.log(`[Free][Warn] 無料の試合の片方のチーム名が日程と合いません（時刻ともう片方は合ったので載せました。確かめてください）：サッカーキング ${skLabel} ／ 日程 ${ours(f)}`);
             const date = jstDay(f.utcDate);
             if (date < todayJst) continue;
             const teams = [f.homeTeam.name, f.awayTeam.name];
