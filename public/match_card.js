@@ -47,6 +47,9 @@
             center = '<span class="m-chip m-score">' + (o.hs == null ? 0 : o.hs) + ' - ' + (o.as == null ? 0 : o.as) + '</span>'
                 + (o.revealed ? '' : '<button type="button" class="spoiler-btn" onclick="this.closest(\'.match-card\').classList.add(\'show-score\');">'
                     + '結果</button>');
+        } else if (o.state === 'live') {
+            // 試合中は VS の場所に「試合中」の印（2026-12-19 塩谷さん）
+            center = '<span class="live-badge">試合中</span>';
         } else if (o.state === 'postponed') {
             center = '<span class="m-state">延期</span>';
         } else {
@@ -58,7 +61,6 @@
             + '<div class="m-strip m-' + compKind(o.code) + '"></div>'
             + '<div class="m-in">'
             + '<div class="m-top"><span class="m-time">' + o.time + '</span>'
-            + (o.state === 'live' ? '<span class="live-badge">試合中</span>' : '')
             + '<span class="m-comp">' + o.comp + '</span>'
             + (o.tv ? '<span class="m-tv">' + o.tv + '</span>' : '') + '</div>'
             + '<div class="m-row"><span class="m-name player-name">' + segName(o.home) + '</span>'

@@ -157,6 +157,7 @@ function renderMatches() {
     const selectedLeague = document.getElementById('league-filter').value;
     const isJapaneseOnly = document.getElementById('japanese-filter').checked;
     const isMajorLeagueOnly = document.getElementById('major-league-filter').checked;
+    try { localStorage.setItem('shioya_match_filters', JSON.stringify({ league: selectedLeague, jp: isJapaneseOnly, major: isMajorLeagueOnly })); } catch (e) {}
     
     const filtered = allMatches.filter(match => {
         const matchCompCode = match.competition.code; 
@@ -270,6 +271,16 @@ window.addEventListener('DOMContentLoaded', async () => {
     if (!document.getElementById('match-list')) return;
     // アプリでは初めから「五大リーグ」に絞る（2026-12-19 塩谷さん。Web は今まで通り全部）
     if (document.documentElement.hasAttribute('data-app')) document.getElementById('major-league-filter').checked = true;
+    // 絞り込みは端末に覚えておき、ほかのページから戻っても同じにする（2026-12-19 塩谷さん）
+    try {
+        const f = JSON.parse(localStorage.getItem('shioya_match_filters') || 'null');
+        if (f) {
+            const sel = document.getElementById('league-filter');
+            if (typeof f.league === 'string' && [...sel.options].some(op => op.value === f.league)) sel.value = f.league;
+            if (typeof f.jp === 'boolean') document.getElementById('japanese-filter').checked = f.jp;
+            if (typeof f.major === 'boolean') document.getElementById('major-league-filter').checked = f.major;
+        }
+    } catch (e) {}
     // 1. フィルターのイベント登録（最優先でUIを動かせる状態にする）
     document.getElementById('league-filter').addEventListener('change', renderMatches);
     document.getElementById('japanese-filter').addEventListener('change', renderMatches);
