@@ -79,8 +79,20 @@
         revealed = false;
         root.classList.add('app-wait');
         setTimeout(function () { root.classList.remove('app-wait'); }, 4000); // 何かで移れなかったときの念のため
-        requestAnimationFrame(function () { requestAnimationFrame(function () { location.href = APP_ROOT + to; }); });
+        // ロード画面が描かれたら、アプリ（ViewController.swift）にその画面の写しを重ねてもらってから移る（shioyaLeave → shioyaLeaveGo）。
+        // 前は移り始めてからアプリが写しを撮っていて、押す前の画面が写り、ロード画面 → 前の画面 → 次の画面 と見えていた（2026-12-19 塩谷さん）。
+        // 古いアプリ（知らせの受け口が無い）や、返事が来ないときは、そのまま移る
+        requestAnimationFrame(function () { requestAnimationFrame(function () {
+            var url = APP_ROOT + to, h = null;
+            try { h = window.webkit.messageHandlers.shioyaLeave; } catch (e) { h = null; }
+            if (!h) { location.href = url; return; }
+            leaveTo = url;
+            try { h.postMessage(url); } catch (e) { window.shioyaLeaveGo(); return; }
+            setTimeout(window.shioyaLeaveGo, 500);
+        }); });
     }
+    var leaveTo = null;
+    window.shioyaLeaveGo = function () { if (!leaveTo) return; var u = leaveTo; leaveTo = null; location.href = u; };
     window.shioyaGo = go;
 
     // ---- アプリだけの見せ方（2026-12-18 塩谷さんと決めた） ----
@@ -112,6 +124,8 @@
         root.classList.add('app-wait');
         setTimeout(reveal, 8000); // 何かで合図が来なくても、8秒で見せる
         setTimeout(painted, 700); // 時間がかかるときは、前の画面の写しを外してロード画面を見せる
+        // 新しい画面のロード画面が描かれたら、前の画面（ロード画面）の写しを外す（同じ見た目なので切れ目が見えない。2026-12-19）
+        document.addEventListener('DOMContentLoaded', function () { requestAnimationFrame(function () { requestAnimationFrame(painted); }); });
     }
     function appReady() {
         if (!IS_APP) return;

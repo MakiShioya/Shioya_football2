@@ -71,6 +71,8 @@ class ViewController: CAPBridgeViewController {
         // 画面を移るときのちらつき（前の画面が消えて、新しい画面が描かれるまでの空白）を見せない（2026-12-18）
         // 移り始めたら前の画面の写しを上に重ね、新しい画面が描き終わったと theme.js が知らせたら（shioyaPaint）溶かして消す
         self.webView?.configuration.userContentController.add(PaintMessageHandler(owner: self), name: "shioyaPaint")
+        // アプリの中で移るとき（theme.js の shioyaGo）は、ロード画面が描かれた後の本当の見た目を撮って重ねてから移る（2026-12-19）
+        self.webView?.configuration.userContentController.add(LeaveMessageHandler(owner: self), name: "shioyaLeave")
         loadingObservation = self.webView?.observe(\.isLoading, options: [.new]) { [weak self] wv, _ in
             DispatchQueue.main.async {
                 guard let self = self else { return }
@@ -96,6 +98,26 @@ class ViewController: CAPBridgeViewController {
         removeCover(after: 4.0) // 何かあっても4秒で外す
     }
 
+    // theme.js の「移ります」（shioyaLeave）：今の見た目（ロード画面）を takeSnapshot で撮って重ね、撮れたら theme.js に移ってもらう。
+    // snapshotView(afterScreenUpdates: false) は押す前の古い見た目を返すことがあり、ロード画面の後に前の画面が一瞬戻って見えたため
+    func coverThenLeave() {
+        let leave = { [weak self] in _ = self?.webView?.evaluateJavaScript("window.shioyaLeaveGo && window.shioyaLeaveGo()", completionHandler: nil) }
+        guard cover == nil, let wv = webView else { leave(); return }
+        let cfg = WKSnapshotConfiguration()
+        cfg.afterScreenUpdates = true
+        wv.takeSnapshot(with: cfg) { [weak self] image, _ in
+            guard let self = self, let image = image, let wv = self.webView, self.cover == nil else { leave(); return }
+            let iv = UIImageView(image: image)
+            iv.frame = wv.frame
+            iv.contentMode = .scaleToFill
+            self.view.insertSubview(iv, aboveSubview: wv) // 広告（後から足した物）よりは下
+            self.cover = iv
+            self.coverToken += 1
+            self.removeCover(after: 4.0) // 何かあっても4秒で外す
+            leave()
+        }
+    }
+
     func removeCover(after delay: TimeInterval = 0) {
         guard cover != nil else { return }
         let token = coverToken
@@ -113,5 +135,14 @@ class PaintMessageHandler: NSObject, WKScriptMessageHandler {
     init(owner: ViewController) { self.owner = owner }
     func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
         DispatchQueue.main.async { self.owner?.removeCover() }
+    }
+}
+
+// theme.js からの「移ります」の知らせ（webkit.messageHandlers.shioyaLeave）
+class LeaveMessageHandler: NSObject, WKScriptMessageHandler {
+    weak var owner: ViewController?
+    init(owner: ViewController) { self.owner = owner }
+    func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
+        DispatchQueue.main.async { self.owner?.coverThenLeave() }
     }
 }
