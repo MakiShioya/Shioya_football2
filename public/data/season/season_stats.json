@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19T05:13:26.105Z",
+  "updated": "2026-12-20T05:00:52.495Z",
   "players": [
     {
       "name": "常本佳吾",
@@ -43,7 +43,7 @@
       "assists": 1,
       "rating": "6.62",
       "minutes": 270,
-      "appearances": 24
+      "appearances": 25
     },
     {
       "name": "市原吏音",
@@ -52,9 +52,9 @@
       "leagueCode": "DED",
       "goals": 0,
       "assists": 0,
-      "rating": "6.71",
-      "minutes": 117,
-      "appearances": 22
+      "rating": "6.67",
+      "minutes": 176,
+      "appearances": 23
     },
     {
       "name": "平河悠",
@@ -74,9 +74,9 @@
       "leagueCode": "OTHER",
       "goals": 3,
       "assists": 1,
-      "rating": "6.60",
-      "minutes": 1231,
-      "appearances": 18
+      "rating": "6.55",
+      "minutes": 1287,
+      "appearances": 19
     },
     {
       "name": "倍井謙",
@@ -98,7 +98,7 @@
       "assists": 0,
       "rating": "6.63",
       "minutes": 622,
-      "appearances": 19
+      "appearances": 20
     },
     {
       "name": "森下龍矢",
@@ -117,10 +117,10 @@
       "league": "Championship",
       "leagueCode": "ELC",
       "goals": 1,
-      "assists": 1,
-      "rating": "6.50",
-      "minutes": 282,
-      "appearances": 13
+      "assists": 2,
+      "rating": "6.59",
+      "minutes": 372,
+      "appearances": 14
     },
     {
       "name": "岩田智輝",
@@ -129,20 +129,20 @@
       "leagueCode": "ELC",
       "goals": 0,
       "assists": 2,
-      "rating": "6.53",
-      "minutes": 1936,
-      "appearances": 23
+      "rating": "6.54",
+      "minutes": 1981,
+      "appearances": 24
     },
     {
       "name": "松木玖生",
       "team": "Southampton",
       "league": "Championship",
       "leagueCode": "ELC",
-      "goals": 4,
+      "goals": 5,
       "assists": 1,
-      "rating": "6.61",
-      "minutes": 1534,
-      "appearances": 22
+      "rating": "6.68",
+      "minutes": 1624,
+      "appearances": 23
     },
     {
       "name": "塩貝健人",
@@ -316,20 +316,20 @@
       "leagueCode": "PPL",
       "goals": 1,
       "assists": 0,
-      "rating": "6.96",
-      "minutes": 1180,
-      "appearances": 14
+      "rating": "6.97",
+      "minutes": 1265,
+      "appearances": 15
     },
     {
       "name": "三戸舜介",
       "team": "Sparta Rotterdam",
       "league": "Eredivisie",
       "leagueCode": "DED",
-      "goals": 0,
+      "goals": 1,
       "assists": 3,
-      "rating": "6.42",
-      "minutes": 716,
-      "appearances": 10
+      "rating": "6.56",
+      "minutes": 805,
+      "appearances": 11
     },
     {
       "name": "上田綺世",
@@ -349,9 +349,9 @@
       "leagueCode": "OTHER",
       "goals": 1,
       "assists": 0,
-      "rating": "6.77",
-      "minutes": 835,
-      "appearances": 14
+      "rating": "6.67",
+      "minutes": 925,
+      "appearances": 15
     },
     {
       "name": "藤田譲瑠チマ",
@@ -360,9 +360,9 @@
       "leagueCode": "OTHER",
       "goals": 1,
       "assists": 0,
-      "rating": "6.52",
-      "minutes": 1092,
-      "appearances": 15
+      "rating": "6.50",
+      "minutes": 1182,
+      "appearances": 16
     },
     {
       "name": "原大智",
@@ -371,9 +371,9 @@
       "leagueCode": "OTHER",
       "goals": 2,
       "assists": 1,
-      "rating": "6.80",
-      "minutes": 456,
-      "appearances": 16
+      "rating": "6.75",
+      "minutes": 461,
+      "appearances": 17
     },
     {
       "name": "旗手怜央",
@@ -382,9 +382,9 @@
       "leagueCode": "ELC",
       "goals": 2,
       "assists": 3,
-      "rating": "6.41",
-      "minutes": 1147,
-      "appearances": 19
+      "rating": "6.36",
+      "minutes": 1165,
+      "appearances": 20
     },
     {
       "name": "伊東純也",
@@ -392,10 +392,10 @@
       "league": "Jupiler Pro League",
       "leagueCode": "BSA",
       "goals": 2,
-      "assists": 6,
-      "rating": "7.21",
-      "minutes": 1040,
-      "appearances": 14
+      "assists": 7,
+      "rating": "7.16",
+      "minutes": 1130,
+      "appearances": 15
     },
     {
       "name": "野澤大志ブランドン",
@@ -481,9 +481,9 @@
       "leagueCode": "OTHER",
       "goals": 1,
       "assists": 0,
-      "rating": "6.70",
-      "minutes": 1314,
-      "appearances": 16
+      "rating": "6.68",
+      "minutes": 1404,
+      "appearances": 17
     },
     {
       "name": "藤本寛也",
@@ -502,10 +502,10 @@
       "league": "Jupiler Pro League",
       "leagueCode": "BSA",
       "goals": 0,
-      "assists": 1,
-      "rating": "6.58",
-      "minutes": 275,
-      "appearances": 11
+      "assists": 2,
+      "rating": "6.63",
+      "minutes": 320,
+      "appearances": 12
     },
     {
       "name": "アペルカンプ真大",
@@ -589,11 +589,11 @@
       "team": "Coventry",
       "league": "Premier League",
       "leagueCode": "PL",
-      "goals": 2,
+      "goals": 3,
       "assists": 0,
-      "rating": "6.40",
-      "minutes": 965,
-      "appearances": 17
+      "rating": "6.50",
+      "minutes": 991,
+      "appearances": 18
     },
     {
       "name": "久保建英",
@@ -602,9 +602,9 @@
       "leagueCode": "PD",
       "goals": 3,
       "assists": 2,
-      "rating": "6.80",
-      "minutes": 756,
-      "appearances": 24
+      "rating": "6.75",
+      "minutes": 812,
+      "appearances": 25
     },
     {
       "name": "福田師王",
@@ -613,9 +613,9 @@
       "leagueCode": "OTHER",
       "goals": 3,
       "assists": 2,
-      "rating": "6.70",
-      "minutes": 1152,
-      "appearances": 14
+      "rating": "6.68",
+      "minutes": 1242,
+      "appearances": 15
     },
     {
       "name": "鎌田大地",
@@ -657,9 +657,9 @@
       "leagueCode": "PL",
       "goals": 0,
       "assists": 1,
-      "rating": "6.46",
-      "minutes": 1089,
-      "appearances": 17
+      "rating": "6.47",
+      "minutes": 1151,
+      "appearances": 18
     },
     {
       "name": "佐藤龍之介",
@@ -723,9 +723,9 @@
       "leagueCode": "FL1",
       "goals": 0,
       "assists": 1,
-      "rating": "6.54",
-      "minutes": 1051,
-      "appearances": 12
+      "rating": "6.58",
+      "minutes": 1114,
+      "appearances": 13
     },
     {
       "name": "中村草太",
@@ -743,11 +743,11 @@
       "team": "Le Havre",
       "league": "Ligue 1",
       "leagueCode": "FL1",
-      "goals": 0,
+      "goals": 1,
       "assists": 3,
-      "rating": "6.65",
-      "minutes": 554,
-      "appearances": 14
+      "rating": "6.70",
+      "minutes": 599,
+      "appearances": 15
     },
     {
       "name": "遠藤航",
@@ -780,7 +780,7 @@
       "assists": 0,
       "rating": "6.07",
       "minutes": 6,
-      "appearances": 8
+      "appearances": 9
     },
     {
       "name": "鈴木彩艶",
@@ -822,9 +822,9 @@
       "leagueCode": "BL1",
       "goals": 0,
       "assists": 0,
-      "rating": "6.58",
-      "minutes": 670,
-      "appearances": 13
+      "rating": "6.49",
+      "minutes": 689,
+      "appearances": 14
     },
     {
       "name": "名和田我空",
@@ -832,10 +832,10 @@
       "league": "Jupiler Pro League",
       "leagueCode": "BSA",
       "goals": 0,
-      "assists": 0,
-      "rating": "6.24",
-      "minutes": 155,
-      "appearances": 10
+      "assists": 1,
+      "rating": "6.22",
+      "minutes": 162,
+      "appearances": 11
     },
     {
       "name": "堂安律",
@@ -844,9 +844,9 @@
       "leagueCode": "BL1",
       "goals": 0,
       "assists": 1,
-      "rating": "6.81",
-      "minutes": 915,
-      "appearances": 12
+      "rating": "6.71",
+      "minutes": 986,
+      "appearances": 13
     },
     {
       "name": "伊藤敦樹",
@@ -855,9 +855,9 @@
       "leagueCode": "ELC",
       "goals": 2,
       "assists": 0,
-      "rating": "6.67",
-      "minutes": 514,
-      "appearances": 12
+      "rating": "6.60",
+      "minutes": 541,
+      "appearances": 13
     },
     {
       "name": "町田浩樹",
@@ -956,7 +956,7 @@
       "assists": 0,
       "rating": "6.90",
       "minutes": 19,
-      "appearances": 6
+      "appearances": 7
     }
   ]
 }
