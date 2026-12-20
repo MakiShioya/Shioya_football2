@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "channels": [
   {
    "id": "UCoFLB_Gw_AoxUuuzKjXrc_Q",
@@ -15,6 +15,98 @@
   }
  ],
  "videos": [
+  {
+   "id": "Jhhb6NNdfQ8",
+   "title": "【伊東純也、横山歩夢がアシスト！名和田我空も2点目を演出｜シャルルロワ×ヘンク｜ハイライト】ベルギーリーグ第14節｜2026-27シーズン",
+   "channel": "DAZN Japan",
+   "channelId": "UCoFLB_Gw_AoxUuuzKjXrc_Q",
+   "published": "2026-12-19T23:21:41+00:00",
+   "players": [
+    "伊東純也",
+    "横山歩夢",
+    "名和田我空"
+   ],
+   "thumb": "https://i.ytimg.com/vi/Jhhb6NNdfQ8/hqdefault.jpg"
+  },
+  {
+   "id": "HFWVjhI5vW4",
+   "title": "【久保建英が古巣相手に先発｜バルセロナ×ソシエダ｜ハイライト】ラ・リーガ第17節｜2026-27シーズン",
+   "channel": "DAZN Japan",
+   "channelId": "UCoFLB_Gw_AoxUuuzKjXrc_Q",
+   "published": "2026-12-19T23:11:06+00:00",
+   "players": [
+    "久保建英"
+   ],
+   "thumb": "https://i.ytimg.com/vi/HFWVjhI5vW4/hqdefault.jpg"
+  },
+  {
+   "id": "TjNGJWI0ggg",
+   "title": "【久保建英が先発出場｜バルセロナ v レアル・ソシエダ｜ハイライト】ラ・リーガ 2026/27 第17節",
+   "channel": "U-NEXT フットボール",
+   "channelId": "UCMjvvElkdLRTgcTKklAUkSw",
+   "published": "2026-12-19T22:38:48+00:00",
+   "players": [
+    "久保建英"
+   ],
+   "thumb": "https://i.ytimg.com/vi/TjNGJWI0ggg/hqdefault.jpg"
+  },
+  {
+   "id": "2Tq7gGGED9E",
+   "title": "【堂安律と小杉啓太が出場 | レヴァークーゼン×フランクフルト｜ハイライト】ブンデスリーガ第14節｜2026-27シーズン",
+   "channel": "DAZN Japan",
+   "channelId": "UCoFLB_Gw_AoxUuuzKjXrc_Q",
+   "published": "2026-12-19T20:00:15+00:00",
+   "players": [
+    "小杉啓太",
+    "堂安律"
+   ],
+   "thumb": "https://i.ytimg.com/vi/2Tq7gGGED9E/hqdefault.jpg"
+  },
+  {
+   "id": "XZov0E1krA4",
+   "title": "【松木玖生が豪快ヘッドで今季5ゴール目！大橋祐紀も先制アシスト！｜サウサンプトン×ブラックバーン】EFLチャンピオンシップ第22節｜2025-26シーズン",
+   "channel": "DAZN Japan",
+   "channelId": "UCoFLB_Gw_AoxUuuzKjXrc_Q",
+   "published": "2026-12-19T20:00:11+00:00",
+   "players": [
+    "松木玖生",
+    "大橋祐紀"
+   ],
+   "thumb": "https://i.ytimg.com/vi/XZov0E1krA4/hqdefault.jpg"
+  },
+  {
+   "id": "6RoSZNgKusc",
+   "title": "【田中碧🇯🇵先発出場 | リーズ v フラム｜ショートハイライト】プレミアリーグ2026/27 第16節",
+   "channel": "U-NEXT フットボール",
+   "channelId": "UCMjvvElkdLRTgcTKklAUkSw",
+   "published": "2026-12-19T18:40:18+00:00",
+   "players": [
+    "田中碧"
+   ],
+   "thumb": "https://i.ytimg.com/vi/6RoSZNgKusc/hqdefault.jpg"
+  },
+  {
+   "id": "qdOuvsC4j1g",
+   "title": "【坂元達裕が強烈ヘディング弾！｜ボーンマス v コヴェントリー｜ショートハイライト】プレミアリーグ2026/27 第16節",
+   "channel": "U-NEXT フットボール",
+   "channelId": "UCMjvvElkdLRTgcTKklAUkSw",
+   "published": "2026-12-19T18:30:14+00:00",
+   "players": [
+    "坂元達裕"
+   ],
+   "thumb": "https://i.ytimg.com/vi/qdOuvsC4j1g/hqdefault.jpg"
+  },
+  {
+   "id": "vVTXVwEIf34",
+   "title": "速報｜坂元達裕が強烈ヘディングゴール！｜ボーンマス v コヴェントリー｜プレミアリーグ 2026/27 第16節",
+   "channel": "U-NEXT フットボール",
+   "channelId": "UCMjvvElkdLRTgcTKklAUkSw",
+   "published": "2026-12-19T17:15:44+00:00",
+   "players": [
+    "坂元達裕"
+   ],
+   "thumb": "https://i.ytimg.com/vi/vVTXVwEIf34/hqdefault.jpg"
+  },
   {
    "id": "8lpKouCQYnk",
    "title": "【かつての盟友が聞く、日本代表FWの現在地】前田大然 × 林陵平 スペシャル対談｜プレミアへの挑戦と自身のプレーを徹底解説！",
