@@ -6,7 +6,63 @@
   <atom:link href="https://football.shioya-soft.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>海外でプレーする日本人サッカー選手のゴール・アシストを、試合ごとにお知らせします（直近14日）。毎朝更新。</description>
   <language>ja</language>
-  <lastBuildDate>Sat, 19 Dec 2026 21:45:00 GMT</lastBuildDate>
+  <lastBuildDate>Sun, 20 Dec 2026 20:15:00 GMT</lastBuildDate>
+  <item>
+    <title>坂本一彩が1ゴール（ウェステルロー 3-2 ヘント・ベルギー）</title>
+    <link>https://football.shioya-soft.com/player/%E5%9D%82%E6%9C%AC%E4%B8%80%E5%BD%A9/</link>
+    <guid isPermaLink="false">1558715-坂本一彩</guid>
+    <pubDate>Sun, 20 Dec 2026 20:15:00 GMT</pubDate>
+    <description>坂本一彩（ウェステルロー）が12月20日のベルギー、ウェステルロー 3-2 ヘントで61分出場し、1ゴール。</description>
+  </item>
+  <item>
+    <title>齋藤俊輔が1ゴール（ウェステルロー 3-2 ヘント・ベルギー）</title>
+    <link>https://football.shioya-soft.com/player/%E9%BD%8B%E8%97%A4%E4%BF%8A%E8%BC%94/</link>
+    <guid isPermaLink="false">1558715-齋藤俊輔</guid>
+    <pubDate>Sun, 20 Dec 2026 20:15:00 GMT</pubDate>
+    <description>齋藤俊輔（ウェステルロー）が12月20日のベルギー、ウェステルロー 3-2 ヘントで88分出場し、1ゴール。</description>
+  </item>
+  <item>
+    <title>新川志音が1アシスト（シント＝トロイデン 5-1 コルトレイク・ベルギー）</title>
+    <link>https://football.shioya-soft.com/player/%E6%96%B0%E5%B7%9D%E5%BF%97%E9%9F%B3/</link>
+    <guid isPermaLink="false">1558714-新川志音</guid>
+    <pubDate>Sun, 20 Dec 2026 17:00:00 GMT</pubDate>
+    <description>新川志音（シント＝トロイデン）が12月20日のベルギー、シント＝トロイデン 5-1 コルトレイクで60分出場し、1アシスト。</description>
+  </item>
+  <item>
+    <title>倍井謙が1アシスト（シント＝トロイデン 5-1 コルトレイク・ベルギー）</title>
+    <link>https://football.shioya-soft.com/player/%E5%80%8D%E4%BA%95%E8%AC%99/</link>
+    <guid isPermaLink="false">1558714-倍井謙</guid>
+    <pubDate>Sun, 20 Dec 2026 17:00:00 GMT</pubDate>
+    <description>倍井謙（コルトレイク）が12月20日のベルギー、シント＝トロイデン 5-1 コルトレイクで90分出場し、1アシスト。</description>
+  </item>
+  <item>
+    <title>鈴木唯人が1ゴール（フライブルク 2-1 シュトゥットガルト・ブンデス）</title>
+    <link>https://football.shioya-soft.com/player/%E9%88%B4%E6%9C%A8%E5%94%AF%E4%BA%BA/</link>
+    <guid isPermaLink="false">1575260-鈴木唯人</guid>
+    <pubDate>Sun, 20 Dec 2026 16:30:00 GMT</pubDate>
+    <description>鈴木唯人（フライブルク）が12月20日のブンデス、フライブルク 2-1 シュトゥットガルトで86分出場し、1ゴール。</description>
+  </item>
+  <item>
+    <title>後藤啓介が1ゴール（フライブルク 2-1 シュトゥットガルト・ブンデス）</title>
+    <link>https://football.shioya-soft.com/player/%E5%BE%8C%E8%97%A4%E5%95%93%E4%BB%8B/</link>
+    <guid isPermaLink="false">1575260-後藤啓介</guid>
+    <pubDate>Sun, 20 Dec 2026 16:30:00 GMT</pubDate>
+    <description>後藤啓介（フライブルク）が12月20日のブンデス、フライブルク 2-1 シュトゥットガルトで4分出場し、1ゴール。</description>
+  </item>
+  <item>
+    <title>上田綺世が1ゴール（ヴァランシエンヌ 1-3 リール・クープ・ドゥ・フランス）</title>
+    <link>https://football.shioya-soft.com/player/%E4%B8%8A%E7%94%B0%E7%B6%BA%E4%B8%96/</link>
+    <guid isPermaLink="false">1653679-上田綺世</guid>
+    <pubDate>Sun, 20 Dec 2026 15:45:00 GMT</pubDate>
+    <description>上田綺世（リール）が12月20日のクープ・ドゥ・フランス、ヴァランシエンヌ 1-3 リールで20分出場し、1ゴール。</description>
+  </item>
+  <item>
+    <title>中村敬斗が1ゴール（リヨン 2-2 ナンシー・クープ・ドゥ・フランス）</title>
+    <link>https://football.shioya-soft.com/player/%E4%B8%AD%E6%9D%91%E6%95%AC%E6%96%97/</link>
+    <guid isPermaLink="false">1653659-中村敬斗</guid>
+    <pubDate>Sun, 20 Dec 2026 15:45:00 GMT</pubDate>
+    <description>中村敬斗（リヨン）が12月20日のクープ・ドゥ・フランス、リヨン 2-2 ナンシーで90分出場し、1ゴール。</description>
+  </item>
   <item>
     <title>伊東純也が1アシスト（シャルルロワ 2-3 ヘンク・ベルギー）</title>
     <link>https://football.shioya-soft.com/player/%E4%BC%8A%E6%9D%B1%E7%B4%94%E4%B9%9F/</link>
@@ -139,20 +195,6 @@
     <guid isPermaLink="false">1563312-大橋祐紀</guid>
     <pubDate>Tue, 08 Dec 2026 21:45:00 GMT</pubDate>
     <description>大橋祐紀（ブラックバーン）が12月8日の英2部、ブラックバーン 2-2 ノリッジで23分出場し、1ゴール。</description>
-  </item>
-  <item>
-    <title>中村敬斗が1アシスト（トロワ 1-2 リヨン・リーグアン）</title>
-    <link>https://football.shioya-soft.com/player/%E4%B8%AD%E6%9D%91%E6%95%AC%E6%96%97/</link>
-    <guid isPermaLink="false">1552845-中村敬斗</guid>
-    <pubDate>Sun, 06 Dec 2026 16:00:00 GMT</pubDate>
-    <description>中村敬斗（リヨン）が12月6日のリーグアン、トロワ 1-2 リヨンで79分出場し、1アシスト。</description>
-  </item>
-  <item>
-    <title>旗手怜央が1ゴール（バーンリー 1-1 プレストン・英2部）</title>
-    <link>https://football.shioya-soft.com/player/%E6%97%97%E6%89%8B%E6%80%9C%E5%A4%AE/</link>
-    <guid isPermaLink="false">1563301-旗手怜央</guid>
-    <pubDate>Sun, 06 Dec 2026 14:00:00 GMT</pubDate>
-    <description>旗手怜央（バーンリー）が12月6日の英2部、バーンリー 1-1 プレストンで73分出場し、1ゴール。</description>
   </item>
 </channel>
 </rss>
