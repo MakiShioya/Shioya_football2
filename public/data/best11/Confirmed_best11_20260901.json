@@ -1,8 +1,8 @@
 {
-  "updated": "2026-08-31T22:56:32.944Z",
+  "updated": "2026-12-22T14:52:40.077Z",
   "dateLabel": "2026年9月1日号",
   "formation": "3-4-2-1",
-  "totalScore": 85.07,
+  "totalScore": 87.28,
   "list": [
     {
       "name": "小久保玲央ブライアン",
@@ -25,22 +25,22 @@
       "isDummy": false
     },
     {
-      "name": "渡辺剛",
+      "name": "木村誠二",
       "posId": "CB",
       "top": 70,
       "left": 50,
-      "finalScore": 7.07,
-      "originalRating": 7,
+      "finalScore": 7.11,
+      "originalRating": 6.9,
       "suit": 1,
       "isDummy": false
     },
     {
-      "name": "板倉滉",
+      "name": "渡辺剛",
       "posId": "LCB",
       "top": 70,
       "left": 25,
-      "finalScore": 6.8,
-      "originalRating": 6.3,
+      "finalScore": 7.07,
+      "originalRating": 7,
       "suit": 1,
       "isDummy": false
     },
@@ -55,13 +55,13 @@
       "isDummy": false
     },
     {
-      "name": "森下龍矢",
+      "name": "松澤海斗",
       "posId": "LSH",
       "top": 45,
       "left": 15,
-      "finalScore": 8.22,
-      "originalRating": 7.9,
-      "suit": 0.9,
+      "finalScore": 8.24,
+      "originalRating": 8,
+      "suit": 1,
       "isDummy": false
     },
     {
@@ -75,11 +75,11 @@
       "isDummy": false
     },
     {
-      "name": "岩田智輝",
+      "name": "守田英正",
       "posId": "LDMF",
       "top": 50,
       "left": 35,
-      "finalScore": 7.18,
+      "finalScore": 7.59,
       "originalRating": 6.9,
       "suit": 1,
       "isDummy": false
@@ -95,22 +95,22 @@
       "isDummy": false
     },
     {
-      "name": "鎌田大地",
+      "name": "荒木遼太郎",
       "posId": "LOMF",
       "top": 30,
       "left": 35,
-      "finalScore": 8.03,
-      "originalRating": 7.3,
+      "finalScore": 8.45,
+      "originalRating": 8.2,
       "suit": 1,
       "isDummy": false
     },
     {
-      "name": "上田綺世",
+      "name": "福田師王",
       "posId": "CF",
       "top": 15,
       "left": 50,
-      "finalScore": 7.27,
-      "originalRating": 7.2,
+      "finalScore": 7.5,
+      "originalRating": 7.9,
       "suit": 1,
       "isDummy": false
     }
