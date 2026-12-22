@@ -129,6 +129,9 @@ for (const f of fs.readdirSync(MATCHES_DIR).filter(f => /^stats_\d{8}\.json$/.te
     }
 }
 
+// その選手が最後に試合のメンバー（出場かベンチ）に入った日（UTC の日付）。けがの「離脱中」の判定に使う（player_career.js）
+const lastSeenYmd = p => Object.values(records[p.full] || {}).reduce((d, r) => { const x = r.match.utcDate.substring(0, 10); return x > d ? x : d; }, '');
+
 // 今から先の試合。public/data/schedule/upcoming.json（build_schedule.js が作る今季残りの日程）があればそれを、
 // 無ければ保存してある前日〜翌日の試合を使う。tentative＝開始時刻がまだ仮（表示に「予定」と添える）
 const nowMs = Date.now();
@@ -671,7 +674,7 @@ ${teamBroadcasts(p.team).length ? `
         </section>
 
         ${videoSection(`${esc(p.short)}の公式ハイライト動画`, VIDEOS.filter(v => v.players.includes(p.full)), 3)}
-        ${monthlyHtml(p)}${lastHtml}${careerHtml(p, { todayYmd: jst(new Date().toISOString()).ymd, lastSeasonYear: 2025, playerName: p.short }).html}
+        ${monthlyHtml(p)}${lastHtml}${careerHtml(p, { todayYmd: jst(new Date().toISOString()).ymd, lastSeasonYear: 2025, playerName: p.short, lastSeenYmd: lastSeenYmd(p) }).html}
         <section class="pp-card">
             <h2>試合ごとの記録（新しい順）</h2>${recsHtml}
         </section>

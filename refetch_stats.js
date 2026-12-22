@@ -81,6 +81,11 @@ async function refetchOne(item, dict) {
     const statsPath = path.join(MATCHES_DIR, `stats_${item.day}.json`);
     const stats = fs.existsSync(statsPath) ? (readJson(statsPath).stats || []) : [];
     const at = stats.findIndex(s => s.fixtureId === item.fixtureId);
+    // 返事が丸ごと空（選手の成績が1人も無い）のに、手元にはその試合の行があるときは、手元の行を消さない（一時的な不調で記録を失わないため。2026-12-22）
+    if (!(statsData.response || []).length && at >= 0) {
+        console.log(`  [Keep] ${item.day} ${match.homeTeam.name} vs ${match.awayTeam.name}：返事が空だったので、今の記録を残します`);
+        return true;
+    }
     const others = stats.filter(s => s.fixtureId !== item.fixtureId);
     others.splice(at < 0 ? others.length : at, 0, ...rows);
     writeJson(statsPath, { stats: others });

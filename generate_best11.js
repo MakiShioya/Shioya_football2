@@ -83,6 +83,40 @@ function solveAssignment(players, positions) {
     return { score: bestScore, assignment: bestAssignment };
 }
 
+// ---------- 号の日付と、対象の期間（2026-12-22 作り直し） ----------
+// 号は毎週火曜（日本時間）。対象は「号の日の7日前〜前日」の成績のファイル（stats_YYYYMMDD.json は UTC の1日＝日本時間 9:00〜翌 8:59 なので、
+// 火曜の朝までに終わった試合まで）。前は「実行した時刻の7日前から全部」だったので、実行が遅れた週は期間がずれ、同じ試合が2つの号に入ることがあった。
+//   node generate_best11.js            … 今日以前でいちばん近い火曜の号を、まだ無いときだけ作る（毎朝の自動更新 local_update.sh が呼ぶ。火曜に作れなかったら次の朝に作る）
+//   node generate_best11.js 20261222   … その日の号を作り直す（上書き）
+const pad = n => String(n).padStart(2, '0');
+const ymdOf = d => `${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}${pad(d.getUTCDate())}`;
+function issueDateOf(arg) {
+    if (arg) {
+        if (!/^\d{8}$/.test(arg)) throw new Error('日付は 20261222 の形で指定してください');
+        return new Date(Date.UTC(+arg.slice(0, 4), +arg.slice(4, 6) - 1, +arg.slice(6, 8)));
+    }
+    const j = new Date(Date.now() + 9 * 3600 * 1000); // 日本時間の今（UTC の読み方で日本の日付になる）
+    const d = new Date(Date.UTC(j.getUTCFullYear(), j.getUTCMonth(), j.getUTCDate()));
+    d.setUTCDate(d.getUTCDate() - (d.getUTCDay() - 2 + 7) % 7); // 火曜まで戻る
+    return d;
+}
+const readJsonSafe = f => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { return null; } };
+
+// 目次から、開いても11人そろっていない号（代表ウィークなどで選手が足りなかった週・ファイルの無い号）を外し、日付の順に並べる
+function cleanIndex(best11Dir) {
+    const indexPath = path.join(best11Dir, 'best11_index.json');
+    const index = readJsonSafe(indexPath) || [];
+    const ok = index.filter(item => {
+        const c = readJsonSafe(path.join(best11Dir, `Confirmed_${item.file}`));
+        return c && (c.list || []).length === 11 && fs.existsSync(path.join(best11Dir, item.file));
+    }).sort((a, b) => a.file.localeCompare(b.file));
+    if (JSON.stringify(ok) !== JSON.stringify(index)) {
+        fs.writeFileSync(indexPath, JSON.stringify(ok, null, 2), 'utf8');
+        console.log(`[Best11] 目次から、11人そろっていない号を ${index.length - ok.length} 件外しました`);
+    }
+    return ok;
+}
+
 async function generateBest11() {
     const matchesDir = path.join(__dirname, 'public', 'data', 'matches');
     const best11Dir = path.join(__dirname, 'public', 'data', 'best11');
@@ -91,32 +125,28 @@ async function generateBest11() {
 
     const playersData = {};
 
-    // ★ 変更: 現在の日付から1週間前（7日前）のしきい値を作成
-    const now = new Date();
-    const sevenDaysAgo = new Date();
-    sevenDaysAgo.setDate(now.getDate() - 7);
-    
-    // 比較用の文字列を作成 (例: "20260505")
-    const threshold = sevenDaysAgo.toISOString().split('T')[0].replace(/-/g, '');
+    const arg = process.argv[2];
+    const issue = issueDateOf(arg);
+    const dateStr = ymdOf(issue);
+    const dateLabel = `${issue.getUTCFullYear()}年${issue.getUTCMonth() + 1}月${issue.getUTCDate()}日号`;
+    cleanIndex(best11Dir);
 
-    // ★ 変更: ファイル名から抽出した日付部分で、直近1週間のものだけをフィルタリング
-    const files = fs.readdirSync(matchesDir).filter(f => f.startsWith('stats_') && f.endsWith('.json'));
-    
-    const targets = files.filter(f => {
-        // ファイル名から日付部分(8桁の数字)を抽出
-        const dateMatch = f.match(/\d{8}/);
-        if (!dateMatch) return false;
-        
-        // しきい値以上の日付（＝直近7日以内）のファイルのみ残す
-        return dateMatch[0] >= threshold;
-    }).sort().reverse();
-
-    if (targets.length === 0) {
-        console.log(`直近1週間 (${threshold}以降) の試合データが見つかりませんでした。処理を終了します。`);
-        return;
+    // 自動（日付の指定なし）のときは、もう出ている号は作り直さない
+    if (!arg) {
+        const made = readJsonSafe(path.join(best11Dir, `Confirmed_best11_${dateStr}.json`));
+        if (made && (made.list || []).length === 11) { console.log(`[Best11] ${dateLabel}はもう出ています（何もしません）`); return; }
     }
 
-    console.log(`対象ファイル数: ${targets.length}件 (${threshold} 以降のデータを処理します)`);
+    // 対象の成績のファイル：号の日の7日前〜前日
+    const days = [];
+    for (let i = 7; i >= 1; i--) { const d = new Date(issue); d.setUTCDate(d.getUTCDate() - i); days.push(ymdOf(d)); }
+    const targets = days.map(d => `stats_${d}.json`).filter(f => fs.existsSync(path.join(matchesDir, f)));
+    // 月曜の夜〜火曜の朝の試合（前日のファイル）がまだ取れていないときは、自動では作らない（欠けたまま出さない。次の朝にもう一度）
+    if (!arg && !targets.includes(`stats_${days[6]}.json`)) {
+        console.log(`[Best11][Warn] ${dateLabel}：前日（${days[6]}）の成績がまだ無いので、今日は作りません（次の朝に作ります）`);
+        return;
+    }
+    console.log(`[Best11] ${dateLabel}：${days[0]}〜${days[6]} の成績（${targets.length}日分）から選びます`);
 
     targets.forEach(file => {
         const content = JSON.parse(fs.readFileSync(path.join(matchesDir, file), 'utf8'));
@@ -124,7 +154,7 @@ async function generateBest11() {
         // ★ 変更: 試合ごとのループが不要になり、直接 stats 配列を回せる
         (content.stats || []).forEach(stat => {
             const rating = parseFloat(stat.rating);
-            if (isNaN(rating)) return;
+            if (isNaN(rating) || rating <= 0) return; // 出場していない行（評価点 0）は数えない
             const multiplier = LEAGUE_MULTIPLIER[stat.compCode] || 0.95;
             const baseScore = rating * multiplier;
 
@@ -140,6 +170,11 @@ async function generateBest11() {
     });
 
     const allPlayers = Object.values(playersData);
+    // 11人そろわない週（代表ウィーク・オフなど）は号を作らない（前は誰もいないピッチの号が目次に並んでいた）
+    if (allPlayers.length < 11) {
+        console.log(`[Best11] ${dateLabel}：評価点のある選手が ${allPlayers.length} 人で、11人に足りないため作りません（代表ウィークなど）`);
+        return;
+    }
 
     // 2. 全フォーメーションを数学的に比較
     let absoluteBest = { totalScore: -1, formationName: "", list: [] };
@@ -173,12 +208,7 @@ async function generateBest11() {
     }
 
     // 3. 保存処理 (Confirmed_... と 目次更新)
-    // 変数名の衝突を避けるため、保存用の時刻取得を saveDate とする
-    const saveDate = new Date();
-    saveDate.setUTCHours(saveDate.getUTCHours() + 9);
-    const dateStr = saveDate.toISOString().split('T')[0].replace(/-/g, '');
-    const dateLabel = `${saveDate.getFullYear()}年${saveDate.getMonth()+1}月${saveDate.getDate()}日号`;
-
+    if (absoluteBest.list.length !== 11) { console.log(`[Best11][Warn] ${dateLabel}：11人の組み合わせを作れませんでした（作りません）`); return; }
     const confirmedResult = {
         updated: new Date().toISOString(),
         dateLabel: dateLabel,
@@ -207,6 +237,7 @@ async function generateBest11() {
     const isAlreadyExists = indexData.some(item => item.file === newFileName);
     if (!isAlreadyExists) {
         indexData.push({ file: newFileName, label: dateLabel });
+        indexData.sort((a, b) => a.file.localeCompare(b.file)); // 過去の号を作り直しても日付の順に
         fs.writeFileSync(indexPath, JSON.stringify(indexData, null, 2), 'utf8');
         console.log(`目次ファイル (best11_index.json) に ${newFileName} を追加しました。`);
     } else {
@@ -214,7 +245,7 @@ async function generateBest11() {
     }
     // ▲▲▲ 追加ここまで ▲▲▲
 
-    console.log(`数学的最適解: ${absoluteBest.formationName} (Total: ${absoluteBest.totalScore}) を選出しました。`);
+    console.log(`[Best11] ${dateLabel}：${absoluteBest.formationName}（合計 ${absoluteBest.totalScore}）を選びました。`);
 }
 
-generateBest11();
+generateBest11().catch(err => { console.log(`[Best11][Warn] ${err.message}`); process.exitCode = 1; });

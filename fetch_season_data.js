@@ -9,6 +9,7 @@
 //   node fetch_season_data.js nationality  … 主なリーグの今季の選手を国籍つきで取り、辞書に無い日本人選手を探す
 //   node fetch_season_data.js career       … 選手ごとの移籍の履歴・タイトル・けがの履歴・出場したシーズンの一覧と各シーズンの成績・今季の API 上の合計
 //                                            （2026-12-16。選手ページの「経歴」「シーズンごとの成績」「タイトル」などに使う。取ったものは取り直さない）
+//   node fetch_season_data.js sidelined    … けが・離脱の記録だけを全員分取り直す（約90回。毎朝の自動更新でも呼ぶ。2026-12-22〜）
 // 無料版に戻ると、シーズン指定は 2022〜2024 年しか取れない。その場合は何もせずに終わる（エラーにしない）。
 
 const fs = require('fs');
@@ -165,6 +166,22 @@ async function career() {
     console.log(`[Season] 経歴など：${players.length}人分（シーズンごとの成績 ${seasonsCalls}回を含む）`);
 }
 
+// けが・離脱の記録だけを全員分取り直す（選手ページの「けが・離脱の状況」。約90回。有料版の間は毎朝。2026-12-22〜）。
+// career は取ってある選手を飛ばすので、12/16 に取ったきりになっていた。取れなかった選手は前の記録を残す
+async function sidelined() {
+    const players = dictPlayerIds();
+    let ok = 0;
+    for (const { full, id } of players) {
+        if (!canSpend(1)) { console.log('[Season][Warn] 今日の残り回数が少ないので、けがの記録の取り直しを止めます'); break; }
+        try {
+            const data = await apiGet(`sidelined?player=${id}`);
+            save(`sidelined/${id}.json`, { full, fetchedAt: new Date().toISOString(), response: data.response });
+            ok++;
+        } catch (err) { console.log(`[Season][Warn] ${full} のけがの記録を取れませんでした：${err.message}`); }
+    }
+    console.log(`[Season] けが・離脱の記録：${ok}/${players.length}人分を取り直しました`);
+}
+
 // 昨季（2025-26）の同じ16リーグの選手（国籍つき）。リーグ別ページの「昨季より○人増えた」に使う（2026-12-17〜）。取ったページは取り直さない
 async function lastnationality() {
     let calls = 0;
@@ -226,8 +243,8 @@ function report(found) {
 
 async function main() {
     const mode = process.argv[2];
-    const run = { schedule, squads, lastseason, nationality, lastnationality, career }[mode];
-    if (!run) { console.log('使い方：node fetch_season_data.js schedule|squads|lastseason|nationality|career'); return; }
+    const run = { schedule, squads, lastseason, nationality, lastnationality, career, sidelined }[mode];
+    if (!run) { console.log('使い方：node fetch_season_data.js schedule|squads|lastseason|nationality|lastnationality|career|sidelined'); return; }
     if (!API_KEY) { console.log('[Season][Warn] API キーがありません'); return; }
     const sub = await checkStatus();
     if (!sub || sub.plan === 'Free' || !sub.active) { console.log(`[Season] 有料版ではない（${sub && sub.plan}）ので、何もしません`); return; }

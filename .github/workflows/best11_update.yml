@@ -1,9 +1,9 @@
 name: Weekly Best 11 Generator
 
+# 2026-12-22〜 定時の実行はやめた。毎朝の自動更新（Mac の local_update.sh）が、火曜の朝に generate_best11.js を動かす。
+# （GitHub の定時実行は半日ほど遅れることが多く、火曜の朝に出ていなかったため。また、朝の成績の取得より先に動くと月曜の夜の試合が入らない）
+# 手で動かすボタンは残す（Mac が動かなかった週の予備。もう出ている号は作り直さない）
 on:
-  schedule:
-    # 毎週火曜 03:00 JST (月曜 18:00 UTC) に実行
-    - cron: '17 18 * * 1'
   workflow_dispatch: # 手動実行ボタンを有効化
 
 jobs:

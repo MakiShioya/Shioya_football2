@@ -101,21 +101,27 @@ function trophiesOf(id) {
 }
 
 // ---------- けが・離脱 ----------
-const SIDELINE_SKIP = /international duty|red card|yellow card|suspend|coach'?s decision|rest|personal reasons|birth of child|family/i;
+// けが・病気ではない理由（代表の活動・出場停止・登録外など）は出さない。
+// 「Inactive」「Off The Roster」は登録外、「Tired」は休養（2026-12-22：これらが「けがで離脱中」と出ていた）
+const SIDELINE_SKIP = /international duty|red card|yellow card|suspend|coach'?s decision|rest|personal reasons|birth of child|family|inactive|off the roster|tired/i;
 const INJURY_JP = [
     [/hamstring/i, 'ハムストリングのけが'], [/knee|cruciate|acl|meniscus/i, 'ひざのけが'], [/ankle/i, '足首のけが'], [/thigh/i, '太ももの負傷'],
     [/calf/i, 'ふくらはぎのけが'], [/groin|adductor/i, '股関節・内転筋のけが'], [/hip/i, '股関節のけが'], [/back|lumbar/i, '背中・腰のけが'],
     [/foot|toe|metatars/i, '足のけが'], [/shoulder/i, '肩のけが'], [/head|concussion/i, '頭部のけが'], [/muscle|muscular/i, '筋肉系のけが'],
     [/achilles/i, 'アキレス腱のけが'], [/rib/i, '肋骨のけが'], [/hand|wrist|finger/i, '手のけが'], [/illness|virus|flu|covid/i, '体調不良'],
-    [/surgery/i, '手術'], [/injury|knock/i, 'けが']
+    [/surgery/i, '手術'], [/eye/i, '目のけが'], [/contusion|bruise/i, '打撲'], [/health/i, '体調不良'], [/injury|knock|wound/i, 'けが']
 ];
-const injuryJP = t => (INJURY_JP.find(([re]) => re.test(t || '')) || [null, 'けが'])[1];
-// 今まさに離脱中のもの（終わりの日が無い、または今日より後）と、直近の離脱
-function sidelinedOf(id, todayYmd) {
+// どの型にも合わない種別（Unknown など）は、けがと決めつけず、理由を書かない（空の文字）
+const injuryJP = t => (INJURY_JP.find(([re]) => re.test(t || '')) || [null, ''])[1];
+// 今まさに離脱中のもの（終わりの日が無い、または今日より後）と、直近の離脱。
+// lastSeenYmd＝その選手が最後に試合のメンバー（出場かベンチ）に入った日。離脱の始まりより後にメンバーに入っていれば、
+// もう戻っているので「離脱中」としない（API は終わりの日を入れないままの記録が多く、戻った選手が離脱中と出ていた。2026-12-22）
+function sidelinedOf(id, todayYmd, lastSeenYmd) {
     const r = readRaw('sidelined', id);
     const list = ((r && r.response) || []).filter(x => x.start && !SIDELINE_SKIP.test(x.type || '')).sort((a, b) => b.start.localeCompare(a.start));
     const fetched = r && r.fetchedAt ? r.fetchedAt.slice(0, 10) : null;
-    const current = list.find(x => x.start <= todayYmd && (!x.end || x.end >= todayYmd));
+    const back = x => !!lastSeenYmd && lastSeenYmd > x.start;
+    const current = list.find(x => x.start <= todayYmd && (!x.end || x.end >= todayYmd) && !back(x));
     return {
         fetched,
         current: current ? { type: injuryJP(current.type), start: current.start, end: current.end } : null,
@@ -152,15 +158,15 @@ function seasonsOf(id, untilYear) {
 // ---------- HTML ----------
 function careerHtml(p, opts) {
     if (!p.id) return { html: '', firstClub: null };
-    const { todayYmd, lastSeasonYear, playerName } = opts;
+    const { todayYmd, lastSeasonYear, playerName, lastSeenYmd } = opts;
     const parts = [];
 
-    const sd = sidelinedOf(p.id, todayYmd);
+    const sd = sidelinedOf(p.id, todayYmd, lastSeenYmd);
     if (sd.current) {
         parts.push(`
         <section class="pp-card">
             <h2>けが・離脱の状況</h2>
-            <div class="pp-line"><b>${esc(sd.current.type)}</b>で離脱中（${esc(ymdJP(sd.current.start))}から${sd.current.end ? `、${esc(ymdJP(sd.current.end))}ごろまでの見込み` : ''}）</div>
+            <div class="pp-line">${sd.current.type ? `<b>${esc(sd.current.type)}</b>で離脱中` : '<b>離脱中</b>'}（${esc(ymdJP(sd.current.start))}から${sd.current.end ? `、${esc(ymdJP(sd.current.end))}ごろまでの見込み` : ''}）</div>
             <div class="pp-note">API-Sports の情報（${esc(ymdJP(sd.fetched))} 時点）。最新の状況はクラブの発表をご確認ください。</div>
         </section>`);
     }

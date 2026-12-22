@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T06:44:08.535Z",
+  "updated": "2026-12-22T14:03:44.057Z",
   "players": [
     {
       "name": "常本佳吾",
@@ -9,7 +9,7 @@
       "goals": 0,
       "assists": 0,
       "rating": "6.88",
-      "minutes": 763,
+      "minutes": 758,
       "appearances": 13
     },
     {
@@ -30,7 +30,7 @@
       "leagueCode": "DSL",
       "goals": 0,
       "assists": 2,
-      "rating": "6.87",
+      "rating": "6.89",
       "minutes": 1517,
       "appearances": 24
     },
@@ -41,9 +41,9 @@
       "leagueCode": "DED",
       "goals": 1,
       "assists": 1,
-      "rating": "6.62",
+      "rating": "6.83",
       "minutes": 270,
-      "appearances": 25
+      "appearances": 24
     },
     {
       "name": "市原吏音",
@@ -52,9 +52,9 @@
       "leagueCode": "DED",
       "goals": 0,
       "assists": 0,
-      "rating": "6.67",
-      "minutes": 176,
-      "appearances": 23
+      "rating": "6.98",
+      "minutes": 172,
+      "appearances": 22
     },
     {
       "name": "平河悠",
@@ -63,7 +63,7 @@
       "leagueCode": "ELC",
       "goals": 1,
       "assists": 0,
-      "rating": "6.38",
+      "rating": "6.54",
       "minutes": 945,
       "appearances": 21
     },
@@ -74,7 +74,7 @@
       "leagueCode": "OTHER",
       "goals": 3,
       "assists": 1,
-      "rating": "6.55",
+      "rating": "6.56",
       "minutes": 1287,
       "appearances": 19
     },
@@ -85,9 +85,9 @@
       "leagueCode": "BSA",
       "goals": 0,
       "assists": 1,
-      "rating": "6.77",
+      "rating": "6.95",
       "minutes": 688,
-      "appearances": 13
+      "appearances": 14
     },
     {
       "name": "斉藤光毅",
@@ -96,8 +96,8 @@
       "leagueCode": "ELC",
       "goals": 1,
       "assists": 0,
-      "rating": "6.63",
-      "minutes": 622,
+      "rating": "6.77",
+      "minutes": 628,
       "appearances": 20
     },
     {
@@ -107,8 +107,8 @@
       "leagueCode": "ELC",
       "goals": 2,
       "assists": 3,
-      "rating": "6.45",
-      "minutes": 1253,
+      "rating": "6.74",
+      "minutes": 1248,
       "appearances": 19
     },
     {
@@ -118,8 +118,8 @@
       "leagueCode": "ELC",
       "goals": 1,
       "assists": 2,
-      "rating": "6.59",
-      "minutes": 372,
+      "rating": "6.63",
+      "minutes": 379,
       "appearances": 14
     },
     {
@@ -129,8 +129,8 @@
       "leagueCode": "ELC",
       "goals": 0,
       "assists": 2,
-      "rating": "6.54",
-      "minutes": 1981,
+      "rating": "6.86",
+      "minutes": 1976,
       "appearances": 24
     },
     {
@@ -140,7 +140,7 @@
       "leagueCode": "ELC",
       "goals": 5,
       "assists": 1,
-      "rating": "6.68",
+      "rating": "6.83",
       "minutes": 1624,
       "appearances": 23
     },
@@ -151,8 +151,8 @@
       "leagueCode": "OTHER",
       "goals": 3,
       "assists": 0,
-      "rating": "6.80",
-      "minutes": 513,
+      "rating": "6.75",
+      "minutes": 519,
       "appearances": 14
     },
     {
@@ -162,8 +162,8 @@
       "leagueCode": "BSA",
       "goals": 0,
       "assists": 0,
-      "rating": "6.64",
-      "minutes": 2085,
+      "rating": "6.75",
+      "minutes": 2070,
       "appearances": 23
     },
     {
@@ -173,8 +173,8 @@
       "leagueCode": "BSA",
       "goals": 0,
       "assists": 0,
-      "rating": "6.56",
-      "minutes": 1109,
+      "rating": "6.53",
+      "minutes": 1094,
       "appearances": 22
     },
     {
@@ -184,8 +184,8 @@
       "leagueCode": "BSA",
       "goals": 3,
       "assists": 3,
-      "rating": "7.07",
-      "minutes": 1509,
+      "rating": "7.14",
+      "minutes": 1494,
       "appearances": 22
     },
     {
@@ -194,9 +194,9 @@
       "league": "Jupiler Pro League",
       "leagueCode": "BSA",
       "goals": 2,
-      "assists": 2,
-      "rating": "6.90",
-      "minutes": 772,
+      "assists": 3,
+      "rating": "6.95",
+      "minutes": 757,
       "appearances": 22
     },
     {
@@ -206,8 +206,8 @@
       "leagueCode": "BSA",
       "goals": 2,
       "assists": 1,
-      "rating": "6.35",
-      "minutes": 619,
+      "rating": "6.48",
+      "minutes": 613,
       "appearances": 22
     },
     {
@@ -217,8 +217,8 @@
       "leagueCode": "BSA",
       "goals": 2,
       "assists": 0,
-      "rating": "6.90",
-      "minutes": 1441,
+      "rating": "6.93",
+      "minutes": 1435,
       "appearances": 22
     },
     {
@@ -228,7 +228,7 @@
       "leagueCode": "BSA",
       "goals": 1,
       "assists": 0,
-      "rating": "6.68",
+      "rating": "6.69",
       "minutes": 464,
       "appearances": 22
     },
@@ -239,7 +239,7 @@
       "leagueCode": "BSA",
       "goals": 0,
       "assists": 0,
-      "rating": "6.62",
+      "rating": "6.66",
       "minutes": 1253,
       "appearances": 15
     },
@@ -250,7 +250,7 @@
       "leagueCode": "BSA",
       "goals": 2,
       "assists": 4,
-      "rating": "6.58",
+      "rating": "6.65",
       "minutes": 1069,
       "appearances": 15
     },
@@ -261,7 +261,7 @@
       "leagueCode": "BSA",
       "goals": 6,
       "assists": 2,
-      "rating": "7.17",
+      "rating": "7.29",
       "minutes": 1126,
       "appearances": 15
     },
@@ -272,7 +272,7 @@
       "leagueCode": "BSA",
       "goals": 0,
       "assists": 1,
-      "rating": "7.12",
+      "rating": "7.15",
       "minutes": 1001,
       "appearances": 19
     },
@@ -283,9 +283,9 @@
       "leagueCode": "OTHER",
       "goals": 0,
       "assists": 0,
-      "rating": "6.72",
-      "minutes": 735,
-      "appearances": 11
+      "rating": "6.67",
+      "minutes": 976,
+      "appearances": 14
     },
     {
       "name": "古川陽介",
@@ -296,7 +296,7 @@
       "assists": 0,
       "rating": "6.60",
       "minutes": 156,
-      "appearances": 9
+      "appearances": 11
     },
     {
       "name": "関根大輝",
@@ -305,9 +305,9 @@
       "leagueCode": "OTHER",
       "goals": 1,
       "assists": 1,
-      "rating": "6.57",
-      "minutes": 1649,
-      "appearances": 18
+      "rating": "6.79",
+      "minutes": 1739,
+      "appearances": 19
     },
     {
       "name": "福井太智",
@@ -316,7 +316,7 @@
       "leagueCode": "PPL",
       "goals": 1,
       "assists": 0,
-      "rating": "6.97",
+      "rating": "7.01",
       "minutes": 1265,
       "appearances": 15
     },
@@ -327,7 +327,7 @@
       "leagueCode": "DED",
       "goals": 1,
       "assists": 3,
-      "rating": "6.56",
+      "rating": "6.84",
       "minutes": 805,
       "appearances": 11
     },
@@ -338,8 +338,8 @@
       "leagueCode": "FL1",
       "goals": 11,
       "assists": 1,
-      "rating": "7.08",
-      "minutes": 1175,
+      "rating": "7.05",
+      "minutes": 1170,
       "appearances": 17
     },
     {
@@ -349,8 +349,8 @@
       "leagueCode": "OTHER",
       "goals": 1,
       "assists": 0,
-      "rating": "6.67",
-      "minutes": 925,
+      "rating": "6.59",
+      "minutes": 921,
       "appearances": 15
     },
     {
@@ -360,7 +360,7 @@
       "leagueCode": "OTHER",
       "goals": 1,
       "assists": 0,
-      "rating": "6.50",
+      "rating": "6.92",
       "minutes": 1182,
       "appearances": 16
     },
@@ -371,9 +371,20 @@
       "leagueCode": "OTHER",
       "goals": 2,
       "assists": 1,
-      "rating": "6.75",
-      "minutes": 461,
+      "rating": "6.82",
+      "minutes": 467,
       "appearances": 17
+    },
+    {
+      "name": "アペルカンプ真大",
+      "team": "SpVgg Greuther Fürth",
+      "league": "2. Bundesliga",
+      "leagueCode": "OTHER",
+      "goals": 0,
+      "assists": 0,
+      "rating": "6.73",
+      "minutes": 862,
+      "appearances": 14
     },
     {
       "name": "旗手怜央",
@@ -382,7 +393,7 @@
       "leagueCode": "ELC",
       "goals": 2,
       "assists": 3,
-      "rating": "6.36",
+      "rating": "6.68",
       "minutes": 1165,
       "appearances": 20
     },
@@ -394,7 +405,18 @@
       "goals": 2,
       "assists": 7,
       "rating": "7.16",
-      "minutes": 1130,
+      "minutes": 1140,
+      "appearances": 15
+    },
+    {
+      "name": "横山歩夢",
+      "team": "Genk",
+      "league": "Jupiler Pro League",
+      "leagueCode": "BSA",
+      "goals": 1,
+      "assists": 2,
+      "rating": "6.82",
+      "minutes": 478,
       "appearances": 15
     },
     {
@@ -404,8 +426,8 @@
       "leagueCode": "BSA",
       "goals": 0,
       "assists": 1,
-      "rating": "7.05",
-      "minutes": 1339,
+      "rating": "7.17",
+      "minutes": 1350,
       "appearances": 15
     },
     {
@@ -415,8 +437,8 @@
       "leagueCode": "BSA",
       "goals": 0,
       "assists": 0,
-      "rating": "6.63",
-      "minutes": 973,
+      "rating": "6.72",
+      "minutes": 984,
       "appearances": 15
     },
     {
@@ -426,9 +448,9 @@
       "leagueCode": "OTHER",
       "goals": 0,
       "assists": 0,
-      "rating": "6.39",
-      "minutes": 573,
-      "appearances": 13
+      "rating": "6.55",
+      "minutes": 633,
+      "appearances": 17
     },
     {
       "name": "荻原拓也",
@@ -437,9 +459,9 @@
       "leagueCode": "BSA",
       "goals": 0,
       "assists": 0,
-      "rating": "6.37",
-      "minutes": 302,
-      "appearances": 10
+      "rating": "6.49",
+      "minutes": 386,
+      "appearances": 12
     },
     {
       "name": "山田新",
@@ -448,9 +470,9 @@
       "leagueCode": "BSA",
       "goals": 0,
       "assists": 0,
-      "rating": "6.43",
+      "rating": "6.37",
       "minutes": 244,
-      "appearances": 13
+      "appearances": 14
     },
     {
       "name": "横田大祐",
@@ -475,48 +497,26 @@
       "appearances": 13
     },
     {
-      "name": "喜多壱也",
-      "team": "Real Sociedad II",
-      "league": "Segunda División",
-      "leagueCode": "OTHER",
-      "goals": 1,
-      "assists": 0,
-      "rating": "6.68",
-      "minutes": 1404,
-      "appearances": 17
-    },
-    {
-      "name": "藤本寛也",
-      "team": "Sheffield Utd",
-      "league": "Championship",
-      "leagueCode": "ELC",
-      "goals": 0,
-      "assists": 0,
-      "rating": "6.30",
-      "minutes": 61,
-      "appearances": 7
-    },
-    {
-      "name": "横山歩夢",
-      "team": "Genk",
-      "league": "Jupiler Pro League",
-      "leagueCode": "BSA",
-      "goals": 0,
-      "assists": 2,
-      "rating": "6.63",
-      "minutes": 320,
-      "appearances": 12
-    },
-    {
-      "name": "アペルカンプ真大",
-      "team": "SpVgg Greuther Fürth",
+      "name": "高橋仁胡",
+      "team": "Holstein Kiel",
       "league": "2. Bundesliga",
       "leagueCode": "OTHER",
       "goals": 0,
       "assists": 0,
-      "rating": "6.80",
-      "minutes": 613,
-      "appearances": 11
+      "rating": "6.31",
+      "minutes": 56,
+      "appearances": 9
+    },
+    {
+      "name": "喜多壱也",
+      "team": "Real Sociedad II",
+      "league": "La Liga",
+      "leagueCode": "PD",
+      "goals": 1,
+      "assists": 0,
+      "rating": "6.67",
+      "minutes": 1404,
+      "appearances": 18
     },
     {
       "name": "佐野航大",
@@ -525,7 +525,7 @@
       "leagueCode": "DED",
       "goals": 3,
       "assists": 1,
-      "rating": "6.90",
+      "rating": "7.13",
       "minutes": 1900,
       "appearances": 23
     },
@@ -535,9 +535,9 @@
       "league": "Eredivisie",
       "leagueCode": "DED",
       "goals": 0,
-      "assists": 0,
-      "rating": "6.64",
-      "minutes": 1178,
+      "assists": 1,
+      "rating": "6.73",
+      "minutes": 1174,
       "appearances": 22
     },
     {
@@ -547,9 +547,9 @@
       "leagueCode": "BL1",
       "goals": 1,
       "assists": 0,
-      "rating": "6.28",
-      "minutes": 570,
-      "appearances": 13
+      "rating": "6.38",
+      "minutes": 609,
+      "appearances": 14
     },
     {
       "name": "宮代大聖",
@@ -558,8 +558,8 @@
       "leagueCode": "OTHER",
       "goals": 5,
       "assists": 2,
-      "rating": "6.79",
-      "minutes": 1307,
+      "rating": "7.01",
+      "minutes": 1300,
       "appearances": 16
     },
     {
@@ -569,7 +569,7 @@
       "leagueCode": "BL1",
       "goals": 8,
       "assists": 1,
-      "rating": "6.92",
+      "rating": "6.99",
       "minutes": 1701,
       "appearances": 24
     },
@@ -580,8 +580,8 @@
       "leagueCode": "BL1",
       "goals": 6,
       "assists": 0,
-      "rating": "6.81",
-      "minutes": 409,
+      "rating": "6.83",
+      "minutes": 421,
       "appearances": 25
     },
     {
@@ -591,8 +591,8 @@
       "leagueCode": "PL",
       "goals": 3,
       "assists": 0,
-      "rating": "6.50",
-      "minutes": 991,
+      "rating": "6.89",
+      "minutes": 980,
       "appearances": 18
     },
     {
@@ -600,10 +600,10 @@
       "team": "Real Sociedad",
       "league": "La Liga",
       "leagueCode": "PD",
-      "goals": 3,
+      "goals": 2,
       "assists": 2,
-      "rating": "6.75",
-      "minutes": 812,
+      "rating": "6.78",
+      "minutes": 811,
       "appearances": 25
     },
     {
@@ -611,11 +611,11 @@
       "team": "Karlsruher SC",
       "league": "DFB Pokal",
       "leagueCode": "OTHER",
-      "goals": 3,
+      "goals": 4,
       "assists": 2,
-      "rating": "6.68",
-      "minutes": 1242,
-      "appearances": 15
+      "rating": "6.82",
+      "minutes": 1287,
+      "appearances": 16
     },
     {
       "name": "鎌田大地",
@@ -624,8 +624,8 @@
       "leagueCode": "PL",
       "goals": 4,
       "assists": 3,
-      "rating": "6.68",
-      "minutes": 1862,
+      "rating": "6.97",
+      "minutes": 1856,
       "appearances": 25
     },
     {
@@ -635,7 +635,7 @@
       "leagueCode": "PL",
       "goals": 0,
       "assists": 0,
-      "rating": "6.50",
+      "rating": "6.46",
       "minutes": 338,
       "appearances": 9
     },
@@ -646,7 +646,7 @@
       "leagueCode": "PL",
       "goals": 1,
       "assists": 0,
-      "rating": "6.31",
+      "rating": "6.39",
       "minutes": 669,
       "appearances": 18
     },
@@ -657,7 +657,7 @@
       "leagueCode": "PL",
       "goals": 0,
       "assists": 1,
-      "rating": "6.47",
+      "rating": "6.72",
       "minutes": 1151,
       "appearances": 18
     },
@@ -668,8 +668,8 @@
       "leagueCode": "PD",
       "goals": 0,
       "assists": 0,
-      "rating": "6.43",
-      "minutes": 418,
+      "rating": "6.54",
+      "minutes": 411,
       "appearances": 15
     },
     {
@@ -679,31 +679,9 @@
       "leagueCode": "BL1",
       "goals": 1,
       "assists": 0,
-      "rating": "6.55",
+      "rating": "6.68",
       "minutes": 430,
       "appearances": 24
-    },
-    {
-      "name": "高橋仁胡",
-      "team": "Holstein Kiel",
-      "league": "DFB Pokal",
-      "leagueCode": "OTHER",
-      "goals": 0,
-      "assists": 0,
-      "rating": "6.26",
-      "minutes": 56,
-      "appearances": 8
-    },
-    {
-      "name": "橋岡大樹",
-      "team": "Borussia Mönchengladbach",
-      "league": "Bundesliga",
-      "leagueCode": "BL1",
-      "goals": 1,
-      "assists": 0,
-      "rating": "6.14",
-      "minutes": 470,
-      "appearances": 7
     },
     {
       "name": "町野修斗",
@@ -712,9 +690,20 @@
       "leagueCode": "BL1",
       "goals": 2,
       "assists": 1,
-      "rating": "6.64",
-      "minutes": 843,
+      "rating": "6.54",
+      "minutes": 852,
       "appearances": 17
+    },
+    {
+      "name": "橋岡大樹",
+      "team": "Borussia Mönchengladbach",
+      "league": "Bundesliga",
+      "leagueCode": "BL1",
+      "goals": 1,
+      "assists": 0,
+      "rating": "6.79",
+      "minutes": 470,
+      "appearances": 7
     },
     {
       "name": "瀬古歩夢",
@@ -723,7 +712,7 @@
       "leagueCode": "FL1",
       "goals": 0,
       "assists": 1,
-      "rating": "6.58",
+      "rating": "6.63",
       "minutes": 1114,
       "appearances": 13
     },
@@ -734,7 +723,7 @@
       "leagueCode": "FL1",
       "goals": 1,
       "assists": 1,
-      "rating": "6.53",
+      "rating": "6.77",
       "minutes": 578,
       "appearances": 12
     },
@@ -745,8 +734,8 @@
       "leagueCode": "FL1",
       "goals": 1,
       "assists": 3,
-      "rating": "6.70",
-      "minutes": 599,
+      "rating": "6.72",
+      "minutes": 605,
       "appearances": 15
     },
     {
@@ -767,7 +756,7 @@
       "leagueCode": "BL1",
       "goals": 0,
       "assists": 2,
-      "rating": "6.61",
+      "rating": "6.84",
       "minutes": 1325,
       "appearances": 15
     },
@@ -789,8 +778,8 @@
       "leagueCode": "PL",
       "goals": 0,
       "assists": 0,
-      "rating": "6.85",
-      "minutes": 1945,
+      "rating": "7.08",
+      "minutes": 1935,
       "appearances": 24
     },
     {
@@ -800,7 +789,7 @@
       "leagueCode": "BL1",
       "goals": 0,
       "assists": 0,
-      "rating": "6.47",
+      "rating": "6.73",
       "minutes": 865,
       "appearances": 14
     },
@@ -811,9 +800,9 @@
       "leagueCode": "PL",
       "goals": 0,
       "assists": 0,
-      "rating": "6.31",
-      "minutes": 92,
-      "appearances": 5
+      "rating": "6.82",
+      "minutes": 137,
+      "appearances": 6
     },
     {
       "name": "小杉啓太",
@@ -833,8 +822,8 @@
       "leagueCode": "BSA",
       "goals": 0,
       "assists": 1,
-      "rating": "6.22",
-      "minutes": 162,
+      "rating": "6.32",
+      "minutes": 163,
       "appearances": 11
     },
     {
@@ -844,7 +833,7 @@
       "leagueCode": "BL1",
       "goals": 0,
       "assists": 1,
-      "rating": "6.71",
+      "rating": "6.77",
       "minutes": 986,
       "appearances": 13
     },
@@ -853,11 +842,11 @@
       "team": "Bolton",
       "league": "Championship",
       "leagueCode": "ELC",
-      "goals": 2,
-      "assists": 0,
-      "rating": "6.60",
-      "minutes": 541,
-      "appearances": 13
+      "goals": 3,
+      "assists": 1,
+      "rating": "6.74",
+      "minutes": 672,
+      "appearances": 17
     },
     {
       "name": "町田浩樹",
@@ -866,7 +855,7 @@
       "leagueCode": "BL1",
       "goals": 1,
       "assists": 0,
-      "rating": "6.63",
+      "rating": "6.98",
       "minutes": 1516,
       "appearances": 19
     },
@@ -877,7 +866,7 @@
       "leagueCode": "BSA",
       "goals": 0,
       "assists": 0,
-      "rating": "6.46",
+      "rating": "6.49",
       "minutes": 528,
       "appearances": 15
     },
@@ -888,8 +877,8 @@
       "leagueCode": "SA1",
       "goals": 0,
       "assists": 0,
-      "rating": "6.49",
-      "minutes": 372,
+      "rating": "6.64",
+      "minutes": 366,
       "appearances": 13
     },
     {
@@ -899,7 +888,7 @@
       "leagueCode": "FL1",
       "goals": 3,
       "assists": 3,
-      "rating": "6.94",
+      "rating": "7.12",
       "minutes": 1087,
       "appearances": 17
     },
@@ -910,7 +899,7 @@
       "leagueCode": "FL1",
       "goals": 0,
       "assists": 1,
-      "rating": "6.30",
+      "rating": "6.51",
       "minutes": 681,
       "appearances": 16
     },
@@ -921,7 +910,7 @@
       "leagueCode": "BL1",
       "goals": 0,
       "assists": 2,
-      "rating": "6.23",
+      "rating": "6.46",
       "minutes": 919,
       "appearances": 12
     },
@@ -932,7 +921,7 @@
       "leagueCode": "BL1",
       "goals": 0,
       "assists": 1,
-      "rating": "6.41",
+      "rating": "6.69",
       "minutes": 119,
       "appearances": 15
     },

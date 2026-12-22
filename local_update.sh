@@ -39,6 +39,8 @@ node fetch_data.js || echo "[Warn] データ取得の一部に失敗しました
 node refetch_stats.js || echo "[Warn] 成績の取り直しに失敗しました"
 # 今季残りの日程：有料版の期間（〜2027-01-16）は、日本人のいるチームごとの全試合を毎朝取り直す（約55回。無料版に戻ると何もしない）
 node fetch_season_data.js schedule || echo "[Warn] 今季の日程の取得に失敗しました"
+# けが・離脱の記録（選手ページの「けが・離脱の状況」）：有料版の間は毎朝、全員分を取り直す（約90回。無料版に戻ると何もしない。2026-12-22〜）
+node fetch_season_data.js sidelined || echo "[Warn] けがの記録の取得に失敗しました"
 # 取った日程と前日〜翌日の試合から、これからの日程 public/data/schedule/upcoming.json を作る（API は使わない）
 node build_schedule.js || echo "[Warn] 日程のまとめに失敗しました"
 # 無料中継をサッカーキングの放送予定のページから取り込む（broadcasts.json の byMatch。2026-12-19〜）
@@ -48,6 +50,10 @@ node fetch_free_broadcasts.js || echo "[Warn] 無料中継の取り込みに失�
 node update_standings.js || echo "[Warn] 順位表の計算に失敗しました"
 # YouTube の公式チャンネル（DAZN・WOWOW・U-NEXT）の、日本人選手の動画（public/data/videos.json。RSS だけでキー不要。2026-12-17〜）
 node fetch_videos.js || echo "[Warn] 動画の取得に失敗しました"
+
+# 週間ベスト11（public/data/best11/）：火曜の朝に、その週の号を作る（もう出ていれば何もしない。火曜に作れなかったら次の朝に作る。API は使わない。2026-12-22〜）
+# 前は GitHub Actions の定時実行だったが、半日ほど遅れて火曜の朝に出ていなかった
+node generate_best11.js || echo "[Warn] 週間ベスト11の作成に失敗しました"
 
 # 6. Web版SEO用のHTMLファイルを自動生成
 # 選手ごとのページ（public/player/）・リーグ別ページ（public/league/）・今週の試合日程（public/schedule/）と sitemap_players.xml
@@ -63,7 +69,7 @@ node check_font_chars.js || echo "[Warn] フォントの文字チェックに失
 node check_dictionary.js || echo "[Warn] 選手辞書の点検に失敗しました"
 
 # 7. GitHubへのプッシュ処理 (public/index_web.html を追加)
-git add public/data/matches/ public/data/schedule/ public/schedule/ public/team/ public/watch/ public/about/ public/ranking/ public/europe/ public/results/ public/standings/ public/data/standings/ public/data/players_by_league.json public/data/players_index.json public/data/transfers.json public/data/broadcasts.json public/index_web.html public/transfer_web.html public/player/ public/league/ public/sitemap_players.xml public/feed.xml public/data/videos.json public/archive/ public/sitemap.xml
+git add public/data/matches/ public/data/best11/ public/data/schedule/ public/schedule/ public/team/ public/watch/ public/about/ public/ranking/ public/europe/ public/results/ public/standings/ public/data/standings/ public/data/players_by_league.json public/data/players_index.json public/data/transfers.json public/data/broadcasts.json public/index_web.html public/transfer_web.html public/player/ public/league/ public/sitemap_players.xml public/feed.xml public/data/videos.json public/archive/ public/sitemap.xml
 
 # 変更があった場合のみコミットとプッシュを行う
 if ! git diff --staged --quiet; then
