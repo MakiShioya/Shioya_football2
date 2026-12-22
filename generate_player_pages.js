@@ -372,7 +372,7 @@ const STYLE = `
         .pl-sort button.on, .sf-bar button.on, .st-bar a.on { background: var(--chip-bg); color: var(--chip-text); border-color: var(--frame); }`;
 
 // appH1：アプリで出すときの短い題（検索向けの言葉を省く。theme.js が差し替える。2026-12-18 塩谷さんと決めた）
-// iPhone アプリ（App Store）。Web のページに「アプリで開く」の帯（Smart App Banner。iPhone の Safari だけに出る）と、アプリへのリンクを出す（2026-12-23〜）
+// iPhone アプリ（App Store）へのリンク（ページの下）。Safari の「アプリで開く」の帯（Smart App Banner）は、実機で出ず、出ても予定の上に入るので使わない（2026-12-23）
 const APP_STORE_ID = '6767739486';
 const APP_STORE_URL = `https://apps.apple.com/jp/app/id${APP_STORE_ID}`;
 // カレンダー登録（generate_calendars.js が作る public/cal/…ics を購読する。2026-12-23〜）。kind＝'p/<選手番号>' か 'team/<チームのスラッグ>'
@@ -404,7 +404,6 @@ function pageShell({ title, description, canonical, depth, h1, appH1, breadcrumb
     <meta property="og:image" content="${SITE}/ogp.png">
     <meta property="og:site_name" content="しおやフットボール">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="apple-itunes-app" content="app-id=${APP_STORE_ID}, app-argument=${canonical}">
     <script type="application/ld+json">
     ${JSON.stringify(jsonLd)}
     </script>
@@ -420,7 +419,7 @@ function pageShell({ title, description, canonical, depth, h1, appH1, breadcrumb
     <style>${STYLE}
     </style>
     <script src="/ga.js" defer></script>
-    <script src="${up}engage.js?v=2026122301" defer></script>
+    <script src="${up}engage.js?v=2026122303" defer></script>
 </head>
 <body>
     <header class="top-bar">
