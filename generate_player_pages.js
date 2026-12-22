@@ -372,6 +372,20 @@ const STYLE = `
         .pl-sort button.on, .sf-bar button.on, .st-bar a.on { background: var(--chip-bg); color: var(--chip-text); border-color: var(--frame); }`;
 
 // appH1：アプリで出すときの短い題（検索向けの言葉を省く。theme.js が差し替える。2026-12-18 塩谷さんと決めた）
+// iPhone アプリ（App Store）。Web のページに「アプリで開く」の帯（Smart App Banner。iPhone の Safari だけに出る）と、アプリへのリンクを出す（2026-12-23〜）
+const APP_STORE_ID = '6767739486';
+const APP_STORE_URL = `https://apps.apple.com/jp/app/id${APP_STORE_ID}`;
+// カレンダー登録（generate_calendars.js が作る public/cal/…ics を購読する。2026-12-23〜）。kind＝'p/<選手番号>' か 'team/<チームのスラッグ>'
+// Google の住所（render?cid=webcal://…）は Google の文書に無い形（広く使われている。変わったら直す）
+function calButtons(kind, name) {
+    const ics = `football.shioya-soft.com/cal/${kind}.ics`;
+    return `
+            <div class="cal-btns web-only">
+                <a href="webcal://${ics}" data-cal="apple" data-cal-name="${esc(name)}">カレンダーに登録（iPhone・Mac）</a>
+                <a href="https://calendar.google.com/calendar/render?cid=webcal://${ics}" target="_blank" rel="noopener" data-cal="google" data-cal-name="${esc(name)}">Google カレンダーに登録</a>
+            </div>
+            <div class="pp-note web-only">登録すると、これからの試合がカレンダーに入ります。試合の時刻が変わったときも、カレンダーの方が自動で直ります（反映まで半日〜1日ほど）。</div>`;
+}
 function pageShell({ title, description, canonical, depth, h1, appH1, breadcrumbHtml, jsonLd, body, noindex = false }) {
     const up = '../'.repeat(depth);
     return `<!DOCTYPE html>
@@ -390,6 +404,7 @@ function pageShell({ title, description, canonical, depth, h1, appH1, breadcrumb
     <meta property="og:image" content="${SITE}/ogp.png">
     <meta property="og:site_name" content="しおやフットボール">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="apple-itunes-app" content="app-id=${APP_STORE_ID}, app-argument=${canonical}">
     <script type="application/ld+json">
     ${JSON.stringify(jsonLd)}
     </script>
@@ -405,6 +420,7 @@ function pageShell({ title, description, canonical, depth, h1, appH1, breadcrumb
     <style>${STYLE}
     </style>
     <script src="/ga.js" defer></script>
+    <script src="${up}engage.js?v=2026122301" defer></script>
 </head>
 <body>
     <header class="top-bar">
@@ -414,7 +430,7 @@ function pageShell({ title, description, canonical, depth, h1, appH1, breadcrumb
     <main class="pp-wrap">
 ${body}
         <div class="pp-back web-only"><a href="${up}index.html">今日の日本人選手の試合日程を見る</a></div>
-        <div class="pp-note web-only"><a href="${up}results/">直近1週間の結果</a> ／ <a href="${up}standings/">順位表</a> ／ <a href="${up}europe/">CL・ELの日本人</a> ／ <a href="${up}ranking/">得点ランキング</a> ／ <a href="${up}about/">このサイトについて</a> ／ <a href="${up}watch/">日本で観る方法</a> ／ 運営：<a href="https://shioya-soft.com/">しおやソフト</a></div>
+        <div class="pp-note web-only"><a href="${up}results/">直近1週間の結果</a> ／ <a href="${up}standings/">順位表</a> ／ <a href="${up}europe/">CL・ELの日本人</a> ／ <a href="${up}ranking/">得点ランキング</a> ／ <a href="${up}about/">このサイトについて</a> ／ <a href="${up}watch/">日本で観る方法</a> ／ <a href="${APP_STORE_URL}" data-app-link="footer" rel="noopener">iPhone アプリ</a> ／ 運営：<a href="https://shioya-soft.com/">しおやソフト</a></div>
     </main>
     <!-- 下部メニュー（ほかのページと同じ） -->
     <div class="bottom-menu">
@@ -645,13 +661,15 @@ function playerPage(p) {
     const body = `
         <section class="pp-card pp-profile">
             <div class="pp-name">${esc(p.full)}</div>
+            <button type="button" class="follow-btn" data-follow="${esc(p.full)}" hidden>フォローする</button>
+            <div class="follow-note">フォローした選手の次の試合が、選手一覧のページにまとめて出ます（ログインは要りません）。</div>
             <div class="pp-sub"><a href="../../team/${teamSlug(p.team)}/">${esc(tJP)}</a>${lgJP ? ' ／ ' + (LEAGUE_PAGES[p.league] ? `<a href="../../league/${LEAGUE_PAGES[p.league].slug}/">${esc(lgJP)}</a>` : esc(lgJP)) : ''}</div>${rankLineHtml(p.team, p.league)}${profileHtml}
             <p class="pp-lead web-only">${PARTIAL_RECORDS.includes(p.full) ? `${SEASON_LABEL}シーズンの途中までの出場記録を取り込み中です。下の成績は一部の試合だけの合計です。` : lead}${latestSentence(p) ? ' ' + esc(latestSentence(p)) : ''}${nextSentence(p) ? ' ' + esc(nextSentence(p)) : ''}${lastSentence ? ' ' + esc(lastSentence) : ''}</p>
         </section>
 
         <section class="pp-card">
             <h2>${esc(p.short)}の次の試合（日本時間）</h2>${upcomingHtml}${p.upcoming.slice(0, NEXT_DETAIL).some(m => m.tentative) ? `
-            <div class="pp-note">${TENTATIVE_NOTE}</div>` : ''}
+            <div class="pp-note">${TENTATIVE_NOTE}</div>` : ''}${p.id && p.upcoming.length ? calButtons(`p/${p.id}`, p.full) : ''}
             <div class="pp-note web-only"><a href="../../schedule/">海外日本人選手の今週の試合日程（全選手）</a></div>
         </section>
 ${restHtml}
@@ -726,7 +744,7 @@ function indexPage() {
         const T = p.total, key = Object.entries(dict[p.team] || {}).find(([, v]) => v.full === p.full)?.[0] || '';
         const search = [p.full, p.short, p.last?.roman || '', key, teamJP(p.team), p.team, lgShort(p), readingOf({ full: p.full, first: p.last?.first, last: p.last?.family, key }).replace(/ /g, '')].join(' ').toLowerCase();
         return `
-                    <tr class="pl-row" data-lg="${p.league || 'other'}" data-s="${esc(search)}" data-ga="${T.goals + T.assists}" data-g="${T.goals}" data-a="${T.assists}" data-m="${T.minutes}" data-p="${T.apps}" data-age="${ageOf(p)}"><td class="pl"><a class="jp" href="${encodeURIComponent(p.full)}/">${esc(p.full)}</a><br><span>${esc(teamJP(p.team))}・${esc(lgShort(p))}</span></td><td>${T.apps}</td><td>${T.goals}</td><td>${T.assists}</td><td>${T.minutes}</td><td>${ageOf(p)}</td></tr>`;
+                    <tr class="pl-row" data-lg="${p.league || 'other'}" data-s="${esc(search)}" data-ga="${T.goals + T.assists}" data-g="${T.goals}" data-a="${T.assists}" data-m="${T.minutes}" data-p="${T.apps}" data-age="${ageOf(p)}"><td class="pl"><button type="button" class="follow-mini" data-follow="${esc(p.full)}" hidden></button><a class="jp" href="${encodeURIComponent(p.full)}/">${esc(p.full)}</a><br><span>${esc(teamJP(p.team))}・${esc(lgShort(p))}</span></td><td>${T.apps}</td><td>${T.goals}</td><td>${T.assists}</td><td>${T.minutes}</td><td>${ageOf(p)}</td></tr>`;
     }).join('');
     const tableHtml = `
         <style>
@@ -788,6 +806,8 @@ function indexPage() {
     </script>`;
     const body = `
         <!-- 選手一覧の上の説明文は無し（2026-12-18 塩谷さん「全部いらない」） -->
+        <!-- フォロー中の選手の次の試合（engage.js が描く。フォローが無ければ短い案内だけ。2026-12-23〜） -->
+        <div id="follow-box" hidden></div>
 ${tableHtml}
         <section class="pp-card web-only">
             <h2>リーグ別の日本人選手</h2>
@@ -1372,7 +1392,7 @@ function teamPage(team) {
         </section>
 
         <section class="pp-card">
-            <h2>${esc(tJP)}の次の試合（日本時間）</h2>${upcomingHtml}
+            <h2>${esc(tJP)}の次の試合（日本時間）</h2>${upcomingHtml}${calButtons(`team/${teamSlug(team)}`, tJP)}
             <div class="pp-note web-only"><a href="../../schedule/">海外日本人選手の今週の試合日程（全チーム）</a></div>
         </section>
 ${tb.length ? `
@@ -1967,6 +1987,18 @@ const idxChanged = writeIfChanged(path.join(PLAYER_DIR, 'index.html'), indexPage
     const other = players.filter(x => x.lg === 'other').length;
     if (other) leagues.push(['other', 'その他', other]);
     writeIfChanged(path.join(PUBLIC_DIR, 'data', 'players_index.json'), JSON.stringify({ leagues, players }));
+    // フォロー中の選手の欄（engage.js）が読む、選手ごとの次の試合（3つまで）。日時は画面と同じ書き方（朝6時前は前日の 24 時台）
+    const follow = {};
+    for (const p of built) {
+        follow[p.full] = {
+            team: teamJP(p.team),
+            next: p.upcoming.slice(0, 3).map(m => {
+                const t = mjst(m.utcDate), home = m.homeTeam.name === p.team;
+                return { utc: m.utcDate, ymd: t.ymd, label: t.label, time: t.time, opp: teamJP(home ? m.awayTeam.name : m.homeTeam.name), home, comp: compJP(m.competition?.code, m.competition?.name), ...(m.tentative ? { tentative: true } : {}) };
+            })
+        };
+    }
+    writeIfChanged(path.join(PUBLIC_DIR, 'data', 'follow.json'), JSON.stringify({ players: follow }));
 })();
 const idxLoc = `${SITE}/player/`;
 sitemapEntries.unshift({ loc: idxLoc, lastmod: idxChanged || !prevLastmod[idxLoc] ? today : prevLastmod[idxLoc] });

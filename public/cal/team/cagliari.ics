@@ -1,0 +1,379 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Shioya Soft//Shioya Football//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:カリアリの試合日程
+X-WR-CALDESC:カリアリのこれからの試合（しおやフットボ
+ ール）。時刻が変わると自動で直ります。
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:fixture-1550249@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270102T113000Z
+DTEND:20270102T133000Z
+SUMMARY:カリアリ vs ジェノア（セリエA）
+DESCRIPTION:日本時間 1/2(土) 20:30\n日本人選手：菅原由勢\n
+ しおやフットボール https://football.shioya-soft.com/
+LOCATION:Unipol Domus\, Cagliari
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:fc6e9526f25e
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1550264@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270107T194500Z
+DTEND:20270107T214500Z
+SUMMARY:ナポリ vs カリアリ（セリエA）
+DESCRIPTION:日本時間 1/7(木) 28:45（8日 午前4:45）\n日本人選
+ 手：菅原由勢\nしおやフットボール https://football.shioya-so
+ ft.com/
+LOCATION:Stadio Diego Armando Maradona\, Naples
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:dba3012bacfa
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1550269@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270111T173000Z
+DTEND:20270111T193000Z
+SUMMARY:カリアリ vs サッスオーロ（セリエA）
+DESCRIPTION:日本時間 1/11(月) 26:30（12日 午前2:30）\n日本人
+ 選手：菅原由勢\nしおやフットボール https://football.shioya
+ -soft.com/
+LOCATION:Unipol Domus\, Cagliari
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:d4dfe092fceb
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1550279@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270117T173000Z
+DTEND:20270117T193000Z
+SUMMARY:（予定）カリアリ vs コモ（セリエA）
+DESCRIPTION:日本時間 1/17(日) 26:30（18日 午前2:30）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：菅原由勢\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Unipol Domus\, Cagliari
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:64a53ef29f57
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1550294@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270124T173000Z
+DTEND:20270124T193000Z
+SUMMARY:（予定）ユヴェントス vs カリアリ（セリエA）
+DESCRIPTION:日本時間 1/24(日) 26:30（25日 午前2:30）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：菅原由勢\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Allianz Stadium\, Turin
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:ff9d01955f6b
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1550299@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270131T173000Z
+DTEND:20270131T193000Z
+SUMMARY:（予定）カリアリ vs パルマ（セリエA）
+DESCRIPTION:日本時間 1/31(日) 26:30（1日 午前2:30）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：菅原由勢\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Unipol Domus\, Cagliari
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:e1cf3629d8e3
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1550312@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270207T173000Z
+DTEND:20270207T193000Z
+SUMMARY:（予定）インテル vs カリアリ（セリエA）
+DESCRIPTION:日本時間 2/7(日) 26:30（8日 午前2:30）　※時刻は
+ 予定です。リーグの発表で変わることがあります\n日本
+ 人選手：菅原由勢\nしおやフットボール https://football.shi
+ oya-soft.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:658d56351d52
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1550319@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270214T173000Z
+DTEND:20270214T193000Z
+SUMMARY:（予定）カリアリ vs ラツィオ（セリエA）
+DESCRIPTION:日本時間 2/14(日) 26:30（15日 午前2:30）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：菅原由勢\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Unipol Domus\, Cagliari
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:094e8810b9ea
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1550336@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270221T173000Z
+DTEND:20270221T193000Z
+SUMMARY:（予定）ヴェネツィア vs カリアリ（セリエA）
+DESCRIPTION:日本時間 2/21(日) 26:30（22日 午前2:30）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：菅原由勢\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Stadio Pierluigi Penzo\, Venice
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:df59ecdeedbe
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1550339@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270228T173000Z
+DTEND:20270228T193000Z
+SUMMARY:（予定）カリアリ vs ウディネーゼ（セリエA）
+DESCRIPTION:日本時間 2/28(日) 26:30（1日 午前2:30）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：菅原由勢\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Unipol Domus\, Cagliari
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:0db42715a847
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1550347@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270307T173000Z
+DTEND:20270307T193000Z
+SUMMARY:（予定）ミラン vs カリアリ（セリエA）
+DESCRIPTION:日本時間 3/7(日) 26:30（8日 午前2:30）　※時刻は
+ 予定です。リーグの発表で変わることがあります\n日本
+ 人選手：菅原由勢\nしおやフットボール https://football.shi
+ oya-soft.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:a1d1f55d62bc
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1550359@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270314T173000Z
+DTEND:20270314T193000Z
+SUMMARY:（予定）カリアリ vs フィオレンティーナ（セリエ
+ A）
+DESCRIPTION:日本時間 3/14(日) 26:30（15日 午前2:30）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：菅原由勢\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Unipol Domus\, Cagliari
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:8bfd491cb417
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1550375@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270321T173000Z
+DTEND:20270321T193000Z
+SUMMARY:（予定）サッスオーロ vs カリアリ（セリエA）
+DESCRIPTION:日本時間 3/21(日) 26:30（22日 午前2:30）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：菅原由勢\nしおやフットボール https://football.
+ shioya-soft.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:69aa2472ed4d
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1550379@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270404T163000Z
+DTEND:20270404T183000Z
+SUMMARY:（予定）カリアリ vs ナポリ（セリエA）
+DESCRIPTION:日本時間 4/4(日) 25:30（5日 午前1:30）　※時刻は
+ 予定です。リーグの発表で変わることがあります\n日本
+ 人選手：菅原由勢\nしおやフットボール https://football.shi
+ oya-soft.com/
+LOCATION:Unipol Domus\, Cagliari
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:6ce41ba2c802
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1550388@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270411T163000Z
+DTEND:20270411T183000Z
+SUMMARY:（予定）カリアリ vs アタランタ（セリエA）
+DESCRIPTION:日本時間 4/11(日) 25:30（12日 午前1:30）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：菅原由勢\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Unipol Domus\, Cagliari
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:89571ecfca53
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1550400@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270418T163000Z
+DTEND:20270418T183000Z
+SUMMARY:（予定）ボローニャ vs カリアリ（セリエA）
+DESCRIPTION:日本時間 4/18(日) 25:30（19日 午前1:30）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：菅原由勢\nしおやフットボール https://football.
+ shioya-soft.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:5cda7ece992a
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1550407@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270425T163000Z
+DTEND:20270425T183000Z
+SUMMARY:（予定）カリアリ vs モンツァ（セリエA）
+DESCRIPTION:日本時間 4/25(日) 25:30（26日 午前1:30）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：菅原由勢\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Unipol Domus\, Cagliari
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:919fce9af949
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1550422@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270502T163000Z
+DTEND:20270502T183000Z
+SUMMARY:（予定）レッチェ vs カリアリ（セリエA）
+DESCRIPTION:日本時間 5/2(日) 25:30（3日 午前1:30）　※時刻は
+ 予定です。リーグの発表で変わることがあります\n日本
+ 人選手：菅原由勢\nしおやフットボール https://football.shi
+ oya-soft.com/
+LOCATION:Stadio Via del Mare\, Lecce
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:7bcafab92466
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1550429@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270509T163000Z
+DTEND:20270509T183000Z
+SUMMARY:（予定）ジェノア vs カリアリ（セリエA）
+DESCRIPTION:日本時間 5/9(日) 25:30（10日 午前1:30）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：菅原由勢\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Stadio Luigi Ferraris\, Genoa
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:920c210a80bf
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1550439@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270516T163000Z
+DTEND:20270516T183000Z
+SUMMARY:（予定）カリアリ vs トリノ（セリエA）
+DESCRIPTION:日本時間 5/16(日) 25:30（17日 午前1:30）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：菅原由勢\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Unipol Domus\, Cagliari
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:188eb72a72fd
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1550450@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270523T163000Z
+DTEND:20270523T183000Z
+SUMMARY:（予定）フロジノーネ vs カリアリ（セリエA）
+DESCRIPTION:日本時間 5/23(日) 25:30（24日 午前1:30）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：菅原由勢\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Stadio Benito Stirpe\, Frosinone
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:879fec4b3413
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1550459@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270530T163000Z
+DTEND:20270530T183000Z
+SUMMARY:（予定）カリアリ vs ローマ（セリエA）
+DESCRIPTION:日本時間 5/30(日) 25:30（31日 午前1:30）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：菅原由勢\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Unipol Domus\, Cagliari
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:227d24c26e6d
+END:VEVENT
+END:VCALENDAR

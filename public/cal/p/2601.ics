@@ -1,0 +1,491 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Shioya Soft//Shioya Football//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:鎌田大地の試合日程
+X-WR-CALDESC:鎌田大地（クリスタル・パレス）のこれから
+ の試合（しおやフットボール）。時刻が変わると自動
+ で直ります。
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:fixture-1557529@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20261227T190000Z
+DTEND:20261227T210000Z
+SUMMARY:クリスタル・パレス vs アーセナル（プレミア）
+DESCRIPTION:日本時間 12/27(日) 28:00（28日 午前4:00）\n日本人
+ 選手：鎌田大地、冨安健洋\nしおやフットボール https://
+ football.shioya-soft.com/
+LOCATION:Selhurst Park\, London
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:448276a93482
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557539@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20261230T193000Z
+DTEND:20261230T213000Z
+SUMMARY:クリスタル・パレス vs ボーンマス（プレミア）
+DESCRIPTION:日本時間 12/30(水) 28:30（31日 午前4:30）\n日本人
+ 選手：鎌田大地、冨安健洋\nしおやフットボール https://
+ football.shioya-soft.com/
+LOCATION:Selhurst Park\, London
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:d9f474028006
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557549@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270102T150000Z
+DTEND:20270102T170000Z
+SUMMARY:ブレントフォード vs クリスタル・パレス（プレミ
+ ア）
+DESCRIPTION:日本時間 1/2(土) 24:00（3日 午前0:00）\n日本人選
+ 手：鎌田大地、冨安健洋\nしおやフットボール https://foo
+ tball.shioya-soft.com/
+LOCATION:Brentford Community Stadium\, London
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:8a3f7c9ed18b
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557559@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270106T193000Z
+DTEND:20270106T213000Z
+SUMMARY:クリスタル・パレス vs チェルシー（プレミア）
+DESCRIPTION:日本時間 1/6(水) 28:30（7日 午前4:30）\n日本人選
+ 手：鎌田大地、冨安健洋\nしおやフットボール https://foo
+ tball.shioya-soft.com/
+LOCATION:Selhurst Park\, London
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:e8c51a96c4b3
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1654636@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270109T174500Z
+DTEND:20270109T194500Z
+SUMMARY:（予定）リーズ vs クリスタル・パレス（FAカップ
+ ）
+DESCRIPTION:日本時間 1/9(土) 26:45（10日 午前2:45）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：田中碧、鎌田大地、冨安健洋\nしおやフット
+ ボール https://football.shioya-soft.com/
+LOCATION:Elland Road\, Leeds
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:a7ea19a2e6c9
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1659626@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270112T194500Z
+DTEND:20270112T214500Z
+SUMMARY:（予定）リヴァプール vs クリスタル・パレス（リ
+ ーグカップ）
+DESCRIPTION:日本時間 1/12(火) 28:45（13日 午前4:45）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：遠藤航、鎌田大地、冨安健洋\nしおやフット
+ ボール https://football.shioya-soft.com/
+LOCATION:Anfield\, Liverpool
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:be61908a170e
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557573@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270116T150000Z
+DTEND:20270116T170000Z
+SUMMARY:（予定）リヴァプール vs クリスタル・パレス（プ
+ レミア）
+DESCRIPTION:日本時間 1/16(土) 24:00（17日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：遠藤航、鎌田大地、冨安健洋\nしおやフット
+ ボール https://football.shioya-soft.com/
+LOCATION:Anfield\, Liverpool
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:d09ed11b2d09
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1636253@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270121T200000Z
+DTEND:20270121T220000Z
+SUMMARY:クリスタル・パレス vs スパルタ・プラハ（EL）
+DESCRIPTION:日本時間 1/21(木) 29:00（22日 午前5:00）\n日本人
+ 選手：鎌田大地、冨安健洋\nしおやフットボール https://
+ football.shioya-soft.com/
+LOCATION:Selhurst Park\, London
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:4ffbb0f60135
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557579@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270123T150000Z
+DTEND:20270123T170000Z
+SUMMARY:（予定）クリスタル・パレス vs トッテナム（プレ
+ ミア）
+DESCRIPTION:日本時間 1/23(土) 24:00（24日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：鎌田大地、冨安健洋\nしおやフットボール ht
+ tps://football.shioya-soft.com/
+LOCATION:Selhurst Park\, London
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:c307d5f7743f
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1636333@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270128T200000Z
+DTEND:20270128T220000Z
+SUMMARY:（予定）ザルツブルク vs クリスタル・パレス（EL
+ ）
+DESCRIPTION:日本時間 1/28(木) 29:00（29日 午前5:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：北野颯太、チェイス・アンリ、鎌田大地、
+ 冨安健洋\nしおやフットボール https://football.shioya-soft.com
+ /
+LOCATION:Red Bull Arena\, Salzburg
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:f7df0643f25a
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557592@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270130T150000Z
+DTEND:20270130T170000Z
+SUMMARY:（予定）ハル・シティ vs クリスタル・パレス（プ
+ レミア）
+DESCRIPTION:日本時間 1/30(土) 24:00（31日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：守田英正、鎌田大地、冨安健洋\nしおやフッ
+ トボール https://football.shioya-soft.com/
+LOCATION:MKM Stadium\, Hull
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:4113c0eb7559
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1659627@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270202T194500Z
+DTEND:20270202T214500Z
+SUMMARY:（予定）クリスタル・パレス vs リヴァプール（リ
+ ーグカップ）
+DESCRIPTION:日本時間 2/2(火) 28:45（3日 午前4:45）　※時刻は
+ 予定です。リーグの発表で変わることがあります\n日本
+ 人選手：鎌田大地、冨安健洋、遠藤航\nしおやフットボ
+ ール https://football.shioya-soft.com/
+LOCATION:Selhurst Park\, London
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:09a8484b1bdd
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557599@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270206T150000Z
+DTEND:20270206T170000Z
+SUMMARY:（予定）クリスタル・パレス vs コヴェントリー（
+ プレミア）
+DESCRIPTION:日本時間 2/6(土) 24:00（7日 午前0:00）　※時刻は
+ 予定です。リーグの発表で変わることがあります\n日本
+ 人選手：鎌田大地、冨安健洋、坂元達裕\nしおやフット
+ ボール https://football.shioya-soft.com/
+LOCATION:Selhurst Park\, London
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:523e0561d91a
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557609@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270210T200000Z
+DTEND:20270210T220000Z
+SUMMARY:（予定）クリスタル・パレス vs ブレントフォード
+ （プレミア）
+DESCRIPTION:日本時間 2/10(水) 29:00（11日 午前5:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：鎌田大地、冨安健洋\nしおやフットボール ht
+ tps://football.shioya-soft.com/
+LOCATION:Selhurst Park\, London
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:72726a49f2a0
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557618@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270220T150000Z
+DTEND:20270220T170000Z
+SUMMARY:（予定）ボーンマス vs クリスタル・パレス（プレ
+ ミア）
+DESCRIPTION:日本時間 2/20(土) 24:00（21日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：鎌田大地、冨安健洋\nしおやフットボール ht
+ tps://football.shioya-soft.com/
+LOCATION:Vitality Stadium\, Bournemouth
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:358613bde3e7
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557629@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270227T150000Z
+DTEND:20270227T170000Z
+SUMMARY:（予定）クリスタル・パレス vs サンダーランド（
+ プレミア）
+DESCRIPTION:日本時間 2/27(土) 24:00（28日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：鎌田大地、冨安健洋\nしおやフットボール ht
+ tps://football.shioya-soft.com/
+LOCATION:Selhurst Park\, London
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:2c130675a0a8
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557637@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270303T200000Z
+DTEND:20270303T220000Z
+SUMMARY:（予定）アーセナル vs クリスタル・パレス（プレ
+ ミア）
+DESCRIPTION:日本時間 3/3(水) 29:00（4日 午前5:00）　※時刻は
+ 予定です。リーグの発表で変わることがあります\n日本
+ 人選手：鎌田大地、冨安健洋\nしおやフットボール https
+ ://football.shioya-soft.com/
+LOCATION:Emirates Stadium\, London
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:063203a1e6a1
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557651@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270313T150000Z
+DTEND:20270313T170000Z
+SUMMARY:（予定）クリスタル・パレス vs フラム（プレミア
+ ）
+DESCRIPTION:日本時間 3/13(土) 24:00（14日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：鎌田大地、冨安健洋\nしおやフットボール ht
+ tps://football.shioya-soft.com/
+LOCATION:Selhurst Park\, London
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:6112f2aa2ac7
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557663@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270320T150000Z
+DTEND:20270320T170000Z
+SUMMARY:（予定）イプスウィッチ vs クリスタル・パレス（
+ プレミア）
+DESCRIPTION:日本時間 3/20(土) 24:00（21日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：前田大然、鎌田大地、冨安健洋\nしおやフッ
+ トボール https://football.shioya-soft.com/
+LOCATION:Portman Road\, Ipswich
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:55204ac088f8
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557671@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270410T140000Z
+DTEND:20270410T160000Z
+SUMMARY:（予定）クリスタル・パレス vs エヴァートン（プ
+ レミア）
+DESCRIPTION:日本時間 4/10(土) 23:00　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：鎌田
+ 大地、冨安健洋\nしおやフットボール https://football.shioya
+ -soft.com/
+LOCATION:Selhurst Park\, London
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:b7025d488048
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557684@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270417T140000Z
+DTEND:20270417T160000Z
+SUMMARY:（予定）マンチェスター・C vs クリスタル・パレ
+ ス（プレミア）
+DESCRIPTION:日本時間 4/17(土) 23:00　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：鎌田
+ 大地、冨安健洋\nしおやフットボール https://football.shioya
+ -soft.com/
+LOCATION:Etihad Stadium\, Manchester
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:05b10737bf72
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557693@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270424T140000Z
+DTEND:20270424T160000Z
+SUMMARY:（予定）マンチェスター・U vs クリスタル・パレ
+ ス（プレミア）
+DESCRIPTION:日本時間 4/24(土) 23:00　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：鎌田
+ 大地、冨安健洋\nしおやフットボール https://football.shioya
+ -soft.com/
+LOCATION:Old Trafford\, Manchester
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:86e944e80606
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557700@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270501T140000Z
+DTEND:20270501T160000Z
+SUMMARY:（予定）クリスタル・パレス vs アストン・ヴィラ
+ （プレミア）
+DESCRIPTION:日本時間 5/1(土) 23:00　※時刻は予定です。リー
+ グの発表で変わることがあります\n日本人選手：鎌田大
+ 地、冨安健洋、鈴木彩艶\nしおやフットボール https://foo
+ tball.shioya-soft.com/
+LOCATION:Selhurst Park\, London
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:4decaa053bae
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557715@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270508T140000Z
+DTEND:20270508T160000Z
+SUMMARY:（予定）N・フォレスト vs クリスタル・パレス（
+ プレミア）
+DESCRIPTION:日本時間 5/8(土) 23:00　※時刻は予定です。リー
+ グの発表で変わることがあります\n日本人選手：鎌田大
+ 地、冨安健洋\nしおやフットボール https://football.shioya-so
+ ft.com/
+LOCATION:City Ground\, Nottingham
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:a30cd5c9a7c2
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557721@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270515T140000Z
+DTEND:20270515T160000Z
+SUMMARY:（予定）クリスタル・パレス vs ブライトン（プレ
+ ミア）
+DESCRIPTION:日本時間 5/15(土) 23:00　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：鎌田
+ 大地、冨安健洋、三笘薫\nしおやフットボール https://foo
+ tball.shioya-soft.com/
+LOCATION:Selhurst Park\, London
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:a84a2eb5dda0
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557734@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270523T140000Z
+DTEND:20270523T160000Z
+SUMMARY:（予定）ニューカッスル vs クリスタル・パレス（
+ プレミア）
+DESCRIPTION:日本時間 5/23(日) 23:00　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：鎌田
+ 大地、冨安健洋\nしおやフットボール https://football.shioya
+ -soft.com/
+LOCATION:St James' Park\, Newcastle
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:178b942f84c2
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557741@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270530T150000Z
+DTEND:20270530T170000Z
+SUMMARY:（予定）クリスタル・パレス vs リーズ（プレミア
+ ）
+DESCRIPTION:日本時間 5/30(日) 24:00（31日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：鎌田大地、冨安健洋、田中碧\nしおやフット
+ ボール https://football.shioya-soft.com/
+LOCATION:Selhurst Park\, London
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:c287bddf26c9
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,359 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Shioya Soft//Shioya Football//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:渡辺剛の試合日程
+X-WR-CALDESC:渡辺剛（フェイエノールト）のこれからの試
+ 合（しおやフットボール）。時刻が変わると自動で直
+ ります。
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:fixture-1552277@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270110T133000Z
+DTEND:20270110T153000Z
+SUMMARY:フェイエノールト vs PSV（オランダ）
+DESCRIPTION:日本時間 1/10(日) 22:30\n日本人選手：渡辺剛、佐
+ 野航大\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:De Kuip\, Rotterdam
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:c5bb3cc593c1
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1659127@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270113T174500Z
+DTEND:20270113T194500Z
+SUMMARY:（予定）アヤックス vs フェイエノールト（KNVBカ
+ ップ）
+DESCRIPTION:日本時間 1/13(水) 26:45（14日 午前2:45）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：渡辺剛\nしおやフットボール https://football.shi
+ oya-soft.com/
+LOCATION:Johan Cruijff Arena\, Amsterdam
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:83c5df050dbe
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1552282@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270116T174500Z
+DTEND:20270116T194500Z
+SUMMARY:エクセルシオール vs フェイエノールト（オランダ
+ ）
+DESCRIPTION:日本時間 1/16(土) 26:45（17日 午前2:45）\n日本人
+ 選手：渡辺剛\nしおやフットボール https://football.shioya-so
+ ft.com/
+LOCATION:Stadion Woudestein\, Rotterdam
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:c868017935f2
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1635668@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270119T174500Z
+DTEND:20270119T194500Z
+SUMMARY:ガラタサライ vs フェイエノールト（CL）
+DESCRIPTION:日本時間 1/19(火) 26:45（20日 午前2:45）\n日本人
+ 選手：渡辺剛\nしおやフットボール https://football.shioya-so
+ ft.com/
+LOCATION:Rams Park\, Istanbul
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:201acefab1ed
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1552291@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270123T174500Z
+DTEND:20270123T194500Z
+SUMMARY:フェイエノールト vs ズヴォレ（オランダ）
+DESCRIPTION:日本時間 1/23(土) 26:45（24日 午前2:45）\n日本人
+ 選手：渡辺剛\nしおやフットボール https://football.shioya-so
+ ft.com/
+LOCATION:De Kuip\, Rotterdam
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:3258da3d3521
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1635664@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270127T200000Z
+DTEND:20270127T220000Z
+SUMMARY:（予定）フェイエノールト vs ライプツィヒ（CL）
+DESCRIPTION:日本時間 1/27(水) 29:00（28日 午前5:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：渡辺剛\nしおやフットボール https://football.shi
+ oya-soft.com/
+LOCATION:De Kuip\, Rotterdam
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:488acc9bd849
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1552297@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270131T133000Z
+DTEND:20270131T153000Z
+SUMMARY:AZ vs フェイエノールト（オランダ）
+DESCRIPTION:日本時間 1/31(日) 22:30\n日本人選手：毎熊晟矢、
+ 市原吏音、渡辺剛\nしおやフットボール https://football.shi
+ oya-soft.com/
+LOCATION:AFAS Stadion\, Alkmaar
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:e49b76b0355a
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1552308@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270213T160000Z
+DTEND:20270213T180000Z
+SUMMARY:（予定）フェイエノールト vs NEC（オランダ）
+DESCRIPTION:日本時間 2/13(土) 25:00（14日 午前1:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：渡辺剛\nしおやフットボール https://football.shi
+ oya-soft.com/
+LOCATION:De Kuip\, Rotterdam
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:a80f40511bb9
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1552317@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270220T160000Z
+DTEND:20270220T180000Z
+SUMMARY:（予定）フェイエノールト vs テルスター（オラン
+ ダ）
+DESCRIPTION:日本時間 2/20(土) 25:00（21日 午前1:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：渡辺剛\nしおやフットボール https://football.shi
+ oya-soft.com/
+LOCATION:De Kuip\, Rotterdam
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:181a498ad968
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1552324@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270227T160000Z
+DTEND:20270227T180000Z
+SUMMARY:（予定）アヤックス vs フェイエノールト（オラン
+ ダ）
+DESCRIPTION:日本時間 2/27(土) 25:00（28日 午前1:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：渡辺剛\nしおやフットボール https://football.shi
+ oya-soft.com/
+LOCATION:Johan Cruijff Arena\, Amsterdam
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:fdfa7969ba3e
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1552334@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270306T160000Z
+DTEND:20270306T180000Z
+SUMMARY:（予定）フェイエノールト vs ヘーレンフェーン（
+ オランダ）
+DESCRIPTION:日本時間 3/6(土) 25:00（7日 午前1:00）　※時刻は
+ 予定です。リーグの発表で変わることがあります\n日本
+ 人選手：渡辺剛\nしおやフットボール https://football.shioya
+ -soft.com/
+LOCATION:De Kuip\, Rotterdam
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:9c9662b53c13
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1552346@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270313T160000Z
+DTEND:20270313T180000Z
+SUMMARY:（予定）ゴー・アヘッド vs フェイエノールト（オ
+ ランダ）
+DESCRIPTION:日本時間 3/13(土) 25:00（14日 午前1:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：渡辺剛\nしおやフットボール https://football.shi
+ oya-soft.com/
+LOCATION:De Adelaarshorst\, Deventer
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:c88909da80fb
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1552353@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270320T160000Z
+DTEND:20270320T180000Z
+SUMMARY:（予定）フェイエノールト vs カンブール（オラン
+ ダ）
+DESCRIPTION:日本時間 3/20(土) 25:00（21日 午前1:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：渡辺剛\nしおやフットボール https://football.shi
+ oya-soft.com/
+LOCATION:De Kuip\, Rotterdam
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:31f065567c29
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1552366@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270403T150000Z
+DTEND:20270403T170000Z
+SUMMARY:（予定）フォルトゥナ vs フェイエノールト（オラ
+ ンダ）
+DESCRIPTION:日本時間 4/3(土) 24:00（4日 午前0:00）　※時刻は
+ 予定です。リーグの発表で変わることがあります\n日本
+ 人選手：渡辺剛\nしおやフットボール https://football.shioya
+ -soft.com/
+LOCATION:Fortuna Sittard Stadion\, Sittard
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:ce4ebb7a9616
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1552370@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270410T150000Z
+DTEND:20270410T170000Z
+SUMMARY:（予定）デン・ハーグ vs フェイエノールト（オラ
+ ンダ）
+DESCRIPTION:日本時間 4/10(土) 24:00（11日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：渡辺剛\nしおやフットボール https://football.shi
+ oya-soft.com/
+LOCATION:WerkTalent Stadion\, Den Haag
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:e32f32323aa1
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1552380@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270424T150000Z
+DTEND:20270424T170000Z
+SUMMARY:（予定）フェイエノールト vs スパルタ（オランダ
+ ）
+DESCRIPTION:日本時間 4/24(土) 24:00（25日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：渡辺剛、三戸舜介\nしおやフットボール https
+ ://football.shioya-soft.com/
+LOCATION:De Kuip\, Rotterdam
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:fb3c6b1325d5
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1552389@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270501T150000Z
+DTEND:20270501T170000Z
+SUMMARY:（予定）フェイエノールト vs ヴィレムII（オラン
+ ダ）
+DESCRIPTION:日本時間 5/1(土) 24:00（2日 午前0:00）　※時刻は
+ 予定です。リーグの発表で変わることがあります\n日本
+ 人選手：渡辺剛\nしおやフットボール https://football.shioya
+ -soft.com/
+LOCATION:De Kuip\, Rotterdam
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:768e8c48d315
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1552402@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270508T150000Z
+DTEND:20270508T170000Z
+SUMMARY:（予定）ユトレヒト vs フェイエノールト（オラン
+ ダ）
+DESCRIPTION:日本時間 5/8(土) 24:00（9日 午前0:00）　※時刻は
+ 予定です。リーグの発表で変わることがあります\n日本
+ 人選手：渡辺剛\nしおやフットボール https://football.shioya
+ -soft.com/
+LOCATION:Stadion Galgenwaard\, Utrecht
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:5a8b499f19f7
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1552412@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270516T123000Z
+DTEND:20270516T143000Z
+SUMMARY:（予定）トゥウェンテ vs フェイエノールト（オラ
+ ンダ）
+DESCRIPTION:日本時間 5/16(日) 21:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：渡辺
+ 剛\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:De Grolsch Veste\, Enschede
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:e732d6f56fa2
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1552416@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270523T123000Z
+DTEND:20270523T143000Z
+SUMMARY:（予定）フェイエノールト vs フローニンゲン（オ
+ ランダ）
+DESCRIPTION:日本時間 5/23(日) 21:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：渡辺
+ 剛\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:De Kuip\, Rotterdam
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:61f37444c66d
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,409 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Shioya Soft//Shioya Football//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:バジャドリードの試合日程
+X-WR-CALDESC:バジャドリードのこれからの試合（しおやフ
+ ットボール）。時刻が変わると自動で直ります。
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:fixture-1570090@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270103T160000Z
+DTEND:20270103T180000Z
+SUMMARY:バジャドリード vs ブルゴス（スペイン2部）
+DESCRIPTION:日本時間 1/3(日) 25:00（4日 午前1:00）\n日本人選
+ 手：伊藤涼太郎\nしおやフットボール https://football.shioya
+ -soft.com/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:b8d5cf57b5e7
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1570100@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270110T160000Z
+DTEND:20270110T180000Z
+SUMMARY:（予定）サバデル vs バジャドリード（スペイン2
+ 部）
+DESCRIPTION:日本時間 1/10(日) 25:00（11日 午前1:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：伊藤涼太郎\nしおやフットボール https://footba
+ ll.shioya-soft.com/
+LOCATION:Estadi de la Nova Creu Alta\, Sabadell
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:c83eee2d885c
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1570112@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270117T160000Z
+DTEND:20270117T180000Z
+SUMMARY:（予定）バジャドリード vs セウタ（スペイン2部
+ ）
+DESCRIPTION:日本時間 1/17(日) 25:00（18日 午前1:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：伊藤涼太郎\nしおやフットボール https://footba
+ ll.shioya-soft.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:91059c216b34
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1570119@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270124T160000Z
+DTEND:20270124T180000Z
+SUMMARY:（予定）レガネス vs バジャドリード（スペイン2
+ 部）
+DESCRIPTION:日本時間 1/24(日) 25:00（25日 午前1:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：伊藤涼太郎\nしおやフットボール https://footba
+ ll.shioya-soft.com/
+LOCATION:Estadio Municipal de Butarque\, Leganes
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:f680255c61fb
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1570134@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270131T160000Z
+DTEND:20270131T180000Z
+SUMMARY:（予定）バジャドリード vs セルタB（スペイン2部
+ ）
+DESCRIPTION:日本時間 1/31(日) 25:00（1日 午前1:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：伊藤涼太郎\nしおやフットボール https://footba
+ ll.shioya-soft.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:ee5f7bf5bca5
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1570135@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270207T160000Z
+DTEND:20270207T180000Z
+SUMMARY:（予定）アルバセテ vs バジャドリード（スペイン
+ 2部）
+DESCRIPTION:日本時間 2/7(日) 25:00（8日 午前1:00）　※時刻は
+ 予定です。リーグの発表で変わることがあります\n日本
+ 人選手：伊藤涼太郎\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Estadio Carlos Belmonte\, Albacete
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:34ceff7f6def
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1570156@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270214T160000Z
+DTEND:20270214T180000Z
+SUMMARY:（予定）バジャドリード vs スポルティング・ヒホ
+ ン（スペイン2部）
+DESCRIPTION:日本時間 2/14(日) 25:00（15日 午前1:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：伊藤涼太郎\nしおやフットボール https://footba
+ ll.shioya-soft.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:73cfb99303c9
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1570165@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270221T160000Z
+DTEND:20270221T180000Z
+SUMMARY:（予定）レアル・ソシエダB vs バジャドリード（
+ スペイン2部）
+DESCRIPTION:日本時間 2/21(日) 25:00（22日 午前1:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：喜多壱也、伊藤涼太郎\nしおやフットボール
+  https://football.shioya-soft.com/
+LOCATION:Anoeta\, San Sebastian
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:25db2bf2744a
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1570178@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270228T160000Z
+DTEND:20270228T180000Z
+SUMMARY:（予定）バジャドリード vs エイバル（スペイン2
+ 部）
+DESCRIPTION:日本時間 2/28(日) 25:00（1日 午前1:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：伊藤涼太郎\nしおやフットボール https://footba
+ ll.shioya-soft.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:33f4b1216261
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1570183@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270307T160000Z
+DTEND:20270307T180000Z
+SUMMARY:（予定）コルドバ vs バジャドリード（スペイン2
+ 部）
+DESCRIPTION:日本時間 3/7(日) 25:00（8日 午前1:00）　※時刻は
+ 予定です。リーグの発表で変わることがあります\n日本
+ 人選手：伊藤涼太郎\nしおやフットボール https://football.
+ shioya-soft.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:70e7fac551a7
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1570200@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270314T160000Z
+DTEND:20270314T180000Z
+SUMMARY:（予定）バジャドリード vs アルメリア（スペイン
+ 2部）
+DESCRIPTION:日本時間 3/14(日) 25:00（15日 午前1:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：伊藤涼太郎\nしおやフットボール https://footba
+ ll.shioya-soft.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:5b0dd79e7fa8
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1570211@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270321T160000Z
+DTEND:20270321T180000Z
+SUMMARY:（予定）バジャドリード vs カディス（スペイン2
+ 部）
+DESCRIPTION:日本時間 3/21(日) 25:00（22日 午前1:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：伊藤涼太郎\nしおやフットボール https://footba
+ ll.shioya-soft.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:ec0fbb4ed2aa
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1570219@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270328T150000Z
+DTEND:20270328T170000Z
+SUMMARY:（予定）オビエド vs バジャドリード（スペイン2
+ 部）
+DESCRIPTION:日本時間 3/28(日) 24:00（29日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：伊藤涼太郎\nしおやフットボール https://footba
+ ll.shioya-soft.com/
+LOCATION:Estadio Nuevo Carlos Tartiere\, Oviedo
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:3e130531fe9a
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1570233@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270404T150000Z
+DTEND:20270404T170000Z
+SUMMARY:（予定）バジャドリード vs サバデル（スペイン2
+ 部）
+DESCRIPTION:日本時間 4/4(日) 24:00（5日 午前0:00）　※時刻は
+ 予定です。リーグの発表で変わることがあります\n日本
+ 人選手：伊藤涼太郎\nしおやフットボール https://football.
+ shioya-soft.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:8e091bd9486b
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1570236@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270411T150000Z
+DTEND:20270411T170000Z
+SUMMARY:（予定）アンドラ vs バジャドリード（スペイン2
+ 部）
+DESCRIPTION:日本時間 4/11(日) 24:00（12日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：伊藤涼太郎\nしおやフットボール https://footba
+ ll.shioya-soft.com/
+LOCATION:Estadi de la FAF\, Encamp
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:605678e073bd
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1570255@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270418T150000Z
+DTEND:20270418T170000Z
+SUMMARY:（予定）バジャドリード vs ジローナ（スペイン2
+ 部）
+DESCRIPTION:日本時間 4/18(日) 24:00（19日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：伊藤涼太郎\nしおやフットボール https://footba
+ ll.shioya-soft.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:218413230ec7
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1570259@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270425T150000Z
+DTEND:20270425T170000Z
+SUMMARY:（予定）ブルゴス vs バジャドリード（スペイン2
+ 部）
+DESCRIPTION:日本時間 4/25(日) 24:00（26日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：伊藤涼太郎\nしおやフットボール https://footba
+ ll.shioya-soft.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:77445a8fa377
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1570277@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270502T150000Z
+DTEND:20270502T170000Z
+SUMMARY:（予定）バジャドリード vs マジョルカ（スペイン
+ 2部）
+DESCRIPTION:日本時間 5/2(日) 24:00（3日 午前0:00）　※時刻は
+ 予定です。リーグの発表で変わることがあります\n日本
+ 人選手：伊藤涼太郎\nしおやフットボール https://football.
+ shioya-soft.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:9cffcf33e070
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1570281@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270509T150000Z
+DTEND:20270509T170000Z
+SUMMARY:（予定）カステジョン vs バジャドリード（スペイ
+ ン2部）
+DESCRIPTION:日本時間 5/9(日) 24:00（10日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：伊藤涼太郎\nしおやフットボール https://footba
+ ll.shioya-soft.com/
+LOCATION:Estadio Municipal de Castalia
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:ab6efde38d23
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1570299@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270516T150000Z
+DTEND:20270516T170000Z
+SUMMARY:（予定）バジャドリード vs グラナダ（スペイン2
+ 部）
+DESCRIPTION:日本時間 5/16(日) 24:00（17日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：伊藤涼太郎\nしおやフットボール https://footba
+ ll.shioya-soft.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:35f367e32b9a
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1570310@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270523T150000Z
+DTEND:20270523T170000Z
+SUMMARY:（予定）テネリフェ vs バジャドリード（スペイン
+ 2部）
+DESCRIPTION:日本時間 5/23(日) 24:00（24日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：伊藤涼太郎\nしおやフットボール https://footba
+ ll.shioya-soft.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:5abc95e19d0f
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1570316@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270530T150000Z
+DTEND:20270530T170000Z
+SUMMARY:（予定）エルデンセ vs バジャドリード（スペイン
+ 2部）
+DESCRIPTION:日本時間 5/30(日) 24:00（31日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：伊藤涼太郎\nしおやフットボール https://footba
+ ll.shioya-soft.com/
+LOCATION:Estadio Nuevo Pepico Amat\, Elda
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:1b8fe6537458
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1570332@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270606T150000Z
+DTEND:20270606T170000Z
+SUMMARY:（予定）バジャドリード vs ラス・パルマス（スペ
+ イン2部）
+DESCRIPTION:日本時間 6/6(日) 24:00（7日 午前0:00）　※時刻は
+ 予定です。リーグの発表で変わることがあります\n日本
+ 人選手：伊藤涼太郎、宮代大聖\nしおやフットボール ht
+ tps://football.shioya-soft.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:72c39a56641f
+END:VEVENT
+END:VCALENDAR

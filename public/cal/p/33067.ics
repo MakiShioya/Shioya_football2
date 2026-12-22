@@ -1,0 +1,389 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Shioya Soft//Shioya Football//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:町田浩樹の試合日程
+X-WR-CALDESC:町田浩樹（ホッフェンハイム）のこれからの
+ 試合（しおやフットボール）。時刻が変わると自動で
+ 直ります。
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:fixture-1575268@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270109T143000Z
+DTEND:20270109T163000Z
+SUMMARY:ホッフェンハイム vs エルフェアスベルク（ブンデ
+ ス）
+DESCRIPTION:日本時間 1/9(土) 23:30\n日本人選手：町田浩樹\n
+ しおやフットボール https://football.shioya-soft.com/
+LOCATION:PreZero Arena\, Sinsheim
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:a067435f7f33
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575279@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270112T193000Z
+DTEND:20270112T213000Z
+SUMMARY:マインツ vs ホッフェンハイム（ブンデス）
+DESCRIPTION:日本時間 1/12(火) 28:30（13日 午前4:30）\n日本人
+ 選手：川崎颯太、佐野海舟、町田浩樹\nしおやフットボ
+ ール https://football.shioya-soft.com/
+LOCATION:Mewa Arena\, Mainz
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:3c82b6260348
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575286@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270116T143000Z
+DTEND:20270116T163000Z
+SUMMARY:ホッフェンハイム vs ライプツィヒ（ブンデス）
+DESCRIPTION:日本時間 1/16(土) 23:30\n日本人選手：町田浩樹\n
+ しおやフットボール https://football.shioya-soft.com/
+LOCATION:PreZero Arena\, Sinsheim
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:94a737bc456b
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1636310@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270121T174500Z
+DTEND:20270121T194500Z
+SUMMARY:オリンピアコス vs ホッフェンハイム（EL）
+DESCRIPTION:日本時間 1/21(木) 26:45（22日 午前2:45）\n日本人
+ 選手：町田浩樹\nしおやフットボール https://football.shioya
+ -soft.com/
+LOCATION:Georgios Karaiskakis Stadium\, Piraeus
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:dd25c44b87f5
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575294@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270124T183000Z
+DTEND:20270124T203000Z
+SUMMARY:ホッフェンハイム vs ケルン（ブンデス）
+DESCRIPTION:日本時間 1/24(日) 27:30（25日 午前3:30）\n日本人
+ 選手：町田浩樹\nしおやフットボール https://football.shioya
+ -soft.com/
+LOCATION:SNP Arena\, Sinsheim
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:e1c13af78a94
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1636269@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270128T200000Z
+DTEND:20270128T220000Z
+SUMMARY:（予定）ホッフェンハイム vs フェレンツヴァーロ
+ シュ（EL）
+DESCRIPTION:日本時間 1/28(木) 29:00（29日 午前5:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：町田浩樹\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:SNP Arena\, Sinsheim
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:8bd26d1db565
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575303@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270130T143000Z
+DTEND:20270130T163000Z
+SUMMARY:（予定）ドルトムント vs ホッフェンハイム（ブン
+ デス）
+DESCRIPTION:日本時間 1/30(土) 23:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：町田
+ 浩樹\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Signal Iduna Park\, Dortmund
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:4c7901001a9d
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575312@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270206T143000Z
+DTEND:20270206T163000Z
+SUMMARY:（予定）シュトゥットガルト vs ホッフェンハイム
+ （ブンデス）
+DESCRIPTION:日本時間 2/6(土) 23:30　※時刻は予定です。リー
+ グの発表で変わることがあります\n日本人選手：町田浩
+ 樹\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:MHPArena\, Stuttgart
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:832fef17b161
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575322@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270213T143000Z
+DTEND:20270213T163000Z
+SUMMARY:（予定）ホッフェンハイム vs パーダーボルン（ブ
+ ンデス）
+DESCRIPTION:日本時間 2/13(土) 23:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：町田
+ 浩樹\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:PreZero Arena\, Sinsheim
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:a8fe1beb3ade
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575334@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270220T143000Z
+DTEND:20270220T163000Z
+SUMMARY:（予定）ハンブルガーSV vs ホッフェンハイム（ブ
+ ンデス）
+DESCRIPTION:日本時間 2/20(土) 23:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：町田
+ 浩樹\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Volksparkstadion\, Hamburg
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:859f71b62229
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575341@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270227T143000Z
+DTEND:20270227T163000Z
+SUMMARY:（予定）ホッフェンハイム vs ボルシアMG（ブンデ
+ ス）
+DESCRIPTION:日本時間 2/27(土) 23:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：町田
+ 浩樹、町野修斗、宇野禅斗、板倉滉、橋岡大樹\nしおや
+ フットボール https://football.shioya-soft.com/
+LOCATION:PreZero Arena\, Sinsheim
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:baabb799ede2
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575348@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270302T193000Z
+DTEND:20270302T213000Z
+SUMMARY:（予定）レヴァークーゼン vs ホッフェンハイム（
+ ブンデス）
+DESCRIPTION:日本時間 3/2(火) 28:30（3日 午前4:30）　※時刻は
+ 予定です。リーグの発表で変わることがあります\n日本
+ 人選手：町田浩樹\nしおやフットボール https://football.shi
+ oya-soft.com/
+LOCATION:BayArena\, Leverkusen
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:4b4ea4272360
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575359@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270306T143000Z
+DTEND:20270306T163000Z
+SUMMARY:（予定）ホッフェンハイム vs ブレーメン（ブンデ
+ ス）
+DESCRIPTION:日本時間 3/6(土) 23:30　※時刻は予定です。リー
+ グの発表で変わることがあります\n日本人選手：町田浩
+ 樹\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:PreZero Arena\, Sinsheim
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:c40e66325def
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575372@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270313T143000Z
+DTEND:20270313T163000Z
+SUMMARY:（予定）シャルケ vs ホッフェンハイム（ブンデス
+ ）
+DESCRIPTION:日本時間 3/13(土) 23:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：田中
+ 聡、町田浩樹\nしおやフットボール https://football.shioya-so
+ ft.com/
+LOCATION:Veltins Arena\, Gelsenkirchen
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:e5d3a9c7ae5c
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575377@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270320T143000Z
+DTEND:20270320T163000Z
+SUMMARY:（予定）ホッフェンハイム vs フランクフルト（ブ
+ ンデス）
+DESCRIPTION:日本時間 3/20(土) 23:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：町田
+ 浩樹、小杉啓太、堂安律\nしおやフットボール https://foo
+ tball.shioya-soft.com/
+LOCATION:PreZero Arena\, Sinsheim
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:9fd115c89b78
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575387@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270403T133000Z
+DTEND:20270403T153000Z
+SUMMARY:（予定）アウクスブルク vs ホッフェンハイム（ブ
+ ンデス）
+DESCRIPTION:日本時間 4/3(土) 22:30　※時刻は予定です。リー
+ グの発表で変わることがあります\n日本人選手：町田浩
+ 樹\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:WWK Arena\, Augsburg
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:2e482a1626c3
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575394@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270410T133000Z
+DTEND:20270410T153000Z
+SUMMARY:（予定）ホッフェンハイム vs フライブルク（ブン
+ デス）
+DESCRIPTION:日本時間 4/10(土) 22:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：町田
+ 浩樹、鈴木唯人、後藤啓介、山本理仁\nしおやフットボ
+ ール https://football.shioya-soft.com/
+LOCATION:PreZero Arena\, Sinsheim
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:5b88422e21bc
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575401@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270417T133000Z
+DTEND:20270417T153000Z
+SUMMARY:（予定）バイエルン vs ホッフェンハイム（ブンデ
+ ス）
+DESCRIPTION:日本時間 4/17(土) 22:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：伊藤
+ 洋輝、町田浩樹\nしおやフットボール https://football.shioya
+ -soft.com/
+LOCATION:Allianz Arena\, Munich
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:2af44ebe3b55
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575412@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270424T133000Z
+DTEND:20270424T153000Z
+SUMMARY:（予定）ホッフェンハイム vs ウニオン・ベルリン
+ （ブンデス）
+DESCRIPTION:日本時間 4/24(土) 22:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：町田
+ 浩樹\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:PreZero Arena\, Sinsheim
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:4f91ffb0db35
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575427@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270508T133000Z
+DTEND:20270508T153000Z
+SUMMARY:（予定）エルフェアスベルク vs ホッフェンハイム
+ （ブンデス）
+DESCRIPTION:日本時間 5/8(土) 22:30　※時刻は予定です。リー
+ グの発表で変わることがあります\n日本人選手：町田浩
+ 樹\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Waldstadion Kaiserlinde\, Spiesen-Elversberg
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:052df80d53e8
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575434@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270515T133000Z
+DTEND:20270515T153000Z
+SUMMARY:（予定）ホッフェンハイム vs マインツ（ブンデス
+ ）
+DESCRIPTION:日本時間 5/15(土) 22:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：町田
+ 浩樹、川崎颯太、佐野海舟\nしおやフットボール https://
+ football.shioya-soft.com/
+LOCATION:PreZero Arena\, Sinsheim
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:e0d5bc10764e
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575438@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270522T133000Z
+DTEND:20270522T153000Z
+SUMMARY:（予定）ライプツィヒ vs ホッフェンハイム（ブン
+ デス）
+DESCRIPTION:日本時間 5/22(土) 22:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：町田
+ 浩樹\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Red Bull Arena\, Leipzig
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:6da2bd0f3bcd
+END:VEVENT
+END:VCALENDAR

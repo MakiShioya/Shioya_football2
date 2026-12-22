@@ -21,7 +21,7 @@ const KEEP = [
     'index.html', 'performance.html', 'best11.html', 'transfer.html', 'dashboard.html', 'mypage.html', 'shop.html', 'players.html', 'page.html',
     // 画面の JS・CSS
     'theme.js', 'common.css', 'app.js', 'auth.js', 'match_card.js', 'team_names.js', 'best11.js', 'formations.js', 'player_master.js',
-    'dashboard.js', 'performance.js', 'transfer.js', 'players.js', 'ga.js',
+    'dashboard.js', 'performance.js', 'transfer.js', 'players.js', 'ga.js', 'engage.js',
     // 字（分割した軽いフォントだけ）と、そのライセンス
     'font/split', 'font/OFL.txt',
     // ショップの絵（下で小さくする）

@@ -1,0 +1,364 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Shioya Soft//Shioya Football//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:シャルルロワの試合日程
+X-WR-CALDESC:シャルルロワのこれからの試合（しおやフッ
+ トボール）。時刻が変わると自動で直ります。
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:fixture-1558717@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20261226T123000Z
+DTEND:20261226T143000Z
+SUMMARY:クラブ・ブルッヘ vs シャルルロワ（ベルギー）
+DESCRIPTION:日本時間 12/26(土) 21:30\n日本人選手：名和田我
+ 空\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Jan Breydel Stadion\, Brugge
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:996af380db46
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1558728@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270117T173000Z
+DTEND:20270117T193000Z
+SUMMARY:シャルルロワ vs ヘント（ベルギー）
+DESCRIPTION:日本時間 1/17(日) 26:30（18日 午前2:30）\n日本人
+ 選手：名和田我空\nしおやフットボール https://football.shi
+ oya-soft.com/
+LOCATION:Stade du Pays de Charleroi\, Charleroi
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:ef5159d25b59
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1558734@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270123T160000Z
+DTEND:20270123T180000Z
+SUMMARY:（予定）シャルルロワ vs アントワープ（ベルギー
+ ）
+DESCRIPTION:日本時間 1/23(土) 25:00（24日 午前1:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：名和田我空、野澤大志ブランドン、綱島悠
+ 斗、安藤晃希\nしおやフットボール https://football.shioya-so
+ ft.com/
+LOCATION:Stade du Pays de Charleroi\, Charleroi
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:dd45f508fdbb
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1558748@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270130T160000Z
+DTEND:20270130T180000Z
+SUMMARY:（予定）ラ・ルヴィエール vs シャルルロワ（ベル
+ ギー）
+DESCRIPTION:日本時間 1/30(土) 25:00（31日 午前1:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：名和田我空\nしおやフットボール https://footba
+ ll.shioya-soft.com/
+LOCATION:Easi Arena
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:a1a6a6d9b842
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1654574@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270203T150000Z
+DTEND:20270203T170000Z
+SUMMARY:（予定）シャルルロワ vs ヘンク（国内カップ）
+DESCRIPTION:日本時間 2/3(水) 24:00（4日 午前0:00）　※時刻は
+ 予定です。リーグの発表で変わることがあります\n日本
+ 人選手：名和田我空、伊東純也、横山歩夢\nしおやフッ
+ トボール https://football.shioya-soft.com/
+LOCATION:Stade du Pays de Charleroi\, Charleroi
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:16c825ad84cc
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1558752@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270206T160000Z
+DTEND:20270206T180000Z
+SUMMARY:（予定）シャルルロワ vs ウェステルロー（ベルギ
+ ー）
+DESCRIPTION:日本時間 2/6(土) 25:00（7日 午前1:00）　※時刻は
+ 予定です。リーグの発表で変わることがあります\n日本
+ 人選手：名和田我空、坂本一彩、齋藤俊輔、木村誠二\n
+ しおやフットボール https://football.shioya-soft.com/
+LOCATION:Stade du Pays de Charleroi\, Charleroi
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:f4aa200e40ba
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1558764@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270213T160000Z
+DTEND:20270213T180000Z
+SUMMARY:（予定）セルクル・ブルッヘ vs シャルルロワ（ベ
+ ルギー）
+DESCRIPTION:日本時間 2/13(土) 25:00（14日 午前1:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：名和田我空\nしおやフットボール https://footba
+ ll.shioya-soft.com/
+LOCATION:Jan Breydel Stadion\, Brugge
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:6658bd25c460
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1558770@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270220T160000Z
+DTEND:20270220T180000Z
+SUMMARY:（予定）シャルルロワ vs S・リエージュ（ベルギ
+ ー）
+DESCRIPTION:日本時間 2/20(土) 25:00（21日 午前1:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：名和田我空\nしおやフットボール https://footba
+ ll.shioya-soft.com/
+LOCATION:Stade du Pays de Charleroi\, Charleroi
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:09cf4531124e
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1558781@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270227T160000Z
+DTEND:20270227T180000Z
+SUMMARY:（予定）ベフェレン vs シャルルロワ（ベルギー）
+DESCRIPTION:日本時間 2/27(土) 25:00（28日 午前1:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：名和田我空\nしおやフットボール https://footba
+ ll.shioya-soft.com/
+LOCATION:Freethiel Stadion\, Beveren
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:8e61ca8a1f79
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1558789@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270306T160000Z
+DTEND:20270306T180000Z
+SUMMARY:（予定）ヘント vs シャルルロワ（ベルギー）
+DESCRIPTION:日本時間 3/6(土) 25:00（7日 午前1:00）　※時刻は
+ 予定です。リーグの発表で変わることがあります\n日本
+ 人選手：名和田我空\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Planet Group Arena\, Gent
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:f0eabedaad24
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1558801@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270313T160000Z
+DTEND:20270313T180000Z
+SUMMARY:（予定）シャルルロワ vs クラブ・ブルッヘ（ベル
+ ギー）
+DESCRIPTION:日本時間 3/13(土) 25:00（14日 午前1:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：名和田我空\nしおやフットボール https://footba
+ ll.shioya-soft.com/
+LOCATION:Stade du Pays de Charleroi\, Charleroi
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:f034dc35f0f7
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1558808@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270320T160000Z
+DTEND:20270320T180000Z
+SUMMARY:（予定）メヘレン vs シャルルロワ（ベルギー）
+DESCRIPTION:日本時間 3/20(土) 25:00（21日 午前1:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：名和田我空\nしおやフットボール https://footba
+ ll.shioya-soft.com/
+LOCATION:Achter de Kazerne\, Mechelen
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:ba2314454f30
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1558817@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270403T150000Z
+DTEND:20270403T170000Z
+SUMMARY:（予定）シャルルロワ vs ロンメル（ベルギー）
+DESCRIPTION:日本時間 4/3(土) 24:00（4日 午前0:00）　※時刻は
+ 予定です。リーグの発表で変わることがあります\n日本
+ 人選手：名和田我空\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Stade du Pays de Charleroi\, Charleroi
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:45daeae84ec3
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1558831@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270410T150000Z
+DTEND:20270410T170000Z
+SUMMARY:（予定）シント＝トロイデン vs シャルルロワ（ベ
+ ルギー）
+DESCRIPTION:日本時間 4/10(土) 24:00（11日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：新川志音、松澤海斗、荒木遼太郎、石渡ネ
+ ルソン、畑大雅、小久保玲央ブライアン、谷口彰悟、
+ 高井幸大、名和田我空\nしおやフットボール https://footba
+ ll.shioya-soft.com/
+LOCATION:Daio Wasabi Stayen\, Sint-Truiden
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:86a207d2c532
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1558835@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270417T150000Z
+DTEND:20270417T170000Z
+SUMMARY:（予定）シャルルロワ vs アンデルレヒト（ベルギ
+ ー）
+DESCRIPTION:日本時間 4/17(土) 24:00（18日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：名和田我空\nしおやフットボール https://footba
+ ll.shioya-soft.com/
+LOCATION:Stade du Pays de Charleroi\, Charleroi
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:36afe611aed8
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1558845@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270424T150000Z
+DTEND:20270424T170000Z
+SUMMARY:（予定）ヘンク vs シャルルロワ（ベルギー）
+DESCRIPTION:日本時間 4/24(土) 24:00（25日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：伊東純也、横山歩夢、名和田我空\nしおやフ
+ ットボール https://football.shioya-soft.com/
+LOCATION:Cegeka Arena\, Genk
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:96f9d0439fa9
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1558853@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270501T150000Z
+DTEND:20270501T170000Z
+SUMMARY:（予定）シャルルロワ vs ズルテ・ワレヘム（ベル
+ ギー）
+DESCRIPTION:日本時間 5/1(土) 24:00（2日 午前0:00）　※時刻は
+ 予定です。リーグの発表で変わることがあります\n日本
+ 人選手：名和田我空\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Stade du Pays de Charleroi\, Charleroi
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:cfeae7360f28
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1558865@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270508T150000Z
+DTEND:20270508T170000Z
+SUMMARY:（予定）OHルーヴェン vs シャルルロワ（ベルギー
+ ）
+DESCRIPTION:日本時間 5/8(土) 24:00（9日 午前0:00）　※時刻は
+ 予定です。リーグの発表で変わることがあります\n日本
+ 人選手：山田新、荻原拓也、名和田我空\nしおやフット
+ ボール https://football.shioya-soft.com/
+LOCATION:Den Dreef\, Heverlee
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:93e25b4fb237
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1558871@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270515T150000Z
+DTEND:20270515T170000Z
+SUMMARY:（予定）シャルルロワ vs コルトレイク（ベルギー
+ ）
+DESCRIPTION:日本時間 5/15(土) 24:00（16日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：名和田我空、倍井謙\nしおやフットボール ht
+ tps://football.shioya-soft.com/
+LOCATION:Stade du Pays de Charleroi\, Charleroi
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:381fc891a4a3
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1558886@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270522T150000Z
+DTEND:20270522T170000Z
+SUMMARY:（予定）サン＝ジロワーズ vs シャルルロワ（ベル
+ ギー）
+DESCRIPTION:日本時間 5/22(土) 24:00（23日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：ハーフナー・ニッキ、名和田我空\nしおやフ
+ ットボール https://football.shioya-soft.com/
+LOCATION:Stade Joseph Marien\, Brussels
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:333a9ec7e782
+END:VEVENT
+END:VCALENDAR

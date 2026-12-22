@@ -1,0 +1,424 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Shioya Soft//Shioya Football//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:伊藤敦樹の試合日程
+X-WR-CALDESC:伊藤敦樹（ボルトン）のこれからの試合（し
+ おやフットボール）。時刻が変わると自動で直ります
+ 。
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:fixture-1563348@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20261226T123000Z
+DTEND:20261226T143000Z
+SUMMARY:ボルトン vs バーンリー（英2部）
+DESCRIPTION:日本時間 12/26(土) 21:30\n日本人選手：伊藤敦樹
+ 、旗手怜央\nしおやフットボール https://football.shioya-soft.
+ com/
+LOCATION:Toughsheet Community Stadium\, Bolton
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:97a67ec93992
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1563363@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20261229T194500Z
+DTEND:20261229T214500Z
+SUMMARY:ミドルズブラ vs ボルトン（英2部）
+DESCRIPTION:日本時間 12/29(火) 28:45（30日 午前4:45）\n日本人
+ 選手：伊藤敦樹\nしおやフットボール https://football.shioya
+ -soft.com/
+LOCATION:Riverside Stadium\, Middlesbrough
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:38c23db206ca
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1563382@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270101T150000Z
+DTEND:20270101T170000Z
+SUMMARY:レクサム vs ボルトン（英2部）
+DESCRIPTION:日本時間 1/1(金) 24:00（2日 午前0:00）\n日本人選
+ 手：伊藤敦樹\nしおやフットボール https://football.shioya-so
+ ft.com/
+LOCATION:Racecourse Ground\, Wrexham
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:05ceb12a0a06
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1654625@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270109T121500Z
+DTEND:20270109T141500Z
+SUMMARY:（予定）ボルトン vs バーンリー（FAカップ）
+DESCRIPTION:日本時間 1/9(土) 21:15　※時刻は予定です。リー
+ グの発表で変わることがあります\n日本人選手：伊藤敦
+ 樹、旗手怜央\nしおやフットボール https://football.shioya-so
+ ft.com/
+LOCATION:Toughsheet Community Stadium\, Bolton
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:df252b4bdfbf
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1563384@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270116T150000Z
+DTEND:20270116T170000Z
+SUMMARY:（予定）ボルトン vs サウサンプトン（英2部）
+DESCRIPTION:日本時間 1/16(土) 24:00（17日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：伊藤敦樹、松木玖生\nしおやフットボール ht
+ tps://football.shioya-soft.com/
+LOCATION:Toughsheet Community Stadium\, Bolton
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:b43778737f86
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1563397@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270123T150000Z
+DTEND:20270123T170000Z
+SUMMARY:（予定）ブリストル・C vs ボルトン（英2部）
+DESCRIPTION:日本時間 1/23(土) 24:00（24日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：平河悠、伊藤敦樹\nしおやフットボール https
+ ://football.shioya-soft.com/
+LOCATION:Ashton Gate Stadium\, Bristol
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:d8f6bcae4b06
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1563407@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270126T194500Z
+DTEND:20270126T214500Z
+SUMMARY:ボルトン vs チャールトン（英2部）
+DESCRIPTION:日本時間 1/26(火) 28:45（27日 午前4:45）\n日本人
+ 選手：伊藤敦樹\nしおやフットボール https://football.shioya
+ -soft.com/
+LOCATION:Toughsheet Community Stadium\, Bolton
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:f55202216da7
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1563419@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270130T150000Z
+DTEND:20270130T170000Z
+SUMMARY:（予定）ボルトン vs ダービー（英2部）
+DESCRIPTION:日本時間 1/30(土) 24:00（31日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：伊藤敦樹\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Toughsheet Community Stadium\, Bolton
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:3a5955eccc86
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1563437@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270206T150000Z
+DTEND:20270206T170000Z
+SUMMARY:（予定）ポーツマス vs ボルトン（英2部）
+DESCRIPTION:日本時間 2/6(土) 24:00（7日 午前0:00）　※時刻は
+ 予定です。リーグの発表で変わることがあります\n日本
+ 人選手：伊藤敦樹\nしおやフットボール https://football.shi
+ oya-soft.com/
+LOCATION:Fratton Park\, Portsmouth
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:7c72208afbb9
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1563446@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270213T150000Z
+DTEND:20270213T170000Z
+SUMMARY:（予定）カーディフ vs ボルトン（英2部）
+DESCRIPTION:日本時間 2/13(土) 24:00（14日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：伊藤敦樹\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Cardiff City Stadium\, Cardiff
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:5c14afe70b8f
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1563463@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270217T194500Z
+DTEND:20270217T214500Z
+SUMMARY:ボルトン vs ウルヴズ（英2部）
+DESCRIPTION:日本時間 2/17(水) 28:45（18日 午前4:45）\n日本人
+ 選手：伊藤敦樹\nしおやフットボール https://football.shioya
+ -soft.com/
+LOCATION:Toughsheet Community Stadium\, Bolton
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:964385795490
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1563468@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270220T150000Z
+DTEND:20270220T170000Z
+SUMMARY:（予定）ボルトン vs ノリッジ（英2部）
+DESCRIPTION:日本時間 2/20(土) 24:00（21日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：伊藤敦樹\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Toughsheet Community Stadium\, Bolton
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:1e5a5a0738f5
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1563488@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270227T150000Z
+DTEND:20270227T170000Z
+SUMMARY:（予定）ストーク vs ボルトン（英2部）
+DESCRIPTION:日本時間 2/27(土) 24:00（28日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：伊藤敦樹\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Bet365 Stadium\, Stoke on Trent
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:35fd439f0905
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1563491@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270302T194500Z
+DTEND:20270302T214500Z
+SUMMARY:ボルトン vs QPR（英2部）
+DESCRIPTION:日本時間 3/2(火) 28:45（3日 午前4:45）\n日本人選
+ 手：伊藤敦樹、斉藤光毅\nしおやフットボール https://foo
+ tball.shioya-soft.com/
+LOCATION:Toughsheet Community Stadium\, Bolton
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:e2c6063277a9
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1563508@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270306T150000Z
+DTEND:20270306T170000Z
+SUMMARY:（予定）プレストン vs ボルトン（英2部）
+DESCRIPTION:日本時間 3/6(土) 24:00（7日 午前0:00）　※時刻は
+ 予定です。リーグの発表で変わることがあります\n日本
+ 人選手：伊藤敦樹\nしおやフットボール https://football.shi
+ oya-soft.com/
+LOCATION:Deepdale\, Preston
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:857cd940e4e8
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1563515@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270313T150000Z
+DTEND:20270313T170000Z
+SUMMARY:（予定）ボルトン vs バーミンガム（英2部）
+DESCRIPTION:日本時間 3/13(土) 24:00（14日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：伊藤敦樹、岩田智輝\nしおやフットボール ht
+ tps://football.shioya-soft.com/
+LOCATION:Toughsheet Community Stadium\, Bolton
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:93ef83991266
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1563536@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270317T194500Z
+DTEND:20270317T214500Z
+SUMMARY:ブラックバーン vs ボルトン（英2部）
+DESCRIPTION:日本時間 3/17(水) 28:45（18日 午前4:45）\n日本人
+ 選手：大橋祐紀、森下龍矢、伊藤敦樹\nしおやフットボ
+ ール https://football.shioya-soft.com/
+LOCATION:Ewood Park\, Blackburn
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:20273a5348c2
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1563541@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270320T150000Z
+DTEND:20270320T170000Z
+SUMMARY:（予定）バーンリー vs ボルトン（英2部）
+DESCRIPTION:日本時間 3/20(土) 24:00（21日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：旗手怜央、伊藤敦樹\nしおやフットボール ht
+ tps://football.shioya-soft.com/
+LOCATION:Turf Moor\, Burnley
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:0a752a41cf20
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1563552@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270403T140000Z
+DTEND:20270403T160000Z
+SUMMARY:（予定）ボルトン vs ワトフォード（英2部）
+DESCRIPTION:日本時間 4/3(土) 23:00　※時刻は予定です。リー
+ グの発表で変わることがあります\n日本人選手：伊藤敦
+ 樹\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Toughsheet Community Stadium\, Bolton
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:18be93724c32
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1563570@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270406T184500Z
+DTEND:20270406T204500Z
+SUMMARY:ウェストハム vs ボルトン（英2部）
+DESCRIPTION:日本時間 4/6(火) 27:45（7日 午前3:45）\n日本人選
+ 手：伊藤敦樹\nしおやフットボール https://football.shioya-so
+ ft.com/
+LOCATION:London Stadium\, London
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:a4349437d32c
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1563576@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270410T140000Z
+DTEND:20270410T160000Z
+SUMMARY:（予定）ボルトン vs ミルウォール（英2部）
+DESCRIPTION:日本時間 4/10(土) 23:00　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：伊藤
+ 敦樹\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Toughsheet Community Stadium\, Bolton
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:78a2bf26cdeb
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1563589@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270417T140000Z
+DTEND:20270417T160000Z
+SUMMARY:（予定）リンカーン vs ボルトン（英2部）
+DESCRIPTION:日本時間 4/17(土) 23:00　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：伊藤
+ 敦樹\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:LNER stadium\, Lincoln
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:3a133cb17ba5
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1563599@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270420T184500Z
+DTEND:20270420T204500Z
+SUMMARY:ボルトン vs シェフィールド・U（英2部）
+DESCRIPTION:日本時間 4/20(火) 27:45（21日 午前3:45）\n日本人
+ 選手：伊藤敦樹\nしおやフットボール https://football.shioya
+ -soft.com/
+LOCATION:Toughsheet Community Stadium\, Bolton
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:a8d90e24b17c
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1563611@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270424T140000Z
+DTEND:20270424T160000Z
+SUMMARY:（予定）ボルトン vs スウォンジー（英2部）
+DESCRIPTION:日本時間 4/24(土) 23:00　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：伊藤
+ 敦樹\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Toughsheet Community Stadium\, Bolton
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:93bb18dd9527
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1563632@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270501T113000Z
+DTEND:20270501T133000Z
+SUMMARY:（予定）WBA vs ボルトン（英2部）
+DESCRIPTION:日本時間 5/1(土) 20:30　※時刻は予定です。リー
+ グの発表で変わることがあります\n日本人選手：伊藤敦
+ 樹\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:The Hawthorns\, West Bromwich
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:1e386ffa0df9
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,102 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Shioya Soft//Shioya Football//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:鈴木淳之介の試合日程
+X-WR-CALDESC:鈴木淳之介（コペンハーゲン）のこれからの
+ 試合（しおやフットボール）。時刻が変わると自動で
+ 直ります。
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:fixture-1549076@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270221T170000Z
+DTEND:20270221T190000Z
+SUMMARY:（予定）コペンハーゲン vs ヴィボー（デンマーク
+ ）
+DESCRIPTION:日本時間 2/21(日) 26:00（22日 午前2:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：鈴木淳之介\nしおやフットボール https://footba
+ ll.shioya-soft.com/
+LOCATION:Parken Stadium\, Copenhagen
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:5ef358dfcf07
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1549082@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270228T170000Z
+DTEND:20270228T190000Z
+SUMMARY:（予定）オーフス vs コペンハーゲン（デンマーク
+ ）
+DESCRIPTION:日本時間 2/28(日) 26:00（1日 午前2:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：鈴木淳之介\nしおやフットボール https://footba
+ ll.shioya-soft.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:8b2b6ebd8063
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1549088@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270307T170000Z
+DTEND:20270307T190000Z
+SUMMARY:（予定）コペンハーゲン vs ラナース（デンマーク
+ ）
+DESCRIPTION:日本時間 3/7(日) 26:00（8日 午前2:00）　※時刻は
+ 予定です。リーグの発表で変わることがあります\n日本
+ 人選手：鈴木淳之介\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Parken Stadium\, Copenhagen
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:529c65b004a8
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1549095@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270314T170000Z
+DTEND:20270314T190000Z
+SUMMARY:（予定）コペンハーゲン vs シルケボー（デンマー
+ ク）
+DESCRIPTION:日本時間 3/14(日) 26:00（15日 午前2:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：鈴木淳之介\nしおやフットボール https://footba
+ ll.shioya-soft.com/
+LOCATION:Parken Stadium\, Copenhagen
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:57a71fba2588
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1549101@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270321T170000Z
+DTEND:20270321T190000Z
+SUMMARY:（予定）リンビー vs コペンハーゲン（デンマーク
+ ）
+DESCRIPTION:日本時間 3/21(日) 26:00（22日 午前2:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：鈴木淳之介\nしおやフットボール https://footba
+ ll.shioya-soft.com/
+LOCATION:Lyngby Stadion\, Kongens Lyngby
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:5db0d60befdc
+END:VEVENT
+END:VCALENDAR

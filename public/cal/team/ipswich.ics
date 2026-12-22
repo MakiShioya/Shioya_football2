@@ -1,0 +1,410 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Shioya Soft//Shioya Football//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:イプスウィッチの試合日程
+X-WR-CALDESC:イプスウィッチのこれからの試合（しおやフ
+ ットボール）。時刻が変わると自動で直ります。
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:fixture-1557533@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20261226T150000Z
+DTEND:20261226T170000Z
+SUMMARY:イプスウィッチ vs ブレントフォード（プレミア）
+DESCRIPTION:日本時間 12/26(土) 24:00（27日 午前0:00）\n日本人
+ 選手：前田大然\nしおやフットボール https://football.shioya
+ -soft.com/
+LOCATION:Portman Road\, Ipswich
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:e0a937bb27c5
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557543@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20261230T201500Z
+DTEND:20261230T221500Z
+SUMMARY:イプスウィッチ vs チェルシー（プレミア）
+DESCRIPTION:日本時間 12/30(水) 29:15（31日 午前5:15）\n日本人
+ 選手：前田大然\nしおやフットボール https://football.shioya
+ -soft.com/
+LOCATION:Portman Road\, Ipswich
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:4addd85b8d44
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557547@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270102T150000Z
+DTEND:20270102T170000Z
+SUMMARY:アーセナル vs イプスウィッチ（プレミア）
+DESCRIPTION:日本時間 1/2(土) 24:00（3日 午前0:00）\n日本人選
+ 手：前田大然\nしおやフットボール https://football.shioya-so
+ ft.com/
+LOCATION:Emirates Stadium\, London
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:1264215bf2cd
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557562@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270106T193000Z
+DTEND:20270106T213000Z
+SUMMARY:イプスウィッチ vs コヴェントリー（プレミア）
+DESCRIPTION:日本時間 1/6(水) 28:30（7日 午前4:30）\n日本人選
+ 手：前田大然、坂元達裕\nしおやフットボール https://foo
+ tball.shioya-soft.com/
+LOCATION:Portman Road\, Ipswich
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:a20e3315193b
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1654635@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270109T150000Z
+DTEND:20270109T170000Z
+SUMMARY:（予定）イプスウィッチ vs ボーンマス（FAカップ
+ ）
+DESCRIPTION:日本時間 1/9(土) 24:00（10日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：前田大然\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Portman Road\, Ipswich
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:7b536a2c0625
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557568@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270116T150000Z
+DTEND:20270116T170000Z
+SUMMARY:（予定）ボーンマス vs イプスウィッチ（プレミア
+ ）
+DESCRIPTION:日本時間 1/16(土) 24:00（17日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：前田大然\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Vitality Stadium\, Bournemouth
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:3b92f98f8550
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557582@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270123T150000Z
+DTEND:20270123T170000Z
+SUMMARY:（予定）イプスウィッチ vs ハル・シティ（プレミ
+ ア）
+DESCRIPTION:日本時間 1/23(土) 24:00（24日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：前田大然、守田英正\nしおやフットボール ht
+ tps://football.shioya-soft.com/
+LOCATION:Portman Road\, Ipswich
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:97108b96307f
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557587@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270130T150000Z
+DTEND:20270130T170000Z
+SUMMARY:（予定）アストン・ヴィラ vs イプスウィッチ（プ
+ レミア）
+DESCRIPTION:日本時間 1/30(土) 24:00（31日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：鈴木彩艶、前田大然\nしおやフットボール ht
+ tps://football.shioya-soft.com/
+LOCATION:Villa Park\, Birmingham
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:854779b2212f
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557602@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270206T150000Z
+DTEND:20270206T170000Z
+SUMMARY:（予定）イプスウィッチ vs トッテナム（プレミア
+ ）
+DESCRIPTION:日本時間 2/6(土) 24:00（7日 午前0:00）　※時刻は
+ 予定です。リーグの発表で変わることがあります\n日本
+ 人選手：前田大然\nしおやフットボール https://football.shi
+ oya-soft.com/
+LOCATION:Portman Road\, Ipswich
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:435734ff307c
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557613@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270210T200000Z
+DTEND:20270210T220000Z
+SUMMARY:（予定）イプスウィッチ vs アーセナル（プレミア
+ ）
+DESCRIPTION:日本時間 2/10(水) 29:00（11日 午前5:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：前田大然\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Portman Road\, Ipswich
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:c11ec82bb306
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557621@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270220T150000Z
+DTEND:20270220T170000Z
+SUMMARY:（予定）チェルシー vs イプスウィッチ（プレミア
+ ）
+DESCRIPTION:日本時間 2/20(土) 24:00（21日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：前田大然\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Stamford Bridge\, London
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:dde591d75d57
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557633@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270227T150000Z
+DTEND:20270227T170000Z
+SUMMARY:（予定）イプスウィッチ vs ブライトン（プレミア
+ ）
+DESCRIPTION:日本時間 2/27(土) 24:00（28日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：前田大然、三笘薫\nしおやフットボール https
+ ://football.shioya-soft.com/
+LOCATION:Portman Road\, Ipswich
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:efcee26430da
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557639@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270303T200000Z
+DTEND:20270303T220000Z
+SUMMARY:（予定）ブレントフォード vs イプスウィッチ（プ
+ レミア）
+DESCRIPTION:日本時間 3/3(水) 29:00（4日 午前5:00）　※時刻は
+ 予定です。リーグの発表で変わることがあります\n日本
+ 人選手：前田大然\nしおやフットボール https://football.shi
+ oya-soft.com/
+LOCATION:Brentford Community Stadium\, London
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:55837e0b656a
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557653@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270313T150000Z
+DTEND:20270313T170000Z
+SUMMARY:（予定）リヴァプール vs イプスウィッチ（プレミ
+ ア）
+DESCRIPTION:日本時間 3/13(土) 24:00（14日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：遠藤航、前田大然\nしおやフットボール https
+ ://football.shioya-soft.com/
+LOCATION:Anfield\, Liverpool
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:28f7ee98b0a9
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557663@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270320T150000Z
+DTEND:20270320T170000Z
+SUMMARY:（予定）イプスウィッチ vs クリスタル・パレス（
+ プレミア）
+DESCRIPTION:日本時間 3/20(土) 24:00（21日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：前田大然、鎌田大地、冨安健洋\nしおやフッ
+ トボール https://football.shioya-soft.com/
+LOCATION:Portman Road\, Ipswich
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:55204ac088f8
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557675@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270410T140000Z
+DTEND:20270410T160000Z
+SUMMARY:（予定）サンダーランド vs イプスウィッチ（プレ
+ ミア）
+DESCRIPTION:日本時間 4/10(土) 23:00　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：前田
+ 大然\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Stadium of Light\, Sunderland
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:7bc1081fb9d6
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557683@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270417T140000Z
+DTEND:20270417T160000Z
+SUMMARY:（予定）イプスウィッチ vs マンチェスター・U（
+ プレミア）
+DESCRIPTION:日本時間 4/17(土) 23:00　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：前田
+ 大然\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Portman Road\, Ipswich
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:9246b1d6a5b4
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557694@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270424T140000Z
+DTEND:20270424T160000Z
+SUMMARY:（予定）ニューカッスル vs イプスウィッチ（プレ
+ ミア）
+DESCRIPTION:日本時間 4/24(土) 23:00　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：前田
+ 大然\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:St James' Park\, Newcastle
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:6cd9a330b7c1
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557703@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270501T140000Z
+DTEND:20270501T160000Z
+SUMMARY:（予定）イプスウィッチ vs リーズ（プレミア）
+DESCRIPTION:日本時間 5/1(土) 23:00　※時刻は予定です。リー
+ グの発表で変わることがあります\n日本人選手：前田大
+ 然、田中碧\nしおやフットボール https://football.shioya-soft.
+ com/
+LOCATION:Portman Road\, Ipswich
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:d303cb6b837d
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557711@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270508T140000Z
+DTEND:20270508T160000Z
+SUMMARY:（予定）フラム vs イプスウィッチ（プレミア）
+DESCRIPTION:日本時間 5/8(土) 23:00　※時刻は予定です。リー
+ グの発表で変わることがあります\n日本人選手：前田大
+ 然\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Craven Cottage\, London
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:9ec1fedbadad
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557723@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270515T140000Z
+DTEND:20270515T160000Z
+SUMMARY:（予定）イプスウィッチ vs マンチェスター・C（
+ プレミア）
+DESCRIPTION:日本時間 5/15(土) 23:00　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：前田
+ 大然\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Portman Road\, Ipswich
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:1bb2aba5e6ef
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557735@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270523T140000Z
+DTEND:20270523T160000Z
+SUMMARY:（予定）N・フォレスト vs イプスウィッチ（プレ
+ ミア）
+DESCRIPTION:日本時間 5/23(日) 23:00　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：前田
+ 大然\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:City Ground\, Nottingham
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:d88ab295f5da
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557743@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270530T150000Z
+DTEND:20270530T170000Z
+SUMMARY:（予定）イプスウィッチ vs エヴァートン（プレミ
+ ア）
+DESCRIPTION:日本時間 5/30(日) 24:00（31日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：前田大然\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Portman Road\, Ipswich
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:33ee82f758e8
+END:VEVENT
+END:VCALENDAR

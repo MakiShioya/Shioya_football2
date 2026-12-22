@@ -46,6 +46,8 @@ node fetch_season_data.js sidelined || echo "[Warn] けがの記録の取得に�
 node confirm_schedule.js || echo "[Warn] 日程の確かめに失敗しました"
 # 取った日程と前日〜翌日の試合から、これからの日程 public/data/schedule/upcoming.json を作る（API は使わない）
 node build_schedule.js || echo "[Warn] 日程のまとめに失敗しました"
+# カレンダー登録用のファイル（public/cal/…ics。選手ごと・チームごと）を、上で作った日程から作る（API は使わない。2026-12-23〜）
+node generate_calendars.js || echo "[Warn] カレンダー用のファイルの作成に失敗しました"
 # 無料中継をサッカーキングの放送予定のページから取り込む（broadcasts.json の byMatch。2026-12-19〜）
 node fetch_free_broadcasts.js || echo "[Warn] 無料中継の取り込みに失敗しました"
 
@@ -72,7 +74,7 @@ node check_font_chars.js || echo "[Warn] フォントの文字チェックに失
 node check_dictionary.js || echo "[Warn] 選手辞書の点検に失敗しました"
 
 # 7. GitHubへのプッシュ処理 (public/index_web.html を追加)
-git add public/data/matches/ public/data/best11/ public/data/schedule/ public/schedule/ public/team/ public/watch/ public/about/ public/ranking/ public/europe/ public/results/ public/standings/ public/data/standings/ public/data/players_by_league.json public/data/players_index.json public/data/transfers.json public/data/broadcasts.json public/index_web.html public/transfer_web.html public/player/ public/league/ public/sitemap_players.xml public/feed.xml public/data/videos.json public/archive/ public/sitemap.xml
+git add public/data/matches/ public/data/best11/ public/data/schedule/ public/cal/ public/data/follow.json public/schedule/ public/team/ public/watch/ public/about/ public/ranking/ public/europe/ public/results/ public/standings/ public/data/standings/ public/data/players_by_league.json public/data/players_index.json public/data/transfers.json public/data/broadcasts.json public/index_web.html public/transfer_web.html public/player/ public/league/ public/sitemap_players.xml public/feed.xml public/data/videos.json public/archive/ public/sitemap.xml
 
 # 変更があった場合のみコミットとプッシュを行う
 if ! git diff --staged --quiet; then

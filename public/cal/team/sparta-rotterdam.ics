@@ -1,0 +1,310 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Shioya Soft//Shioya Football//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:スパルタの試合日程
+X-WR-CALDESC:スパルタのこれからの試合（しおやフットボ
+ ール）。時刻が変わると自動で直ります。
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:fixture-1552271@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270109T153000Z
+DTEND:20270109T173000Z
+SUMMARY:スパルタ vs エクセルシオール（オランダ）
+DESCRIPTION:日本時間 1/9(土) 24:30（10日 午前0:30）\n日本人選
+ 手：三戸舜介\nしおやフットボール https://football.shioya-so
+ ft.com/
+LOCATION:Sparta Stadion Het Kasteel\, Rotterdam
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:f8aac85c539d
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1552284@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270115T190000Z
+DTEND:20270115T210000Z
+SUMMARY:ヘーレンフェーン vs スパルタ（オランダ）
+DESCRIPTION:日本時間 1/15(金) 28:00（16日 午前4:00）\n日本人
+ 選手：三戸舜介\nしおやフットボール https://football.shioya
+ -soft.com/
+LOCATION:Abe Lenstra Stadion\, Heerenveen
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:d7af9b8c0bd8
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1552295@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270124T133000Z
+DTEND:20270124T153000Z
+SUMMARY:スパルタ vs フローニンゲン（オランダ）
+DESCRIPTION:日本時間 1/24(日) 22:30\n日本人選手：三戸舜介\n
+ しおやフットボール https://football.shioya-soft.com/
+LOCATION:Sparta Stadion Het Kasteel\, Rotterdam
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:627330bf8e1f
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1552301@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270130T153000Z
+DTEND:20270130T173000Z
+SUMMARY:スパルタ vs テルスター（オランダ）
+DESCRIPTION:日本時間 1/30(土) 24:30（31日 午前0:30）\n日本人
+ 選手：三戸舜介\nしおやフットボール https://football.shioya
+ -soft.com/
+LOCATION:Sparta Stadion Het Kasteel\, Rotterdam
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:cc3d9f2ec5a5
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1552257@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270206T160000Z
+DTEND:20270206T180000Z
+SUMMARY:トゥウェンテ vs スパルタ（オランダ）
+DESCRIPTION:日本時間 2/6(土) 25:00（7日 午前1:00）\n日本人選
+ 手：三戸舜介\nしおやフットボール https://football.shioya-so
+ ft.com/
+LOCATION:De Grolsch Veste\, Enschede
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:bf4a2568055b
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1552314@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270213T160000Z
+DTEND:20270213T180000Z
+SUMMARY:（予定）ヴィレムII vs スパルタ（オランダ）
+DESCRIPTION:日本時間 2/13(土) 25:00（14日 午前1:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：三戸舜介\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Koning Willem II Stadion\, Tilburg
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:04f7faaf4010
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1552319@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270220T160000Z
+DTEND:20270220T180000Z
+SUMMARY:（予定）NEC vs スパルタ（オランダ）
+DESCRIPTION:日本時間 2/20(土) 25:00（21日 午前1:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：三戸舜介\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Goffertstadion\, Nijmegen
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:1d3781f16182
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1552330@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270227T160000Z
+DTEND:20270227T180000Z
+SUMMARY:（予定）スパルタ vs PSV（オランダ）
+DESCRIPTION:日本時間 2/27(土) 25:00（28日 午前1:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：三戸舜介、佐野航大\nしおやフットボール ht
+ tps://football.shioya-soft.com/
+LOCATION:Sparta Stadion Het Kasteel\, Rotterdam
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:97b603d3a2c7
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1552339@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270306T160000Z
+DTEND:20270306T180000Z
+SUMMARY:（予定）スパルタ vs カンブール（オランダ）
+DESCRIPTION:日本時間 3/6(土) 25:00（7日 午前1:00）　※時刻は
+ 予定です。リーグの発表で変わることがあります\n日本
+ 人選手：三戸舜介\nしおやフットボール https://football.shi
+ oya-soft.com/
+LOCATION:Sparta Stadion Het Kasteel\, Rotterdam
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:2ad3f5bd25f9
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1552343@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270313T160000Z
+DTEND:20270313T180000Z
+SUMMARY:（予定）AZ vs スパルタ（オランダ）
+DESCRIPTION:日本時間 3/13(土) 25:00（14日 午前1:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：毎熊晟矢、市原吏音、三戸舜介\nしおやフッ
+ トボール https://football.shioya-soft.com/
+LOCATION:AFAS Stadion\, Alkmaar
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:79c171d00555
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1552358@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270320T160000Z
+DTEND:20270320T180000Z
+SUMMARY:（予定）ユトレヒト vs スパルタ（オランダ）
+DESCRIPTION:日本時間 3/20(土) 25:00（21日 午前1:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：三戸舜介\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Stadion Galgenwaard\, Utrecht
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:e2da58d161af
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1552367@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270403T150000Z
+DTEND:20270403T170000Z
+SUMMARY:（予定）スパルタ vs デン・ハーグ（オランダ）
+DESCRIPTION:日本時間 4/3(土) 24:00（4日 午前0:00）　※時刻は
+ 予定です。リーグの発表で変わることがあります\n日本
+ 人選手：三戸舜介\nしおやフットボール https://football.shi
+ oya-soft.com/
+LOCATION:Sparta Stadion Het Kasteel\, Rotterdam
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:c3c07477675f
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1552373@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270410T150000Z
+DTEND:20270410T170000Z
+SUMMARY:（予定）スパルタ vs ゴー・アヘッド（オランダ）
+DESCRIPTION:日本時間 4/10(土) 24:00（11日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：三戸舜介\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Sparta Stadion Het Kasteel\, Rotterdam
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:c74a42772078
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1552380@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270424T150000Z
+DTEND:20270424T170000Z
+SUMMARY:（予定）フェイエノールト vs スパルタ（オランダ
+ ）
+DESCRIPTION:日本時間 4/24(土) 24:00（25日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：渡辺剛、三戸舜介\nしおやフットボール https
+ ://football.shioya-soft.com/
+LOCATION:De Kuip\, Rotterdam
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:fb3c6b1325d5
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1552394@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270501T150000Z
+DTEND:20270501T170000Z
+SUMMARY:（予定）スパルタ vs トゥウェンテ（オランダ）
+DESCRIPTION:日本時間 5/1(土) 24:00（2日 午前0:00）　※時刻は
+ 予定です。リーグの発表で変わることがあります\n日本
+ 人選手：三戸舜介\nしおやフットボール https://football.shi
+ oya-soft.com/
+LOCATION:Sparta Stadion Het Kasteel\, Rotterdam
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:a45606110042
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1552404@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270508T150000Z
+DTEND:20270508T170000Z
+SUMMARY:（予定）ズヴォレ vs スパルタ（オランダ）
+DESCRIPTION:日本時間 5/8(土) 24:00（9日 午前0:00）　※時刻は
+ 予定です。リーグの発表で変わることがあります\n日本
+ 人選手：三戸舜介\nしおやフットボール https://football.shi
+ oya-soft.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:cfc3630362b1
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1552405@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270516T123000Z
+DTEND:20270516T143000Z
+SUMMARY:（予定）アヤックス vs スパルタ（オランダ）
+DESCRIPTION:日本時間 5/16(日) 21:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：三戸
+ 舜介\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Johan Cruijff Arena\, Amsterdam
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:041206718b56
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1552419@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270523T123000Z
+DTEND:20270523T143000Z
+SUMMARY:（予定）スパルタ vs フォルトゥナ（オランダ）
+DESCRIPTION:日本時間 5/23(日) 21:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：三戸
+ 舜介\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Sparta Stadion Het Kasteel\, Rotterdam
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:dc78dec5e168
+END:VEVENT
+END:VCALENDAR

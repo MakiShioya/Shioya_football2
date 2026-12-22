@@ -1,0 +1,318 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Shioya Soft//Shioya Football//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:ボーフムの試合日程
+X-WR-CALDESC:ボーフムのこれからの試合（しおやフットボ
+ ール）。時刻が変わると自動で直ります。
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:fixture-1576282@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270116T120000Z
+DTEND:20270116T140000Z
+SUMMARY:キール vs ボーフム（ドイツ2部）
+DESCRIPTION:日本時間 1/16(土) 21:00\n日本人選手：関根大輝、
+ 安部大晴、高橋仁胡、三好康児\nしおやフットボール ht
+ tps://football.shioya-soft.com/
+LOCATION:Holstein-Stadion\, Kiel
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:ada498d56914
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576291@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270123T120000Z
+DTEND:20270123T140000Z
+SUMMARY:ヘルタ・ベルリン vs ボーフム（ドイツ2部）
+DESCRIPTION:日本時間 1/23(土) 21:00\n日本人選手：三好康児\n
+ しおやフットボール https://football.shioya-soft.com/
+LOCATION:Olympiastadion\, Berlin
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:c6311d231b80
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576296@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270131T123000Z
+DTEND:20270131T143000Z
+SUMMARY:（予定）ボーフム vs ブラウンシュヴァイク（ドイ
+ ツ2部）
+DESCRIPTION:日本時間 1/31(日) 21:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：三好
+ 康児\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Vonovia Ruhrstadion\, Bochum
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:a1b9b4ffadef
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576312@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270207T123000Z
+DTEND:20270207T143000Z
+SUMMARY:（予定）オスナブリュック vs ボーフム（ドイツ2
+ 部）
+DESCRIPTION:日本時間 2/7(日) 21:30　※時刻は予定です。リー
+ グの発表で変わることがあります\n日本人選手：三好康
+ 児\nしおやフットボール https://football.shioya-soft.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:3910ca81b69f
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576314@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270214T123000Z
+DTEND:20270214T143000Z
+SUMMARY:（予定）ボーフム vs ディナモ・ドレスデン（ドイ
+ ツ2部）
+DESCRIPTION:日本時間 2/14(日) 21:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：三好
+ 康児\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Vonovia Ruhrstadion\, Bochum
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:d988eeed63bc
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576325@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270221T123000Z
+DTEND:20270221T143000Z
+SUMMARY:（予定）グロイター・フュルト vs ボーフム（ドイ
+ ツ2部）
+DESCRIPTION:日本時間 2/21(日) 21:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：アペ
+ ルカンプ真大、三好康児\nしおやフットボール https://foo
+ tball.shioya-soft.com/
+LOCATION:Sportpark Ronhof Thomas Sommer
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:e70004591af4
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576332@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270228T123000Z
+DTEND:20270228T143000Z
+SUMMARY:（予定）ボーフム vs ハノーファー（ドイツ2部）
+DESCRIPTION:日本時間 2/28(日) 21:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：三好
+ 康児、松田隼風\nしおやフットボール https://football.shioya
+ -soft.com/
+LOCATION:Vonovia Ruhrstadion\, Bochum
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:44ad09d663e9
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576341@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270302T173000Z
+DTEND:20270302T193000Z
+SUMMARY:（予定）ビーレフェルト vs ボーフム（ドイツ2部
+ ）
+DESCRIPTION:日本時間 3/2(火) 26:30（3日 午前2:30）　※時刻は
+ 予定です。リーグの発表で変わることがあります\n日本
+ 人選手：三好康児\nしおやフットボール https://football.shi
+ oya-soft.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:439cb186ded1
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576350@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270307T123000Z
+DTEND:20270307T143000Z
+SUMMARY:（予定）ボーフム vs カイザースラウテルン（ドイ
+ ツ2部）
+DESCRIPTION:日本時間 3/7(日) 21:30　※時刻は予定です。リー
+ グの発表で変わることがあります\n日本人選手：三好康
+ 児\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Vonovia Ruhrstadion\, Bochum
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:fbe15c94fcea
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576367@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270314T123000Z
+DTEND:20270314T143000Z
+SUMMARY:（予定）ヴォルフスブルク vs ボーフム（ドイツ2
+ 部）
+DESCRIPTION:日本時間 3/14(日) 21:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：塩貝
+ 健人、三好康児\nしおやフットボール https://football.shioya
+ -soft.com/
+LOCATION:Volkswagen Arena\, Wolfsburg
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:743a5cd5ce06
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576368@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270321T123000Z
+DTEND:20270321T143000Z
+SUMMARY:（予定）ボーフム vs コットブス（ドイツ2部）
+DESCRIPTION:日本時間 3/21(日) 21:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：三好
+ 康児\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Vonovia Ruhrstadion\, Bochum
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:0ad440d0fb03
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576383@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270404T113000Z
+DTEND:20270404T133000Z
+SUMMARY:（予定）カールスルーエ vs ボーフム（ドイツ2部
+ ）
+DESCRIPTION:日本時間 4/4(日) 20:30　※時刻は予定です。リー
+ グの発表で変わることがあります\n日本人選手：福田師
+ 王、三好康児\nしおやフットボール https://football.shioya-so
+ ft.com/
+LOCATION:BBBank Wildpark\, Karlsruhe
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:f936db7116f8
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576386@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270411T113000Z
+DTEND:20270411T133000Z
+SUMMARY:（予定）ボーフム vs ザンクトパウリ（ドイツ2部
+ ）
+DESCRIPTION:日本時間 4/11(日) 20:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：三好
+ 康児、ニック・シュミット、安藤智哉、原大智、藤田
+ 譲瑠チマ\nしおやフットボール https://football.shioya-soft.com
+ /
+LOCATION:Vonovia Ruhrstadion\, Bochum
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:4c3134308598
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576397@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270418T113000Z
+DTEND:20270418T133000Z
+SUMMARY:（予定）ダルムシュタット vs ボーフム（ドイツ2
+ 部）
+DESCRIPTION:日本時間 4/18(日) 20:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：秋山
+ 裕紀、古川陽介、三好康児\nしおやフットボール https://
+ football.shioya-soft.com/
+LOCATION:Merck-Stadion am Bollenfalltor\, Darmstadt
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:b3fd51df5ef5
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576404@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270425T113000Z
+DTEND:20270425T133000Z
+SUMMARY:（予定）ボーフム vs ニュルンベルク（ドイツ2部
+ ）
+DESCRIPTION:日本時間 4/25(日) 20:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：三好
+ 康児\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Vonovia Ruhrstadion\, Bochum
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:c91c9ff8a123
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576416@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270509T113000Z
+DTEND:20270509T133000Z
+SUMMARY:（予定）ハイデンハイム vs ボーフム（ドイツ2部
+ ）
+DESCRIPTION:日本時間 5/9(日) 20:30　※時刻は予定です。リー
+ グの発表で変わることがあります\n日本人選手：三好康
+ 児\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Voith-Arena\, Heidenheim
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:7f8794ddbdf1
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576428@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270516T113000Z
+DTEND:20270516T133000Z
+SUMMARY:（予定）マクデブルク vs ボーフム（ドイツ2部）
+DESCRIPTION:日本時間 5/16(日) 20:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：三好
+ 康児\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Avnet-Arena\, Magdeburg
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:bf1dede122c5
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576431@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270523T133000Z
+DTEND:20270523T153000Z
+SUMMARY:（予定）ボーフム vs キール（ドイツ2部）
+DESCRIPTION:日本時間 5/23(日) 22:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：三好
+ 康児、関根大輝、安部大晴、高橋仁胡\nしおやフットボ
+ ール https://football.shioya-soft.com/
+LOCATION:Vonovia Ruhrstadion\, Bochum
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:e5b8edc8c0d8
+END:VEVENT
+END:VCALENDAR

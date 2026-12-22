@@ -1,0 +1,447 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Shioya Soft//Shioya Football//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:鈴木彩艶の試合日程
+X-WR-CALDESC:鈴木彩艶（アストン・ヴィラ）のこれからの
+ 試合（しおやフットボール）。時刻が変わると自動で
+ 直ります。
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:fixture-1557527@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20261226T123000Z
+DTEND:20261226T143000Z
+SUMMARY:アストン・ヴィラ vs リーズ（プレミア）
+DESCRIPTION:日本時間 12/26(土) 21:30\n日本人選手：鈴木彩艶
+ 、田中碧\nしおやフットボール https://football.shioya-soft.com
+ /
+LOCATION:Villa Park\, Birmingham
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:074a54e071a0
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557537@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20261230T201500Z
+DTEND:20261230T221500Z
+SUMMARY:アストン・ヴィラ vs リヴァプール（プレミア）
+DESCRIPTION:日本時間 12/30(水) 29:15（31日 午前5:15）\n日本人
+ 選手：鈴木彩艶、遠藤航\nしおやフットボール https://foo
+ tball.shioya-soft.com/
+LOCATION:Villa Park\, Birmingham
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:d99d2a885405
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557548@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270102T173000Z
+DTEND:20270102T193000Z
+SUMMARY:ボーンマス vs アストン・ヴィラ（プレミア）
+DESCRIPTION:日本時間 1/2(土) 26:30（3日 午前2:30）\n日本人選
+ 手：鈴木彩艶\nしおやフットボール https://football.shioya-so
+ ft.com/
+LOCATION:Vitality Stadium\, Bournemouth
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:c3006d82ed94
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557560@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270105T193000Z
+DTEND:20270105T213000Z
+SUMMARY:エヴァートン vs アストン・ヴィラ（プレミア）
+DESCRIPTION:日本時間 1/5(火) 28:30（6日 午前4:30）\n日本人選
+ 手：鈴木彩艶\nしおやフットボール https://football.shioya-so
+ ft.com/
+LOCATION:Hill Dickinson Stadium\, Liverpool
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:2d75f42a4829
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1654621@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270109T174500Z
+DTEND:20270109T194500Z
+SUMMARY:（予定）アストン・ヴィラ vs ブリストル・C（FAカ
+ ップ）
+DESCRIPTION:日本時間 1/9(土) 26:45（10日 午前2:45）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：鈴木彩艶、平河悠\nしおやフットボール https
+ ://football.shioya-soft.com/
+LOCATION:Villa Park\, Birmingham
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:14213aec8016
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557567@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270116T150000Z
+DTEND:20270116T170000Z
+SUMMARY:（予定）アストン・ヴィラ vs マンチェスター・U
+ （プレミア）
+DESCRIPTION:日本時間 1/16(土) 24:00（17日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：鈴木彩艶\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Villa Park\, Birmingham
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:1658163b13e7
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1635619@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270119T200000Z
+DTEND:20270119T220000Z
+SUMMARY:アストン・ヴィラ vs ドルトムント（CL）
+DESCRIPTION:日本時間 1/19(火) 29:00（20日 午前5:00）\n日本人
+ 選手：鈴木彩艶\nしおやフットボール https://football.shioya
+ -soft.com/
+LOCATION:Villa Park\, Birmingham
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:25f1dd41b9d4
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557581@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270123T150000Z
+DTEND:20270123T170000Z
+SUMMARY:（予定）フラム vs アストン・ヴィラ（プレミア）
+DESCRIPTION:日本時間 1/23(土) 24:00（24日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：鈴木彩艶\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Craven Cottage\, London
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:ac3f3edc3bfd
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1635727@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270127T200000Z
+DTEND:20270127T220000Z
+SUMMARY:（予定）スラヴィア・プラハ vs アストン・ヴィラ
+ （CL）
+DESCRIPTION:日本時間 1/27(水) 29:00（28日 午前5:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：鈴木彩艶\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Fortuna Arena\, Prague
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:b48cdc8f5c04
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557587@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270130T150000Z
+DTEND:20270130T170000Z
+SUMMARY:（予定）アストン・ヴィラ vs イプスウィッチ（プ
+ レミア）
+DESCRIPTION:日本時間 1/30(土) 24:00（31日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：鈴木彩艶、前田大然\nしおやフットボール ht
+ tps://football.shioya-soft.com/
+LOCATION:Villa Park\, Birmingham
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:854779b2212f
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557606@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270206T150000Z
+DTEND:20270206T170000Z
+SUMMARY:（予定）サンダーランド vs アストン・ヴィラ（プ
+ レミア）
+DESCRIPTION:日本時間 2/6(土) 24:00（7日 午前0:00）　※時刻は
+ 予定です。リーグの発表で変わることがあります\n日本
+ 人選手：鈴木彩艶\nしおやフットボール https://football.shi
+ oya-soft.com/
+LOCATION:Stadium of Light\, Sunderland
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:47331c66e7d4
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557607@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270210T200000Z
+DTEND:20270210T220000Z
+SUMMARY:（予定）アストン・ヴィラ vs ボーンマス（プレミ
+ ア）
+DESCRIPTION:日本時間 2/10(水) 29:00（11日 午前5:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：鈴木彩艶\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Villa Park\, Birmingham
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:6df2dcff6909
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557622@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270220T150000Z
+DTEND:20270220T170000Z
+SUMMARY:（予定）リーズ vs アストン・ヴィラ（プレミア）
+DESCRIPTION:日本時間 2/20(土) 24:00（21日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：田中碧、鈴木彩艶\nしおやフットボール https
+ ://football.shioya-soft.com/
+LOCATION:Elland Road\, Leeds
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:d672b83dc057
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557627@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270227T150000Z
+DTEND:20270227T170000Z
+SUMMARY:（予定）アストン・ヴィラ vs チェルシー（プレミ
+ ア）
+DESCRIPTION:日本時間 2/27(土) 24:00（28日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：鈴木彩艶\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Villa Park\, Birmingham
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:5c9c40fd554a
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557643@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270303T200000Z
+DTEND:20270303T220000Z
+SUMMARY:（予定）リヴァプール vs アストン・ヴィラ（プレ
+ ミア）
+DESCRIPTION:日本時間 3/3(水) 29:00（4日 午前5:00）　※時刻は
+ 予定です。リーグの発表で変わることがあります\n日本
+ 人選手：遠藤航、鈴木彩艶\nしおやフットボール https://
+ football.shioya-soft.com/
+LOCATION:Anfield\, Liverpool
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:266912fc6234
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557647@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270313T150000Z
+DTEND:20270313T170000Z
+SUMMARY:（予定）アストン・ヴィラ vs ハル・シティ（プレ
+ ミア）
+DESCRIPTION:日本時間 3/13(土) 24:00（14日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：鈴木彩艶、守田英正\nしおやフットボール ht
+ tps://football.shioya-soft.com/
+LOCATION:Villa Park\, Birmingham
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:f9b4d04a5323
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557666@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270320T150000Z
+DTEND:20270320T170000Z
+SUMMARY:（予定）N・フォレスト vs アストン・ヴィラ（プ
+ レミア）
+DESCRIPTION:日本時間 3/20(土) 24:00（21日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：鈴木彩艶\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:City Ground\, Nottingham
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:62dc88e31d67
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557667@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270410T140000Z
+DTEND:20270410T160000Z
+SUMMARY:（予定）アストン・ヴィラ vs ブライトン（プレミ
+ ア）
+DESCRIPTION:日本時間 4/10(土) 23:00　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：鈴木
+ 彩艶、三笘薫\nしおやフットボール https://football.shioya-so
+ ft.com/
+LOCATION:Villa Park\, Birmingham
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:00bf85361ad8
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557677@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270417T140000Z
+DTEND:20270417T160000Z
+SUMMARY:（予定）アーセナル vs アストン・ヴィラ（プレミ
+ ア）
+DESCRIPTION:日本時間 4/17(土) 23:00　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：鈴木
+ 彩艶\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Emirates Stadium\, London
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:bd231dacea5b
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557687@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270424T140000Z
+DTEND:20270424T160000Z
+SUMMARY:（予定）アストン・ヴィラ vs コヴェントリー（プ
+ レミア）
+DESCRIPTION:日本時間 4/24(土) 23:00　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：鈴木
+ 彩艶、坂元達裕\nしおやフットボール https://football.shioya
+ -soft.com/
+LOCATION:Villa Park\, Birmingham
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:ea20cf3cf977
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557700@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270501T140000Z
+DTEND:20270501T160000Z
+SUMMARY:（予定）クリスタル・パレス vs アストン・ヴィラ
+ （プレミア）
+DESCRIPTION:日本時間 5/1(土) 23:00　※時刻は予定です。リー
+ グの発表で変わることがあります\n日本人選手：鎌田大
+ 地、冨安健洋、鈴木彩艶\nしおやフットボール https://foo
+ tball.shioya-soft.com/
+LOCATION:Selhurst Park\, London
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:4decaa053bae
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557708@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270508T140000Z
+DTEND:20270508T160000Z
+SUMMARY:（予定）ブレントフォード vs アストン・ヴィラ（
+ プレミア）
+DESCRIPTION:日本時間 5/8(土) 23:00　※時刻は予定です。リー
+ グの発表で変わることがあります\n日本人選手：鈴木彩
+ 艶\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Brentford Community Stadium\, London
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:d63365b76e0e
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557718@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270515T140000Z
+DTEND:20270515T160000Z
+SUMMARY:（予定）アストン・ヴィラ vs ニューカッスル（プ
+ レミア）
+DESCRIPTION:日本時間 5/15(土) 23:00　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：鈴木
+ 彩艶\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Villa Park\, Birmingham
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:be003033c828
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557733@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270523T140000Z
+DTEND:20270523T160000Z
+SUMMARY:（予定）マンチェスター・C vs アストン・ヴィラ
+ （プレミア）
+DESCRIPTION:日本時間 5/23(日) 23:00　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：鈴木
+ 彩艶\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Etihad Stadium\, Manchester
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:d10477287afa
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557738@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270530T150000Z
+DTEND:20270530T170000Z
+SUMMARY:（予定）アストン・ヴィラ vs トッテナム（プレミ
+ ア）
+DESCRIPTION:日本時間 5/30(日) 24:00（31日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：鈴木彩艶\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Villa Park\, Birmingham
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:aaf728553d28
+END:VEVENT
+END:VCALENDAR

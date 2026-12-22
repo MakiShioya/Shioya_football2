@@ -1,0 +1,353 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Shioya Soft//Shioya Football//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:佐野海舟の試合日程
+X-WR-CALDESC:佐野海舟（マインツ）のこれからの試合（し
+ おやフットボール）。時刻が変わると自動で直ります
+ 。
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:fixture-1575266@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270108T193000Z
+DTEND:20270108T213000Z
+SUMMARY:ドルトムント vs マインツ（ブンデス）
+DESCRIPTION:日本時間 1/8(金) 28:30（9日 午前4:30）\n日本人選
+ 手：川崎颯太、佐野海舟\nしおやフットボール https://foo
+ tball.shioya-soft.com/
+LOCATION:Signal Iduna Park\, Dortmund
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:003294c8b840
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575279@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270112T193000Z
+DTEND:20270112T213000Z
+SUMMARY:マインツ vs ホッフェンハイム（ブンデス）
+DESCRIPTION:日本時間 1/12(火) 28:30（13日 午前4:30）\n日本人
+ 選手：川崎颯太、佐野海舟、町田浩樹\nしおやフットボ
+ ール https://football.shioya-soft.com/
+LOCATION:Mewa Arena\, Mainz
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:3c82b6260348
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575285@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270115T193000Z
+DTEND:20270115T213000Z
+SUMMARY:シュトゥットガルト vs マインツ（ブンデス）
+DESCRIPTION:日本時間 1/15(金) 28:30（16日 午前4:30）\n日本人
+ 選手：川崎颯太、佐野海舟\nしおやフットボール https://
+ football.shioya-soft.com/
+LOCATION:MHPArena\, Stuttgart
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:8bdc17754c50
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575301@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270123T143000Z
+DTEND:20270123T163000Z
+SUMMARY:パーダーボルン vs マインツ（ブンデス）
+DESCRIPTION:日本時間 1/23(土) 23:30\n日本人選手：川崎颯太、
+ 佐野海舟\nしおやフットボール https://football.shioya-soft.com
+ /
+LOCATION:Home Deluxe Arena\, Paderborn
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:859d3dd2e2e4
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575307@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270130T143000Z
+DTEND:20270130T163000Z
+SUMMARY:（予定）マインツ vs ハンブルガーSV（ブンデス）
+DESCRIPTION:日本時間 1/30(土) 23:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：川崎
+ 颯太、佐野海舟\nしおやフットボール https://football.shioya
+ -soft.com/
+LOCATION:Mewa Arena\, Mainz
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:857560cd9b66
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575314@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270206T143000Z
+DTEND:20270206T163000Z
+SUMMARY:（予定）フランクフルト vs マインツ（ブンデス）
+DESCRIPTION:日本時間 2/6(土) 23:30　※時刻は予定です。リー
+ グの発表で変わることがあります\n日本人選手：小杉啓
+ 太、堂安律、川崎颯太、佐野海舟\nしおやフットボール
+  https://football.shioya-soft.com/
+LOCATION:Deutsche Bank Park\, Frankfurt
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:17cb1a4cadfa
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575325@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270213T143000Z
+DTEND:20270213T163000Z
+SUMMARY:（予定）マインツ vs ボルシアMG（ブンデス）
+DESCRIPTION:日本時間 2/13(土) 23:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：川崎
+ 颯太、佐野海舟、町野修斗、宇野禅斗、板倉滉、橋岡
+ 大樹\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Mewa Arena\, Mainz
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:e59eb81db8a5
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575331@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270220T143000Z
+DTEND:20270220T163000Z
+SUMMARY:（予定）レヴァークーゼン vs マインツ（ブンデス
+ ）
+DESCRIPTION:日本時間 2/20(土) 23:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：川崎
+ 颯太、佐野海舟\nしおやフットボール https://football.shioya
+ -soft.com/
+LOCATION:BayArena\, Leverkusen
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:2914bd4ef16d
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575344@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270227T143000Z
+DTEND:20270227T163000Z
+SUMMARY:（予定）マインツ vs シャルケ（ブンデス）
+DESCRIPTION:日本時間 2/27(土) 23:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：川崎
+ 颯太、佐野海舟、田中聡\nしおやフットボール https://foo
+ tball.shioya-soft.com/
+LOCATION:Mewa Arena\, Mainz
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:6ddac1f6c856
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575353@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270302T193000Z
+DTEND:20270302T213000Z
+SUMMARY:（予定）ブレーメン vs マインツ（ブンデス）
+DESCRIPTION:日本時間 3/2(火) 28:30（3日 午前4:30）　※時刻は
+ 予定です。リーグの発表で変わることがあります\n日本
+ 人選手：川崎颯太、佐野海舟\nしおやフットボール https
+ ://football.shioya-soft.com/
+LOCATION:Weserstadion\, Bremen
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:8b4141fae02c
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575361@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270306T143000Z
+DTEND:20270306T163000Z
+SUMMARY:（予定）マインツ vs エルフェアスベルク（ブンデ
+ ス）
+DESCRIPTION:日本時間 3/6(土) 23:30　※時刻は予定です。リー
+ グの発表で変わることがあります\n日本人選手：川崎颯
+ 太、佐野海舟\nしおやフットボール https://football.shioya-so
+ ft.com/
+LOCATION:Mewa Arena\, Mainz
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:a156fc510768
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575365@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270313T143000Z
+DTEND:20270313T163000Z
+SUMMARY:（予定）バイエルン vs マインツ（ブンデス）
+DESCRIPTION:日本時間 3/13(土) 23:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：伊藤
+ 洋輝、川崎颯太、佐野海舟\nしおやフットボール https://
+ football.shioya-soft.com/
+LOCATION:Allianz Arena\, Munich
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:0f1d2ea40f60
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575379@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270320T143000Z
+DTEND:20270320T163000Z
+SUMMARY:（予定）マインツ vs アウクスブルク（ブンデス）
+DESCRIPTION:日本時間 3/20(土) 23:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：川崎
+ 颯太、佐野海舟\nしおやフットボール https://football.shioya
+ -soft.com/
+LOCATION:Mewa Arena\, Mainz
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:aad7528301bd
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575388@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270403T133000Z
+DTEND:20270403T153000Z
+SUMMARY:（予定）ウニオン・ベルリン vs マインツ（ブンデ
+ ス）
+DESCRIPTION:日本時間 4/3(土) 22:30　※時刻は予定です。リー
+ グの発表で変わることがあります\n日本人選手：川崎颯
+ 太、佐野海舟\nしおやフットボール https://football.shioya-so
+ ft.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:13778d6edcbb
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575395@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270410T133000Z
+DTEND:20270410T153000Z
+SUMMARY:（予定）マインツ vs ライプツィヒ（ブンデス）
+DESCRIPTION:日本時間 4/10(土) 22:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：川崎
+ 颯太、佐野海舟\nしおやフットボール https://football.shioya
+ -soft.com/
+LOCATION:Mewa Arena\, Mainz
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:02acfe19d67b
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575404@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270417T133000Z
+DTEND:20270417T153000Z
+SUMMARY:（予定）フライブルク vs マインツ（ブンデス）
+DESCRIPTION:日本時間 4/17(土) 22:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：鈴木
+ 唯人、後藤啓介、山本理仁、川崎颯太、佐野海舟\nしお
+ やフットボール https://football.shioya-soft.com/
+LOCATION:Europa-Park Stadion\, Freiburg
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:e1b4a28c7925
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575416@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270424T133000Z
+DTEND:20270424T153000Z
+SUMMARY:（予定）ケルン vs マインツ（ブンデス）
+DESCRIPTION:日本時間 4/24(土) 22:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：川崎
+ 颯太、佐野海舟\nしおやフットボール https://football.shioya
+ -soft.com/
+LOCATION:RheinEnergieStadion\, Cologne
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:bc13942e47f1
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575424@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270508T133000Z
+DTEND:20270508T153000Z
+SUMMARY:（予定）マインツ vs ドルトムント（ブンデス）
+DESCRIPTION:日本時間 5/8(土) 22:30　※時刻は予定です。リー
+ グの発表で変わることがあります\n日本人選手：川崎颯
+ 太、佐野海舟\nしおやフットボール https://football.shioya-so
+ ft.com/
+LOCATION:Mewa Arena\, Mainz
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:8be47a3f8e99
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575434@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270515T133000Z
+DTEND:20270515T153000Z
+SUMMARY:（予定）ホッフェンハイム vs マインツ（ブンデス
+ ）
+DESCRIPTION:日本時間 5/15(土) 22:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：町田
+ 浩樹、川崎颯太、佐野海舟\nしおやフットボール https://
+ football.shioya-soft.com/
+LOCATION:PreZero Arena\, Sinsheim
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:e0d5bc10764e
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575441@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270522T133000Z
+DTEND:20270522T153000Z
+SUMMARY:（予定）マインツ vs シュトゥットガルト（ブンデ
+ ス）
+DESCRIPTION:日本時間 5/22(土) 22:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：川崎
+ 颯太、佐野海舟\nしおやフットボール https://football.shioya
+ -soft.com/
+LOCATION:Mewa Arena\, Mainz
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:187d70f529a6
+END:VEVENT
+END:VCALENDAR

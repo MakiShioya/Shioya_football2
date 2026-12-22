@@ -1,0 +1,339 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Shioya Soft//Shioya Football//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:ザンクトパウリの試合日程
+X-WR-CALDESC:ザンクトパウリのこれからの試合（しおやフ
+ ットボール）。時刻が変わると自動で直ります。
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:fixture-1576279@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270116T120000Z
+DTEND:20270116T140000Z
+SUMMARY:ブラウンシュヴァイク vs ザンクトパウリ（ドイツ
+ 2部）
+DESCRIPTION:日本時間 1/16(土) 21:00\n日本人選手：ニック・シ
+ ュミット、安藤智哉、原大智、藤田譲瑠チマ\nしおやフ
+ ットボール https://football.shioya-soft.com/
+LOCATION:Eintracht-Stadion\, Braunschweig
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:24daf53023d9
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576289@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270124T123000Z
+DTEND:20270124T143000Z
+SUMMARY:グロイター・フュルト vs ザンクトパウリ（ドイツ
+ 2部）
+DESCRIPTION:日本時間 1/24(日) 21:30\n日本人選手：アペルカン
+ プ真大、ニック・シュミット、安藤智哉、原大智、藤
+ 田譲瑠チマ\nしおやフットボール https://football.shioya-soft.
+ com/
+LOCATION:Sportpark Ronhof Thomas Sommer
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:c6dc86b10991
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576303@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270131T123000Z
+DTEND:20270131T143000Z
+SUMMARY:（予定）ザンクトパウリ vs キール（ドイツ2部）
+DESCRIPTION:日本時間 1/31(日) 21:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：ニッ
+ ク・シュミット、安藤智哉、原大智、藤田譲瑠チマ、
+ 関根大輝、安部大晴、高橋仁胡\nしおやフットボール ht
+ tps://football.shioya-soft.com/
+LOCATION:Millerntor-Stadion\, Hamburg
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:a90aa627a024
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576310@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270207T123000Z
+DTEND:20270207T143000Z
+SUMMARY:（予定）カイザースラウテルン vs ザンクトパウリ
+ （ドイツ2部）
+DESCRIPTION:日本時間 2/7(日) 21:30　※時刻は予定です。リー
+ グの発表で変わることがあります\n日本人選手：ニック
+ ・シュミット、安藤智哉、原大智、藤田譲瑠チマ\nしお
+ やフットボール https://football.shioya-soft.com/
+LOCATION:Fritz Walter Stadion\, Kaiserslautern
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:66fce20e481b
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576322@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270214T123000Z
+DTEND:20270214T143000Z
+SUMMARY:（予定）ザンクトパウリ vs ビーレフェルト（ドイ
+ ツ2部）
+DESCRIPTION:日本時間 2/14(日) 21:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：ニッ
+ ク・シュミット、安藤智哉、原大智、藤田譲瑠チマ\nし
+ おやフットボール https://football.shioya-soft.com/
+LOCATION:Millerntor-Stadion\, Hamburg
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:fca2056a61bb
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576331@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270221T123000Z
+DTEND:20270221T143000Z
+SUMMARY:（予定）ヴォルフスブルク vs ザンクトパウリ（ド
+ イツ2部）
+DESCRIPTION:日本時間 2/21(日) 21:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：塩貝
+ 健人、ニック・シュミット、安藤智哉、原大智、藤田
+ 譲瑠チマ\nしおやフットボール https://football.shioya-soft.com
+ /
+LOCATION:Volkswagen Arena\, Wolfsburg
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:d704e93bf0b6
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576339@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270228T123000Z
+DTEND:20270228T143000Z
+SUMMARY:（予定）ザンクトパウリ vs コットブス（ドイツ2
+ 部）
+DESCRIPTION:日本時間 2/28(日) 21:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：ニッ
+ ク・シュミット、安藤智哉、原大智、藤田譲瑠チマ\nし
+ おやフットボール https://football.shioya-soft.com/
+LOCATION:Millerntor-Stadion\, Hamburg
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:3ce84618c4d3
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576347@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270302T173000Z
+DTEND:20270302T193000Z
+SUMMARY:（予定）カールスルーエ vs ザンクトパウリ（ドイ
+ ツ2部）
+DESCRIPTION:日本時間 3/2(火) 26:30（3日 午前2:30）　※時刻は
+ 予定です。リーグの発表で変わることがあります\n日本
+ 人選手：福田師王、ニック・シュミット、安藤智哉、
+ 原大智、藤田譲瑠チマ\nしおやフットボール https://footba
+ ll.shioya-soft.com/
+LOCATION:BBBank Wildpark\, Karlsruhe
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:dbb921f8f600
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576357@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270307T123000Z
+DTEND:20270307T143000Z
+SUMMARY:（予定）ザンクトパウリ vs ハノーファー（ドイツ
+ 2部）
+DESCRIPTION:日本時間 3/7(日) 21:30　※時刻は予定です。リー
+ グの発表で変わることがあります\n日本人選手：ニック
+ ・シュミット、安藤智哉、原大智、藤田譲瑠チマ、松
+ 田隼風\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Millerntor-Stadion\, Hamburg
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:8a7cf33a7049
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576366@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270314T123000Z
+DTEND:20270314T143000Z
+SUMMARY:（予定）ザンクトパウリ vs ダルムシュタット（ド
+ イツ2部）
+DESCRIPTION:日本時間 3/14(日) 21:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：ニッ
+ ク・シュミット、安藤智哉、原大智、藤田譲瑠チマ、
+ 秋山裕紀、古川陽介\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Millerntor-Stadion\, Hamburg
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:7d8cadae27d9
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576374@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270321T123000Z
+DTEND:20270321T143000Z
+SUMMARY:（予定）ニュルンベルク vs ザンクトパウリ（ドイ
+ ツ2部）
+DESCRIPTION:日本時間 3/21(日) 21:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：ニッ
+ ク・シュミット、安藤智哉、原大智、藤田譲瑠チマ\nし
+ おやフットボール https://football.shioya-soft.com/
+LOCATION:Max-Morlock-Stadion\, Nuremberg
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:d3d37dc514f1
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576384@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270404T113000Z
+DTEND:20270404T133000Z
+SUMMARY:（予定）ザンクトパウリ vs マクデブルク（ドイツ
+ 2部）
+DESCRIPTION:日本時間 4/4(日) 20:30　※時刻は予定です。リー
+ グの発表で変わることがあります\n日本人選手：ニック
+ ・シュミット、安藤智哉、原大智、藤田譲瑠チマ\nしお
+ やフットボール https://football.shioya-soft.com/
+LOCATION:Millerntor-Stadion\, Hamburg
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:d3c5293cc7d2
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576386@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270411T113000Z
+DTEND:20270411T133000Z
+SUMMARY:（予定）ボーフム vs ザンクトパウリ（ドイツ2部
+ ）
+DESCRIPTION:日本時間 4/11(日) 20:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：三好
+ 康児、ニック・シュミット、安藤智哉、原大智、藤田
+ 譲瑠チマ\nしおやフットボール https://football.shioya-soft.com
+ /
+LOCATION:Vonovia Ruhrstadion\, Bochum
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:4c3134308598
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576402@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270418T113000Z
+DTEND:20270418T133000Z
+SUMMARY:（予定）ザンクトパウリ vs ディナモ・ドレスデン
+ （ドイツ2部）
+DESCRIPTION:日本時間 4/18(日) 20:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：ニッ
+ ク・シュミット、安藤智哉、原大智、藤田譲瑠チマ\nし
+ おやフットボール https://football.shioya-soft.com/
+LOCATION:Millerntor-Stadion\, Hamburg
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:6ca23edd0a06
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576407@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270425T113000Z
+DTEND:20270425T133000Z
+SUMMARY:（予定）ハイデンハイム vs ザンクトパウリ（ドイ
+ ツ2部）
+DESCRIPTION:日本時間 4/25(日) 20:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：ニッ
+ ク・シュミット、安藤智哉、原大智、藤田譲瑠チマ\nし
+ おやフットボール https://football.shioya-soft.com/
+LOCATION:Voith-Arena\, Heidenheim
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:61bd6a1122f8
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576420@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270509T113000Z
+DTEND:20270509T133000Z
+SUMMARY:（予定）ザンクトパウリ vs オスナブリュック（ド
+ イツ2部）
+DESCRIPTION:日本時間 5/9(日) 20:30　※時刻は予定です。リー
+ グの発表で変わることがあります\n日本人選手：ニック
+ ・シュミット、安藤智哉、原大智、藤田譲瑠チマ\nしお
+ やフットボール https://football.shioya-soft.com/
+LOCATION:Millerntor-Stadion\, Hamburg
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:0b2f05533ace
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576425@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270516T113000Z
+DTEND:20270516T133000Z
+SUMMARY:（予定）ヘルタ・ベルリン vs ザンクトパウリ（ド
+ イツ2部）
+DESCRIPTION:日本時間 5/16(日) 20:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：ニッ
+ ク・シュミット、安藤智哉、原大智、藤田譲瑠チマ\nし
+ おやフットボール https://football.shioya-soft.com/
+LOCATION:Olympiastadion\, Berlin
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:4390a0964c63
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576438@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270523T133000Z
+DTEND:20270523T153000Z
+SUMMARY:（予定）ザンクトパウリ vs ブラウンシュヴァイク
+ （ドイツ2部）
+DESCRIPTION:日本時間 5/23(日) 22:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：ニッ
+ ク・シュミット、安藤智哉、原大智、藤田譲瑠チマ\nし
+ おやフットボール https://football.shioya-soft.com/
+LOCATION:Millerntor-Stadion\, Hamburg
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:74587e602fc3
+END:VEVENT
+END:VCALENDAR

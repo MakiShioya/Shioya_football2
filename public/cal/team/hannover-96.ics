@@ -1,0 +1,320 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Shioya Soft//Shioya Football//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:ハノーファーの試合日程
+X-WR-CALDESC:ハノーファーのこれからの試合（しおやフッ
+ トボール）。時刻が変わると自動で直ります。
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:fixture-1576278@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270115T173000Z
+DTEND:20270115T193000Z
+SUMMARY:ビーレフェルト vs ハノーファー（ドイツ2部）
+DESCRIPTION:日本時間 1/15(金) 26:30（16日 午前2:30）\n日本人
+ 選手：松田隼風\nしおやフットボール https://football.shioya
+ -soft.com/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:4b69ac0dcf34
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576290@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270123T120000Z
+DTEND:20270123T140000Z
+SUMMARY:ハノーファー vs コットブス（ドイツ2部）
+DESCRIPTION:日本時間 1/23(土) 21:00\n日本人選手：松田隼風\n
+ しおやフットボール https://football.shioya-soft.com/
+LOCATION:Heinz-von-Heiden-Arena\, Hannover
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:1214295e4b82
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576304@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270131T123000Z
+DTEND:20270131T143000Z
+SUMMARY:（予定）ヴォルフスブルク vs ハノーファー（ドイ
+ ツ2部）
+DESCRIPTION:日本時間 1/31(日) 21:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：塩貝
+ 健人、松田隼風\nしおやフットボール https://football.shioya
+ -soft.com/
+LOCATION:Volkswagen Arena\, Wolfsburg
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:c333ef840363
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576307@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270207T123000Z
+DTEND:20270207T143000Z
+SUMMARY:（予定）ハノーファー vs ダルムシュタット（ドイ
+ ツ2部）
+DESCRIPTION:日本時間 2/7(日) 21:30　※時刻は予定です。リー
+ グの発表で変わることがあります\n日本人選手：松田隼
+ 風、秋山裕紀、古川陽介\nしおやフットボール https://foo
+ tball.shioya-soft.com/
+LOCATION:Heinz-von-Heiden-Arena\, Hannover
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:c9335fd66f71
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576319@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270214T123000Z
+DTEND:20270214T143000Z
+SUMMARY:（予定）カールスルーエ vs ハノーファー（ドイツ
+ 2部）
+DESCRIPTION:日本時間 2/14(日) 21:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：福田
+ 師王、松田隼風\nしおやフットボール https://football.shioya
+ -soft.com/
+LOCATION:BBBank Wildpark\, Karlsruhe
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:423622d2066b
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576326@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270221T123000Z
+DTEND:20270221T143000Z
+SUMMARY:（予定）ハノーファー vs ニュルンベルク（ドイツ
+ 2部）
+DESCRIPTION:日本時間 2/21(日) 21:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：松田
+ 隼風\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Heinz-von-Heiden-Arena\, Hannover
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:0356c3150bfb
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576332@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270228T123000Z
+DTEND:20270228T143000Z
+SUMMARY:（予定）ボーフム vs ハノーファー（ドイツ2部）
+DESCRIPTION:日本時間 2/28(日) 21:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：三好
+ 康児、松田隼風\nしおやフットボール https://football.shioya
+ -soft.com/
+LOCATION:Vonovia Ruhrstadion\, Bochum
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:44ad09d663e9
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576344@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270302T173000Z
+DTEND:20270302T193000Z
+SUMMARY:（予定）ハノーファー vs マクデブルク（ドイツ2
+ 部）
+DESCRIPTION:日本時間 3/2(火) 26:30（3日 午前2:30）　※時刻は
+ 予定です。リーグの発表で変わることがあります\n日本
+ 人選手：松田隼風\nしおやフットボール https://football.shi
+ oya-soft.com/
+LOCATION:Heinz-von-Heiden-Arena\, Hannover
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:cf27e8084420
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576357@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270307T123000Z
+DTEND:20270307T143000Z
+SUMMARY:（予定）ザンクトパウリ vs ハノーファー（ドイツ
+ 2部）
+DESCRIPTION:日本時間 3/7(日) 21:30　※時刻は予定です。リー
+ グの発表で変わることがあります\n日本人選手：ニック
+ ・シュミット、安藤智哉、原大智、藤田譲瑠チマ、松
+ 田隼風\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Millerntor-Stadion\, Hamburg
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:8a7cf33a7049
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576362@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270314T123000Z
+DTEND:20270314T143000Z
+SUMMARY:（予定）ハノーファー vs ブラウンシュヴァイク（
+ ドイツ2部）
+DESCRIPTION:日本時間 3/14(日) 21:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：松田
+ 隼風\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Heinz-von-Heiden-Arena\, Hannover
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:ad66f8102860
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576375@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270321T123000Z
+DTEND:20270321T143000Z
+SUMMARY:（予定）ディナモ・ドレスデン vs ハノーファー（
+ ドイツ2部）
+DESCRIPTION:日本時間 3/21(日) 21:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：松田
+ 隼風\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Rudolf-Harbig-Stadion\, Dresden
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:6dbb2e985c7d
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576381@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270404T113000Z
+DTEND:20270404T133000Z
+SUMMARY:（予定）ハノーファー vs ハイデンハイム（ドイツ
+ 2部）
+DESCRIPTION:日本時間 4/4(日) 20:30　※時刻は予定です。リー
+ グの発表で変わることがあります\n日本人選手：松田隼
+ 風\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Heinz-von-Heiden-Arena\, Hannover
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:10d390718757
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576388@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270411T113000Z
+DTEND:20270411T133000Z
+SUMMARY:（予定）グロイター・フュルト vs ハノーファー（
+ ドイツ2部）
+DESCRIPTION:日本時間 4/11(日) 20:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：アペ
+ ルカンプ真大、松田隼風\nしおやフットボール https://foo
+ tball.shioya-soft.com/
+LOCATION:Sportpark Ronhof Thomas Sommer
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:e86d7b2b670e
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576398@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270418T113000Z
+DTEND:20270418T133000Z
+SUMMARY:（予定）ハノーファー vs オスナブリュック（ドイ
+ ツ2部）
+DESCRIPTION:日本時間 4/18(日) 20:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：松田
+ 隼風\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Heinz-von-Heiden-Arena\, Hannover
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:f801c3627205
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576408@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270425T113000Z
+DTEND:20270425T133000Z
+SUMMARY:（予定）ヘルタ・ベルリン vs ハノーファー（ドイ
+ ツ2部）
+DESCRIPTION:日本時間 4/25(日) 20:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：松田
+ 隼風\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Olympiastadion\, Berlin
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:2a0b60233f35
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576415@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270509T113000Z
+DTEND:20270509T133000Z
+SUMMARY:（予定）ハノーファー vs キール（ドイツ2部）
+DESCRIPTION:日本時間 5/9(日) 20:30　※時刻は予定です。リー
+ グの発表で変わることがあります\n日本人選手：松田隼
+ 風、関根大輝、安部大晴、高橋仁胡\nしおやフットボー
+ ル https://football.shioya-soft.com/
+LOCATION:Heinz-von-Heiden-Arena\, Hannover
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:617185c1def5
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576427@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270516T113000Z
+DTEND:20270516T133000Z
+SUMMARY:（予定）カイザースラウテルン vs ハノーファー（
+ ドイツ2部）
+DESCRIPTION:日本時間 5/16(日) 20:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：松田
+ 隼風\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Fritz Walter Stadion\, Kaiserslautern
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:9b5cccd206d3
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576434@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270523T133000Z
+DTEND:20270523T153000Z
+SUMMARY:（予定）ハノーファー vs ビーレフェルト（ドイツ
+ 2部）
+DESCRIPTION:日本時間 5/23(日) 22:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：松田
+ 隼風\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Heinz-von-Heiden-Arena\, Hannover
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:47259c476dc4
+END:VEVENT
+END:VCALENDAR

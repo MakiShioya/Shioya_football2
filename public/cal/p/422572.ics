@@ -1,0 +1,325 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Shioya Soft//Shioya Football//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:塩貝健人の試合日程
+X-WR-CALDESC:塩貝健人（ヴォルフスブルク）のこれからの
+ 試合（しおやフットボール）。時刻が変わると自動で
+ 直ります。
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:fixture-1576285@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270117T123000Z
+DTEND:20270117T143000Z
+SUMMARY:ディナモ・ドレスデン vs ヴォルフスブルク（ドイ
+ ツ2部）
+DESCRIPTION:日本時間 1/17(日) 21:30\n日本人選手：塩貝健人\n
+ しおやフットボール https://football.shioya-soft.com/
+LOCATION:Rudolf-Harbig-Stadion\, Dresden
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:883f4fd991f0
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576293@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270123T193000Z
+DTEND:20270123T213000Z
+SUMMARY:カイザースラウテルン vs ヴォルフスブルク（ドイ
+ ツ2部）
+DESCRIPTION:日本時間 1/23(土) 28:30（24日 午前4:30）\n日本人
+ 選手：塩貝健人\nしおやフットボール https://football.shioya
+ -soft.com/
+LOCATION:Fritz Walter Stadion\, Kaiserslautern
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:858d80c7b176
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576304@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270131T123000Z
+DTEND:20270131T143000Z
+SUMMARY:（予定）ヴォルフスブルク vs ハノーファー（ドイ
+ ツ2部）
+DESCRIPTION:日本時間 1/31(日) 21:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：塩貝
+ 健人、松田隼風\nしおやフットボール https://football.shioya
+ -soft.com/
+LOCATION:Volkswagen Arena\, Wolfsburg
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:c333ef840363
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576313@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270207T123000Z
+DTEND:20270207T143000Z
+SUMMARY:（予定）ヴォルフスブルク vs カールスルーエ（ド
+ イツ2部）
+DESCRIPTION:日本時間 2/7(日) 21:30　※時刻は予定です。リー
+ グの発表で変わることがあります\n日本人選手：塩貝健
+ 人、福田師王\nしおやフットボール https://football.shioya-so
+ ft.com/
+LOCATION:Volkswagen Arena\, Wolfsburg
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:247c86137d24
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576316@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270214T123000Z
+DTEND:20270214T143000Z
+SUMMARY:（予定）コットブス vs ヴォルフスブルク（ドイツ
+ 2部）
+DESCRIPTION:日本時間 2/14(日) 21:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：塩貝
+ 健人\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:LEAG Energie Stadion\, Cottbus
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:d9c3f0ddbbed
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576331@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270221T123000Z
+DTEND:20270221T143000Z
+SUMMARY:（予定）ヴォルフスブルク vs ザンクトパウリ（ド
+ イツ2部）
+DESCRIPTION:日本時間 2/21(日) 21:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：塩貝
+ 健人、ニック・シュミット、安藤智哉、原大智、藤田
+ 譲瑠チマ\nしおやフットボール https://football.shioya-soft.com
+ /
+LOCATION:Volkswagen Arena\, Wolfsburg
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:d704e93bf0b6
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576334@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270228T123000Z
+DTEND:20270228T143000Z
+SUMMARY:（予定）ダルムシュタット vs ヴォルフスブルク（
+ ドイツ2部）
+DESCRIPTION:日本時間 2/28(日) 21:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：秋山
+ 裕紀、古川陽介、塩貝健人\nしおやフットボール https://
+ football.shioya-soft.com/
+LOCATION:Merck-Stadion am Bollenfalltor\, Darmstadt
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:ec906c6608e8
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576349@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270302T173000Z
+DTEND:20270302T193000Z
+SUMMARY:（予定）ヴォルフスブルク vs ニュルンベルク（ド
+ イツ2部）
+DESCRIPTION:日本時間 3/2(火) 26:30（3日 午前2:30）　※時刻は
+ 予定です。リーグの発表で変わることがあります\n日本
+ 人選手：塩貝健人\nしおやフットボール https://football.shi
+ oya-soft.com/
+LOCATION:Volkswagen Arena\, Wolfsburg
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:51f4549f1656
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576353@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270307T123000Z
+DTEND:20270307T143000Z
+SUMMARY:（予定）ハイデンハイム vs ヴォルフスブルク（ド
+ イツ2部）
+DESCRIPTION:日本時間 3/7(日) 21:30　※時刻は予定です。リー
+ グの発表で変わることがあります\n日本人選手：塩貝健
+ 人\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Voith-Arena\, Heidenheim
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:f0ce88c7b62b
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576367@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270314T123000Z
+DTEND:20270314T143000Z
+SUMMARY:（予定）ヴォルフスブルク vs ボーフム（ドイツ2
+ 部）
+DESCRIPTION:日本時間 3/14(日) 21:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：塩貝
+ 健人、三好康児\nしおやフットボール https://football.shioya
+ -soft.com/
+LOCATION:Volkswagen Arena\, Wolfsburg
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:743a5cd5ce06
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576376@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270321T123000Z
+DTEND:20270321T143000Z
+SUMMARY:（予定）オスナブリュック vs ヴォルフスブルク（
+ ドイツ2部）
+DESCRIPTION:日本時間 3/21(日) 21:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：塩貝
+ 健人\nしおやフットボール https://football.shioya-soft.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:9d3f463515d0
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576385@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270404T113000Z
+DTEND:20270404T133000Z
+SUMMARY:（予定）ヴォルフスブルク vs ヘルタ・ベルリン（
+ ドイツ2部）
+DESCRIPTION:日本時間 4/4(日) 20:30　※時刻は予定です。リー
+ グの発表で変わることがあります\n日本人選手：塩貝健
+ 人\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Volkswagen Arena\, Wolfsburg
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:81f570cab2e8
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576391@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270411T113000Z
+DTEND:20270411T133000Z
+SUMMARY:（予定）キール vs ヴォルフスブルク（ドイツ2部
+ ）
+DESCRIPTION:日本時間 4/11(日) 20:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：関根
+ 大輝、安部大晴、高橋仁胡、塩貝健人\nしおやフットボ
+ ール https://football.shioya-soft.com/
+LOCATION:Holstein-Stadion\, Kiel
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:b17f9c69c2e9
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576403@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270418T113000Z
+DTEND:20270418T133000Z
+SUMMARY:（予定）ヴォルフスブルク vs ブラウンシュヴァイ
+ ク（ドイツ2部）
+DESCRIPTION:日本時間 4/18(日) 20:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：塩貝
+ 健人\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Volkswagen Arena\, Wolfsburg
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:911926e11423
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576410@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270425T113000Z
+DTEND:20270425T133000Z
+SUMMARY:（予定）マクデブルク vs ヴォルフスブルク（ドイ
+ ツ2部）
+DESCRIPTION:日本時間 4/25(日) 20:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：塩貝
+ 健人\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Avnet-Arena\, Magdeburg
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:e13620461f15
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576421@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270509T113000Z
+DTEND:20270509T133000Z
+SUMMARY:（予定）ヴォルフスブルク vs グロイター・フュル
+ ト（ドイツ2部）
+DESCRIPTION:日本時間 5/9(日) 20:30　※時刻は予定です。リー
+ グの発表で変わることがあります\n日本人選手：塩貝健
+ 人、アペルカンプ真大\nしおやフットボール https://footba
+ ll.shioya-soft.com/
+LOCATION:Volkswagen Arena\, Wolfsburg
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:39dcf9c5b6b0
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576422@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270516T113000Z
+DTEND:20270516T133000Z
+SUMMARY:（予定）ビーレフェルト vs ヴォルフスブルク（ド
+ イツ2部）
+DESCRIPTION:日本時間 5/16(日) 20:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：塩貝
+ 健人\nしおやフットボール https://football.shioya-soft.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:0ff6419c6d3c
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576439@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270523T133000Z
+DTEND:20270523T153000Z
+SUMMARY:（予定）ヴォルフスブルク vs ディナモ・ドレスデ
+ ン（ドイツ2部）
+DESCRIPTION:日本時間 5/23(日) 22:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：塩貝
+ 健人\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Volkswagen Arena\, Wolfsburg
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:d00589007360
+END:VEVENT
+END:VCALENDAR

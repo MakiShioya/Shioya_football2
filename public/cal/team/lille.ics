@@ -1,0 +1,398 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Shioya Soft//Shioya Football//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:リールの試合日程
+X-WR-CALDESC:リールのこれからの試合（しおやフットボー
+ ル）。時刻が変わると自動で直ります。
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:fixture-1552857@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270103T161500Z
+DTEND:20270103T181500Z
+SUMMARY:リール vs ストラスブール（リーグアン）
+DESCRIPTION:日本時間 1/3(日) 25:15（4日 午前1:15）\n日本人選
+ 手：上田綺世\nしおやフットボール https://football.shioya-so
+ ft.com/
+LOCATION:Stade Pierre-Mauroy\, Lille
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:02806b782904
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1660736@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270109T130000Z
+DTEND:20270109T150000Z
+SUMMARY:（予定）リール vs トロワ（クープ・ドゥ・フラン
+ ス）
+DESCRIPTION:日本時間 1/9(土) 22:00　※時刻は予定です。リー
+ グの発表で変わることがあります\n日本人選手：上田綺
+ 世\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Stade Pierre-Mauroy
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:8d072681a6ce
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1552867@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270115T194500Z
+DTEND:20270115T214500Z
+SUMMARY:マルセイユ vs リール（リーグアン）
+DESCRIPTION:日本時間 1/15(金) 28:45（16日 午前4:45）\n日本人
+ 選手：上田綺世\nしおやフットボール https://football.shioya
+ -soft.com/
+LOCATION:Orange Vélodrome\, Marseille
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:36c090ddf409
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1635685@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270119T200000Z
+DTEND:20270119T220000Z
+SUMMARY:リール vs スロヴァン・ブラチスラヴァ（CL）
+DESCRIPTION:日本時間 1/19(火) 29:00（20日 午前5:00）\n日本人
+ 選手：上田綺世\nしおやフットボール https://football.shioya
+ -soft.com/
+LOCATION:Stade Pierre-Mauroy
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:7bdb4dda2c10
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1552876@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270123T161500Z
+DTEND:20270123T181500Z
+SUMMARY:リール vs パリFC（リーグアン）
+DESCRIPTION:日本時間 1/23(土) 25:15（24日 午前1:15）\n日本人
+ 選手：上田綺世\nしおやフットボール https://football.shioya
+ -soft.com/
+LOCATION:Stade Pierre-Mauroy\, Lille
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:7b1794a9959e
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1635616@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270127T200000Z
+DTEND:20270127T220000Z
+SUMMARY:（予定）ローマ vs リール（CL）
+DESCRIPTION:日本時間 1/27(水) 29:00（28日 午前5:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：上田綺世\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Stadio Olimpico\, Rome
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:8a79f20b444c
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1552885@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270131T194500Z
+DTEND:20270131T214500Z
+SUMMARY:リヨン vs リール（リーグアン）
+DESCRIPTION:日本時間 1/31(日) 28:45（1日 午前4:45）\n日本人選
+ 手：中村敬斗、上田綺世\nしおやフットボール https://foo
+ tball.shioya-soft.com/
+LOCATION:Parc Olympique Lyonnais\, Lyon
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:56fd7bd1d965
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1552898@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270206T160000Z
+DTEND:20270206T180000Z
+SUMMARY:（予定）トロワ vs リール（リーグアン）
+DESCRIPTION:日本時間 2/6(土) 25:00（7日 午前1:00）　※時刻は
+ 予定です。リーグの発表で変わることがあります\n日本
+ 人選手：上田綺世\nしおやフットボール https://football.shi
+ oya-soft.com/
+LOCATION:Stade de l'Aube\, Troyes
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:a74fc715ac9b
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1552903@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270213T160000Z
+DTEND:20270213T180000Z
+SUMMARY:（予定）リール vs ニース（リーグアン）
+DESCRIPTION:日本時間 2/13(土) 25:00（14日 午前1:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：上田綺世\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Stade Pierre-Mauroy\, Lille
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:822972f2740c
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1552912@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270220T160000Z
+DTEND:20270220T180000Z
+SUMMARY:（予定）リール vs ロリアン（リーグアン）
+DESCRIPTION:日本時間 2/20(土) 25:00（21日 午前1:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：上田綺世\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Stade Pierre-Mauroy\, Lille
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:673632d8f15b
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1552918@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270227T160000Z
+DTEND:20270227T180000Z
+SUMMARY:（予定）オセール vs リール（リーグアン）
+DESCRIPTION:日本時間 2/27(土) 25:00（28日 午前1:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：上田綺世\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Stade de l'Abbé-Deschamps\, Auxerre
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:5715cf6c1454
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1552930@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270306T160000Z
+DTEND:20270306T180000Z
+SUMMARY:（予定）リール vs マルセイユ（リーグアン）
+DESCRIPTION:日本時間 3/6(土) 25:00（7日 午前1:00）　※時刻は
+ 予定です。リーグの発表で変わることがあります\n日本
+ 人選手：上田綺世\nしおやフットボール https://football.shi
+ oya-soft.com/
+LOCATION:Stade Pierre-Mauroy\, Lille
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:5742da9ca002
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1552937@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270313T160000Z
+DTEND:20270313T180000Z
+SUMMARY:（予定）ブレスト vs リール（リーグアン）
+DESCRIPTION:日本時間 3/13(土) 25:00（14日 午前1:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：上田綺世\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Stade Francis-Le-Blé\, Brest
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:a3f4a14eaf64
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1552946@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270320T160000Z
+DTEND:20270320T180000Z
+SUMMARY:（予定）ランス vs リール（リーグアン）
+DESCRIPTION:日本時間 3/20(土) 25:00（21日 午前1:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：上田綺世\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Stade Bollaert-Delelis\, Lens
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:3114bd40e6e3
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1552959@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270403T150000Z
+DTEND:20270403T170000Z
+SUMMARY:（予定）リール vs レンヌ（リーグアン）
+DESCRIPTION:日本時間 4/3(土) 24:00（4日 午前0:00）　※時刻は
+ 予定です。リーグの発表で変わることがあります\n日本
+ 人選手：上田綺世\nしおやフットボール https://football.shi
+ oya-soft.com/
+LOCATION:Stade Pierre-Mauroy\, Lille
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:efc9cb5bda62
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1552964@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270410T150000Z
+DTEND:20270410T170000Z
+SUMMARY:（予定）リール vs トゥールーズ（リーグアン）
+DESCRIPTION:日本時間 4/10(土) 24:00（11日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：上田綺世\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Stade Pierre-Mauroy\, Lille
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:24e572b9da31
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1552978@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270417T150000Z
+DTEND:20270417T170000Z
+SUMMARY:（予定）パリSG vs リール（リーグアン）
+DESCRIPTION:日本時間 4/17(土) 24:00（18日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：上田綺世\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Parc des Princes\, Paris
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:e23d857680c3
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1552982@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270424T150000Z
+DTEND:20270424T170000Z
+SUMMARY:（予定）リール vs モナコ（リーグアン）
+DESCRIPTION:日本時間 4/24(土) 24:00（25日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：上田綺世、南野拓実\nしおやフットボール ht
+ tps://football.shioya-soft.com/
+LOCATION:Stade Pierre-Mauroy\, Lille
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:8e7d5a122445
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1552996@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270501T150000Z
+DTEND:20270501T170000Z
+SUMMARY:（予定）ストラスブール vs リール（リーグアン）
+DESCRIPTION:日本時間 5/1(土) 24:00（2日 午前0:00）　※時刻は
+ 予定です。リーグの発表で変わることがあります\n日本
+ 人選手：上田綺世\nしおやフットボール https://football.shi
+ oya-soft.com/
+LOCATION:Stade de la Meinau\, Strasbourg
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:8779ed759408
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1553005@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270508T150000Z
+DTEND:20270508T170000Z
+SUMMARY:（予定）パリFC vs リール（リーグアン）
+DESCRIPTION:日本時間 5/8(土) 24:00（9日 午前0:00）　※時刻は
+ 予定です。リーグの発表で変わることがあります\n日本
+ 人選手：上田綺世\nしおやフットボール https://football.shi
+ oya-soft.com/
+LOCATION:Stade Jean Bouin\, Paris
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:300bb1bc2692
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1553010@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270516T150000Z
+DTEND:20270516T170000Z
+SUMMARY:（予定）リール vs アンジェ（リーグアン）
+DESCRIPTION:日本時間 5/16(日) 24:00（17日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：上田綺世\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Stade Pierre-Mauroy\, Lille
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:621623e5938a
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1553018@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270522T150000Z
+DTEND:20270522T170000Z
+SUMMARY:（予定）ル・アーヴル vs リール（リーグアン）
+DESCRIPTION:日本時間 5/22(土) 24:00（23日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：瀬古歩夢、中村草太、水多海斗、上田綺世\n
+ しおやフットボール https://football.shioya-soft.com/
+LOCATION:Stade Océane\, Le Havre
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:85928cd0b163
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1553028@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270529T190000Z
+DTEND:20270529T210000Z
+SUMMARY:（予定）リール vs ル・マン（リーグアン）
+DESCRIPTION:日本時間 5/29(土) 28:00（30日 午前4:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：上田綺世\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Stade Pierre-Mauroy\, Lille
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:82804892ac8b
+END:VEVENT
+END:VCALENDAR

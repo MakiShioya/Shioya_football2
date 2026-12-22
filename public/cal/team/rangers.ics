@@ -1,0 +1,288 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Shioya Soft//Shioya Football//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:レンジャーズの試合日程
+X-WR-CALDESC:レンジャーズのこれからの試合（しおやフッ
+ トボール）。時刻が変わると自動で直ります。
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:fixture-1556746@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20261226T174500Z
+DTEND:20261226T194500Z
+SUMMARY:キルマーノック vs レンジャーズ（スコットランド
+ ）
+DESCRIPTION:日本時間 12/26(土) 26:45（27日 午前2:45）\n日本人
+ 選手：横田大祐\nしおやフットボール https://football.shioya
+ -soft.com/
+LOCATION:Rugby Park\, Kilmarnock
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:3b3b5affab88
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1556752@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20261230T194500Z
+DTEND:20261230T214500Z
+SUMMARY:レンジャーズ vs ダンディー（スコットランド）
+DESCRIPTION:日本時間 12/30(水) 28:45（31日 午前4:45）\n日本人
+ 選手：横田大祐\nしおやフットボール https://football.shioya
+ -soft.com/
+LOCATION:Ibrox Stadium\, Glasgow
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:55e8509e173f
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1556758@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270103T120000Z
+DTEND:20270103T140000Z
+SUMMARY:レンジャーズ vs セルティック（スコットランド）
+DESCRIPTION:日本時間 1/3(日) 21:00\n日本人選手：横田大祐\n
+ しおやフットボール https://football.shioya-soft.com/
+LOCATION:Ibrox Stadium\, Glasgow
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:f1b9ac298d96
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1556762@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270109T173000Z
+DTEND:20270109T193000Z
+SUMMARY:（予定）ダンディー・U vs レンジャーズ（スコッ
+ トランド）
+DESCRIPTION:日本時間 1/9(土) 26:30（10日 午前2:30）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：横田大祐\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Tannadice Park\, Dundee
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:7bdae133b28b
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1556735@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270113T200000Z
+DTEND:20270113T220000Z
+SUMMARY:セント・ジョンストン vs レンジャーズ（スコット
+ ランド）
+DESCRIPTION:日本時間 1/13(水) 29:00（14日 午前5:00）\n日本人
+ 選手：横田大祐\nしおやフットボール https://football.shioya
+ -soft.com/
+LOCATION:McDiarmid Park\, Perth
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:f7a7f3ea5658
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1653565@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270116T150000Z
+DTEND:20270116T170000Z
+SUMMARY:（予定）ロス・カウンティ vs レンジャーズ（スコ
+ ティッシュ・カップ）
+DESCRIPTION:日本時間 1/16(土) 24:00（17日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：横田大祐\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Global Energy Stadium\, Dingwall
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:77462c61cd19
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1556770@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270123T150000Z
+DTEND:20270123T170000Z
+SUMMARY:レンジャーズ vs セント・ジョンストン（スコット
+ ランド）
+DESCRIPTION:日本時間 1/23(土) 24:00（24日 午前0:00）\n日本人
+ 選手：横田大祐\nしおやフットボール https://football.shioya
+ -soft.com/
+LOCATION:Ibrox Stadium\, Glasgow
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:cc72224a0eac
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1556772@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270129T200000Z
+DTEND:20270129T220000Z
+SUMMARY:アバディーン vs レンジャーズ（スコットランド）
+DESCRIPTION:日本時間 1/29(金) 29:00（30日 午前5:00）\n日本人
+ 選手：横田大祐\nしおやフットボール https://football.shioya
+ -soft.com/
+LOCATION:Pittodrie Stadium\, Aberdeen
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:c1fce345c1c5
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1556782@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270203T194500Z
+DTEND:20270203T214500Z
+SUMMARY:（予定）レンジャーズ vs キルマーノック（スコッ
+ トランド）
+DESCRIPTION:日本時間 2/3(水) 28:45（4日 午前4:45）　※時刻は
+ 予定です。リーグの発表で変わることがあります\n日本
+ 人選手：横田大祐\nしおやフットボール https://football.shi
+ oya-soft.com/
+LOCATION:Ibrox Stadium\, Glasgow
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:ab5a3b3e8143
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1556786@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270213T150000Z
+DTEND:20270213T170000Z
+SUMMARY:（予定）フォルカーク vs レンジャーズ（スコット
+ ランド）
+DESCRIPTION:日本時間 2/13(土) 24:00（14日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：横田大祐\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Falkirk Stadium\, Falkirk
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:81c816371345
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1556794@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270220T150000Z
+DTEND:20270220T170000Z
+SUMMARY:（予定）レンジャーズ vs セント・ミレン（スコッ
+ トランド）
+DESCRIPTION:日本時間 2/20(土) 24:00（21日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：横田大祐\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Ibrox Stadium\, Glasgow
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:d3aa278dafd9
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1556797@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270227T150000Z
+DTEND:20270227T170000Z
+SUMMARY:（予定）セルティック vs レンジャーズ（スコット
+ ランド）
+DESCRIPTION:日本時間 2/27(土) 24:00（28日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：横田大祐\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Celtic Park\, Glasgow
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:98863ea520ad
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1556806@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270313T150000Z
+DTEND:20270313T170000Z
+SUMMARY:（予定）レンジャーズ vs マザーウェル（スコット
+ ランド）
+DESCRIPTION:日本時間 3/13(土) 24:00（14日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：横田大祐\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Ibrox Stadium\, Glasgow
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:b3680821d1f1
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1556811@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270320T150000Z
+DTEND:20270320T170000Z
+SUMMARY:（予定）ハーツ vs レンジャーズ（スコットランド
+ ）
+DESCRIPTION:日本時間 3/20(土) 24:00（21日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：横田大祐\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Tynecastle Park\, Edinburgh
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:b5b7dc22d770
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1556818@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270403T140000Z
+DTEND:20270403T160000Z
+SUMMARY:（予定）レンジャーズ vs ハイバーニアン（スコッ
+ トランド）
+DESCRIPTION:日本時間 4/3(土) 23:00　※時刻は予定です。リー
+ グの発表で変わることがあります\n日本人選手：横田大
+ 祐\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Ibrox Stadium\, Glasgow
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:a2dfc4b47015
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1556822@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270410T140000Z
+DTEND:20270410T160000Z
+SUMMARY:（予定）ダンディー vs レンジャーズ（スコットラ
+ ンド）
+DESCRIPTION:日本時間 4/10(土) 23:00　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：横田
+ 大祐\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Dens Park\, Dundee
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:5605f92ac448
+END:VEVENT
+END:VCALENDAR

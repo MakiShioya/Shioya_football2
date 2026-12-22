@@ -1,0 +1,396 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Shioya Soft//Shioya Football//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:伊藤洋輝の試合日程
+X-WR-CALDESC:伊藤洋輝（バイエルン）のこれからの試合（
+ しおやフットボール）。時刻が変わると自動で直りま
+ す。
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:fixture-1575270@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270109T173000Z
+DTEND:20270109T193000Z
+SUMMARY:ボルシアMG vs バイエルン（ブンデス）
+DESCRIPTION:日本時間 1/9(土) 26:30（10日 午前2:30）\n日本人選
+ 手：町野修斗、宇野禅斗、板倉滉、橋岡大樹、伊藤洋
+ 輝\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Borussia-Park
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:ffc7d08feffa
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575275@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270113T193000Z
+DTEND:20270113T213000Z
+SUMMARY:バイエルン vs レヴァークーゼン（ブンデス）
+DESCRIPTION:日本時間 1/13(水) 28:30（14日 午前4:30）\n日本人
+ 選手：伊藤洋輝\nしおやフットボール https://football.shioya
+ -soft.com/
+LOCATION:Allianz Arena\, Munich
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:019e92764f30
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575288@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270116T173000Z
+DTEND:20270116T193000Z
+SUMMARY:フランクフルト vs バイエルン（ブンデス）
+DESCRIPTION:日本時間 1/16(土) 26:30（17日 午前2:30）\n日本人
+ 選手：小杉啓太、堂安律、伊藤洋輝\nしおやフットボー
+ ル https://football.shioya-soft.com/
+LOCATION:Deutsche Bank Park\, Frankfurt
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:b2ab8af8e08c
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1635694@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270120T200000Z
+DTEND:20270120T220000Z
+SUMMARY:マンチェスター・U vs バイエルン（CL）
+DESCRIPTION:日本時間 1/20(水) 29:00（21日 午前5:00）\n日本人
+ 選手：伊藤洋輝\nしおやフットボール https://football.shioya
+ -soft.com/
+LOCATION:Old Trafford\, Manchester
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:f1bc657f2196
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575293@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270123T143000Z
+DTEND:20270123T163000Z
+SUMMARY:シュトゥットガルト vs バイエルン（ブンデス）
+DESCRIPTION:日本時間 1/23(土) 23:30\n日本人選手：伊藤洋輝\n
+ しおやフットボール https://football.shioya-soft.com/
+LOCATION:MHPArena\, Stuttgart
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:1d2d9c56453c
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1635631@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270127T200000Z
+DTEND:20270127T220000Z
+SUMMARY:（予定）バイエルン vs ベティス（CL）
+DESCRIPTION:日本時間 1/27(水) 29:00（28日 午前5:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：伊藤洋輝\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Allianz Arena\, Munich
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:b481fb5cbc76
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575302@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270130T143000Z
+DTEND:20270130T163000Z
+SUMMARY:（予定）バイエルン vs シャルケ（ブンデス）
+DESCRIPTION:日本時間 1/30(土) 23:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：伊藤
+ 洋輝、田中聡\nしおやフットボール https://football.shioya-so
+ ft.com/
+LOCATION:Allianz Arena\, Munich
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:4e904994127a
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1657370@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270202T190000Z
+DTEND:20270202T210000Z
+SUMMARY:（予定）アウクスブルク vs バイエルン（DFBポカー
+ ル）
+DESCRIPTION:日本時間 2/2(火) 28:00（3日 午前4:00）　※時刻は
+ 予定です。リーグの発表で変わることがあります\n日本
+ 人選手：伊藤洋輝\nしおやフットボール https://football.shi
+ oya-soft.com/
+LOCATION:WWK Arena\, Augsburg
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:201d724b6b13
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575311@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270206T143000Z
+DTEND:20270206T163000Z
+SUMMARY:（予定）バイエルン vs エルフェアスベルク（ブン
+ デス）
+DESCRIPTION:日本時間 2/6(土) 23:30　※時刻は予定です。リー
+ グの発表で変わることがあります\n日本人選手：伊藤洋
+ 輝\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Allianz Arena\, Munich
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:ec5d6fe362bd
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575326@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270213T143000Z
+DTEND:20270213T163000Z
+SUMMARY:（予定）ウニオン・ベルリン vs バイエルン（ブン
+ デス）
+DESCRIPTION:日本時間 2/13(土) 23:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：伊藤
+ 洋輝\nしおやフットボール https://football.shioya-soft.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:96c046cd8cde
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575329@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270220T143000Z
+DTEND:20270220T163000Z
+SUMMARY:（予定）バイエルン vs アウクスブルク（ブンデス
+ ）
+DESCRIPTION:日本時間 2/20(土) 23:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：伊藤
+ 洋輝\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Allianz Arena\, Munich
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:33aca9849072
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575339@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270227T143000Z
+DTEND:20270227T163000Z
+SUMMARY:（予定）ライプツィヒ vs バイエルン（ブンデス）
+DESCRIPTION:日本時間 2/27(土) 23:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：伊藤
+ 洋輝\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Red Bull Arena\, Leipzig
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:ab125483869d
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575347@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270302T193000Z
+DTEND:20270302T213000Z
+SUMMARY:（予定）バイエルン vs フライブルク（ブンデス）
+DESCRIPTION:日本時間 3/2(火) 28:30（3日 午前4:30）　※時刻は
+ 予定です。リーグの発表で変わることがあります\n日本
+ 人選手：伊藤洋輝、鈴木唯人、後藤啓介、山本理仁\nし
+ おやフットボール https://football.shioya-soft.com/
+LOCATION:Allianz Arena\, Munich
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:85ec0eee638e
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575356@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270306T143000Z
+DTEND:20270306T163000Z
+SUMMARY:（予定）ドルトムント vs バイエルン（ブンデス）
+DESCRIPTION:日本時間 3/6(土) 23:30　※時刻は予定です。リー
+ グの発表で変わることがあります\n日本人選手：伊藤洋
+ 輝\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Signal Iduna Park\, Dortmund
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:b4e472a04daa
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575365@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270313T143000Z
+DTEND:20270313T163000Z
+SUMMARY:（予定）バイエルン vs マインツ（ブンデス）
+DESCRIPTION:日本時間 3/13(土) 23:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：伊藤
+ 洋輝、川崎颯太、佐野海舟\nしおやフットボール https://
+ football.shioya-soft.com/
+LOCATION:Allianz Arena\, Munich
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:0f1d2ea40f60
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575381@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270320T143000Z
+DTEND:20270320T163000Z
+SUMMARY:（予定）ケルン vs バイエルン（ブンデス）
+DESCRIPTION:日本時間 3/20(土) 23:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：伊藤
+ 洋輝\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:RheinEnergieStadion\, Cologne
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:3527178b5811
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575383@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270403T133000Z
+DTEND:20270403T153000Z
+SUMMARY:（予定）バイエルン vs ハンブルガーSV（ブンデス
+ ）
+DESCRIPTION:日本時間 4/3(土) 22:30　※時刻は予定です。リー
+ グの発表で変わることがあります\n日本人選手：伊藤洋
+ 輝\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Allianz Arena\, Munich
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:3687acaffbde
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575400@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270410T133000Z
+DTEND:20270410T153000Z
+SUMMARY:（予定）パーダーボルン vs バイエルン（ブンデス
+ ）
+DESCRIPTION:日本時間 4/10(土) 22:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：伊藤
+ 洋輝\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Home Deluxe Arena\, Paderborn
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:372993b6b244
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575401@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270417T133000Z
+DTEND:20270417T153000Z
+SUMMARY:（予定）バイエルン vs ホッフェンハイム（ブンデ
+ ス）
+DESCRIPTION:日本時間 4/17(土) 22:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：伊藤
+ 洋輝、町田浩樹\nしおやフットボール https://football.shioya
+ -soft.com/
+LOCATION:Allianz Arena\, Munich
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:2af44ebe3b55
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575417@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270424T133000Z
+DTEND:20270424T153000Z
+SUMMARY:（予定）ブレーメン vs バイエルン（ブンデス）
+DESCRIPTION:日本時間 4/24(土) 22:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：伊藤
+ 洋輝\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Weserstadion\, Bremen
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:dac7858fc7a9
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575419@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270508T133000Z
+DTEND:20270508T153000Z
+SUMMARY:（予定）バイエルン vs ボルシアMG（ブンデス）
+DESCRIPTION:日本時間 5/8(土) 22:30　※時刻は予定です。リー
+ グの発表で変わることがあります\n日本人選手：伊藤洋
+ 輝、町野修斗、宇野禅斗、板倉滉、橋岡大樹\nしおやフ
+ ットボール https://football.shioya-soft.com/
+LOCATION:Allianz Arena\, Munich
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:11a190e344e6
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575435@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270515T133000Z
+DTEND:20270515T153000Z
+SUMMARY:（予定）レヴァークーゼン vs バイエルン（ブンデ
+ ス）
+DESCRIPTION:日本時間 5/15(土) 22:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：伊藤
+ 洋輝\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:BayArena\, Leverkusen
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:791f0b5637b9
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575437@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270522T133000Z
+DTEND:20270522T153000Z
+SUMMARY:（予定）バイエルン vs フランクフルト（ブンデス
+ ）
+DESCRIPTION:日本時間 5/22(土) 22:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：伊藤
+ 洋輝、小杉啓太、堂安律\nしおやフットボール https://foo
+ tball.shioya-soft.com/
+LOCATION:Allianz Arena\, Munich
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:561523509982
+END:VEVENT
+END:VCALENDAR

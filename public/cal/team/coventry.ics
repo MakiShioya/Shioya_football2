@@ -1,0 +1,408 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Shioya Soft//Shioya Football//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:コヴェントリーの試合日程
+X-WR-CALDESC:コヴェントリーのこれからの試合（しおやフ
+ ットボール）。時刻が変わると自動で直ります。
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:fixture-1557528@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20261227T140000Z
+DTEND:20261227T160000Z
+SUMMARY:コヴェントリー vs チェルシー（プレミア）
+DESCRIPTION:日本時間 12/27(日) 23:00\n日本人選手：坂元達裕\n
+ しおやフットボール https://football.shioya-soft.com/
+LOCATION:Coventry Building Society Arena\, Coventry
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:900dc36c4c3e
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557538@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20261230T193000Z
+DTEND:20261230T213000Z
+SUMMARY:コヴェントリー vs ブレントフォード（プレミア）
+DESCRIPTION:日本時間 12/30(水) 28:30（31日 午前4:30）\n日本人
+ 選手：坂元達裕\nしおやフットボール https://football.shioya
+ -soft.com/
+LOCATION:Coventry Building Society Arena\, Coventry
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:03f454934aaf
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557553@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270102T150000Z
+DTEND:20270102T170000Z
+SUMMARY:リヴァプール vs コヴェントリー（プレミア）
+DESCRIPTION:日本時間 1/2(土) 24:00（3日 午前0:00）\n日本人選
+ 手：遠藤航、坂元達裕\nしおやフットボール https://footba
+ ll.shioya-soft.com/
+LOCATION:Anfield\, Liverpool
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:e64db5aad731
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557562@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270106T193000Z
+DTEND:20270106T213000Z
+SUMMARY:イプスウィッチ vs コヴェントリー（プレミア）
+DESCRIPTION:日本時間 1/6(水) 28:30（7日 午前4:30）\n日本人選
+ 手：前田大然、坂元達裕\nしおやフットボール https://foo
+ tball.shioya-soft.com/
+LOCATION:Portman Road\, Ipswich
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:a20e3315193b
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1654630@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270110T120000Z
+DTEND:20270110T140000Z
+SUMMARY:（予定）コヴェントリー vs バロー（FAカップ）
+DESCRIPTION:日本時間 1/10(日) 21:00　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：坂元
+ 達裕\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Coventry Building Society Arena\, Coventry
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:61cb9a6fe5f7
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557571@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270116T150000Z
+DTEND:20270116T170000Z
+SUMMARY:（予定）コヴェントリー vs エヴァートン（プレミ
+ ア）
+DESCRIPTION:日本時間 1/16(土) 24:00（17日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：坂元達裕\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Coventry Building Society Arena\, Coventry
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:75955e1d8ae7
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557586@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270123T150000Z
+DTEND:20270123T170000Z
+SUMMARY:（予定）サンダーランド vs コヴェントリー（プレ
+ ミア）
+DESCRIPTION:日本時間 1/23(土) 24:00（24日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：坂元達裕\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Stadium of Light\, Sunderland
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:31f9b6022360
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557591@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270130T150000Z
+DTEND:20270130T170000Z
+SUMMARY:（予定）コヴェントリー vs リーズ（プレミア）
+DESCRIPTION:日本時間 1/30(土) 24:00（31日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：坂元達裕、田中碧\nしおやフットボール https
+ ://football.shioya-soft.com/
+LOCATION:Coventry Building Society Arena\, Coventry
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:c7e750fdc27f
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557599@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270206T150000Z
+DTEND:20270206T170000Z
+SUMMARY:（予定）クリスタル・パレス vs コヴェントリー（
+ プレミア）
+DESCRIPTION:日本時間 2/6(土) 24:00（7日 午前0:00）　※時刻は
+ 予定です。リーグの発表で変わることがあります\n日本
+ 人選手：鎌田大地、冨安健洋、坂元達裕\nしおやフット
+ ボール https://football.shioya-soft.com/
+LOCATION:Selhurst Park\, London
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:523e0561d91a
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557608@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270210T200000Z
+DTEND:20270210T220000Z
+SUMMARY:（予定）コヴェントリー vs リヴァプール（プレミ
+ ア）
+DESCRIPTION:日本時間 2/10(水) 29:00（11日 午前5:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：坂元達裕、遠藤航\nしおやフットボール https
+ ://football.shioya-soft.com/
+LOCATION:Coventry Building Society Arena\, Coventry
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:9a9b4e5554c0
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557619@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270220T150000Z
+DTEND:20270220T170000Z
+SUMMARY:（予定）ブレントフォード vs コヴェントリー（プ
+ レミア）
+DESCRIPTION:日本時間 2/20(土) 24:00（21日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：坂元達裕\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Brentford Community Stadium\, London
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:d5d501a73c19
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557628@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270227T150000Z
+DTEND:20270227T170000Z
+SUMMARY:（予定）コヴェントリー vs ボーンマス（プレミア
+ ）
+DESCRIPTION:日本時間 2/27(土) 24:00（28日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：坂元達裕\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Coventry Building Society Arena\, Coventry
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:0addadf4b80a
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557641@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270303T200000Z
+DTEND:20270303T220000Z
+SUMMARY:（予定）チェルシー vs コヴェントリー（プレミア
+ ）
+DESCRIPTION:日本時間 3/3(水) 29:00（4日 午前5:00）　※時刻は
+ 予定です。リーグの発表で変わることがあります\n日本
+ 人選手：坂元達裕\nしおやフットボール https://football.shi
+ oya-soft.com/
+LOCATION:Stamford Bridge\, London
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:13ff606600e0
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557650@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270313T150000Z
+DTEND:20270313T170000Z
+SUMMARY:（予定）コヴェントリー vs マンチェスター・C（
+ プレミア）
+DESCRIPTION:日本時間 3/13(土) 24:00（14日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：坂元達裕\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Coventry Building Society Arena\, Coventry
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:a53e4a37d66e
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557659@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270320T150000Z
+DTEND:20270320T170000Z
+SUMMARY:（予定）ブライトン vs コヴェントリー（プレミア
+ ）
+DESCRIPTION:日本時間 3/20(土) 24:00（21日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：三笘薫、坂元達裕\nしおやフットボール https
+ ://football.shioya-soft.com/
+LOCATION:Amex Stadium\, Brighton
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:50b274e6ff59
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557670@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270410T140000Z
+DTEND:20270410T160000Z
+SUMMARY:（予定）コヴェントリー vs アーセナル（プレミア
+ ）
+DESCRIPTION:日本時間 4/10(土) 23:00　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：坂元
+ 達裕\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Coventry Building Society Arena\, Coventry
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:6243534aef26
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557682@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270417T140000Z
+DTEND:20270417T160000Z
+SUMMARY:（予定）ハル・シティ vs コヴェントリー（プレミ
+ ア）
+DESCRIPTION:日本時間 4/17(土) 23:00　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：守田
+ 英正、坂元達裕\nしおやフットボール https://football.shioya
+ -soft.com/
+LOCATION:MKM Stadium\, Hull
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:46b09c513aea
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557687@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270424T140000Z
+DTEND:20270424T160000Z
+SUMMARY:（予定）アストン・ヴィラ vs コヴェントリー（プ
+ レミア）
+DESCRIPTION:日本時間 4/24(土) 23:00　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：鈴木
+ 彩艶、坂元達裕\nしおやフットボール https://football.shioya
+ -soft.com/
+LOCATION:Villa Park\, Birmingham
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:ea20cf3cf977
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557699@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270501T140000Z
+DTEND:20270501T160000Z
+SUMMARY:（予定）コヴェントリー vs マンチェスター・U（
+ プレミア）
+DESCRIPTION:日本時間 5/1(土) 23:00　※時刻は予定です。リー
+ グの発表で変わることがあります\n日本人選手：坂元達
+ 裕\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Coventry Building Society Arena\, Coventry
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:04972775b167
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557714@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270508T140000Z
+DTEND:20270508T160000Z
+SUMMARY:（予定）ニューカッスル vs コヴェントリー（プレ
+ ミア）
+DESCRIPTION:日本時間 5/8(土) 23:00　※時刻は予定です。リー
+ グの発表で変わることがあります\n日本人選手：坂元達
+ 裕\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:St James' Park\, Newcastle
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:2d351dda1c67
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557720@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270515T140000Z
+DTEND:20270515T160000Z
+SUMMARY:（予定）コヴェントリー vs トッテナム（プレミア
+ ）
+DESCRIPTION:日本時間 5/15(土) 23:00　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：坂元
+ 達裕\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Coventry Building Society Arena\, Coventry
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:a3210e5255f2
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557731@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270523T140000Z
+DTEND:20270523T160000Z
+SUMMARY:（予定）フラム vs コヴェントリー（プレミア）
+DESCRIPTION:日本時間 5/23(日) 23:00　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：坂元
+ 達裕\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Craven Cottage\, London
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:6203fc5d29da
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1557740@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270530T150000Z
+DTEND:20270530T170000Z
+SUMMARY:（予定）コヴェントリー vs N・フォレスト（プレ
+ ミア）
+DESCRIPTION:日本時間 5/30(日) 24:00（31日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：坂元達裕\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Coventry Building Society Arena\, Coventry
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:c551dd9f8326
+END:VEVENT
+END:VCALENDAR

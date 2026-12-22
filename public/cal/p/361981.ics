@@ -1,0 +1,173 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Shioya Soft//Shioya Football//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:チェイス・アンリの試合日程
+X-WR-CALDESC:チェイス・アンリ（ザルツブルク）のこれか
+ らの試合（しおやフットボール）。時刻が変わると自
+ 動で直ります。
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:fixture-1636224@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270121T200000Z
+DTEND:20270121T220000Z
+SUMMARY:レヴァークーゼン vs ザルツブルク（EL）
+DESCRIPTION:日本時間 1/21(木) 29:00（22日 午前5:00）\n日本人
+ 選手：北野颯太、チェイス・アンリ\nしおやフットボー
+ ル https://football.shioya-soft.com/
+LOCATION:BayArena\, Leverkusen
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:cce83f4a8edb
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1561990@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270123T160000Z
+DTEND:20270123T180000Z
+SUMMARY:（予定）オーストリア・ルステナウ vs ザルツブル
+ ク（オーストリア）
+DESCRIPTION:日本時間 1/23(土) 25:00（24日 午前1:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：北野颯太、チェイス・アンリ\nしおやフット
+ ボール https://football.shioya-soft.com/
+LOCATION:Planet Pure Stadion\, Lustenau
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:33e0f96996cc
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1636333@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270128T200000Z
+DTEND:20270128T220000Z
+SUMMARY:（予定）ザルツブルク vs クリスタル・パレス（EL
+ ）
+DESCRIPTION:日本時間 1/28(木) 29:00（29日 午前5:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：北野颯太、チェイス・アンリ、鎌田大地、
+ 冨安健洋\nしおやフットボール https://football.shioya-soft.com
+ /
+LOCATION:Red Bull Arena\, Salzburg
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:f7df0643f25a
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1561999@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270130T160000Z
+DTEND:20270130T180000Z
+SUMMARY:（予定）ザルツブルク vs リート（オーストリア）
+DESCRIPTION:日本時間 1/30(土) 25:00（31日 午前1:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：北野颯太、チェイス・アンリ\nしおやフット
+ ボール https://football.shioya-soft.com/
+LOCATION:Red Bull Arena\, Salzburg
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:f5ff20df6892
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1562005@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270206T160000Z
+DTEND:20270206T180000Z
+SUMMARY:（予定）ハルトベルク vs ザルツブルク（オースト
+ リア）
+DESCRIPTION:日本時間 2/6(土) 25:00（7日 午前1:00）　※時刻は
+ 予定です。リーグの発表で変わることがあります\n日本
+ 人選手：北野颯太、チェイス・アンリ\nしおやフットボ
+ ール https://football.shioya-soft.com/
+LOCATION:Stadion Hartberg\, Hartberg
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:6f0aeee6eafa
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1648361@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270210T160000Z
+DTEND:20270210T180000Z
+SUMMARY:（予定）LASKリンツ vs ザルツブルク（国内カップ
+ ）
+DESCRIPTION:日本時間 2/10(水) 25:00（11日 午前1:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：北野颯太、チェイス・アンリ\nしおやフット
+ ボール https://football.shioya-soft.com/
+LOCATION:Raiffeisen Arena\, Linz
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:b1bac82b8489
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1562011@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270213T160000Z
+DTEND:20270213T180000Z
+SUMMARY:（予定）ザルツブルク vs WSGチロル（オーストリア
+ ）
+DESCRIPTION:日本時間 2/13(土) 25:00（14日 午前1:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：北野颯太、チェイス・アンリ\nしおやフット
+ ボール https://football.shioya-soft.com/
+LOCATION:Red Bull Arena\, Salzburg
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:4b5bcfd79998
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1562018@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270220T160000Z
+DTEND:20270220T180000Z
+SUMMARY:（予定）ラピド・ウィーン vs ザルツブルク（オー
+ ストリア）
+DESCRIPTION:日本時間 2/20(土) 25:00（21日 午前1:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：北野颯太、チェイス・アンリ\nしおやフット
+ ボール https://football.shioya-soft.com/
+LOCATION:Allianz Stadion\, Vienna
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:9715eb111a9d
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1562023@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270227T160000Z
+DTEND:20270227T180000Z
+SUMMARY:（予定）ザルツブルク vs グラーツァーAK（オース
+ トリア）
+DESCRIPTION:日本時間 2/27(土) 25:00（28日 午前1:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：北野颯太、チェイス・アンリ\nしおやフット
+ ボール https://football.shioya-soft.com/
+LOCATION:Red Bull Arena\, Salzburg
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:e3201d085c40
+END:VEVENT
+END:VCALENDAR

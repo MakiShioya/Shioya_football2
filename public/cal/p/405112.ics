@@ -1,0 +1,322 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Shioya Soft//Shioya Football//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:福田師王の試合日程
+X-WR-CALDESC:福田師王（カールスルーエ）のこれからの試
+ 合（しおやフットボール）。時刻が変わると自動で直
+ ります。
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:fixture-1576280@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270115T173000Z
+DTEND:20270115T193000Z
+SUMMARY:グロイター・フュルト vs カールスルーエ（ドイツ
+ 2部）
+DESCRIPTION:日本時間 1/15(金) 26:30（16日 午前2:30）\n日本人
+ 選手：アペルカンプ真大、福田師王\nしおやフットボー
+ ル https://football.shioya-soft.com/
+LOCATION:Sportpark Ronhof Thomas Sommer
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:0f1eb034f234
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576287@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270124T123000Z
+DTEND:20270124T143000Z
+SUMMARY:ビーレフェルト vs カールスルーエ（ドイツ2部）
+DESCRIPTION:日本時間 1/24(日) 21:30\n日本人選手：福田師王\n
+ しおやフットボール https://football.shioya-soft.com/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:685cb9ec5d92
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576300@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270131T123000Z
+DTEND:20270131T143000Z
+SUMMARY:（予定）カールスルーエ vs カイザースラウテルン
+ （ドイツ2部）
+DESCRIPTION:日本時間 1/31(日) 21:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：福田
+ 師王\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:BBBank Wildpark\, Karlsruhe
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:0234404aa79f
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576313@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270207T123000Z
+DTEND:20270207T143000Z
+SUMMARY:（予定）ヴォルフスブルク vs カールスルーエ（ド
+ イツ2部）
+DESCRIPTION:日本時間 2/7(日) 21:30　※時刻は予定です。リー
+ グの発表で変わることがあります\n日本人選手：塩貝健
+ 人、福田師王\nしおやフットボール https://football.shioya-so
+ ft.com/
+LOCATION:Volkswagen Arena\, Wolfsburg
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:247c86137d24
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576319@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270214T123000Z
+DTEND:20270214T143000Z
+SUMMARY:（予定）カールスルーエ vs ハノーファー（ドイツ
+ 2部）
+DESCRIPTION:日本時間 2/14(日) 21:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：福田
+ 師王、松田隼風\nしおやフットボール https://football.shioya
+ -soft.com/
+LOCATION:BBBank Wildpark\, Karlsruhe
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:423622d2066b
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576324@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270221T123000Z
+DTEND:20270221T143000Z
+SUMMARY:（予定）コットブス vs カールスルーエ（ドイツ2
+ 部）
+DESCRIPTION:日本時間 2/21(日) 21:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：福田
+ 師王\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:LEAG Energie Stadion\, Cottbus
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:94c5c41b223a
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576338@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270228T123000Z
+DTEND:20270228T143000Z
+SUMMARY:（予定）ニュルンベルク vs カールスルーエ（ドイ
+ ツ2部）
+DESCRIPTION:日本時間 2/28(日) 21:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：福田
+ 師王\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Max-Morlock-Stadion\, Nuremberg
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:eedb40a929e0
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576347@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270302T173000Z
+DTEND:20270302T193000Z
+SUMMARY:（予定）カールスルーエ vs ザンクトパウリ（ドイ
+ ツ2部）
+DESCRIPTION:日本時間 3/2(火) 26:30（3日 午前2:30）　※時刻は
+ 予定です。リーグの発表で変わることがあります\n日本
+ 人選手：福田師王、ニック・シュミット、安藤智哉、
+ 原大智、藤田譲瑠チマ\nしおやフットボール https://footba
+ ll.shioya-soft.com/
+LOCATION:BBBank Wildpark\, Karlsruhe
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:dbb921f8f600
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576352@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270307T123000Z
+DTEND:20270307T143000Z
+SUMMARY:（予定）ダルムシュタット vs カールスルーエ（ド
+ イツ2部）
+DESCRIPTION:日本時間 3/7(日) 21:30　※時刻は予定です。リー
+ グの発表で変わることがあります\n日本人選手：秋山裕
+ 紀、古川陽介、福田師王\nしおやフットボール https://foo
+ tball.shioya-soft.com/
+LOCATION:Merck-Stadion am Bollenfalltor\, Darmstadt
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:780893d0a84e
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576364@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270314T123000Z
+DTEND:20270314T143000Z
+SUMMARY:（予定）カールスルーエ vs マクデブルク（ドイツ
+ 2部）
+DESCRIPTION:日本時間 3/14(日) 21:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：福田
+ 師王\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:BBBank Wildpark\, Karlsruhe
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:f4e686c90c69
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576370@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270321T123000Z
+DTEND:20270321T143000Z
+SUMMARY:（予定）ハイデンハイム vs カールスルーエ（ドイ
+ ツ2部）
+DESCRIPTION:日本時間 3/21(日) 21:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：福田
+ 師王\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Voith-Arena\, Heidenheim
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:d0d7d158a156
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576383@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270404T113000Z
+DTEND:20270404T133000Z
+SUMMARY:（予定）カールスルーエ vs ボーフム（ドイツ2部
+ ）
+DESCRIPTION:日本時間 4/4(日) 20:30　※時刻は予定です。リー
+ グの発表で変わることがあります\n日本人選手：福田師
+ 王、三好康児\nしおやフットボール https://football.shioya-so
+ ft.com/
+LOCATION:BBBank Wildpark\, Karlsruhe
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:f936db7116f8
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576394@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270411T113000Z
+DTEND:20270411T133000Z
+SUMMARY:（予定）オスナブリュック vs カールスルーエ（ド
+ イツ2部）
+DESCRIPTION:日本時間 4/11(日) 20:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：福田
+ 師王\nしおやフットボール https://football.shioya-soft.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:839e418b4e6b
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576400@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270418T113000Z
+DTEND:20270418T133000Z
+SUMMARY:（予定）カールスルーエ vs ヘルタ・ベルリン（ド
+ イツ2部）
+DESCRIPTION:日本時間 4/18(日) 20:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：福田
+ 師王\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:BBBank Wildpark\, Karlsruhe
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:ba41af551d9c
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576409@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270425T113000Z
+DTEND:20270425T133000Z
+SUMMARY:（予定）キール vs カールスルーエ（ドイツ2部）
+DESCRIPTION:日本時間 4/25(日) 20:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：関根
+ 大輝、安部大晴、高橋仁胡、福田師王\nしおやフットボ
+ ール https://football.shioya-soft.com/
+LOCATION:Holstein-Stadion\, Kiel
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:38ded1621626
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576418@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270509T113000Z
+DTEND:20270509T133000Z
+SUMMARY:（予定）カールスルーエ vs ブラウンシュヴァイク
+ （ドイツ2部）
+DESCRIPTION:日本時間 5/9(日) 20:30　※時刻は予定です。リー
+ グの発表で変わることがあります\n日本人選手：福田師
+ 王\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:BBBank Wildpark\, Karlsruhe
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:102227b8ba95
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576429@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270516T113000Z
+DTEND:20270516T133000Z
+SUMMARY:（予定）ディナモ・ドレスデン vs カールスルーエ
+ （ドイツ2部）
+DESCRIPTION:日本時間 5/16(日) 20:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：福田
+ 師王\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Rudolf-Harbig-Stadion\, Dresden
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:e78fff995e4a
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1576436@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270523T133000Z
+DTEND:20270523T153000Z
+SUMMARY:（予定）カールスルーエ vs グロイター・フュルト
+ （ドイツ2部）
+DESCRIPTION:日本時間 5/23(日) 22:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：福田
+ 師王、アペルカンプ真大\nしおやフットボール https://foo
+ tball.shioya-soft.com/
+LOCATION:BBBank Wildpark\, Karlsruhe
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:380d1bcf0763
+END:VEVENT
+END:VCALENDAR

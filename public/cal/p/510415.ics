@@ -1,0 +1,386 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Shioya Soft//Shioya Football//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:新川志音の試合日程
+X-WR-CALDESC:新川志音（シント＝トロイデン）のこれから
+ の試合（しおやフットボール）。時刻が変わると自動
+ で直ります。
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:fixture-1558716@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20261227T123000Z
+DTEND:20261227T143000Z
+SUMMARY:アンデルレヒト vs シント＝トロイデン（ベルギー
+ ）
+DESCRIPTION:日本時間 12/27(日) 21:30\n日本人選手：新川志音
+ 、松澤海斗、荒木遼太郎、石渡ネルソン、畑大雅、小
+ 久保玲央ブライアン、谷口彰悟、高井幸大\nしおやフッ
+ トボール https://football.shioya-soft.com/
+LOCATION:Lotto Park\, Anderlecht
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:cfb9f64e5c42
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1558731@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270117T123000Z
+DTEND:20270117T143000Z
+SUMMARY:シント＝トロイデン vs S・リエージュ（ベルギー
+ ）
+DESCRIPTION:日本時間 1/17(日) 21:30\n日本人選手：新川志音、
+ 松澤海斗、荒木遼太郎、石渡ネルソン、畑大雅、小久
+ 保玲央ブライアン、谷口彰悟、高井幸大\nしおやフット
+ ボール https://football.shioya-soft.com/
+LOCATION:Daio Wasabi Stayen\, Sint-Truiden
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:8c585f120cdb
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1558740@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270123T160000Z
+DTEND:20270123T180000Z
+SUMMARY:（予定）OHルーヴェン vs シント＝トロイデン（ベ
+ ルギー）
+DESCRIPTION:日本時間 1/23(土) 25:00（24日 午前1:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：山田新、荻原拓也、新川志音、松澤海斗、
+ 荒木遼太郎、石渡ネルソン、畑大雅、小久保玲央ブラ
+ イアン、谷口彰悟、高井幸大\nしおやフットボール https
+ ://football.shioya-soft.com/
+LOCATION:Den Dreef\, Heverlee
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:6628a93f85ac
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1558749@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270130T160000Z
+DTEND:20270130T180000Z
+SUMMARY:（予定）シント＝トロイデン vs メヘレン（ベルギ
+ ー）
+DESCRIPTION:日本時間 1/30(土) 25:00（31日 午前1:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：新川志音、松澤海斗、荒木遼太郎、石渡ネ
+ ルソン、畑大雅、小久保玲央ブライアン、谷口彰悟、
+ 高井幸大\nしおやフットボール https://football.shioya-soft.com
+ /
+LOCATION:Daio Wasabi Stayen\, Sint-Truiden
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:c2251594be3a
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1558759@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270206T160000Z
+DTEND:20270206T180000Z
+SUMMARY:（予定）サン＝ジロワーズ vs シント＝トロイデン
+ （ベルギー）
+DESCRIPTION:日本時間 2/6(土) 25:00（7日 午前1:00）　※時刻は
+ 予定です。リーグの発表で変わることがあります\n日本
+ 人選手：ハーフナー・ニッキ、新川志音、松澤海斗、
+ 荒木遼太郎、石渡ネルソン、畑大雅、小久保玲央ブラ
+ イアン、谷口彰悟、高井幸大\nしおやフットボール https
+ ://football.shioya-soft.com/
+LOCATION:Stade Joseph Marien\, Brussels
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:9b86be4709ac
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1558768@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270213T160000Z
+DTEND:20270213T180000Z
+SUMMARY:（予定）シント＝トロイデン vs ヘント（ベルギー
+ ）
+DESCRIPTION:日本時間 2/13(土) 25:00（14日 午前1:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：新川志音、松澤海斗、荒木遼太郎、石渡ネ
+ ルソン、畑大雅、小久保玲央ブライアン、谷口彰悟、
+ 高井幸大\nしおやフットボール https://football.shioya-soft.com
+ /
+LOCATION:Daio Wasabi Stayen\, Sint-Truiden
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:0b6492e2e7bc
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1558777@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270220T160000Z
+DTEND:20270220T180000Z
+SUMMARY:（予定）シント＝トロイデン vs セルクル・ブルッ
+ ヘ（ベルギー）
+DESCRIPTION:日本時間 2/20(土) 25:00（21日 午前1:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：新川志音、松澤海斗、荒木遼太郎、石渡ネ
+ ルソン、畑大雅、小久保玲央ブライアン、谷口彰悟、
+ 高井幸大\nしおやフットボール https://football.shioya-soft.com
+ /
+LOCATION:Daio Wasabi Stayen\, Sint-Truiden
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:28819efb08ed
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1558785@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270227T160000Z
+DTEND:20270227T180000Z
+SUMMARY:（予定）ラ・ルヴィエール vs シント＝トロイデン
+ （ベルギー）
+DESCRIPTION:日本時間 2/27(土) 25:00（28日 午前1:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：新川志音、松澤海斗、荒木遼太郎、石渡ネ
+ ルソン、畑大雅、小久保玲央ブライアン、谷口彰悟、
+ 高井幸大\nしおやフットボール https://football.shioya-soft.com
+ /
+LOCATION:Easi Arena
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:e723b6a37129
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1558794@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270306T160000Z
+DTEND:20270306T180000Z
+SUMMARY:（予定）シント＝トロイデン vs アントワープ（ベ
+ ルギー）
+DESCRIPTION:日本時間 3/6(土) 25:00（7日 午前1:00）　※時刻は
+ 予定です。リーグの発表で変わることがあります\n日本
+ 人選手：新川志音、松澤海斗、荒木遼太郎、石渡ネル
+ ソン、畑大雅、小久保玲央ブライアン、谷口彰悟、高
+ 井幸大、野澤大志ブランドン、綱島悠斗、安藤晃希\nし
+ おやフットボール https://football.shioya-soft.com/
+LOCATION:Daio Wasabi Stayen\, Sint-Truiden
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:64aa220bc3e6
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1558802@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270313T160000Z
+DTEND:20270313T180000Z
+SUMMARY:（予定）ヘンク vs シント＝トロイデン（ベルギー
+ ）
+DESCRIPTION:日本時間 3/13(土) 25:00（14日 午前1:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：伊東純也、横山歩夢、新川志音、松澤海斗
+ 、荒木遼太郎、石渡ネルソン、畑大雅、小久保玲央ブ
+ ライアン、谷口彰悟、高井幸大\nしおやフットボール ht
+ tps://football.shioya-soft.com/
+LOCATION:Cegeka Arena\, Genk
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:47f273fa6af7
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1558812@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270320T160000Z
+DTEND:20270320T180000Z
+SUMMARY:（予定）シント＝トロイデン vs ベフェレン（ベル
+ ギー）
+DESCRIPTION:日本時間 3/20(土) 25:00（21日 午前1:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：新川志音、松澤海斗、荒木遼太郎、石渡ネ
+ ルソン、畑大雅、小久保玲央ブライアン、谷口彰悟、
+ 高井幸大\nしおやフットボール https://football.shioya-soft.com
+ /
+LOCATION:Daio Wasabi Stayen\, Sint-Truiden
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:7f6e8f0b72fa
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1558823@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270403T150000Z
+DTEND:20270403T170000Z
+SUMMARY:（予定）S・リエージュ vs シント＝トロイデン（
+ ベルギー）
+DESCRIPTION:日本時間 4/3(土) 24:00（4日 午前0:00）　※時刻は
+ 予定です。リーグの発表で変わることがあります\n日本
+ 人選手：新川志音、松澤海斗、荒木遼太郎、石渡ネル
+ ソン、畑大雅、小久保玲央ブライアン、谷口彰悟、高
+ 井幸大\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Maurice Dufrasnestadion
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:c5290357e776
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1558831@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270410T150000Z
+DTEND:20270410T170000Z
+SUMMARY:（予定）シント＝トロイデン vs シャルルロワ（ベ
+ ルギー）
+DESCRIPTION:日本時間 4/10(土) 24:00（11日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：新川志音、松澤海斗、荒木遼太郎、石渡ネ
+ ルソン、畑大雅、小久保玲央ブライアン、谷口彰悟、
+ 高井幸大、名和田我空\nしおやフットボール https://footba
+ ll.shioya-soft.com/
+LOCATION:Daio Wasabi Stayen\, Sint-Truiden
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:86a207d2c532
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1558841@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270417T150000Z
+DTEND:20270417T170000Z
+SUMMARY:（予定）ウェステルロー vs シント＝トロイデン（
+ ベルギー）
+DESCRIPTION:日本時間 4/17(土) 24:00（18日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：坂本一彩、齋藤俊輔、木村誠二、新川志音
+ 、松澤海斗、荒木遼太郎、石渡ネルソン、畑大雅、小
+ 久保玲央ブライアン、谷口彰悟、高井幸大\nしおやフッ
+ トボール https://football.shioya-soft.com/
+LOCATION:Het Kuipje\, Westerlo
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:f3b958991c8c
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1558848@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270424T150000Z
+DTEND:20270424T170000Z
+SUMMARY:（予定）ロンメル vs シント＝トロイデン（ベルギ
+ ー）
+DESCRIPTION:日本時間 4/24(土) 24:00（25日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：新川志音、松澤海斗、荒木遼太郎、石渡ネ
+ ルソン、畑大雅、小久保玲央ブライアン、谷口彰悟、
+ 高井幸大\nしおやフットボール https://football.shioya-soft.com
+ /
+LOCATION:Soevereinstadion\, Lommel
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:2678b0829d90
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1558858@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270501T150000Z
+DTEND:20270501T170000Z
+SUMMARY:（予定）シント＝トロイデン vs アンデルレヒト（
+ ベルギー）
+DESCRIPTION:日本時間 5/1(土) 24:00（2日 午前0:00）　※時刻は
+ 予定です。リーグの発表で変わることがあります\n日本
+ 人選手：新川志音、松澤海斗、荒木遼太郎、石渡ネル
+ ソン、畑大雅、小久保玲央ブライアン、谷口彰悟、高
+ 井幸大\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Daio Wasabi Stayen\, Sint-Truiden
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:9a63ad573432
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1558868@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270508T150000Z
+DTEND:20270508T170000Z
+SUMMARY:（予定）ズルテ・ワレヘム vs シント＝トロイデン
+ （ベルギー）
+DESCRIPTION:日本時間 5/8(土) 24:00（9日 午前0:00）　※時刻は
+ 予定です。リーグの発表で変わることがあります\n日本
+ 人選手：新川志音、松澤海斗、荒木遼太郎、石渡ネル
+ ソン、畑大雅、小久保玲央ブライアン、谷口彰悟、高
+ 井幸大\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Elindus Arena\, Waregem
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:224d99ab0be0
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1558875@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270515T150000Z
+DTEND:20270515T170000Z
+SUMMARY:（予定）シント＝トロイデン vs クラブ・ブルッヘ
+ （ベルギー）
+DESCRIPTION:日本時間 5/15(土) 24:00（16日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：新川志音、松澤海斗、荒木遼太郎、石渡ネ
+ ルソン、畑大雅、小久保玲央ブライアン、谷口彰悟、
+ 高井幸大\nしおやフットボール https://football.shioya-soft.com
+ /
+LOCATION:Daio Wasabi Stayen\, Sint-Truiden
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:b64f01bcfc83
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1558882@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270522T150000Z
+DTEND:20270522T170000Z
+SUMMARY:（予定）コルトレイク vs シント＝トロイデン（ベ
+ ルギー）
+DESCRIPTION:日本時間 5/22(土) 24:00（23日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：倍井謙、新川志音、松澤海斗、荒木遼太郎
+ 、石渡ネルソン、畑大雅、小久保玲央ブライアン、谷
+ 口彰悟、高井幸大\nしおやフットボール https://football.shi
+ oya-soft.com/
+LOCATION:Guldensporen Stadion\, Kortrijk
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:6f047aaf23de
+END:VEVENT
+END:VCALENDAR

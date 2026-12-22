@@ -1,0 +1,343 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Shioya Soft//Shioya Football//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:田中聡の試合日程
+X-WR-CALDESC:田中聡（シャルケ）のこれからの試合（しお
+ やフットボール）。時刻が変わると自動で直ります。
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:fixture-1575269@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270109T143000Z
+DTEND:20270109T163000Z
+SUMMARY:フランクフルト vs シャルケ（ブンデス）
+DESCRIPTION:日本時間 1/9(土) 23:30\n日本人選手：小杉啓太、
+ 堂安律、田中聡\nしおやフットボール https://football.shioya
+ -soft.com/
+LOCATION:Deutsche Bank Park\, Frankfurt
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:6963911b433a
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575282@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270114T193000Z
+DTEND:20270114T213000Z
+SUMMARY:シャルケ vs ブレーメン（ブンデス）
+DESCRIPTION:日本時間 1/14(木) 28:30（15日 午前4:30）\n日本人
+ 選手：田中聡\nしおやフットボール https://football.shioya-so
+ ft.com/
+LOCATION:Veltins Arena\, Gelsenkirchen
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:257add407fe7
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575287@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270117T163000Z
+DTEND:20270117T183000Z
+SUMMARY:レヴァークーゼン vs シャルケ（ブンデス）
+DESCRIPTION:日本時間 1/17(日) 25:30（18日 午前1:30）\n日本人
+ 選手：田中聡\nしおやフットボール https://football.shioya-so
+ ft.com/
+LOCATION:BayArena\, Leverkusen
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:eb14ec0c1b50
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575300@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270123T143000Z
+DTEND:20270123T163000Z
+SUMMARY:シャルケ vs アウクスブルク（ブンデス）
+DESCRIPTION:日本時間 1/23(土) 23:30\n日本人選手：田中聡\nし
+ おやフットボール https://football.shioya-soft.com/
+LOCATION:Veltins Arena\, Gelsenkirchen
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:928532c4cfba
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575302@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270130T143000Z
+DTEND:20270130T163000Z
+SUMMARY:（予定）バイエルン vs シャルケ（ブンデス）
+DESCRIPTION:日本時間 1/30(土) 23:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：伊藤
+ 洋輝、田中聡\nしおやフットボール https://football.shioya-so
+ ft.com/
+LOCATION:Allianz Arena\, Munich
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:4e904994127a
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575317@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270206T143000Z
+DTEND:20270206T163000Z
+SUMMARY:（予定）シャルケ vs ウニオン・ベルリン（ブンデ
+ ス）
+DESCRIPTION:日本時間 2/6(土) 23:30　※時刻は予定です。リー
+ グの発表で変わることがあります\n日本人選手：田中聡
+ \nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Veltins Arena\, Gelsenkirchen
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:e2111012c7c7
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575328@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270213T143000Z
+DTEND:20270213T163000Z
+SUMMARY:（予定）エルフェアスベルク vs シャルケ（ブンデ
+ ス）
+DESCRIPTION:日本時間 2/13(土) 23:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：田中
+ 聡\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Waldstadion Kaiserlinde\, Spiesen-Elversberg
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:a87bc5dd4679
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575336@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270220T143000Z
+DTEND:20270220T163000Z
+SUMMARY:（予定）シャルケ vs フライブルク（ブンデス）
+DESCRIPTION:日本時間 2/20(土) 23:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：田中
+ 聡、鈴木唯人、後藤啓介、山本理仁\nしおやフットボー
+ ル https://football.shioya-soft.com/
+LOCATION:Veltins Arena\, Gelsenkirchen
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:7bcb3f167376
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575344@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270227T143000Z
+DTEND:20270227T163000Z
+SUMMARY:（予定）マインツ vs シャルケ（ブンデス）
+DESCRIPTION:日本時間 2/27(土) 23:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：川崎
+ 颯太、佐野海舟、田中聡\nしおやフットボール https://foo
+ tball.shioya-soft.com/
+LOCATION:Mewa Arena\, Mainz
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:6ddac1f6c856
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575354@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270302T193000Z
+DTEND:20270302T213000Z
+SUMMARY:（予定）シャルケ vs ケルン（ブンデス）
+DESCRIPTION:日本時間 3/2(火) 28:30（3日 午前4:30）　※時刻は
+ 予定です。リーグの発表で変わることがあります\n日本
+ 人選手：田中聡\nしおやフットボール https://football.shioya
+ -soft.com/
+LOCATION:Veltins Arena\, Gelsenkirchen
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:708959806c0c
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575357@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270306T143000Z
+DTEND:20270306T163000Z
+SUMMARY:（予定）ライプツィヒ vs シャルケ（ブンデス）
+DESCRIPTION:日本時間 3/6(土) 23:30　※時刻は予定です。リー
+ グの発表で変わることがあります\n日本人選手：田中聡
+ \nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Red Bull Arena\, Leipzig
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:16d5816aaa8b
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575372@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270313T143000Z
+DTEND:20270313T163000Z
+SUMMARY:（予定）シャルケ vs ホッフェンハイム（ブンデス
+ ）
+DESCRIPTION:日本時間 3/13(土) 23:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：田中
+ 聡、町田浩樹\nしおやフットボール https://football.shioya-so
+ ft.com/
+LOCATION:Veltins Arena\, Gelsenkirchen
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:e5d3a9c7ae5c
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575376@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270320T143000Z
+DTEND:20270320T163000Z
+SUMMARY:（予定）シュトゥットガルト vs シャルケ（ブンデ
+ ス）
+DESCRIPTION:日本時間 3/20(土) 23:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：田中
+ 聡\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:MHPArena\, Stuttgart
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:1d0ddd035854
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575390@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270403T133000Z
+DTEND:20270403T153000Z
+SUMMARY:（予定）シャルケ vs パーダーボルン（ブンデス）
+DESCRIPTION:日本時間 4/3(土) 22:30　※時刻は予定です。リー
+ グの発表で変わることがあります\n日本人選手：田中聡
+ \nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Veltins Arena\, Gelsenkirchen
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:693572b9fe22
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575392@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270410T133000Z
+DTEND:20270410T153000Z
+SUMMARY:（予定）ドルトムント vs シャルケ（ブンデス）
+DESCRIPTION:日本時間 4/10(土) 22:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：田中
+ 聡\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Signal Iduna Park\, Dortmund
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:2b389b3eedfd
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575408@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270417T133000Z
+DTEND:20270417T153000Z
+SUMMARY:（予定）シャルケ vs ハンブルガーSV（ブンデス）
+DESCRIPTION:日本時間 4/17(土) 22:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：田中
+ 聡\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Veltins Arena\, Gelsenkirchen
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:dcea7a371c22
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575414@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270424T133000Z
+DTEND:20270424T153000Z
+SUMMARY:（予定）ボルシアMG vs シャルケ（ブンデス）
+DESCRIPTION:日本時間 4/24(土) 22:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：町野
+ 修斗、宇野禅斗、板倉滉、橋岡大樹、田中聡\nしおやフ
+ ットボール https://football.shioya-soft.com/
+LOCATION:Borussia-Park
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:80e6c911c875
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575426@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270508T133000Z
+DTEND:20270508T153000Z
+SUMMARY:（予定）シャルケ vs フランクフルト（ブンデス）
+DESCRIPTION:日本時間 5/8(土) 22:30　※時刻は予定です。リー
+ グの発表で変わることがあります\n日本人選手：田中聡
+ 、小杉啓太、堂安律\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Veltins Arena\, Gelsenkirchen
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:3dff382bf2c9
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575430@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270515T133000Z
+DTEND:20270515T153000Z
+SUMMARY:（予定）ブレーメン vs シャルケ（ブンデス）
+DESCRIPTION:日本時間 5/15(土) 22:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：田中
+ 聡\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Weserstadion\, Bremen
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:0f54325b5e96
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1575444@football.shioya-soft.com
+DTSTAMP:20261222T152925Z
+LAST-MODIFIED:20261222T152925Z
+SEQUENCE:0
+DTSTART:20270522T133000Z
+DTEND:20270522T153000Z
+SUMMARY:（予定）シャルケ vs レヴァークーゼン（ブンデス
+ ）
+DESCRIPTION:日本時間 5/22(土) 22:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：田中
+ 聡\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Veltins Arena\, Gelsenkirchen
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:a06c995b3f91
+END:VEVENT
+END:VCALENDAR
