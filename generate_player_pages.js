@@ -422,7 +422,7 @@ function pageShell({ title, description, canonical, depth, h1, appH1, breadcrumb
     <style>${STYLE}
     </style>
     <script src="/ga.js" defer></script>
-    <script src="${up}engage.js?v=2026122303" defer></script>
+    <script src="${up}engage.js?v=2026122304" defer></script>
 </head>
 <body>
     <header class="top-bar">
@@ -668,8 +668,6 @@ function playerPage(p) {
     const body = `
         <section class="pp-card pp-profile">
             <div class="pp-name">${esc(p.full)}</div>
-            <button type="button" class="follow-btn" data-follow="${esc(p.full)}" data-nosnippet hidden>フォローする</button>
-            <div class="follow-note" data-nosnippet>フォローした選手の次の試合が、選手一覧のページにまとめて出ます（ログインは要りません）。</div>
             <div class="pp-sub"><a href="../../team/${teamSlug(p.team)}/">${esc(tJP)}</a>${lgJP ? ' ／ ' + (LEAGUE_PAGES[p.league] ? `<a href="../../league/${LEAGUE_PAGES[p.league].slug}/">${esc(lgJP)}</a>` : esc(lgJP)) : ''}</div>${rankLineHtml(p.team, p.league)}${profileHtml}
             <p class="pp-lead web-only">${PARTIAL_RECORDS.includes(p.full) ? `${SEASON_LABEL}シーズンの途中までの出場記録を取り込み中です。下の成績は一部の試合だけの合計です。` : lead}${outSentence ? ` ${esc(outSentence)}` : ''}${latestSentence(p) ? ' ' + esc(latestSentence(p)) : ''}${nextSentence(p) ? ' ' + esc(nextSentence(p)) : ''}${lastSentence ? ' ' + esc(lastSentence) : ''}</p>
         </section>
@@ -751,7 +749,7 @@ function indexPage() {
         const T = p.total, key = Object.entries(dict[p.team] || {}).find(([, v]) => v.full === p.full)?.[0] || '';
         const search = [p.full, p.short, p.last?.roman || '', key, teamJP(p.team), p.team, lgShort(p), readingOf({ full: p.full, first: p.last?.first, last: p.last?.family, key }).replace(/ /g, '')].join(' ').toLowerCase();
         return `
-                    <tr class="pl-row" data-lg="${p.league || 'other'}" data-s="${esc(search)}" data-ga="${T.goals + T.assists}" data-g="${T.goals}" data-a="${T.assists}" data-m="${T.minutes}" data-p="${T.apps}" data-age="${ageOf(p)}"><td class="pl"><button type="button" class="follow-mini" data-follow="${esc(p.full)}" hidden></button><a class="jp" href="${encodeURIComponent(p.full)}/">${esc(p.full)}</a><br><span>${esc(teamJP(p.team))}・${esc(lgShort(p))}</span></td><td>${T.apps}</td><td>${T.goals}</td><td>${T.assists}</td><td>${T.minutes}</td><td>${ageOf(p)}</td></tr>`;
+                    <tr class="pl-row" data-lg="${p.league || 'other'}" data-s="${esc(search)}" data-ga="${T.goals + T.assists}" data-g="${T.goals}" data-a="${T.assists}" data-m="${T.minutes}" data-p="${T.apps}" data-age="${ageOf(p)}"><td class="pl"><a class="jp" href="${encodeURIComponent(p.full)}/">${esc(p.full)}</a><br><span>${esc(teamJP(p.team))}・${esc(lgShort(p))}</span></td><td>${T.apps}</td><td>${T.goals}</td><td>${T.assists}</td><td>${T.minutes}</td><td>${ageOf(p)}</td></tr>`;
     }).join('');
     const tableHtml = `
         <style>
@@ -813,8 +811,6 @@ function indexPage() {
     </script>`;
     const body = `
         <!-- 選手一覧の上の説明文は無し（2026-12-18 塩谷さん「全部いらない」） -->
-        <!-- フォロー中の選手の次の試合（engage.js が描く。フォローが無ければ短い案内だけ。2026-12-23〜） -->
-        <div id="follow-box" hidden></div>
 ${tableHtml}
         <section class="pp-card web-only">
             <h2>リーグ別の日本人選手</h2>
@@ -1994,18 +1990,6 @@ const idxChanged = writeIfChanged(path.join(PLAYER_DIR, 'index.html'), indexPage
     const other = players.filter(x => x.lg === 'other').length;
     if (other) leagues.push(['other', 'その他', other]);
     writeIfChanged(path.join(PUBLIC_DIR, 'data', 'players_index.json'), JSON.stringify({ leagues, players }));
-    // フォロー中の選手の欄（engage.js）が読む、選手ごとの次の試合（3つまで）。日時は画面と同じ書き方（朝6時前は前日の 24 時台）
-    const follow = {};
-    for (const p of built) {
-        follow[p.full] = {
-            team: teamJP(p.team),
-            next: p.upcoming.slice(0, 3).map(m => {
-                const t = mjst(m.utcDate), home = m.homeTeam.name === p.team;
-                return { utc: m.utcDate, ymd: t.ymd, label: t.label, time: t.time, opp: teamJP(home ? m.awayTeam.name : m.homeTeam.name), home, comp: compJP(m.competition?.code, m.competition?.name), ...(m.tentative ? { tentative: true } : {}) };
-            })
-        };
-    }
-    writeIfChanged(path.join(PUBLIC_DIR, 'data', 'follow.json'), JSON.stringify({ players: follow }));
 })();
 const idxLoc = `${SITE}/player/`;
 sitemapEntries.unshift({ loc: idxLoc, lastmod: idxChanged || !prevLastmod[idxLoc] ? today : prevLastmod[idxLoc] });

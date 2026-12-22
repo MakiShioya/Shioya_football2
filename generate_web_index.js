@@ -222,11 +222,7 @@ const playerLinksHtml = `
         ${aboutHtml}
     </section>
     <div style="height: 160px;"></div>`;
-// 「フォロー中の選手」の欄（index.html の </main> のすぐ後ろの #follow-box。engage.js が描く）があれば、その後ろに置く
-// （並びは：今日の試合 → フォロー中の選手 → リンクの一覧。2026-12-23）
-const FOLLOW_BOX_RE = /(<\/main>[\s\S]{0,600}?<div id="follow-box"[^>]*><\/div>)/;
-if (FOLLOW_BOX_RE.test(indexHtml)) indexHtml = indexHtml.replace(FOLLOW_BOX_RE, `$1${playerLinksHtml}`);
-else indexHtml = indexHtml.replace('</main>', `</main>${playerLinksHtml}`);
+indexHtml = indexHtml.replace('</main>', `</main>${playerLinksHtml}`);
 
 // 検索結果に出る説明文を、その日の試合が分かる形にする（毎朝変わる。2026-12-17〜）
 {
