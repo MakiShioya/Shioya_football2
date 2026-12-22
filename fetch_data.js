@@ -28,6 +28,11 @@ function getJSTDateString(offset) {
 const { mapLeagueIdToCode, competitionName } = require('./league_codes');
 // 順位表を作る大会の番号（この大会の試合だけ、大会の番号と節も保存する。update_standings.js が使う）
 const STANDINGS_IDS = new Set(Object.values(require('./standings_config').STANDINGS).map(c => c.id));
+// 韓国版（../Shioya_football_kr）の選手のいるチームの番号。その試合にもリーグ番号と節を残す（無料版に戻った後、韓国版が新しい試合を日程に足すのに使う。2026-12-22〜）
+const KR_TEAM_IDS = (() => {
+    try { return new Set(JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'Shioya_football_kr', 'data', 'players_kr.json'), 'utf8')).players.map(p => p.teamId)); }
+    catch (e) { return new Set(); }
+})();
 
 const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 
@@ -104,7 +109,9 @@ async function fetchDay(date, withStats) {
             status: item.fixture.status.short,
             // 会場（同じ API の返事に入っている。回数は増えない）。構造化データ（SportsEvent）の location に使う
             venue: { name: item.fixture.venue?.name || null, city: item.fixture.venue?.city || null },
-            ...(STANDINGS_IDS.has(item.league.id) ? { leagueId: item.league.id, round: item.league.round || null } : {})
+            // リーグ番号と節：順位表の大会・日本人のいるチーム・韓国版の選手のいるチームの試合に残す（全部に残すとファイルが大きくなる）
+            ...((STANDINGS_IDS.has(item.league.id) || isJapaneseTeam(homeName) || isJapaneseTeam(awayName) || KR_TEAM_IDS.has(item.teams.home.id) || KR_TEAM_IDS.has(item.teams.away.id))
+                ? { leagueId: item.league.id, round: item.league.round || null } : {})
         });
 
         const isJapaneseMatch = isJapaneseTeamMatch({ homeTeam: { name: homeName, id: item.teams.home.id }, awayTeam: { name: awayName, id: item.teams.away.id } });

@@ -41,6 +41,9 @@ node refetch_stats.js || echo "[Warn] 成績の取り直しに失敗しました
 node fetch_season_data.js schedule || echo "[Warn] 今季の日程の取得に失敗しました"
 # けが・離脱の記録（選手ページの「けが・離脱の状況」）：有料版の間は毎朝、全員分を取り直す（約90回。無料版に戻ると何もしない。2026-12-22〜）
 node fetch_season_data.js sidelined || echo "[Warn] けがの記録の取得に失敗しました"
+# 無料版に戻った後（2027-01-16〜）：これからの試合の日時を、試合番号を指定して確かめる（1日20回まで。有料版の間は何もしない。2026-12-22〜）
+# 結果は data_raw/schedule_overrides.json。すぐ下の build_schedule.js と、韓国版が読む
+node confirm_schedule.js || echo "[Warn] 日程の確かめに失敗しました"
 # 取った日程と前日〜翌日の試合から、これからの日程 public/data/schedule/upcoming.json を作る（API は使わない）
 node build_schedule.js || echo "[Warn] 日程のまとめに失敗しました"
 # 無料中継をサッカーキングの放送予定のページから取り込む（broadcasts.json の byMatch。2026-12-19〜）

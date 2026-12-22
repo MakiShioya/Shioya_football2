@@ -17,4 +17,8 @@ const KEEP_FOR_OTHERS = KR_DAILY_MAX + KR_KEEP + MANUAL; // 33
 // 34＋30＝64回で、残り36回（韓国版の8回と、韓国版が残す10回、手で確かめる15回）が守られる。
 // 朝の更新が1回抜けた週末の日は、日本人のいる大会だけで約65〜70試合。Football-Data.org を使えば API-Football に残るのは20〜26試合なので、1日で戻る
 const STANDINGS_FREE_DAILY = 30;
-module.exports = { KEEP_FOR_OTHERS, STANDINGS_FREE_DAILY };
+// これからの試合の日時を、試合番号で確かめる回数（confirm_schedule.js。無料版で1日に使ってよい上限。2026-12-22〜）。
+// 1試合を「14日以内に入った時」と「4日以内に入った時」の2回確かめると、日本版＋韓国版で週およそ150回＝1日およそ21回の見込み。
+// 順位表の取り直し（上の30回）より先に動く。日本版の多い日（34回）でも 34＋20＝54回で、順位表には KEEP_FOR_OTHERS を残して13回が回る
+const SCHEDULE_FREE_DAILY = 20;
+module.exports = { KEEP_FOR_OTHERS, STANDINGS_FREE_DAILY, SCHEDULE_FREE_DAILY };
