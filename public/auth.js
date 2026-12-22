@@ -266,8 +266,8 @@ function loginUser() {
 
 function logoutUser() {
     safeConfirm("ログアウトしますか？\n（データは保存されているので、またログインできます）", () => {
-        // アカウントに関わらない、この端末だけの設定は残す（フォローした選手・画面の色・試合の絞り込み。2026-12-23。前は全部消していた）
-        const KEEP_KEYS = ['shioya_follow', 'shioya_follow_hint_off', 'shioya_mode', 'shioya_match_filters'];
+        // アカウントに関わらない、この端末だけの設定は残す（画面の色・試合の絞り込み。2026-12-23。前は全部消していた）
+        const KEEP_KEYS = ['shioya_mode', 'shioya_match_filters'];
         const kept = KEEP_KEYS.map(k => [k, localStorage.getItem(k)]).filter(([, v]) => v !== null);
         localStorage.clear();
         kept.forEach(([k, v]) => localStorage.setItem(k, v));

@@ -159,8 +159,8 @@ const readDay = ymd => {
     try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'public', 'data', 'matches', `matches_${ymd}.json`), 'utf8')).response.matches.filter(isJapaneseTeamMatch); } catch (e) { return []; }
 };
 const playerLink = p => `<a href="player/${encodeURIComponent(p.full)}/">${p.full}</a>`;
-function dayListHtml(title, ymd, moreHtml) {
-    const ms = readDay(ymd).sort((a, b) => a.utcDate.localeCompare(b.utcDate));
+function dayListHtml(title, ymd, moreHtml, list) {
+    const ms = (list || readDay(ymd)).sort((a, b) => a.utcDate.localeCompare(b.utcDate));
     if (!ms.length) return '';
     const rows = ms.map(m => {
         const t = new Date(new Date(m.utcDate).getTime() + 9 * 3600 * 1000);
@@ -177,7 +177,20 @@ function dayListHtml(title, ymd, moreHtml) {
 }
 const yesterday = addDays(dateStr, -1), tomorrow = addDays(dateStr, 1);
 const more = (href, text) => `<div class="sl-more"><a href="${href}">${text}</a></div>`;
+// 次の試合日：明日に試合が無いとき、その先でいちばん近い試合日の全試合を出す（schedule/upcoming.json から。2026-12-23）
+// 試合の無い日のトップに、これからの試合が1つも載っていなかった（「海外サッカー 日本人 日程」で探す人が見たいのは、これからの試合）
+const eveningDay = utc => { const t = new Date(new Date(utc).getTime() + 9 * 3600 * 1000); if (t.getUTCHours() < 6) t.setUTCDate(t.getUTCDate() - 1); return t.toISOString().slice(0, 10).replace(/-/g, ''); };
+const nextDay = (() => {
+    if (readDay(tomorrow).length) return null;
+    try {
+        const ms = JSON.parse(fs.readFileSync(path.join(__dirname, 'public', 'data', 'schedule', 'upcoming.json'), 'utf8')).matches.filter(m => eveningDay(m.utcDate) > dateStr); // 明日の一覧の取得に失敗した日も、明日の試合を飛ばさない
+        if (!ms.length) return null;
+        const day = ms.map(m => eveningDay(m.utcDate)).sort()[0];
+        return { day, list: ms.filter(m => eveningDay(m.utcDate) === day) };
+    } catch (e) { return null; }
+})();
 const daysHtml = dayListHtml('明日', tomorrow, '')
+    + (nextDay ? dayListHtml('次は', nextDay.day, more('schedule/', 'その先の試合日程を見る'), nextDay.list) : '')
     + dayListHtml('昨日', yesterday, more('performance.html', '昨日の日本人選手の成績を見る')
     + more('results/', '直近1週間の試合結果をまとめて見る'));
 
@@ -209,11 +222,7 @@ const playerLinksHtml = `
         ${aboutHtml}
     </section>
     <div style="height: 160px;"></div>`;
-// 「フォロー中の選手」の欄（index.html の </main> のすぐ後ろの #follow-box。engage.js が描く）があれば、その後ろに置く
-// （並びは：今日の試合 → フォロー中の選手 → リンクの一覧。2026-12-23）
-const FOLLOW_BOX_RE = /(<\/main>[\s\S]{0,600}?<div id="follow-box"[^>]*><\/div>)/;
-if (FOLLOW_BOX_RE.test(indexHtml)) indexHtml = indexHtml.replace(FOLLOW_BOX_RE, `$1${playerLinksHtml}`);
-else indexHtml = indexHtml.replace('</main>', `</main>${playerLinksHtml}`);
+indexHtml = indexHtml.replace('</main>', `</main>${playerLinksHtml}`);
 
 // 検索結果に出る説明文を、その日の試合が分かる形にする（毎朝変わる。2026-12-17〜）
 {
@@ -222,7 +231,7 @@ else indexHtml = indexHtml.replace('</main>', `</main>${playerLinksHtml}`);
         for (const t of [m.homeTeam.name, m.awayTeam.name]) for (const p of Object.values(JP_TEAM_PLAYERS[t] || {})) if (!names.includes(p.full)) names.push(p.full);
     const todayText = filtered.length
         ? `今日${jpDate(dateStr).replace(/（.）$/, '')}は日本人選手のいるチームの試合が${filtered.length}試合（${names.slice(0, 4).join('・')}${names.length > 4 ? 'ほか' : ''}）。`
-        : `今日${jpDate(dateStr).replace(/（.）$/, '')}は日本人選手のいるチームの試合はありません。`;
+        : `今日${jpDate(dateStr).replace(/（.）$/, '')}は日本人選手のいるチームの試合はありません。${nextDay ? `次は${jpDate(nextDay.day)}に${nextDay.list.length}試合。` : ''}`;
     const desc = `海外サッカーでプレーする日本人選手の試合日程（日本時間）・結果・成績を毎朝更新。${todayText}選手別・リーグ別・チーム別の日程や移籍情報も。`;
     indexHtml = indexHtml.replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${desc}">`)
         .replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${desc}">`);
