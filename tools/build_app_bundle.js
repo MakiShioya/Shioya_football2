@@ -1,4 +1,4 @@
-// tools/build_app_bundle.js：アプリ（iOS）に入れる Web のファイルを、要る物だけにする（2026-12-18〜）
+// tools/build_app_bundle.js：アプリ（iOS・Android）に入れる Web のファイルを、要る物だけにする（2026-12-18〜）
 // `npx cap copy ios` / `npx cap sync ios` の後に自動で動く（package.json の capacitor:copy:after / capacitor:sync:after）。
 // 対象は ios/App/App/public（Capacitor が public から写した物。git 管理外）。public そのものは触らない。
 //
@@ -11,9 +11,12 @@ const path = require('path');
 const { execFileSync } = require('child_process');
 
 const platform = process.env.CAPACITOR_PLATFORM_NAME;
-if (platform && platform !== 'ios') process.exit(0);
-const ROOT = path.join(__dirname, '..', 'ios', 'App', 'App', 'public');
-if (!fs.existsSync(ROOT)) { console.error('[app-bundle] ios/App/App/public がありません'); process.exit(1); }
+// iOS と Android のどちらに写したか（2026-12-23〜 Android も）。手で動かすときは node tools/build_app_bundle.js android
+const target = process.argv[2] || platform || 'ios';
+const DIRS = { ios: ['ios', 'App', 'App', 'public'], android: ['android', 'app', 'src', 'main', 'assets', 'public'] };
+if (!DIRS[target]) process.exit(0);
+const ROOT = path.join(__dirname, '..', ...DIRS[target]);
+if (!fs.existsSync(ROOT)) { console.error(`[app-bundle] ${DIRS[target].join('/')} がありません`); process.exit(1); }
 
 // 残す物（public からの住所）。フォルダは中身ごと
 const KEEP = [

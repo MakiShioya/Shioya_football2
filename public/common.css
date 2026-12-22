@@ -503,5 +503,12 @@ html.app-wait body::before {
 @media (prefers-reduced-motion: reduce) { html.app-wait body::after { animation-duration: 2.4s; } }
 /* 押した反応（アプリ）：押している間と、押してから次の画面が出るまでは少し薄く（2026-12-18） */
 html[data-app] a:active, html[data-app] button:active, html[data-app] .match-card.has-standings:active { opacity: 0.55; }
+/* 長押しで字が選ばれないように（iPhone 版は ViewController.swift が入れている。Android でも同じに） */
+html[data-app] * { -webkit-user-select: none; user-select: none; }
+html[data-app] input, html[data-app] textarea { -webkit-user-select: text; user-select: text; }
+/* Android のアプリでは、iPhone・Mac だけで動く物（webcal のカレンダー登録・App Store へのリンク）を出さない */
+html[data-platform="android"] a[data-cal="apple"], html[data-platform="android"] a[href*="apps.apple.com"] { display: none !important; }
+/* Android のアプリだけの説明（ほかでは出さない） */
+html:not([data-platform="android"]) .android-only { display: none !important; }
 /* App Store 用のスクリーンショットのときだけ（アプリを -screenshotMode で起動。ViewController.swift が付ける）：広告の場所を空けず、下のメニューを一番下に */
 html[data-shot] .bottom-menu { padding-bottom: calc(8px + env(safe-area-inset-bottom)); }

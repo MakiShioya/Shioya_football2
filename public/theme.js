@@ -119,8 +119,21 @@
         });
     }
     window.shioyaReady = reveal;
+    // Android の「戻る」（MainActivity.java が呼ぶ）：開いている窓（メニュー・ログイン・説明など）があれば、一番上の物を閉じて true を返す。
+    // 名前を決める窓（initialNameModal）は、決めるまで閉じない（戻るも効かない）
+    window.shioyaHandleBack = function () {
+        var all = document.querySelectorAll('.modal-overlay, .auth-overlay'), open = [];
+        for (var i = 0; i < all.length; i++) if (getComputedStyle(all[i]).display !== 'none') open.push(all[i]);
+        if (!open.length) return false;
+        var top = open[open.length - 1];
+        if (top.id === 'initialNameModal') return true;
+        if (top.classList.contains('modal-overlay')) top.click(); else top.style.display = 'none';
+        return true;
+    };
     if (IS_APP) {
         root.setAttribute('data-app', '1');
+        try { root.setAttribute('data-platform', window.Capacitor.getPlatform()); } catch (e) { /* 古いアプリ */ } // 'ios' / 'android'
+        if (window.shioyaShot) root.setAttribute('data-shot', '1'); // Android のストア用スクリーンショット（MainActivity.java）
         root.classList.add('app-wait');
         setTimeout(reveal, 8000); // 何かで合図が来なくても、8秒で見せる
         setTimeout(painted, 700); // 時間がかかるときは、前の画面の写しを外してロード画面を見せる
