@@ -36,9 +36,9 @@ android {
             resValue "string", "admob_banner_id", "ca-app-pub-3940256099942544/6300978111"
         }
         release {
-            // Android 用の本物の番号（iPhone とは別に AdMob で作る。秘密ではない）。空のままだと build-release.sh が止まる
-            resValue "string", "admob_app_id", ""
-            resValue "string", "admob_banner_id", ""
+            // Android 用の本物の番号（iPhone とは別。2026-12-23 に AdMob で作成。秘密ではない）
+            resValue "string", "admob_app_id", "ca-app-pub-4686002256203931~8223216629"
+            resValue "string", "admob_banner_id", "ca-app-pub-4686002256203931/6633280273"
             if (uploadKeystore) signingConfig signingConfigs.release
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
