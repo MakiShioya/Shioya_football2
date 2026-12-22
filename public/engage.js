@@ -1,7 +1,8 @@
 // engage.js：また来てもらうための仕掛け（2026-12-23〜）。
 //   1. フォロー：ログインなしで、選手に印を付ける（何人でも。この端末の localStorage「shioya_follow」＝フルネームの配列）。
 //      ・押せる物：data-follow="選手のフルネーム" の付いたボタン（選手ページ・選手一覧）。このファイルが中身と状態を描く
-//      ・「フォロー中の選手」の欄：id="follow-box" の場所（トップ・選手一覧）に、次の試合を近い順に出す（data/follow.json。毎朝 generate_player_pages.js が作る）
+//      ・「フォロー中の選手」の欄：id="follow-box" の場所に、次の試合を近い順に出す。選手一覧では上（フォローが無い人には案内）、
+//        トップでは試合の一覧の下（今日の予定の邪魔をしない。フォローが無い人には何も出さない＝data-hint="off"）（data/follow.json。毎朝 generate_player_pages.js が作る）
 //      ・ログインして1人だけ選ぶ「最推し」（auth.js。名前が光る・ゴールド）とは別の物
 //   2. 計測：フォロー・カレンダー登録・アプリの案内を押した数を ga.js の shioyaTrack へ（Web の本番でだけ数える）
 // 見た目はこのファイルが足す <style>（役割の色だけ）。theme.js・common.css は変えていない。
@@ -45,6 +46,12 @@
         + '.follow-note{font-size:.72rem;color:var(--sub);margin:2px 0 0;}'
         + '#follow-box{max-width:640px;margin:0 auto;padding:0 16px;text-align:left;}'
         + '.pp-wrap #follow-box{max-width:none;padding:0;}'
+        // 試合の一覧（main）の下に置いたとき：下のメニューの分の余白を、一覧からこの欄へ移す
+        + 'main.fw-no-pad{padding-bottom:8px;}'
+        + '#follow-box.fw-after-main:not(.fw-before-links){padding-bottom:calc(10rem + env(safe-area-inset-bottom));}'
+        + '#follow-box.fw-after-main .fw-head{border-top:1px solid var(--line);padding-top:14px;}'
+        + '#follow-box.fw-before-links{padding-bottom:8px;}'
+        + '.site-links.fw-flush{margin-top:0;}'
         + '#follow-box .fw-head{font-size:.8rem;color:var(--sub);padding:10px 0 2px;}'
         + '#follow-box .fw-row{display:block;padding:8px 0;border-bottom:1px solid var(--line);color:var(--text);text-decoration:none;}'
         + '#follow-box .fw-name{color:var(--accent);font-size:.95rem;margin-right:8px;}'
@@ -98,23 +105,38 @@
         var when = n.ymd === today ? '今日 ' + n.time : (n.ymd === tomorrow ? '明日 ' + n.time : n.label + ' ' + n.time);
         return '次の試合 ' + when + (n.tentative ? '（予定）' : '') + ' ・ vs ' + n.opp + '（' + (n.home ? 'ホーム' : 'アウェイ') + '）・ ' + n.comp;
     }
+    // 欄が試合の一覧（main）のすぐ下にあるページ（トップ）では、欄を出している間だけ、下のメニューの分の余白を欄の方に持たせる
+    function fitAfterMain(box) {
+        var prev = box.previousElementSibling;
+        if (!prev || prev.tagName !== 'MAIN') return;
+        var shown = !box.hidden;
+        prev.classList.toggle('fw-no-pad', shown);
+        // Web版のトップは、この後ろにリンクの一覧（.site-links。一覧の余白に食い込む形）が続く。アプリのトップは、この欄が最後
+        var next = box.nextElementSibling;
+        var links = next && next.classList && next.classList.contains('site-links');
+        if (links) next.classList.toggle('fw-flush', shown);
+        box.classList.toggle('fw-after-main', shown);
+        box.classList.toggle('fw-before-links', shown && !!links);
+    }
     function renderBox() {
         var box = document.getElementById('follow-box');
         if (!box) return;
+        var done = function () { fitAfterMain(box); };
         var list = read();
         if (!list.length) {
-            if (get(HINT_KEY) || box.getAttribute('data-hint') === 'off') { box.hidden = true; box.innerHTML = ''; return; }
+            if (get(HINT_KEY) || box.getAttribute('data-hint') === 'off') { box.hidden = true; box.innerHTML = ''; done(); return; }
             box.innerHTML = '<div class="fw-hint">選手をフォローすると、その選手の次の試合がここに出ます（ログインは要りません）。'
                 + '<a href="' + BASE + 'player/" data-follow-link="hint">選手一覧からえらぶ</a>'
                 + '<button type="button" class="fw-x" data-follow-hint-off>この案内を閉じる</button></div>';
             box.hidden = false;
+            done();
             return;
         }
         loadFollowData().then(function (data) {
-            if (!data || !data.players) { box.hidden = true; return; }
+            if (!data || !data.players) { box.hidden = true; done(); return; }
             var now = Date.now();
             var rows = read().map(function (name) { return { name: name, p: data.players[name] }; }).filter(function (x) { return x.p; });
-            if (!rows.length) { box.hidden = true; return; }
+            if (!rows.length) { box.hidden = true; done(); return; }
             // 始まってから3時間たった試合は「次の試合」に出さない（朝の更新までの間、終わった試合が残らないように）
             rows.forEach(function (x) { x.n = (x.p.next || []).filter(function (n) { return new Date(n.utc).getTime() > now - 3 * 3600 * 1000; })[0] || null; });
             rows.sort(function (a, b) { return (a.n ? new Date(a.n.utc).getTime() : Infinity) - (b.n ? new Date(b.n.utc).getTime() : Infinity); });
@@ -124,6 +146,7 @@
                     + '<span class="fw-next">' + esc(nextText(x.n)) + '</span></a>';
             }).join('');
             box.hidden = false;
+            done();
         });
     }
 

@@ -81,7 +81,7 @@
         .sl-foot { font-size: 0.8rem; line-height: 2; color: var(--sub); }
     </style>
     <script src="/ga.js" defer></script>
-    <script src="engage.js?v=2026122301" defer></script>
+    <script src="engage.js?v=2026122302" defer></script>
 </head>
 <body>
     <header class="top-bar">
@@ -134,12 +134,13 @@
         </div>
     </div>
 
-    <!-- フォロー中の選手の次の試合（engage.js が描く。フォローが無ければ短い案内だけ。2026-12-23〜） -->
-    <div id="follow-box" hidden></div>
-
     <main id="match-list">
         <p class="empty-note">試合情報を読み込み中...</p>
     </main>
+
+    <!-- フォロー中の選手の次の試合（engage.js が描く。2026-12-23〜）。
+         トップは「今日の予定」を見る場所なので、試合の一覧の下に置き、フォローしていない人には何も出さない（data-hint="off"。2026-12-23 塩谷さん「今日の予定を知りたい人の邪魔」） -->
+    <div id="follow-box" data-hint="off" hidden></div>
 
     <!-- 下部メニュー -->
     <div class="bottom-menu">
