@@ -8,7 +8,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { extractStats } = require('./player_match');
+const { extractStats, extractFromFixture } = require('./player_match');
 
 const API_KEY = process.env.API_SPORTS_KEY;
 const API_BASE = 'https://v3.football.api-sports.io';
@@ -75,21 +75,28 @@ async function refetchOne(item, dict) {
     }
 
     const statsData = await apiGet(`fixtures/players?fixture=${item.fixtureId}`);
-    const rows = extractStats(statsData, item.fixtureId, match.competition.code, dict);
+    let rows = extractStats(statsData, item.fixtureId, match.competition.code, dict);
+    // 選手ごとの成績が無い試合（欧州カップの予選・一部の国内カップ）は、メンバー表と試合の出来事から行を作る（もう1回。2026-12-22〜）
+    const noPlayerData = !(statsData.response || []).length;
+    if (noPlayerData) {
+        await sleep(WAIT_MS);
+        const fx = ((await apiGet(`fixtures?id=${item.fixtureId}`)).response || [])[0];
+        rows = extractFromFixture(fx, item.fixtureId, match.competition.code, dict);
+    }
 
     // その日のスタッツに入れる（同じ試合の古い行は入れ替える）
     const statsPath = path.join(MATCHES_DIR, `stats_${item.day}.json`);
     const stats = fs.existsSync(statsPath) ? (readJson(statsPath).stats || []) : [];
     const at = stats.findIndex(s => s.fixtureId === item.fixtureId);
     // 返事が丸ごと空（選手の成績が1人も無い）のに、手元にはその試合の行があるときは、手元の行を消さない（一時的な不調で記録を失わないため。2026-12-22）
-    if (!(statsData.response || []).length && at >= 0) {
+    if (noPlayerData && !rows.length && at >= 0) {
         console.log(`  [Keep] ${item.day} ${match.homeTeam.name} vs ${match.awayTeam.name}：返事が空だったので、今の記録を残します`);
         return true;
     }
     const others = stats.filter(s => s.fixtureId !== item.fixtureId);
     others.splice(at < 0 ? others.length : at, 0, ...rows);
     writeJson(statsPath, { stats: others });
-    console.log(`  ${item.day} ${match.homeTeam.name} vs ${match.awayTeam.name}：${rows.length ? rows.map(r => `${r.name}${r.minutes}分`).join('、') : '日本人の記録なし'}`);
+    console.log(`  ${item.day} ${match.homeTeam.name} vs ${match.awayTeam.name}：${noPlayerData ? '（メンバー表から）' : ''}${rows.length ? rows.map(r => `${r.name}${r.minutes}分`).join('、') : '日本人の記録なし'}`);
     return true;
 }
 
@@ -108,7 +115,7 @@ async function main() {
     let done = 0;
     while (queue.length) {
         const item = queue[0];
-        const cost = item.needResult ? 2 : 1;
+        const cost = item.needResult ? 3 : 2; // 成績1回＋（成績が無い試合なら）メンバー表1回
         if (remaining - cost < KEEP_REMAINING) break;
         await sleep(WAIT_MS);
         let result;

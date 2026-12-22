@@ -670,7 +670,7 @@ ${teamBroadcasts(p.team).length ? `
                 <div class="pp-stat"><b>${T.minutes}</b><span>出場時間(分)</span></div>
                 <div class="pp-stat"><b>${avg}</b><span>平均評価点</span></div>
             </div>
-            <div class="pp-note">リーグ戦・カップ戦・欧州大会の合計。評価点は API-Sports の数値。</div>
+            <div class="pp-note">リーグ戦・カップ戦・欧州大会の合計。評価点は API-Sports の数値。${Object.values(records[p.full] || {}).some(r => r.stat.src === 'lineup') ? '一部のカップ戦・予選は選手ごとの成績が無いため、出場時間はメンバー表と交代の記録から数えています（その試合の評価点はありません）。' : ''}</div>
         </section>
 
         ${videoSection(`${esc(p.short)}の公式ハイライト動画`, VIDEOS.filter(v => v.players.includes(p.full)), 3)}

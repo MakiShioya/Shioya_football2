@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const { extractStats } = require('./player_match');
+const { extractStats, extractFromFixture } = require('./player_match');
 const { hasNamesakeTeam } = require('./public/team_names.js');
 
 const API_KEY = process.env.API_SPORTS_KEY;
@@ -75,6 +75,32 @@ function isJapaneseTeamMatch(m) {
 
 // fixtures/players の応答から、日本人選手の行だけを取り出す（player_match.js の共通部品）
 const extractJapaneseStats = (statsData, fixtureId, compCode) => extractStats(statsData, fixtureId, compCode, JP_TEAM_PLAYERS);
+// 選手ごとの成績が無い試合（欧州カップの予選・一部の国内カップ。返事が空）は、メンバー表と試合の出来事から行を作る（2026-12-22〜）。
+// fixture＝fixtures?id= の返事1件。渡されなければ、ここで取る（1回）。失敗しても全体は止めない（行が無いだけ）
+const REFETCH_QUEUE_FILE = path.join(__dirname, 'tools', 'refetch_queue.json');
+async function lineupFallback(fixtureId, compCode, dateStr, fixture) {
+    try {
+        if (!fixture) {
+            await sleep(6500); // 無料プランは1分10回まで
+            const data = await apiGet(`fixtures?id=${fixtureId}`);
+            if (data.errors && Object.keys(data.errors).length > 0) { console.error('  [Warn] メンバー表のAPIエラー:', data.errors); return []; }
+            fixture = (data.response || [])[0];
+        }
+        const rows = extractFromFixture(fixture, fixtureId, compCode, JP_TEAM_PLAYERS);
+        if (rows.length) console.log(`  >> 選手の成績が無い試合：メンバー表から ${rows.map(r => `${r.name}${r.minutes}分`).join('、')}`);
+        // ふだんは成績のある大会（主なリーグ・欧州カップの本大会）なら、成績が遅れているだけかもしれないので、次の朝にもう一度だけ取り直す
+        if (compCode !== 'OTHER' && dateStr) {
+            try {
+                const q = fs.existsSync(REFETCH_QUEUE_FILE) ? JSON.parse(fs.readFileSync(REFETCH_QUEUE_FILE, 'utf8')) : [];
+                if (!q.some(x => x.fixtureId === fixtureId)) { q.push({ fixtureId, day: dateStr, teams: [], retry: true }); fs.mkdirSync(path.dirname(REFETCH_QUEUE_FILE), { recursive: true }); fs.writeFileSync(REFETCH_QUEUE_FILE, JSON.stringify(q), 'utf8'); }
+            } catch (e) { /* 一覧に足せなくても続ける */ }
+        }
+        return rows;
+    } catch (err) {
+        console.error(`  [Warn] メンバー表から作れませんでした: ${err.message}`);
+        return [];
+    }
+}
 
 // 1日分の試合一覧を取得して保存する。withStats なら、終わった日本人の試合のスタッツも取る
 // stats ファイルは「スタッツ取得が最後まで成功した日」だけ書く（日本人の試合があれば0人でも空で書く）。
@@ -138,7 +164,8 @@ async function fetchDay(date, withStats) {
             continue;
         }
 
-        dailyStats.push(...extractJapaneseStats(statsData, item.fixture.id, compCode));
+        if ((statsData.response || []).length) dailyStats.push(...extractJapaneseStats(statsData, item.fixture.id, compCode));
+        else dailyStats.push(...await lineupFallback(item.fixture.id, compCode, dateStr));
     }
 
     fs.writeFileSync(path.join(matchesDir, `matches_${dateStr}.json`), JSON.stringify({ status: true, response: { matches: dailyMatches } }), 'utf8');
@@ -219,7 +246,9 @@ async function catchUpDay(date) {
             failed = true;
             break;
         }
-        dailyStats.push(...extractJapaneseStats(statsData, match.fixtureId, match.competition.code));
+        // 選手の成績が無い試合は、上で取った試合の返事（メンバー表・出来事つき）から作る（追加の取得なし）
+        if ((statsData.response || []).length) dailyStats.push(...extractJapaneseStats(statsData, match.fixtureId, match.competition.code));
+        else dailyStats.push(...await lineupFallback(match.fixtureId, match.competition.code, null, item));
     }
 
     if (failed) {

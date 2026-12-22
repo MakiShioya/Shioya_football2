@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T14:03:44.057Z",
+  "updated": "2026-12-22T14:36:58.812Z",
   "players": [
     {
       "name": "常本佳吾",
@@ -10,18 +10,18 @@
       "assists": 0,
       "rating": "6.88",
       "minutes": 758,
-      "appearances": 13
+      "appearances": 14
     },
     {
       "name": "福田翔生",
       "team": "Brondby",
       "league": "Superliga",
       "leagueCode": "DSL",
-      "goals": 0,
-      "assists": 2,
+      "goals": 2,
+      "assists": 3,
       "rating": "6.64",
-      "minutes": 382,
-      "appearances": 14
+      "minutes": 456,
+      "appearances": 17
     },
     {
       "name": "鈴木淳之介",
@@ -31,8 +31,8 @@
       "goals": 0,
       "assists": 2,
       "rating": "6.89",
-      "minutes": 1517,
-      "appearances": 24
+      "minutes": 1877,
+      "appearances": 28
     },
     {
       "name": "毎熊晟矢",
@@ -57,6 +57,28 @@
       "appearances": 22
     },
     {
+      "name": "田中碧",
+      "team": "Leeds",
+      "league": "Premier League",
+      "leagueCode": "PL",
+      "goals": 0,
+      "assists": 1,
+      "rating": "6.72",
+      "minutes": 1197,
+      "appearances": 19
+    },
+    {
+      "name": "ハーフナー・ニッキ",
+      "team": "Union St. Gilloise",
+      "league": "Jupiler Pro League",
+      "leagueCode": "BSA",
+      "goals": 0,
+      "assists": 1,
+      "rating": "7.15",
+      "minutes": 1048,
+      "appearances": 21
+    },
+    {
       "name": "平河悠",
       "team": "Bristol City",
       "league": "Championship",
@@ -66,6 +88,28 @@
       "rating": "6.54",
       "minutes": 945,
       "appearances": 21
+    },
+    {
+      "name": "横田大祐",
+      "team": "Rangers",
+      "league": "Premiership",
+      "leagueCode": "SPL",
+      "goals": 0,
+      "assists": 2,
+      "rating": "6.83",
+      "minutes": 412,
+      "appearances": 9
+    },
+    {
+      "name": "北野颯太",
+      "team": "Red Bull Salzburg",
+      "league": "UEFA Europa League",
+      "leagueCode": "EL",
+      "goals": 2,
+      "assists": 4,
+      "rating": "6.61",
+      "minutes": 863,
+      "appearances": 18
     },
     {
       "name": "三好康児",
@@ -164,7 +208,7 @@
       "assists": 0,
       "rating": "6.75",
       "minutes": 2070,
-      "appearances": 23
+      "appearances": 25
     },
     {
       "name": "畑大雅",
@@ -174,8 +218,8 @@
       "goals": 0,
       "assists": 0,
       "rating": "6.53",
-      "minutes": 1094,
-      "appearances": 22
+      "minutes": 1247,
+      "appearances": 24
     },
     {
       "name": "石渡ネルソン",
@@ -185,30 +229,30 @@
       "goals": 3,
       "assists": 3,
       "rating": "7.14",
-      "minutes": 1494,
-      "appearances": 22
+      "minutes": 1674,
+      "appearances": 24
     },
     {
       "name": "松澤海斗",
       "team": "St. Truiden",
       "league": "Jupiler Pro League",
       "leagueCode": "BSA",
-      "goals": 2,
+      "goals": 3,
       "assists": 3,
       "rating": "6.95",
-      "minutes": 757,
-      "appearances": 22
+      "minutes": 924,
+      "appearances": 24
     },
     {
       "name": "新川志音",
       "team": "St. Truiden",
       "league": "Jupiler Pro League",
       "leagueCode": "BSA",
-      "goals": 2,
+      "goals": 3,
       "assists": 1,
       "rating": "6.48",
-      "minutes": 613,
-      "appearances": 22
+      "minutes": 758,
+      "appearances": 24
     },
     {
       "name": "谷口彰悟",
@@ -218,8 +262,8 @@
       "goals": 2,
       "assists": 0,
       "rating": "6.93",
-      "minutes": 1435,
-      "appearances": 22
+      "minutes": 1525,
+      "appearances": 23
     },
     {
       "name": "荒木遼太郎",
@@ -229,8 +273,8 @@
       "goals": 1,
       "assists": 0,
       "rating": "6.69",
-      "minutes": 464,
-      "appearances": 22
+      "minutes": 499,
+      "appearances": 24
     },
     {
       "name": "木村誠二",
@@ -240,41 +284,30 @@
       "goals": 0,
       "assists": 0,
       "rating": "6.66",
-      "minutes": 1253,
-      "appearances": 15
+      "minutes": 1343,
+      "appearances": 16
     },
     {
       "name": "坂本一彩",
       "team": "KVC Westerlo",
       "league": "Jupiler Pro League",
       "leagueCode": "BSA",
-      "goals": 2,
+      "goals": 3,
       "assists": 4,
       "rating": "6.65",
-      "minutes": 1069,
-      "appearances": 15
+      "minutes": 1138,
+      "appearances": 17
     },
     {
       "name": "齋藤俊輔",
       "team": "KVC Westerlo",
       "league": "Jupiler Pro League",
       "leagueCode": "BSA",
-      "goals": 6,
+      "goals": 8,
       "assists": 2,
       "rating": "7.29",
-      "minutes": 1126,
-      "appearances": 15
-    },
-    {
-      "name": "ハーフナー・ニッキ",
-      "team": "Union St. Gilloise",
-      "league": "Jupiler Pro League",
-      "leagueCode": "BSA",
-      "goals": 0,
-      "assists": 1,
-      "rating": "7.15",
-      "minutes": 1001,
-      "appearances": 19
+      "minutes": 1306,
+      "appearances": 17
     },
     {
       "name": "秋山裕紀",
@@ -317,8 +350,8 @@
       "goals": 1,
       "assists": 0,
       "rating": "7.01",
-      "minutes": 1265,
-      "appearances": 15
+      "minutes": 1417,
+      "appearances": 17
     },
     {
       "name": "三戸舜介",
@@ -402,11 +435,11 @@
       "team": "Genk",
       "league": "Jupiler Pro League",
       "leagueCode": "BSA",
-      "goals": 2,
+      "goals": 3,
       "assists": 7,
       "rating": "7.16",
-      "minutes": 1140,
-      "appearances": 15
+      "minutes": 1288,
+      "appearances": 17
     },
     {
       "name": "横山歩夢",
@@ -416,8 +449,8 @@
       "goals": 1,
       "assists": 2,
       "rating": "6.82",
-      "minutes": 478,
-      "appearances": 15
+      "minutes": 537,
+      "appearances": 17
     },
     {
       "name": "野澤大志ブランドン",
@@ -428,7 +461,7 @@
       "assists": 1,
       "rating": "7.17",
       "minutes": 1350,
-      "appearances": 15
+      "appearances": 17
     },
     {
       "name": "綱島悠斗",
@@ -438,8 +471,8 @@
       "goals": 0,
       "assists": 0,
       "rating": "6.72",
-      "minutes": 984,
-      "appearances": 15
+      "minutes": 1075,
+      "appearances": 17
     },
     {
       "name": "松田隼風",
@@ -460,8 +493,8 @@
       "goals": 0,
       "assists": 0,
       "rating": "6.49",
-      "minutes": 386,
-      "appearances": 12
+      "minutes": 479,
+      "appearances": 14
     },
     {
       "name": "山田新",
@@ -472,29 +505,7 @@
       "assists": 0,
       "rating": "6.37",
       "minutes": 244,
-      "appearances": 14
-    },
-    {
-      "name": "横田大祐",
-      "team": "Rangers",
-      "league": "Premiership",
-      "leagueCode": "SPL",
-      "goals": 0,
-      "assists": 1,
-      "rating": "6.83",
-      "minutes": 230,
-      "appearances": 6
-    },
-    {
-      "name": "北野颯太",
-      "team": "Red Bull Salzburg",
-      "league": "Bundesliga",
-      "leagueCode": "OTHER",
-      "goals": 2,
-      "assists": 4,
-      "rating": "6.61",
-      "minutes": 721,
-      "appearances": 13
+      "appearances": 16
     },
     {
       "name": "高橋仁胡",
@@ -559,8 +570,8 @@
       "goals": 5,
       "assists": 2,
       "rating": "7.01",
-      "minutes": 1300,
-      "appearances": 16
+      "minutes": 1347,
+      "appearances": 18
     },
     {
       "name": "鈴木唯人",
@@ -618,6 +629,17 @@
       "appearances": 16
     },
     {
+      "name": "小杉啓太",
+      "team": "Eintracht Frankfurt",
+      "league": "Bundesliga",
+      "leagueCode": "BL1",
+      "goals": 0,
+      "assists": 3,
+      "rating": "6.49",
+      "minutes": 779,
+      "appearances": 15
+    },
+    {
       "name": "鎌田大地",
       "team": "Crystal Palace",
       "league": "Premier League",
@@ -651,17 +673,6 @@
       "appearances": 18
     },
     {
-      "name": "田中碧",
-      "team": "Leeds",
-      "league": "Premier League",
-      "leagueCode": "PL",
-      "goals": 0,
-      "assists": 1,
-      "rating": "6.72",
-      "minutes": 1151,
-      "appearances": 18
-    },
-    {
       "name": "佐藤龍之介",
       "team": "Valencia",
       "league": "La Liga",
@@ -669,8 +680,8 @@
       "goals": 0,
       "assists": 0,
       "rating": "6.54",
-      "minutes": 411,
-      "appearances": 15
+      "minutes": 501,
+      "appearances": 16
     },
     {
       "name": "伊藤洋輝",
@@ -805,17 +816,6 @@
       "appearances": 6
     },
     {
-      "name": "小杉啓太",
-      "team": "Eintracht Frankfurt",
-      "league": "Bundesliga",
-      "leagueCode": "BL1",
-      "goals": 0,
-      "assists": 0,
-      "rating": "6.49",
-      "minutes": 689,
-      "appearances": 14
-    },
-    {
       "name": "名和田我空",
       "team": "Charleroi",
       "league": "Jupiler Pro League",
@@ -823,8 +823,8 @@
       "goals": 0,
       "assists": 1,
       "rating": "6.32",
-      "minutes": 163,
-      "appearances": 11
+      "minutes": 226,
+      "appearances": 13
     },
     {
       "name": "堂安律",
@@ -867,8 +867,8 @@
       "goals": 0,
       "assists": 0,
       "rating": "6.49",
-      "minutes": 528,
-      "appearances": 15
+      "minutes": 708,
+      "appearances": 17
     },
     {
       "name": "菅原由勢",
@@ -928,13 +928,13 @@
     {
       "name": "チェイス・アンリ",
       "team": "Red Bull Salzburg",
-      "league": "Bundesliga",
+      "league": "Cup",
       "leagueCode": "OTHER",
       "goals": 1,
       "assists": 0,
       "rating": "6.77",
       "minutes": 230,
-      "appearances": 8
+      "appearances": 9
     },
     {
       "name": "伊藤涼太郎",
@@ -945,7 +945,7 @@
       "assists": 0,
       "rating": "6.90",
       "minutes": 19,
-      "appearances": 7
+      "appearances": 8
     }
   ]
 }
