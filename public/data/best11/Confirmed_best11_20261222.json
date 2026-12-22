@@ -1,0 +1,118 @@
+{
+  "updated": "2026-12-22T00:47:22.255Z",
+  "dateLabel": "2026年12月22日号",
+  "formation": "3-4-2-1",
+  "totalScore": 86.97,
+  "list": [
+    {
+      "name": "鈴木彩艶",
+      "posId": "GK",
+      "top": 85,
+      "left": 50,
+      "finalScore": 8.36,
+      "originalRating": 7.6,
+      "suit": 1,
+      "isDummy": false
+    },
+    {
+      "name": "鈴木淳之介",
+      "posId": "RCB",
+      "top": 70,
+      "left": 75,
+      "finalScore": 7.38,
+      "originalRating": 7.24,
+      "suit": 1,
+      "isDummy": false
+    },
+    {
+      "name": "市原吏音",
+      "posId": "CB",
+      "top": 70,
+      "left": 50,
+      "finalScore": 7.22,
+      "originalRating": 7.6,
+      "suit": 1,
+      "isDummy": false
+    },
+    {
+      "name": "伊藤洋輝",
+      "posId": "LCB",
+      "top": 70,
+      "left": 25,
+      "finalScore": 7.14,
+      "originalRating": 6.61,
+      "suit": 1,
+      "isDummy": false
+    },
+    {
+      "name": "坂元達裕",
+      "posId": "RSH",
+      "top": 45,
+      "left": 85,
+      "finalScore": 8.61,
+      "originalRating": 7.83,
+      "suit": 1,
+      "isDummy": false
+    },
+    {
+      "name": "倍井謙",
+      "posId": "LSH",
+      "top": 45,
+      "left": 15,
+      "finalScore": 7.93,
+      "originalRating": 7.7,
+      "suit": 1,
+      "isDummy": false
+    },
+    {
+      "name": "松木玖生",
+      "posId": "RDMF",
+      "top": 50,
+      "left": 65,
+      "finalScore": 8.53,
+      "originalRating": 8.2,
+      "suit": 0.9,
+      "isDummy": false
+    },
+    {
+      "name": "福井太智",
+      "posId": "LDMF",
+      "top": 50,
+      "left": 35,
+      "finalScore": 7.34,
+      "originalRating": 7.2,
+      "suit": 1,
+      "isDummy": false
+    },
+    {
+      "name": "鈴木唯人",
+      "posId": "ROMF",
+      "top": 30,
+      "left": 65,
+      "finalScore": 8.73,
+      "originalRating": 8.08,
+      "suit": 1,
+      "isDummy": false
+    },
+    {
+      "name": "三戸舜介",
+      "posId": "LOMF",
+      "top": 30,
+      "left": 35,
+      "finalScore": 8.05,
+      "originalRating": 7.97,
+      "suit": 1,
+      "isDummy": false
+    },
+    {
+      "name": "後藤啓介",
+      "posId": "CF",
+      "top": 15,
+      "left": 50,
+      "finalScore": 8.53,
+      "originalRating": 7.9,
+      "suit": 1,
+      "isDummy": false
+    }
+  ]
+}
