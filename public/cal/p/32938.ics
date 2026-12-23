@@ -338,19 +338,20 @@ X-SHIOYA-HASH:11dd338ea5f8
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1563585@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
+DTSTAMP:20261223T132244Z
+LAST-MODIFIED:20261223T132244Z
+SEQUENCE:1
 DTSTART:20270410T140000Z
 DTEND:20270410T160000Z
 SUMMARY:（予定）ウルヴズ vs バーミンガム（英2部）
 DESCRIPTION:日本時間 4/10(土) 23:00　※時刻は予定です。リ
- ーグの発表で変わることがあります\n日本人選手：岩田
- 智輝\nしおやフットボール https://football.shioya-soft.com/
+ ーグの発表で変わることがあります\n日本人選手：ロー
+ リングス・ルーク、岩田智輝\nしおやフットボール https
+ ://football.shioya-soft.com/
 LOCATION:Molineux Stadium\, Wolverhampton
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:c9b71ea38ce2
+X-SHIOYA-HASH:5df2765f9d51
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1563587@football.shioya-soft.com

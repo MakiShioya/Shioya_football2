@@ -248,20 +248,20 @@ X-SHIOYA-HASH:d4061771e008
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1563504@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
+DTSTAMP:20261223T132244Z
+LAST-MODIFIED:20261223T132244Z
+SEQUENCE:1
 DTSTART:20270306T150000Z
 DTEND:20270306T170000Z
 SUMMARY:（予定）ブラックバーン vs ウルヴズ（英2部）
 DESCRIPTION:日本時間 3/6(土) 24:00（7日 午前0:00）　※時刻は
  予定です。リーグの発表で変わることがあります\n日本
- 人選手：大橋祐紀、森下龍矢\nしおやフットボール https
- ://football.shioya-soft.com/
+ 人選手：大橋祐紀、森下龍矢、ローリングス・ルーク\n
+ しおやフットボール https://football.shioya-soft.com/
 LOCATION:Ewood Park\, Blackburn
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:83ca7eabd730
+X-SHIOYA-HASH:52f7cffe5441
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1563519@football.shioya-soft.com

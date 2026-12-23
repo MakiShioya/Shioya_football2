@@ -139,7 +139,7 @@ function seasonsOf(id, untilYear) {
         const byTeam = new Map();
         for (const s of st) {
             // クラブの親善試合・日本代表（年代別を含む）・チームの分からない行は除く
-            if (!s.team || !s.team.name || !s.league || s.league.id === 667 || /Japan|^Germany U\d/.test(s.team.name)) continue;
+            if (!s.team || !s.team.name || !s.league || s.league.id === 667 || /Japan|^(Germany|England) U\d/.test(s.team.name)) continue;
             const apps = s.games.appearences || 0;
             if (!apps) continue;
             const k = s.team.name;
@@ -158,7 +158,7 @@ function seasonsOf(id, untilYear) {
 // ---------- HTML ----------
 function careerHtml(p, opts) {
     if (!p.id) return { html: '', firstClub: null };
-    const { todayYmd, lastSeasonYear, playerName, lastSeenYmd } = opts;
+    const { todayYmd, lastSeasonYear, playerName, lastSeenYmd, hideSeasons = false } = opts;
     const parts = [];
 
     const sd = sidelinedOf(p.id, todayYmd, lastSeenYmd);
@@ -171,7 +171,7 @@ function careerHtml(p, opts) {
         </section>`);
     }
 
-    const seasons = seasonsOf(p.id, lastSeasonYear);
+    const seasons = hideSeasons ? [] : seasonsOf(p.id, lastSeasonYear); // 下部組織の記録しか無い選手は出さない（API の記録が一部だけのため）
     if (seasons.length) {
         parts.push(`
         <section class="pp-card">

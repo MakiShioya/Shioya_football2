@@ -106,6 +106,7 @@ var TEAM_NAMES_JA = {
     "Universitatea Craiova": "クラヨーヴァ", "Debreceni VSC": "デブレツェン", "Inter Turku": "インテル・トゥルク", "Mjallby AIF": "ミェルビー",
     "FC Iberia 1999": "イベリア1999", "Ararat-Armenia": "アララト・アルメニア", "Inter Club d'Escaldes": "インテル・エスカルデス",
     "Nottingham Forest U21": "ノッティンガム・フォレストU21", "Fulham U21": "フラムU21", "Aston Villa U21": "アストン・ヴィラU21",
+    "Wolves U21": "ウルヴズU21", "Wolves U18": "ウルヴズU18",
     "Leicester City U21": "レスター・シティU21",
     // 昨シーズン（2025-26）の成績に出てくるチーム（2026-12-16 追加）
     "Japan": "日本代表", "Japan U20": "U-20日本代表", "Mito Hollyhock": "水戸ホーリーホック", "Fagiano Okayama": "ファジアーノ岡山",

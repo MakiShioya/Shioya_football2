@@ -250,7 +250,7 @@ function lastSeasonOf(p) {
     if (!r) return null;
     const compName = l => LEAGUE_NAME_BY_ID[l.id] || (/E-1/.test(l.name || '') ? 'E-1選手権' : null) || (COMPETITION_LABELS[l.name] || {}).jp || l.name;
     const rows = (profileOnly ? [] : (r.statistics || []))
-        .filter(s => s.league && s.league.id !== 667 && (s.games.appearences || 0) > 0) // 667＝クラブの親善試合
+        .filter(s => s.league && s.league.id !== 667 && !/^England U\d+$/.test(s.team.name) && (s.games.appearences || 0) > 0) // 667＝クラブの親善試合。イングランドの年代別代表（ローリングス・ルーク）はクラブの成績に数えない
         .map(s => ({ comp: compName(s.league), team: teamJP(s.team.name), national: /^Japan/.test(s.team.name),
             apps: s.games.appearences || 0, minutes: s.games.minutes || 0, goals: s.goals.total || 0, assists: s.goals.assists || 0, position: s.games.position }))
         .sort((a, b) => (a.national - b.national) || b.apps - a.apps);
@@ -317,7 +317,25 @@ const HIDDEN_UNTIL_REFETCH = PARTIAL_RECORDS.filter(n => HIDDEN_LIST.includes(n)
 // 今季の出場が無い選手のページは検索に出さない（中身が薄いため）。ただし、名前でよく検索される選手で、けがの状況・次の試合・昨季の成績・経歴が
 // そろっているページは出す（「三笘薫 試合出てない」などの検索に答える。2026-12-23）
 const INDEX_ANYWAY = ['三笘薫', '遠藤航'];
-const isThin = p => (p.total.apps === 0 && !INDEX_ANYWAY.includes(p.full)) || HIDDEN_UNTIL_REFETCH.includes(p.full);
+// 選手の紹介文（public/data/player_notes.json。手で編集。公式発表で確かめたことだけを、出典つきで書く。2026-12-23〜）。
+// 紹介文のある選手は、今季の出場が無くても中身があるので検索に出す。
+//   number   … 背番号（API の登録一覧が誤っているときだけ書く）
+//   youthOnly … 過去のシーズンが下部組織の試合だけの選手。API には一部の試合しか無く、少なく見えるので、過去のシーズンの成績を出さない
+const PLAYER_NOTES = (() => { try { return JSON.parse(fs.readFileSync(path.join(PUBLIC_DIR, 'data', 'player_notes.json'), 'utf8')).players || {}; } catch (e) { console.log(`[Page][Warn] 選手の紹介文を読めませんでした：${e.message}`); return {}; } })();
+function notesHtml(p) {
+    const n = PLAYER_NOTES[p.full];
+    if (!n) return '';
+    const [y, m, d] = n.checked.split('-').map(Number);
+    return `
+        <section class="pp-card">
+            <h2>${esc(p.full)}とは</h2>
+            <p class="pp-lead">${esc(n.lead)}</p>${n.items.map(([k, v]) => `
+            <p class="pp-lead"><b>${esc(k)}</b><br>${esc(v)}</p>`).join('')}
+            <div class="pp-note">${y}年${m}月${d}日に確認。出典：${n.sources.map(([label, url]) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a>`).join('、')}</div>
+        </section>
+`;
+}
+const isThin = p => (p.total.apps === 0 && !INDEX_ANYWAY.includes(p.full) && !PLAYER_NOTES[p.full]) || HIDDEN_UNTIL_REFETCH.includes(p.full);
 const teammatesOf = p => built.filter(o => o.team === p.team && o.full !== p.full);
 
 // ---------- HTML ----------
@@ -593,7 +611,7 @@ function playerPage(p) {
     const outSentence = out ? `${out.type ? `${out.type}で、` : ''}${outSince}から離脱中です（API-Sports の記録）。` : '';
     // 題名にはサイト名を付けない（検索結果ではサイト名が別に出る。長くて後ろが切れるため。2026-12-23）。「次の試合」は検索の候補に出る言葉
     const title = `${p.full}の試合日程・次の試合・成績${titleStats ? `｜${titleStats}` : (out ? '｜離脱中' : '')}（${tJP}）`;
-    const description = `${out ? `${p.full}は、${outSentence}` : ''}${descriptionOf(p, tJP, lgJP)}`;
+    const description = `${PLAYER_NOTES[p.full]?.desc || ''}${out ? `${p.full}は、${outSentence}` : ''}${descriptionOf(p, tJP, lgJP)}`;
 
     const lead = T.apps > 0
         ? `${SEASON_LABEL}シーズンは${T.apps}試合に出場し、${T.goals}ゴール・${T.assists}アシスト、出場時間は合計${T.minutes}分です。`
@@ -625,13 +643,14 @@ function playerPage(p) {
     const B = L && birthInfo(L.birth);
     const profItems = L ? [
         ['生年月日', B && B.text], ['年齢', B && `${B.age}歳`], ['ポジション', L.position],
-        ['身長', L.height && `${L.height}cm`], ['体重', L.weight && `${L.weight}kg`], ['背番号', L.number]
+        ['身長', L.height && `${L.height}cm`], ['体重', L.weight && `${L.weight}kg`], ['背番号', PLAYER_NOTES[p.full]?.number || L.number]
     ].filter(x => x[1]) : [];
     const profileHtml = profItems.length ? `
             <div class="pp-prof">${profItems.map(([k, v, sub]) => `<div><span>${k}</span><b>${esc(v)}</b>${sub ? `<span>${esc(sub)}</span>` : ''}</div>`).join('')}</div>
             <div class="pp-note" style="margin:6px 0 0;">プロフィールは API-Sports の登録情報（背番号・ポジションは今季の登録）。</div>` : '';
-    const lastSentence = L && L.club.apps > 0 ? `昨シーズン（${LAST_SEASON_LABEL}）は、クラブの公式戦${L.club.apps}試合に出場し、${L.club.goals}ゴール・${L.club.assists}アシストでした。` : '';
-    const lastHtml = (L && !L.profileOnly) ? `<section class="pp-card">
+    const youthOnly = !!PLAYER_NOTES[p.full]?.youthOnly;
+    const lastSentence = L && !youthOnly && L.club.apps > 0 ? `昨シーズン（${LAST_SEASON_LABEL}）は、クラブの公式戦${L.club.apps}試合に出場し、${L.club.goals}ゴール・${L.club.assists}アシストでした。` : '';
+    const lastHtml = (L && !L.profileOnly && !youthOnly) ? `<section class="pp-card">
             <h2>昨シーズン（${LAST_SEASON_LABEL}）の成績</h2>${L.rows.length ? `
             <div class="pp-table-wrap">
                 <table class="pp-table">
@@ -677,7 +696,7 @@ function playerPage(p) {
             <div class="pp-note">${TENTATIVE_NOTE}</div>` : ''}${p.id && p.upcoming.length ? calButtons(`p/${p.id}`, p.full) : ''}
             <div class="pp-note web-only"><a href="../../schedule/">海外日本人選手の今週の試合日程（全選手）</a></div>
         </section>
-${restHtml}
+${notesHtml(p)}${restHtml}
 ${teamBroadcasts(p.team).length ? `
         <section class="pp-card">
             <h2>${esc(p.short)}（${esc(tJP)}）の試合を日本で観るには</h2>${broadcastTableHtml(teamBroadcasts(p.team))}
@@ -697,7 +716,7 @@ ${teamBroadcasts(p.team).length ? `
         </section>
 
         ${videoSection(`${esc(p.short)}の公式ハイライト動画`, VIDEOS.filter(v => v.players.includes(p.full)), 3)}
-        ${monthlyHtml(p)}${lastHtml}${careerHtml(p, { todayYmd: jst(new Date().toISOString()).ymd, lastSeasonYear: 2025, playerName: p.short, lastSeenYmd: lastSeenYmd(p) }).html}
+        ${monthlyHtml(p)}${lastHtml}${careerHtml(p, { todayYmd: jst(new Date().toISOString()).ymd, lastSeasonYear: 2025, playerName: p.short, lastSeenYmd: lastSeenYmd(p), hideSeasons: youthOnly }).html}
         <section class="pp-card">
             <h2>試合ごとの記録（新しい順）</h2>${recsHtml}
         </section>
@@ -713,7 +732,7 @@ ${matesHtml}${leagueHtml}
             ]
         },
         {
-            '@context': 'https://schema.org', '@type': 'Person', name: p.full, nationality: 'Japan',
+            '@context': 'https://schema.org', '@type': 'Person', name: p.full, ...(PLAYER_NOTES[p.full]?.aliases ? { alternateName: PLAYER_NOTES[p.full].aliases } : {}), nationality: 'Japan',
             ...(p.last && p.last.birth ? { birthDate: p.last.birth } : {}),
             ...(p.last && p.last.height ? { height: { '@type': 'QuantitativeValue', value: p.last.height, unitCode: 'CMT' } } : {}),
             jobTitle: 'サッカー選手', affiliation: { '@type': 'SportsTeam', name: tJP, sport: 'サッカー' }, url: canonical

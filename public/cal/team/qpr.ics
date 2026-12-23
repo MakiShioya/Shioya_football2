@@ -391,19 +391,20 @@ X-SHIOYA-HASH:869a2bc31de1
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1563622@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
+DTSTAMP:20261223T132244Z
+LAST-MODIFIED:20261223T132244Z
+SEQUENCE:1
 DTSTART:20270424T140000Z
 DTEND:20270424T160000Z
 SUMMARY:（予定）ウルヴズ vs QPR（英2部）
 DESCRIPTION:日本時間 4/24(土) 23:00　※時刻は予定です。リ
- ーグの発表で変わることがあります\n日本人選手：斉藤
- 光毅\nしおやフットボール https://football.shioya-soft.com/
+ ーグの発表で変わることがあります\n日本人選手：ロー
+ リングス・ルーク、斉藤光毅\nしおやフットボール https
+ ://football.shioya-soft.com/
 LOCATION:Molineux Stadium\, Wolverhampton
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:18d329c381a0
+X-SHIOYA-HASH:9594c0ae54d0
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1563629@football.shioya-soft.com

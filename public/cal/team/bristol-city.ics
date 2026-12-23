@@ -112,19 +112,19 @@ X-SHIOYA-HASH:d8f6bcae4b06
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1563418@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
+DTSTAMP:20261223T132244Z
+LAST-MODIFIED:20261223T132244Z
+SEQUENCE:1
 DTSTART:20270127T194500Z
 DTEND:20270127T214500Z
 SUMMARY:ウルヴズ vs ブリストル・C（英2部）
 DESCRIPTION:日本時間 1/27(水) 28:45（28日 午前4:45）\n日本人
- 選手：平河悠\nしおやフットボール https://football.shioya-so
- ft.com/
+ 選手：ローリングス・ルーク、平河悠\nしおやフットボ
+ ール https://football.shioya-soft.com/
 LOCATION:Molineux Stadium\, Wolverhampton
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:f59e59d120ab
+X-SHIOYA-HASH:1924650dce8f
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1563424@football.shioya-soft.com
