@@ -1,0 +1,103 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Shioya Soft//Shioya Football//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:ンワディケ・ウチェブライアン世雄の試合日
+ 程
+X-WR-CALDESC:ンワディケ・ウチェブライアン世雄（オール
+ ボー）のこれからの試合（しおやフットボール）。時
+ 刻が変わると自動で直ります。
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:fixture-1551395@football.shioya-soft.com
+DTSTAMP:20261223T141357Z
+LAST-MODIFIED:20261223T141357Z
+SEQUENCE:0
+DTSTART:20270220T130000Z
+DTEND:20270220T150000Z
+SUMMARY:（予定）オールボー vs AB（デンマーク2部）
+DESCRIPTION:日本時間 2/20(土) 22:00　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：ンワ
+ ディケ・ウチェブライアン世雄\nしおやフットボール ht
+ tps://football.shioya-soft.com/
+LOCATION:Aalborg Portland Park\, Aalborg
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:01f5519897ef
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1551405@football.shioya-soft.com
+DTSTAMP:20261223T141357Z
+LAST-MODIFIED:20261223T141357Z
+SEQUENCE:0
+DTSTART:20270227T130000Z
+DTEND:20270227T150000Z
+SUMMARY:（予定）ヴァイレ vs オールボー（デンマーク2部
+ ）
+DESCRIPTION:日本時間 2/27(土) 22:00　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：ンワ
+ ディケ・ウチェブライアン世雄\nしおやフットボール ht
+ tps://football.shioya-soft.com/
+LOCATION:Vejle Stadion\, Vejle
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:daf503dab340
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1551407@football.shioya-soft.com
+DTSTAMP:20261223T141357Z
+LAST-MODIFIED:20261223T141357Z
+SEQUENCE:0
+DTSTART:20270306T130000Z
+DTEND:20270306T150000Z
+SUMMARY:（予定）オールボー vs オーフス・フレマド（デン
+ マーク2部）
+DESCRIPTION:日本時間 3/6(土) 22:00　※時刻は予定です。リー
+ グの発表で変わることがあります\n日本人選手：ンワデ
+ ィケ・ウチェブライアン世雄\nしおやフットボール https
+ ://football.shioya-soft.com/
+LOCATION:Aalborg Portland Park\, Aalborg
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:963b59adba5f
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1551415@football.shioya-soft.com
+DTSTAMP:20261223T141357Z
+LAST-MODIFIED:20261223T141357Z
+SEQUENCE:0
+DTSTART:20270313T130000Z
+DTEND:20270313T150000Z
+SUMMARY:（予定）フレゼリシア vs オールボー（デンマーク
+ 2部）
+DESCRIPTION:日本時間 3/13(土) 22:00　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：ンワ
+ ディケ・ウチェブライアン世雄\nしおやフットボール ht
+ tps://football.shioya-soft.com/
+LOCATION:Monjasa Park\, Fredericia
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:e104f655d617
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1551419@football.shioya-soft.com
+DTSTAMP:20261223T141357Z
+LAST-MODIFIED:20261223T141357Z
+SEQUENCE:0
+DTSTART:20270319T180000Z
+DTEND:20270319T200000Z
+SUMMARY:（予定）オールボー vs ヴィドウレ（デンマーク2
+ 部）
+DESCRIPTION:日本時間 3/19(金) 27:00（20日 午前3:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：ンワディケ・ウチェブライアン世雄\nしおや
+ フットボール https://football.shioya-soft.com/
+LOCATION:Aalborg Portland Park\, Aalborg
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:e6c08590d5ed
+END:VEVENT
+END:VCALENDAR

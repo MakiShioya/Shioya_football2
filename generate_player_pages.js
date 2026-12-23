@@ -327,7 +327,7 @@ function buildPlayer(p) {
 function withNoteProfile(p, last) {
     const f = PLAYER_NOTES[p.full]?.profile;
     if (!f) return last;
-    return { profileOnly: true, rows: [], club: { apps: 0, goals: 0, assists: 0, minutes: 0 }, roman: '', first: '', family: '', number: null, ...(last || {}), ...f, fromNote: true };
+    return { profileOnly: true, rows: [], club: { apps: 0, goals: 0, assists: 0, minutes: 0 }, roman: '', first: '', family: '', number: null, ...(last || {}), ...f, fromNote: !!f.birth };
 }
 const built = players.map(buildPlayer);
 // 今季まだ1分も出ていない選手のページは中身が薄いので、検索に出さない（出場したら自動で戻る）
@@ -358,7 +358,7 @@ function notesHtml(p) {
 }
 // アルファベットの名前（選手ページの名前の下と JSON-LD。2026-12-23〜）。API の firstname・lastname から。長音の記号は外す（Dōan → Doan）。
 // API に無い選手・ふだんの表記と違う選手だけ、公式の表記を確かめて ROMAN_FIX に書く
-const ROMAN_FIX = { '長田澪': 'Mio Backhaus', 'トビアス・ストーム': 'Tobias Storm', '安部大晴': 'Taisei Abe', '高橋仁胡': 'Niko Takahashi', '山本天翔': 'Takato Yamamoto', '村松秀司': 'Shuji Muramatsu' };
+const ROMAN_FIX = { 'ンワディケ・ウチェブライアン世雄': 'Brian Nwadike', '長田澪': 'Mio Backhaus', 'トビアス・ストーム': 'Tobias Storm', '安部大晴': 'Taisei Abe', '高橋仁胡': 'Niko Takahashi', '山本天翔': 'Takato Yamamoto', '村松秀司': 'Shuji Muramatsu' };
 const romanOf = p => ROMAN_FIX[p.full] || String(p.last?.roman || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 const alternateNames = p => [...new Set([...(PLAYER_NOTES[p.full]?.aliases || []), romanOf(p)].filter(Boolean))];
 const isThin = p => (p.total.apps === 0 && !INDEX_ANYWAY.includes(p.full) && !PLAYER_NOTES[p.full]) || HIDDEN_UNTIL_REFETCH.includes(p.full);

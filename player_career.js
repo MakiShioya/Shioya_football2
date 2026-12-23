@@ -42,7 +42,7 @@ function transfersOf(id) {
     const club = n => (last && last.length > 2 && n.includes(last)) ? '無所属' : teamJP(n);
     const seen = new Set();
     return list
-        .filter(x => x.date && x.teams && x.teams.in && x.teams.out)
+        .filter(x => x.date && x.teams && x.teams.in && x.teams.out && x.teams.in.name && x.teams.out.name && x.teams.in.name !== x.teams.out.name) // 片方のチーム名が空の行がある（永田滉太朗の2023年）
         .sort((a, b) => b.date.localeCompare(a.date))
         // 同じ移籍が数日ずれて2回入っていることがあるので、同じチームの組み合わせは30日以内なら1つにする
         .filter(x => {

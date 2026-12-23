@@ -119,6 +119,17 @@ var TEAM_NAMES_JA = {
     "Barockstadt Fulda-Lehn.": "バロックシュタット・フルダ", "FC 08 Homburg": "ホンブルク", "TSV Steinbach": "シュタインバッハ", "Freiburg II": "フライブルクII",
     "VfR Mannheim": "VfRマンハイム", "SSV Ulm 1846": "ウルム", "Kaiserslautern II": "カイザースラウテルンII", "FSV Frankfurt": "FSVフランクフルト",
     "Kickers Offenbach": "キッカーズ・オッフェンバッハ", "SV Sandhausen": "ザントハウゼン", "Eintracht Trier": "アイントラハト・トリーア",
+    // 2026-12-24：ハノーファーII・オールボー・オリヴェイレンセと対戦相手
+    "Bremer SV": "ブレーマーSV", "HSC Hannover": "HSCハノーファー", "SV Drochtersen/Assel": "ドロホターゼン／アッセル", "Atlas Delmenhorst": "アトラス・デルメンホルスト",
+    "SSV Jeddeloh": "イェデロー", "Kickers Emden": "キッカーズ・エムデン", "VfB Oldenburg": "オルデンブルク", "VfB Lübeck": "リューベック",
+    "Todesfelde": "トーデスフェルデ", "Werder Bremen II": "ブレーメンII", "Phönix Lübeck": "フェニックス・リューベック", "Eimsbütteler TV": "アイムスビュッテル",
+    "Schöningen": "シェーニンゲン", "Eintracht Norderstedt": "アイントラハト・ノルダーシュテット", "Hamburger SV II": "ハンブルガーSV II", "Weiche Flensburg": "ヴァイヒェ・フレンスブルク",
+    "Aalborg": "オールボー", "Hillerød": "ヒレレズ", "Kolding IF": "コリング", "FC Fredericia": "フレゼリシア",
+    "Hobro": "ホブロ", "HB Koge": "HBケーエ", "Hvidovre": "ヴィドウレ", "Vendsyssel FF": "ヴェンシュセル",
+    "Esbjerg": "エスビャウ", "Holstebro": "ホルステブロ", "Vatanspor": "ヴァタンスポル", "FC Porto B": "ポルトB", "Oliveirense": "オリヴェイレンセ",
+    "Louletano": "ロウレターノ", "União Santarém": "ウニオン・サンタレン", "Vitória de Sernache": "ヴィトーリア・セルナシェ", "Atlético CP": "アトレティコCP",
+    "SC Covilha": "コヴィリャン", "Lusitano Évora 1911": "ルジターノ・エヴォラ", "Caldas": "カルダス", "Penalva Castelo": "ペナルヴァ・ド・カステロ",
+    "Penafiel": "ペナフィエル",
     "Borussia Dortmund II": "ドルトムントII", "Eintracht Frankfurt II": "フランクフルトII", "FK Košice": "コシツェ", "Los Angeles FC": "ロサンゼルスFC", "Los Angeles FC II": "LAFC2",
     "Wolves U21": "ウルヴズU21", "Wolves U18": "ウルヴズU18",
     "Leicester City U21": "レスター・シティU21",
@@ -204,6 +215,10 @@ var COMPETITION_LABELS = {
     // 2026-12-23：年代別代表の海外組（瀬口・山本・神代・村松）のリーグ。「Super Liga」はセルビアも同じ名前だが、日本人のいるチームの試合だけで使う
     "Challenger Pro League": { flag: "🇧🇪", jp: "ベルギー2部" },
     "Super Liga": { flag: "🇸🇰", jp: "スロバキア" },
+    "Regionalliga - Nord": { flag: "🇩🇪", jp: "ドイツ4部" },
+    "1. Division": { flag: "🇩🇰", jp: "デンマーク2部" },
+    "Segunda Liga": { flag: "🇵🇹", jp: "ポルトガル2部" },
+    "Liga 3": { flag: "🇵🇹", jp: "ポルトガル3部" },
     "Regionalliga - West": { flag: "🇩🇪", jp: "ドイツ4部" },
     "Regionalliga - SudWest": { flag: "🇩🇪", jp: "ドイツ4部" },
     "Major League Soccer": { flag: "🇺🇸", jp: "MLS" }

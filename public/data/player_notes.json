@@ -435,6 +435,133 @@
           "https://www.football-zone.net/archives/678307"
         ]
       ]
+    },
+    "碇明日麻": {
+      "checked": "2026-12-24",
+      "number": 15,
+      "hideStats": true,
+      "statsNote": "ドイツ4部は選手ごとの記録が元データに無いため、出場数やゴール数を出せません。分かっていることは、上の紹介文に書いています。",
+      "profile": {
+        "birth": "2005-07-27",
+        "height": 187,
+        "weight": 70,
+        "position": "MF"
+      },
+      "desc": "碇明日麻はハノーファーのU-23チームでプレーするMF。",
+      "seasonLead": "2026-27シーズンは、ハノーファーのU-23チーム（ドイツ4部）を中心にプレーしています。",
+      "lead": "熊本県出身のMFです。水戸ホーリーホックから、ドイツのハノーファーのU-23チームに期限付き移籍しています。",
+      "items": [
+        [
+          "クラブ",
+          "大津高校から水戸に入り、2025年夏にハノーファーへ移りました。2026年6月に期間の延長が発表され、2027年6月30日までとなっています。"
+        ],
+        [
+          "今季",
+          "9月20日のボーフム戦（2-1）で、トップチームのドイツ2部の試合に後半開始から出場しました。U-23チームでは、10月6日・17日と11月1日の試合に得点しています。このページの試合日程は、U-23チームのものです。"
+        ]
+      ],
+      "sources": [
+        [
+          "水戸ホーリーホック公式（期間の延長）",
+          "https://www.mito-hollyhock.net/news/p=52338/"
+        ],
+        [
+          "ハノーファー公式（期間の延長）",
+          "https://www.hannover96.de/newscenter/news/details/37066-nach-seinem-ersten-u23-jahr-asuma-ikari-verlaengert-seine-leihe-bei-hannover-96.html"
+        ],
+        [
+          "sportschau（ボーフム戦の速報）",
+          "https://www.sportschau.de/live-und-ergebnisse/fussball/deutschland-2-bundesliga/ma12194413/hannover-96_vfl-bochum/liveticker"
+        ],
+        [
+          "FotMob（出場の記録）",
+          "https://www.fotmob.com/players/1611433/asuma-ikari"
+        ]
+      ],
+      "youthOnly": true
+    },
+    "永田滉太朗": {
+      "checked": "2026-12-24",
+      "number": 17,
+      "profile": {
+        "birth": "2005-06-17",
+        "height": 158,
+        "weight": 55,
+        "position": "MF"
+      },
+      "desc": "永田滉太朗はポルトガル3部のオリヴェイレンセでプレーするMF。",
+      "lead": "神奈川県出身のMFです。横浜FCのユースからポルトガルへ渡り、今はポルトガル3部のオリヴェイレンセでプレーしています。",
+      "items": [
+        [
+          "クラブ",
+          "横浜FCからオリヴェイレンセへの期限付き移籍を経て、2025年7月にFCポルトへ完全移籍しました。2025-26シーズンの後半は期限付きでオリヴェイレンセに戻り、2026年8月に、今度は完全移籍で加わったと報じられています。"
+        ]
+      ],
+      "sources": [
+        [
+          "横浜FCの発表（FCポルトへの移籍）",
+          "https://zaikei.co.jp/releases/3010206/"
+        ],
+        [
+          "A Bola（オリヴェイレンセへの移籍）",
+          "https://www.abola.pt/noticias/mercado-fc-porto-medio-japones-vai-jogar-na-liga-3-2026081412220283035"
+        ]
+      ]
+    },
+    "ンワディケ・ウチェブライアン世雄": {
+      "checked": "2026-12-24",
+      "number": 19,
+      "hideStats": true,
+      "aliases": [
+        "ブライアン・ンワディケ"
+      ],
+      "profile": {
+        "position": "FW"
+      },
+      "statsNote": "元データの記録に欠けがあるため、数字は出していません。クラブの発表では、公式戦10試合に出場して4得点です（10月23日時点）。",
+      "desc": "ンワディケ・ウチェブライアン世雄はデンマーク2部のオールボーに所属する、U-21日本代表FW。",
+      "seasonLead": "2026-27シーズンは公式戦10試合で4得点を挙げましたが、10月に右ひざを手術し、今季はもう出場できない見込みです（クラブの発表）。",
+      "lead": "桐蔭横浜大学から、デンマーク2部のオールボーに加わったFWです。U-23アジアカップとアジア大会に、日本代表として出場しました。",
+      "items": [
+        [
+          "クラブ",
+          "FC東京U-15深川、修徳高校、桐蔭横浜大学を経て、2026年5月28日にオールボーへの加入が発表されました。契約は4年です。"
+        ],
+        [
+          "けが",
+          "10月3日のアジア大会決勝で右ひざを痛め、23日に手術を受けました。クラブは、今シーズンの復帰は見込めないと発表しています。"
+        ],
+        [
+          "年代別の日本代表",
+          "2026年1月のU-23アジアカップでは、UAE戦（3-0）で得点し、優勝した決勝の中国戦（4-0）にも先発しました。9月のアジア大会では、準々決勝の北朝鮮戦（1-0）で決勝点を決めています。"
+        ]
+      ],
+      "sources": [
+        [
+          "オールボー公式（手術）",
+          "https://aabsport.dk/nyheder/2026/oktober/aab-tv-hilleroed-fodbold-aab-2-1/"
+        ],
+        [
+          "ゲキサカ（加入・経歴）",
+          "https://web.gekisaka.jp/news/university/detail/?452287-452287-fl="
+        ],
+        [
+          "JFA（UAE戦の記録）",
+          "https://www.jfa.jp/national_team/u23_2026/afc_u23_asiancup_2026/groupB/match_page/m11.html"
+        ],
+        [
+          "JFA（アジアカップ決勝の記録）",
+          "https://www.jfa.jp/national_team/u23_2026/afc_u23_asiancup_2026/final/match_page/m32.html"
+        ],
+        [
+          "JFA（北朝鮮戦の記録）",
+          "https://www.jfa.jp/national_team/u21_2026/asiangames_2026_men/final/match_page/m25.html"
+        ],
+        [
+          "JFA（アジア大会決勝の記録）",
+          "https://www.jfa.jp/national_team/u21_2026/asiangames_2026_men/final/match_page/m29.html"
+        ]
+      ]
     }
   }
 }

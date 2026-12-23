@@ -1,0 +1,223 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Shioya Soft//Shioya Football//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:碇明日麻の試合日程
+X-WR-CALDESC:碇明日麻（ハノーファーII）のこれからの試合
+ （しおやフットボール）。時刻が変わると自動で直り
+ ます。
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:fixture-1586675@football.shioya-soft.com
+DTSTAMP:20261223T141357Z
+LAST-MODIFIED:20261223T141357Z
+SEQUENCE:0
+DTSTART:20270213T143000Z
+DTEND:20270213T163000Z
+SUMMARY:（予定）フェニックス・リューベック vs ハノーフ
+ ァーII（ドイツ4部）
+DESCRIPTION:日本時間 2/13(土) 23:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：碇明
+ 日麻\nしおやフットボール https://football.shioya-soft.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:42dbc4eb6280
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1586684@football.shioya-soft.com
+DTSTAMP:20261223T141357Z
+LAST-MODIFIED:20261223T141357Z
+SEQUENCE:0
+DTSTART:20270220T143000Z
+DTEND:20270220T163000Z
+SUMMARY:（予定）アイントラハト・ノルダーシュテット vs 
+ ハノーファーII（ドイツ4部）
+DESCRIPTION:日本時間 2/20(土) 23:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：碇明
+ 日麻\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Edmund-Plambeck-Stadion\, Norderstedt
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:38d05c609b57
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1586692@football.shioya-soft.com
+DTSTAMP:20261223T141357Z
+LAST-MODIFIED:20261223T141357Z
+SEQUENCE:0
+DTSTART:20270227T143000Z
+DTEND:20270227T163000Z
+SUMMARY:（予定）ハノーファーII vs アイムスビュッテル（
+ ドイツ4部）
+DESCRIPTION:日本時間 2/27(土) 23:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：碇明
+ 日麻\nしおやフットボール https://football.shioya-soft.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:adfac326e996
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1586701@football.shioya-soft.com
+DTSTAMP:20261223T141357Z
+LAST-MODIFIED:20261223T141357Z
+SEQUENCE:0
+DTSTART:20270306T143000Z
+DTEND:20270306T163000Z
+SUMMARY:（予定）HSCハノーファー vs ハノーファーII（ドイ
+ ツ4部）
+DESCRIPTION:日本時間 3/6(土) 23:30　※時刻は予定です。リー
+ グの発表で変わることがあります\n日本人選手：碇明日
+ 麻\nしおやフットボール https://football.shioya-soft.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:0d3b8b75f669
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1586710@football.shioya-soft.com
+DTSTAMP:20261223T141357Z
+LAST-MODIFIED:20261223T141357Z
+SEQUENCE:0
+DTSTART:20270313T143000Z
+DTEND:20270313T163000Z
+SUMMARY:（予定）ハノーファーII vs キッカーズ・エムデン
+ （ドイツ4部）
+DESCRIPTION:日本時間 3/13(土) 23:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：碇明
+ 日麻\nしおやフットボール https://football.shioya-soft.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:24d7a73206de
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1586721@football.shioya-soft.com
+DTSTAMP:20261223T141357Z
+LAST-MODIFIED:20261223T141357Z
+SEQUENCE:0
+DTSTART:20270320T143000Z
+DTEND:20270320T163000Z
+SUMMARY:（予定）リューベック vs ハノーファーII（ドイツ4
+ 部）
+DESCRIPTION:日本時間 3/20(土) 23:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：碇明
+ 日麻\nしおやフットボール https://football.shioya-soft.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:eb52d8c43864
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1586728@football.shioya-soft.com
+DTSTAMP:20261223T141357Z
+LAST-MODIFIED:20261223T141357Z
+SEQUENCE:0
+DTSTART:20270403T133000Z
+DTEND:20270403T153000Z
+SUMMARY:（予定）ハノーファーII vs オルデンブルク（ドイ
+ ツ4部）
+DESCRIPTION:日本時間 4/3(土) 22:30　※時刻は予定です。リー
+ グの発表で変わることがあります\n日本人選手：碇明日
+ 麻\nしおやフットボール https://football.shioya-soft.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:ff2a4d3f3a86
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1586734@football.shioya-soft.com
+DTSTAMP:20261223T141357Z
+LAST-MODIFIED:20261223T141357Z
+SEQUENCE:0
+DTSTART:20270410T133000Z
+DTEND:20270410T153000Z
+SUMMARY:（予定）アトラス・デルメンホルスト vs ハノーフ
+ ァーII（ドイツ4部）
+DESCRIPTION:日本時間 4/10(土) 22:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：碇明
+ 日麻\nしおやフットボール https://football.shioya-soft.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:9c71b22cc3bf
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1586746@football.shioya-soft.com
+DTSTAMP:20261223T141357Z
+LAST-MODIFIED:20261223T141357Z
+SEQUENCE:0
+DTSTART:20270417T133000Z
+DTEND:20270417T153000Z
+SUMMARY:（予定）ハノーファーII vs イェデロー（ドイツ4部
+ ）
+DESCRIPTION:日本時間 4/17(土) 22:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：碇明
+ 日麻\nしおやフットボール https://football.shioya-soft.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:ea6213cbb784
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1586757@football.shioya-soft.com
+DTSTAMP:20261223T141357Z
+LAST-MODIFIED:20261223T141357Z
+SEQUENCE:0
+DTSTART:20270424T133000Z
+DTEND:20270424T153000Z
+SUMMARY:（予定）ヴァイヒェ・フレンスブルク vs ハノーフ
+ ァーII（ドイツ4部）
+DESCRIPTION:日本時間 4/24(土) 22:30　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：碇明
+ 日麻\nしおやフットボール https://football.shioya-soft.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:c1de3614fcf3
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1586764@football.shioya-soft.com
+DTSTAMP:20261223T141357Z
+LAST-MODIFIED:20261223T141357Z
+SEQUENCE:0
+DTSTART:20270501T133000Z
+DTEND:20270501T153000Z
+SUMMARY:（予定）ハノーファーII vs ハンブルガーSV II（ド
+ イツ4部）
+DESCRIPTION:日本時間 5/1(土) 22:30　※時刻は予定です。リー
+ グの発表で変わることがあります\n日本人選手：碇明日
+ 麻\nしおやフットボール https://football.shioya-soft.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:6e5c558f2c16
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1586776@football.shioya-soft.com
+DTSTAMP:20261223T141357Z
+LAST-MODIFIED:20261223T141357Z
+SEQUENCE:0
+DTSTART:20270508T133000Z
+DTEND:20270508T153000Z
+SUMMARY:（予定）シェーニンゲン vs ハノーファーII（ドイ
+ ツ4部）
+DESCRIPTION:日本時間 5/8(土) 22:30　※時刻は予定です。リー
+ グの発表で変わることがあります\n日本人選手：碇明日
+ 麻\nしおやフットボール https://football.shioya-soft.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:73de7173bb58
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1586782@football.shioya-soft.com
+DTSTAMP:20261223T141357Z
+LAST-MODIFIED:20261223T141357Z
+SEQUENCE:0
+DTSTART:20270522T160000Z
+DTEND:20270522T180000Z
+SUMMARY:（予定）ハノーファーII vs ブレーメンII（ドイツ4
+ 部）
+DESCRIPTION:日本時間 5/22(土) 25:00（23日 午前1:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：碇明日麻\nしおやフットボール https://football.
+ shioya-soft.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:4a1e28d8b2ef
+END:VEVENT
+END:VCALENDAR

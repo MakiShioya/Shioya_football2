@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T14:02:05.209Z",
+  "updated": "2026-12-23T14:13:57.871Z",
   "players": [
     {
       "name": "常本佳吾",
@@ -539,6 +539,17 @@
       "rating": "6.67",
       "minutes": 1404,
       "appearances": 18
+    },
+    {
+      "name": "永田滉太朗",
+      "team": "Oliveirense",
+      "league": "Liga 3",
+      "leagueCode": "OTHER",
+      "goals": 0,
+      "assists": 1,
+      "rating": "0.00",
+      "minutes": 100,
+      "appearances": 6
     },
     {
       "name": "佐野航大",

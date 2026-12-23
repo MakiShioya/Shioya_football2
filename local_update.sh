@@ -72,6 +72,8 @@ node generate_archive.js || echo "[Warn] 過去の結果ページの生成に失
 node check_font_chars.js || echo "[Warn] フォントの文字チェックに失敗しました"
 # 選手辞書が API のデータとずれていないか（[Dict] の行。朝の見回りが読む）
 node check_dictionary.js || echo "[Warn] 選手辞書の点検に失敗しました"
+# まだ載せていない海外組がいないか、JFA の代表の招集名簿と突き合わせる（[New] の行。約30秒。API は使わない。朝の見回りが読む。2026-12-24〜）
+node check_new_players.js || echo "[Warn] 新しい選手の確認に失敗しました"
 
 # 7. GitHubへのプッシュ処理 (public/index_web.html を追加)
 git add public/data/matches/ public/data/best11/ public/data/schedule/ public/cal/ public/schedule/ public/team/ public/watch/ public/about/ public/ranking/ public/europe/ public/results/ public/standings/ public/data/standings/ public/data/players_by_league.json public/data/players_index.json public/data/transfers.json public/data/broadcasts.json public/index_web.html public/transfer_web.html public/player/ public/league/ public/sitemap_players.xml public/feed.xml public/data/videos.json public/archive/ public/sitemap.xml
