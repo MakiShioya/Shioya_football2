@@ -335,6 +335,11 @@ function notesHtml(p) {
         </section>
 `;
 }
+// アルファベットの名前（選手ページの名前の下と JSON-LD。2026-12-23〜）。API の firstname・lastname から。長音の記号は外す（Dōan → Doan）。
+// API に無い選手・ふだんの表記と違う選手だけ、公式の表記を確かめて ROMAN_FIX に書く
+const ROMAN_FIX = { '安部大晴': 'Taisei Abe', '高橋仁胡': 'Niko Takahashi' };
+const romanOf = p => ROMAN_FIX[p.full] || String(p.last?.roman || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const alternateNames = p => [...new Set([...(PLAYER_NOTES[p.full]?.aliases || []), romanOf(p)].filter(Boolean))];
 const isThin = p => (p.total.apps === 0 && !INDEX_ANYWAY.includes(p.full) && !PLAYER_NOTES[p.full]) || HIDDEN_UNTIL_REFETCH.includes(p.full);
 const teammatesOf = p => built.filter(o => o.team === p.team && o.full !== p.full);
 
@@ -686,7 +691,8 @@ function playerPage(p) {
 
     const body = `
         <section class="pp-card pp-profile">
-            <div class="pp-name">${esc(p.full)}</div>
+            <div class="pp-name">${esc(p.full)}</div>${romanOf(p) ? `
+            <div class="pp-roman" lang="en" style="font-size:0.95rem; margin:0 0 6px;">${esc(romanOf(p))}</div>` : ''}
             <div class="pp-sub"><a href="../../team/${teamSlug(p.team)}/">${esc(tJP)}</a>${lgJP ? ' ／ ' + (LEAGUE_PAGES[p.league] ? `<a href="../../league/${LEAGUE_PAGES[p.league].slug}/">${esc(lgJP)}</a>` : esc(lgJP)) : ''}</div>${rankLineHtml(p.team, p.league)}${profileHtml}
             <p class="pp-lead web-only">${PARTIAL_RECORDS.includes(p.full) ? `${SEASON_LABEL}シーズンの途中までの出場記録を取り込み中です。下の成績は一部の試合だけの合計です。` : lead}${outSentence ? ` ${esc(outSentence)}` : ''}${latestSentence(p) ? ' ' + esc(latestSentence(p)) : ''}${nextSentence(p) ? ' ' + esc(nextSentence(p)) : ''}${lastSentence ? ' ' + esc(lastSentence) : ''}</p>
         </section>
@@ -732,7 +738,7 @@ ${matesHtml}${leagueHtml}
             ]
         },
         {
-            '@context': 'https://schema.org', '@type': 'Person', name: p.full, ...(PLAYER_NOTES[p.full]?.aliases ? { alternateName: PLAYER_NOTES[p.full].aliases } : {}), nationality: 'Japan',
+            '@context': 'https://schema.org', '@type': 'Person', name: p.full, ...(alternateNames(p).length ? { alternateName: alternateNames(p) } : {}), nationality: 'Japan',
             ...(p.last && p.last.birth ? { birthDate: p.last.birth } : {}),
             ...(p.last && p.last.height ? { height: { '@type': 'QuantitativeValue', value: p.last.height, unitCode: 'CMT' } } : {}),
             jobTitle: 'サッカー選手', affiliation: { '@type': 'SportsTeam', name: tJP, sport: 'サッカー' }, url: canonical
