@@ -125,20 +125,20 @@ X-SHIOYA-HASH:a87bc5dd4679
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1575336@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
+DTSTAMP:20261223T140256Z
+LAST-MODIFIED:20261223T140256Z
+SEQUENCE:2
 DTSTART:20270220T143000Z
 DTEND:20270220T163000Z
 SUMMARY:（予定）シャルケ vs フライブルク（ブンデス）
 DESCRIPTION:日本時間 2/20(土) 23:30　※時刻は予定です。リ
  ーグの発表で変わることがあります\n日本人選手：田中
- 聡、鈴木唯人、後藤啓介、山本理仁\nしおやフットボー
- ル https://football.shioya-soft.com/
+ 聡、鈴木唯人、後藤啓介、山本理仁、長田澪\nしおやフ
+ ットボール https://football.shioya-soft.com/
 LOCATION:Veltins Arena\, Gelsenkirchen
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:7bcb3f167376
+X-SHIOYA-HASH:f34706a33e57
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1575344@football.shioya-soft.com

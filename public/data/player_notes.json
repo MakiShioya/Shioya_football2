@@ -335,6 +335,106 @@
           "https://www.fotmob.com/players/1781124/ethan-scally"
         ]
       ]
+    },
+    "長田澪": {
+      "checked": "2026-12-23",
+      "number": 1,
+      "aliases": [
+        "ミオ・バックハウス",
+        "長田澪（ミオ・バックハウス）"
+      ],
+      "desc": "長田澪（ミオ・バックハウス）は日本とドイツにルーツを持つ、U-21ドイツ代表のGK。",
+      "lead": "クラブでは Mio Backhaus（ミオ・バックハウス）の名前で登録されているGKです。日本とドイツの両方の国籍を持ち、今はU-21ドイツ代表に入っています。",
+      "items": [
+        [
+          "生い立ち",
+          "ドイツのメンヒェングラートバッハ生まれで、父はドイツ人、母は日本人です。幼いころに日本へ移り、川崎フロンターレの下部組織でプレーした後、ドイツに戻りました。"
+        ],
+        [
+          "クラブ",
+          "ヴェルダー・ブレーメンの育成組織からトップチームに上がり、2025-26シーズンはブンデスリーガの32試合に出場。2026年夏にフライブルクへ加わりました。"
+        ],
+        [
+          "代表",
+          "2018年にはU-15日本代表に選ばれ、フランスの大会のメンバーに入りました。その後はドイツの年代別代表でプレーし、U-21では7試合に出場しています。2026年11月にも招集されましたが、けがで離れ、クラブの試合に復帰しています。"
+        ],
+        [
+          "日本代表の可能性",
+          "A代表の試合には、日本でもドイツでもまだ出ていません。2025年11月の取材では、日本代表について「絶対行かないと言ってるわけではない」と話しています。"
+        ]
+      ],
+      "sources": [
+        [
+          "フライブルク公式（加入）",
+          "https://www.scfreiburg.com/en/latest/news/first-team/2025-26/sc-complete-mio-backhaus-signing"
+        ],
+        [
+          "フライブルク公式（選手紹介）",
+          "https://www.scfreiburg.com/teams/profis/spieler/mio-backhaus/"
+        ],
+        [
+          "ブンデスリーガ公式（国籍）",
+          "https://www.bundesliga.com/en/bundesliga/player/mio-backhaus"
+        ],
+        [
+          "ドイツサッカー連盟（出場の記録）",
+          "https://datencenter.dfb.de/en/profile/389209"
+        ],
+        [
+          "JFA（2018年の招集）",
+          "https://www.jfa.jp/national_team/u15_2018/valdemarne2018/member.html"
+        ],
+        [
+          "サッカーキング（両親について）",
+          "https://www.soccer-king.jp/news/world/ger/20251217/2100911.html"
+        ],
+        [
+          "REAL SPORTS（本人の話）",
+          "https://real-sports.jp/page/articles/202511041/"
+        ]
+      ]
+    },
+    "トビアス・ストーム": {
+      "checked": "2026-12-23",
+      "number": 21,
+      "desc": "トビアス・ストームは日本にルーツを持つ、U-21デンマーク代表のDF。",
+      "lead": "デンマーク人の父と日本人の母を持つ、デンマーク生まれのDFです。今はU-21デンマーク代表に入っています。",
+      "items": [
+        [
+          "クラブ",
+          "デンマークのリンビーの育成組織で育ち、2026年6月にオランダ1部のNECへ加わりました。契約は2030年夏までの4年です。"
+        ],
+        [
+          "日本とのつながり",
+          "日本に親族がいて、日本語も話します。"
+        ],
+        [
+          "代表",
+          "U-21デンマーク代表の試合に出場しています。2026年10月の報道では、日本のパスポートも持っているので選択肢があることは分かっているが、深く考えたことはない、と話しています。"
+        ]
+      ],
+      "sources": [
+        [
+          "NEC公式（加入）",
+          "https://www.nec-nijmegen.nl/nieuws/nieuws/tobias-storm-versterkt-achterhoede-n.e.c..htm"
+        ],
+        [
+          "NEC公式（選手紹介）",
+          "https://www.nec-nijmegen.nl/teams/speler/tobias-storm.htm"
+        ],
+        [
+          "UEFA（U-21の記録）",
+          "https://www.uefa.com/under21/teams/players/250178824--tobias-storm/"
+        ],
+        [
+          "VI（日本とのつながり）",
+          "https://www.vi.nl/nieuws/deense-nec-er-storm-spreekt-japans-met-ogawa-schept-een-band"
+        ],
+        [
+          "フットボールゾーン（代表についての話）",
+          "https://www.football-zone.net/archives/678307"
+        ]
+      ]
     }
   }
 }

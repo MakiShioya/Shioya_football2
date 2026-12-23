@@ -310,19 +310,20 @@ X-SHIOYA-HASH:9cb1aa1d5e47
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1552410@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
+DTSTAMP:20261223T140204Z
+LAST-MODIFIED:20261223T140204Z
+SEQUENCE:1
 DTSTART:20270516T123000Z
 DTEND:20270516T143000Z
 SUMMARY:（予定）PSV vs NEC（オランダ）
 DESCRIPTION:日本時間 5/16(日) 21:30　※時刻は予定です。リ
  ーグの発表で変わることがあります\n日本人選手：佐野
- 航大\nしおやフットボール https://football.shioya-soft.com/
+ 航大、トビアス・ストーム\nしおやフットボール https://
+ football.shioya-soft.com/
 LOCATION:Philips Stadion\, Eindhoven
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:d119ee57cc30
+X-SHIOYA-HASH:216dd2ded4fa
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1552417@football.shioya-soft.com

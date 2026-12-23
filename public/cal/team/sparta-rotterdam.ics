@@ -107,20 +107,20 @@ X-SHIOYA-HASH:04f7faaf4010
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1552319@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
+DTSTAMP:20261223T140204Z
+LAST-MODIFIED:20261223T140204Z
+SEQUENCE:1
 DTSTART:20270220T160000Z
 DTEND:20270220T180000Z
 SUMMARY:（予定）NEC vs スパルタ（オランダ）
 DESCRIPTION:日本時間 2/20(土) 25:00（21日 午前1:00）　※時刻
  は予定です。リーグの発表で変わることがあります\n日
- 本人選手：三戸舜介\nしおやフットボール https://football.
- shioya-soft.com/
+ 本人選手：トビアス・ストーム、三戸舜介\nしおやフッ
+ トボール https://football.shioya-soft.com/
 LOCATION:Goffertstadion\, Nijmegen
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:1d3781f16182
+X-SHIOYA-HASH:6cb3d48513e5
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1552330@football.shioya-soft.com

@@ -265,20 +265,20 @@ X-SHIOYA-HASH:02acfe19d67b
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1575404@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
+DTSTAMP:20261223T140256Z
+LAST-MODIFIED:20261223T140256Z
+SEQUENCE:2
 DTSTART:20270417T133000Z
 DTEND:20270417T153000Z
 SUMMARY:（予定）フライブルク vs マインツ（ブンデス）
 DESCRIPTION:日本時間 4/17(土) 22:30　※時刻は予定です。リ
  ーグの発表で変わることがあります\n日本人選手：鈴木
- 唯人、後藤啓介、山本理仁、川崎颯太、佐野海舟\nしお
- やフットボール https://football.shioya-soft.com/
+ 唯人、後藤啓介、山本理仁、長田澪、川崎颯太、佐野
+ 海舟\nしおやフットボール https://football.shioya-soft.com/
 LOCATION:Europa-Park Stadion\, Freiburg
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:e1b4a28c7925
+X-SHIOYA-HASH:b4a81ed88eca
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1575416@football.shioya-soft.com

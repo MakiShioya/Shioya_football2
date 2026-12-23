@@ -11,91 +11,91 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:fixture-1575272@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
+DTSTAMP:20261223T140256Z
+LAST-MODIFIED:20261223T140256Z
+SEQUENCE:2
 DTSTART:20270109T143000Z
 DTEND:20270109T163000Z
 SUMMARY:ケルン vs フライブルク（ブンデス）
 DESCRIPTION:日本時間 1/9(土) 23:30\n日本人選手：鈴木唯人、
- 後藤啓介、山本理仁\nしおやフットボール https://football.
- shioya-soft.com/
+ 後藤啓介、山本理仁、長田澪\nしおやフットボール https
+ ://football.shioya-soft.com/
 LOCATION:RheinEnergieStadion\, Cologne
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:2bb9fa327747
+X-SHIOYA-HASH:028a2799a0ad
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1575277@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
+DTSTAMP:20261223T140256Z
+LAST-MODIFIED:20261223T140256Z
+SEQUENCE:2
 DTSTART:20270113T193000Z
 DTEND:20270113T213000Z
 SUMMARY:フライブルク vs ハンブルガーSV（ブンデス）
 DESCRIPTION:日本時間 1/13(水) 28:30（14日 午前4:30）\n日本人
- 選手：鈴木唯人、後藤啓介、山本理仁\nしおやフットボ
- ール https://football.shioya-soft.com/
+ 選手：鈴木唯人、後藤啓介、山本理仁、長田澪\nしおや
+ フットボール https://football.shioya-soft.com/
 LOCATION:Europa-Park Stadion\, Freiburg
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:027d0c997917
+X-SHIOYA-HASH:d069426b0b54
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1575284@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
+DTSTAMP:20261223T140256Z
+LAST-MODIFIED:20261223T140256Z
+SEQUENCE:2
 DTSTART:20270116T143000Z
 DTEND:20270116T163000Z
 SUMMARY:ドルトムント vs フライブルク（ブンデス）
 DESCRIPTION:日本時間 1/16(土) 23:30\n日本人選手：鈴木唯人、
- 後藤啓介、山本理仁\nしおやフットボール https://football.
- shioya-soft.com/
+ 後藤啓介、山本理仁、長田澪\nしおやフットボール https
+ ://football.shioya-soft.com/
 LOCATION:Signal Iduna Park\, Dortmund
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:96081f3bb023
+X-SHIOYA-HASH:bdb328af22f6
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1575299@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
+DTSTAMP:20261223T140256Z
+LAST-MODIFIED:20261223T140256Z
+SEQUENCE:2
 DTSTART:20270122T193000Z
 DTEND:20270122T213000Z
 SUMMARY:ブレーメン vs フライブルク（ブンデス）
 DESCRIPTION:日本時間 1/22(金) 28:30（23日 午前4:30）\n日本人
- 選手：鈴木唯人、後藤啓介、山本理仁\nしおやフットボ
- ール https://football.shioya-soft.com/
+ 選手：鈴木唯人、後藤啓介、山本理仁、長田澪\nしおや
+ フットボール https://football.shioya-soft.com/
 LOCATION:Weserstadion\, Bremen
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:8e7d154af168
+X-SHIOYA-HASH:a158a08c26f5
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1575305@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
+DTSTAMP:20261223T140256Z
+LAST-MODIFIED:20261223T140256Z
+SEQUENCE:2
 DTSTART:20270130T143000Z
 DTEND:20270130T163000Z
 SUMMARY:（予定）フライブルク vs パーダーボルン（ブンデ
  ス）
 DESCRIPTION:日本時間 1/30(土) 23:30　※時刻は予定です。リ
  ーグの発表で変わることがあります\n日本人選手：鈴木
- 唯人、後藤啓介、山本理仁\nしおやフットボール https://
- football.shioya-soft.com/
+ 唯人、後藤啓介、山本理仁、長田澪\nしおやフットボー
+ ル https://football.shioya-soft.com/
 LOCATION:Europa-Park Stadion\, Freiburg
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:29ecde4dff34
+X-SHIOYA-HASH:5ac8903d9a37
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1657372@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
+DTSTAMP:20261223T140256Z
+LAST-MODIFIED:20261223T140256Z
+SEQUENCE:2
 DTSTART:20270202T190000Z
 DTEND:20270202T210000Z
 SUMMARY:（予定）フランクフルト vs フライブルク（DFBポカ
@@ -103,275 +103,276 @@ SUMMARY:（予定）フランクフルト vs フライブルク（DFBポカ
 DESCRIPTION:日本時間 2/2(火) 28:00（3日 午前4:00）　※時刻は
  予定です。リーグの発表で変わることがあります\n日本
  人選手：小杉啓太、堂安律、鈴木唯人、後藤啓介、山
- 本理仁\nしおやフットボール https://football.shioya-soft.com/
+ 本理仁、長田澪\nしおやフットボール https://football.shioya
+ -soft.com/
 LOCATION:Deutsche Bank Park\, Frankfurt
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:14e42c9afe30
+X-SHIOYA-HASH:1ccf90bb14f7
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1575315@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
+DTSTAMP:20261223T140256Z
+LAST-MODIFIED:20261223T140256Z
+SEQUENCE:2
 DTSTART:20270206T143000Z
 DTEND:20270206T163000Z
 SUMMARY:（予定）ボルシアMG vs フライブルク（ブンデス）
 DESCRIPTION:日本時間 2/6(土) 23:30　※時刻は予定です。リー
  グの発表で変わることがあります\n日本人選手：町野修
  斗、宇野禅斗、板倉滉、橋岡大樹、鈴木唯人、後藤啓
- 介、山本理仁\nしおやフットボール https://football.shioya-so
- ft.com/
+ 介、山本理仁、長田澪\nしおやフットボール https://footba
+ ll.shioya-soft.com/
 LOCATION:Borussia-Park
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:e9c78e255575
+X-SHIOYA-HASH:7b9d9f1597c7
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1575323@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
+DTSTAMP:20261223T140256Z
+LAST-MODIFIED:20261223T140256Z
+SEQUENCE:2
 DTSTART:20270213T143000Z
 DTEND:20270213T163000Z
 SUMMARY:（予定）フライブルク vs フランクフルト（ブンデ
  ス）
 DESCRIPTION:日本時間 2/13(土) 23:30　※時刻は予定です。リ
  ーグの発表で変わることがあります\n日本人選手：鈴木
- 唯人、後藤啓介、山本理仁、小杉啓太、堂安律\nしおや
- フットボール https://football.shioya-soft.com/
+ 唯人、後藤啓介、山本理仁、長田澪、小杉啓太、堂安
+ 律\nしおやフットボール https://football.shioya-soft.com/
 LOCATION:Europa-Park Stadion\, Freiburg
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:20dce08578b9
+X-SHIOYA-HASH:342acb7fdac6
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1575336@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
+DTSTAMP:20261223T140256Z
+LAST-MODIFIED:20261223T140256Z
+SEQUENCE:2
 DTSTART:20270220T143000Z
 DTEND:20270220T163000Z
 SUMMARY:（予定）シャルケ vs フライブルク（ブンデス）
 DESCRIPTION:日本時間 2/20(土) 23:30　※時刻は予定です。リ
  ーグの発表で変わることがあります\n日本人選手：田中
- 聡、鈴木唯人、後藤啓介、山本理仁\nしおやフットボー
- ル https://football.shioya-soft.com/
+ 聡、鈴木唯人、後藤啓介、山本理仁、長田澪\nしおやフ
+ ットボール https://football.shioya-soft.com/
 LOCATION:Veltins Arena\, Gelsenkirchen
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:7bcb3f167376
+X-SHIOYA-HASH:f34706a33e57
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1575342@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
+DTSTAMP:20261223T140256Z
+LAST-MODIFIED:20261223T140256Z
+SEQUENCE:2
 DTSTART:20270227T143000Z
 DTEND:20270227T163000Z
 SUMMARY:（予定）フライブルク vs レヴァークーゼン（ブン
  デス）
 DESCRIPTION:日本時間 2/27(土) 23:30　※時刻は予定です。リ
  ーグの発表で変わることがあります\n日本人選手：鈴木
- 唯人、後藤啓介、山本理仁\nしおやフットボール https://
- football.shioya-soft.com/
+ 唯人、後藤啓介、山本理仁、長田澪\nしおやフットボー
+ ル https://football.shioya-soft.com/
 LOCATION:Europa-Park Stadion\, Freiburg
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:2aa9bb9f0135
+X-SHIOYA-HASH:6b7e0fb5a7c8
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1575347@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
+DTSTAMP:20261223T140256Z
+LAST-MODIFIED:20261223T140256Z
+SEQUENCE:2
 DTSTART:20270302T193000Z
 DTEND:20270302T213000Z
 SUMMARY:（予定）バイエルン vs フライブルク（ブンデス）
 DESCRIPTION:日本時間 3/2(火) 28:30（3日 午前4:30）　※時刻は
  予定です。リーグの発表で変わることがあります\n日本
- 人選手：伊藤洋輝、鈴木唯人、後藤啓介、山本理仁\nし
- おやフットボール https://football.shioya-soft.com/
+ 人選手：伊藤洋輝、鈴木唯人、後藤啓介、山本理仁、
+ 長田澪\nしおやフットボール https://football.shioya-soft.com/
 LOCATION:Allianz Arena\, Munich
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:85ec0eee638e
+X-SHIOYA-HASH:9ee360251a3a
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1575360@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
+DTSTAMP:20261223T140256Z
+LAST-MODIFIED:20261223T140256Z
+SEQUENCE:2
 DTSTART:20270306T143000Z
 DTEND:20270306T163000Z
 SUMMARY:（予定）フライブルク vs アウクスブルク（ブンデ
  ス）
 DESCRIPTION:日本時間 3/6(土) 23:30　※時刻は予定です。リー
  グの発表で変わることがあります\n日本人選手：鈴木唯
- 人、後藤啓介、山本理仁\nしおやフットボール https://foo
- tball.shioya-soft.com/
+ 人、後藤啓介、山本理仁、長田澪\nしおやフットボール
+  https://football.shioya-soft.com/
 LOCATION:Europa-Park Stadion\, Freiburg
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:73f0aae4078a
+X-SHIOYA-HASH:9be8b48e6dd8
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1575369@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
+DTSTAMP:20261223T140256Z
+LAST-MODIFIED:20261223T140256Z
+SEQUENCE:2
 DTSTART:20270313T143000Z
 DTEND:20270313T163000Z
 SUMMARY:（予定）ウニオン・ベルリン vs フライブルク（ブ
  ンデス）
 DESCRIPTION:日本時間 3/13(土) 23:30　※時刻は予定です。リ
  ーグの発表で変わることがあります\n日本人選手：鈴木
- 唯人、後藤啓介、山本理仁\nしおやフットボール https://
- football.shioya-soft.com/
+ 唯人、後藤啓介、山本理仁、長田澪\nしおやフットボー
+ ル https://football.shioya-soft.com/
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:22cd36c1718e
+X-SHIOYA-HASH:52bf5bedd430
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1575378@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
+DTSTAMP:20261223T140256Z
+LAST-MODIFIED:20261223T140256Z
+SEQUENCE:2
 DTSTART:20270320T143000Z
 DTEND:20270320T163000Z
 SUMMARY:（予定）フライブルク vs エルフェアスベルク（ブ
  ンデス）
 DESCRIPTION:日本時間 3/20(土) 23:30　※時刻は予定です。リ
  ーグの発表で変わることがあります\n日本人選手：鈴木
- 唯人、後藤啓介、山本理仁\nしおやフットボール https://
- football.shioya-soft.com/
+ 唯人、後藤啓介、山本理仁、長田澪\nしおやフットボー
+ ル https://football.shioya-soft.com/
 LOCATION:Europa-Park Stadion\, Freiburg
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:1aef561b109c
+X-SHIOYA-HASH:226283e6b30c
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1575384@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
+DTSTAMP:20261223T140256Z
+LAST-MODIFIED:20261223T140256Z
+SEQUENCE:2
 DTSTART:20270403T133000Z
 DTEND:20270403T153000Z
 SUMMARY:（予定）ライプツィヒ vs フライブルク（ブンデス
  ）
 DESCRIPTION:日本時間 4/3(土) 22:30　※時刻は予定です。リー
  グの発表で変わることがあります\n日本人選手：鈴木唯
- 人、後藤啓介、山本理仁\nしおやフットボール https://foo
- tball.shioya-soft.com/
+ 人、後藤啓介、山本理仁、長田澪\nしおやフットボール
+  https://football.shioya-soft.com/
 LOCATION:Red Bull Arena\, Leipzig
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:9c2daf50ac44
+X-SHIOYA-HASH:84ef29d5a5ec
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1575394@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
+DTSTAMP:20261223T140256Z
+LAST-MODIFIED:20261223T140256Z
+SEQUENCE:2
 DTSTART:20270410T133000Z
 DTEND:20270410T153000Z
 SUMMARY:（予定）ホッフェンハイム vs フライブルク（ブン
  デス）
 DESCRIPTION:日本時間 4/10(土) 22:30　※時刻は予定です。リ
  ーグの発表で変わることがあります\n日本人選手：町田
- 浩樹、鈴木唯人、後藤啓介、山本理仁\nしおやフットボ
- ール https://football.shioya-soft.com/
+ 浩樹、鈴木唯人、後藤啓介、山本理仁、長田澪\nしおや
+ フットボール https://football.shioya-soft.com/
 LOCATION:PreZero Arena\, Sinsheim
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:5b88422e21bc
+X-SHIOYA-HASH:eada52d76f57
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1575404@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
+DTSTAMP:20261223T140256Z
+LAST-MODIFIED:20261223T140256Z
+SEQUENCE:2
 DTSTART:20270417T133000Z
 DTEND:20270417T153000Z
 SUMMARY:（予定）フライブルク vs マインツ（ブンデス）
 DESCRIPTION:日本時間 4/17(土) 22:30　※時刻は予定です。リ
  ーグの発表で変わることがあります\n日本人選手：鈴木
- 唯人、後藤啓介、山本理仁、川崎颯太、佐野海舟\nしお
- やフットボール https://football.shioya-soft.com/
+ 唯人、後藤啓介、山本理仁、長田澪、川崎颯太、佐野
+ 海舟\nしおやフットボール https://football.shioya-soft.com/
 LOCATION:Europa-Park Stadion\, Freiburg
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:e1b4a28c7925
+X-SHIOYA-HASH:b4a81ed88eca
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1575411@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
+DTSTAMP:20261223T140256Z
+LAST-MODIFIED:20261223T140256Z
+SEQUENCE:2
 DTSTART:20270424T133000Z
 DTEND:20270424T153000Z
 SUMMARY:（予定）シュトゥットガルト vs フライブルク（ブ
  ンデス）
 DESCRIPTION:日本時間 4/24(土) 22:30　※時刻は予定です。リ
  ーグの発表で変わることがあります\n日本人選手：鈴木
- 唯人、後藤啓介、山本理仁\nしおやフットボール https://
- football.shioya-soft.com/
+ 唯人、後藤啓介、山本理仁、長田澪\nしおやフットボー
+ ル https://football.shioya-soft.com/
 LOCATION:MHPArena\, Stuttgart
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:4ffa85d77598
+X-SHIOYA-HASH:25d214a56ddf
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1575422@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
+DTSTAMP:20261223T140256Z
+LAST-MODIFIED:20261223T140256Z
+SEQUENCE:2
 DTSTART:20270508T133000Z
 DTEND:20270508T153000Z
 SUMMARY:（予定）フライブルク vs ケルン（ブンデス）
 DESCRIPTION:日本時間 5/8(土) 22:30　※時刻は予定です。リー
  グの発表で変わることがあります\n日本人選手：鈴木唯
- 人、後藤啓介、山本理仁\nしおやフットボール https://foo
- tball.shioya-soft.com/
+ 人、後藤啓介、山本理仁、長田澪\nしおやフットボール
+  https://football.shioya-soft.com/
 LOCATION:Europa-Park Stadion\, Freiburg
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:cea12d28a895
+X-SHIOYA-HASH:2e66f6fe3c82
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1575429@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
+DTSTAMP:20261223T140256Z
+LAST-MODIFIED:20261223T140256Z
+SEQUENCE:2
 DTSTART:20270515T133000Z
 DTEND:20270515T153000Z
 SUMMARY:（予定）ハンブルガーSV vs フライブルク（ブンデ
  ス）
 DESCRIPTION:日本時間 5/15(土) 22:30　※時刻は予定です。リ
  ーグの発表で変わることがあります\n日本人選手：鈴木
- 唯人、後藤啓介、山本理仁\nしおやフットボール https://
- football.shioya-soft.com/
+ 唯人、後藤啓介、山本理仁、長田澪\nしおやフットボー
+ ル https://football.shioya-soft.com/
 LOCATION:Volksparkstadion\, Hamburg
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:a37a592a8e0d
+X-SHIOYA-HASH:7e0ca989ea79
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1575439@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
+DTSTAMP:20261223T140256Z
+LAST-MODIFIED:20261223T140256Z
+SEQUENCE:2
 DTSTART:20270522T133000Z
 DTEND:20270522T153000Z
 SUMMARY:（予定）フライブルク vs ドルトムント（ブンデス
  ）
 DESCRIPTION:日本時間 5/22(土) 22:30　※時刻は予定です。リ
  ーグの発表で変わることがあります\n日本人選手：鈴木
- 唯人、後藤啓介、山本理仁\nしおやフットボール https://
- football.shioya-soft.com/
+ 唯人、後藤啓介、山本理仁、長田澪\nしおやフットボー
+ ル https://football.shioya-soft.com/
 LOCATION:Europa-Park Stadion\, Freiburg
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:e920b5443844
+X-SHIOYA-HASH:12e5206bc4cb
 END:VEVENT
 END:VCALENDAR

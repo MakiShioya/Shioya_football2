@@ -209,20 +209,20 @@ X-SHIOYA-HASH:ab125483869d
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1575347@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
+DTSTAMP:20261223T140256Z
+LAST-MODIFIED:20261223T140256Z
+SEQUENCE:2
 DTSTART:20270302T193000Z
 DTEND:20270302T213000Z
 SUMMARY:（予定）バイエルン vs フライブルク（ブンデス）
 DESCRIPTION:日本時間 3/2(火) 28:30（3日 午前4:30）　※時刻は
  予定です。リーグの発表で変わることがあります\n日本
- 人選手：伊藤洋輝、鈴木唯人、後藤啓介、山本理仁\nし
- おやフットボール https://football.shioya-soft.com/
+ 人選手：伊藤洋輝、鈴木唯人、後藤啓介、山本理仁、
+ 長田澪\nしおやフットボール https://football.shioya-soft.com/
 LOCATION:Allianz Arena\, Munich
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:85ec0eee638e
+X-SHIOYA-HASH:9ee360251a3a
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1575356@football.shioya-soft.com

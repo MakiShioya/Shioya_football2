@@ -1,5 +1,6 @@
 const fs = require('fs');
 const path = require('path');
+const { FLAG_OF } = require('./player_flags.js');
 
 // 外部データの読み込み
 const { suitOf } = require('./public/player_master.js');
@@ -153,6 +154,7 @@ async function generateBest11() {
         
         // ★ 変更: 試合ごとのループが不要になり、直接 stats 配列を回せる
         (content.stats || []).forEach(stat => {
+            if (FLAG_OF[stat.name]) return; // 今は別の国の代表に入っている選手は「今週の日本代表」に選ばない（2026-12-23）
             const rating = parseFloat(stat.rating);
             if (isNaN(rating) || rating <= 0) return; // 出場していない行（評価点 0）は数えない
             const multiplier = LEAGUE_MULTIPLIER[stat.compCode] || 0.95;

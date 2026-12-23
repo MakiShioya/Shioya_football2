@@ -8,7 +8,8 @@
 
     "Brighton": { "Mitoma": { "full": "三笘薫", "short": "三笘", "id": 106835 } },
     "Coventry": { "Sakamoto Tatsuhiro": { "full": "坂元達裕", "short": "坂元", "id": 33462 } },
-    "Patro Eisden": { "Takaoka": { "full": "高岡伶颯", "short": "高岡", "id": 423803 } },
+    "NEC Nijmegen": { "Storm": { "full": "トビアス・ストーム", "short": "ストーム", "id": 332759, "flag": "🇩🇰", "nat": "Denmark" } },
+"Patro Eisden": { "Takaoka": { "full": "高岡伶颯", "short": "高岡", "id": 423803 } },
 "FK Košice": { "Seguchi": { "full": "瀬口大翔", "short": "瀬口", "id": 500913 } },
 "Borussia Dortmund II": { "Yamamoto Takato": { "full": "山本天翔", "short": "山本", "id": 568612 } },
 "Eintracht Frankfurt II": { "Kumashiro": { "full": "神代慶人", "short": "神代", "id": 457180 } },
@@ -36,7 +37,8 @@
     "Bayern München": { "Itō": { "full": "伊藤洋輝", "short": "伊藤洋", "id": 32893 } },
     "SC Freiburg": { "Suzuki Yuito": { "full": "鈴木唯人", "short": "唯人", "id": 199143 },
                      "Goto": { "full": "後藤啓介", "short": "後藤", "id": 375930 } ,
-                     "Yamamoto": { "full": "山本理仁", "short": "山本", "id": 33805 } },
+                     "Yamamoto": { "full": "山本理仁", "short": "山本", "id": 33805 },
+        "Backhaus": { "full": "長田澪", "short": "長田", "id": 329578, "flag": "🇩🇪", "nat": "Germany" } },
     "Eintracht Frankfurt": { 
         "Kosugi": { "full": "小杉啓太", "short": "小杉", "id": 423789 }, 
         "Doan": { "full": "堂安律", "short": "堂安", "id": 2598 } 

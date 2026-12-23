@@ -29,7 +29,7 @@ async function fetchPickPlayers() {
     const out = [];
     for (const club in data) for (const key in data[club]) {
         const p = data[club][key];
-        out.push({ key, full: p.full, short: p.short, team: club, teamJP: club, lg: '', lgOrder: 99, reading: '', roman: key, ga: 0, age: null });
+        out.push({ key, full: p.full, short: p.short, flag: p.flag, team: club, teamJP: club, lg: '', lgOrder: 99, reading: '', roman: key, ga: 0, age: null });
     }
     return out;
 }
@@ -76,7 +76,7 @@ function renderPlayers() {
         return `<div class="player-card ${isFavorite ? 'favorite-shine' : ''}">
                     <div>
                         <div class="club-name">${escHtml(club)}</div>
-                        <div class="player-name">${escHtml(p.full)}</div>
+                        <div class="player-name">${p.flag ? p.flag + ' ' : ''}${escHtml(p.full)}</div>
                     </div>
                     ${isFavorite ? '<button class="fav-button current-btn">設定中</button>'
                         : `<button class="fav-button" data-key="${escHtml(p.key)}" data-name="${escHtml(p.full)}">お気に入りに設定</button>`}

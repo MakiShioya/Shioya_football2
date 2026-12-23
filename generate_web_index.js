@@ -247,5 +247,5 @@ if (events.length) {
     indexHtml = indexHtml.replace('</head>', `    <script type="application/ld+json">\n${JSON.stringify(events)}\n    </script>\n</head>`);
 }
 
-fs.writeFileSync(outputPath, indexHtml, 'utf8');
+fs.writeFileSync(outputPath, require('./player_flags.js').addFlags(indexHtml), 'utf8'); // 今は別の国の代表に入っている選手の国旗を足す
 console.log(`[SEO] Web版専用の index_web.html を同じ階層に生成しました。（過去の結果ボタン追加済）`);

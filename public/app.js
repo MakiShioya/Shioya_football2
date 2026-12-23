@@ -302,7 +302,7 @@ window.addEventListener('DOMContentLoaded', async () => {
             for (const [team, playersObj] of Object.entries(rawData)) {
                 JAPANESE_PLAYERS[team] = {
                     ids: Object.keys(playersObj),
-                    names: Object.values(playersObj).map(p => p.short),
+                    names: Object.values(playersObj).map(p => (p.flag ? p.flag + ' ' : '') + p.short), // flag：今は別の国の代表に入っている選手だけ
                     fulls: Object.values(playersObj).map(p => p.full)
                 };
             }

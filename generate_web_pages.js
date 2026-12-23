@@ -7,6 +7,8 @@ const fs = require('fs');
 const path = require('path');
 const { TEAM_DISPLAYS, LEAGUE_INFO, COMPETITION_LABELS } = require('./site_dicts');
 
+const { addFlags } = require('./player_flags.js');
+
 const PUBLIC_DIR = path.join(__dirname, 'public');
 const MATCHES_DIR = path.join(PUBLIC_DIR, 'data', 'matches');
 const BEST11_DIR = path.join(PUBLIC_DIR, 'data', 'best11');
@@ -68,7 +70,7 @@ function buildPerformance() {
         </div>`);
     html = replaceOnce(html, 'カレンダーから過去の日付を確認</a>', `カレンダーから過去の日付を確認</a>
         <div class="archive-day-links">${days.slice(0, 7).map(d => `<a href="archive/${d}/index.html">${+d.slice(4, 6)}/${+d.slice(6)}の結果</a>`).join(' ')}</div>`);
-    fs.writeFileSync(path.join(PUBLIC_DIR, 'performance_web.html'), html, 'utf8');
+    fs.writeFileSync(path.join(PUBLIC_DIR, 'performance_web.html'), addFlags(html), 'utf8');
     console.log(`[SEO] performance_web.html を作りました（${day}・${Object.keys(byMatch).length}試合）`);
 }
 
@@ -104,7 +106,7 @@ function buildBest11() {
     html = replaceOnce(html, '<span id="b11-formation" style="font-size: 0.7em;">フォーメーション</span>', `<span id="b11-formation" style="font-size: 0.7em;">フォーメーション ${data.formation}</span>`);
     const anchor = '<p class="empty-note">データを集計中...</p>\n        </div>';
     html = replaceOnce(html, anchor, anchor + section);
-    fs.writeFileSync(path.join(PUBLIC_DIR, 'best11_web.html'), html, 'utf8');
+    fs.writeFileSync(path.join(PUBLIC_DIR, 'best11_web.html'), addFlags(html), 'utf8');
     console.log(`[SEO] best11_web.html を作りました（${latest.label}・${starters.length}人＋控え${subs.length}人）`);
 }
 

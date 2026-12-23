@@ -29,7 +29,9 @@ function formatJST(utcDateString) {
     return `${yyyy}/${mm}/${dd} ${hh}:${min}`;
 }
 
+const { addFlags } = require('./player_flags.js'); // 今は別の国の代表に入っている選手の国旗
 function writeIfChanged(file, content) {
+    if (file.endsWith('.html')) content = addFlags(content);
     if (fs.existsSync(file) && fs.readFileSync(file, 'utf8') === content) return false;
     fs.mkdirSync(path.dirname(file), { recursive: true });
     fs.writeFileSync(file, content, 'utf8');

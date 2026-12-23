@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T13:52:18.097Z",
+  "updated": "2026-12-23T14:02:05.209Z",
   "players": [
     {
       "name": "常本佳吾",
@@ -77,6 +77,17 @@
       "rating": "7.15",
       "minutes": 1048,
       "appearances": 21
+    },
+    {
+      "name": "トビアス・ストーム",
+      "team": "NEC Nijmegen",
+      "league": "Eredivisie",
+      "leagueCode": "DED",
+      "goals": 0,
+      "assists": 0,
+      "rating": "6.66",
+      "minutes": 1490,
+      "appearances": 22
     },
     {
       "name": "平河悠",
@@ -583,6 +594,17 @@
       "rating": "7.01",
       "minutes": 1347,
       "appearances": 18
+    },
+    {
+      "name": "長田澪",
+      "team": "SC Freiburg",
+      "league": "Bundesliga",
+      "leagueCode": "BL1",
+      "goals": 0,
+      "assists": 0,
+      "rating": "6.85",
+      "minutes": 2070,
+      "appearances": 25
     },
     {
       "name": "鈴木唯人",

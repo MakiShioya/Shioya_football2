@@ -158,20 +158,20 @@ X-SHIOYA-HASH:280f91a10e26
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1552328@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
+DTSTAMP:20261223T140204Z
+LAST-MODIFIED:20261223T140204Z
+SEQUENCE:1
 DTSTART:20270227T160000Z
 DTEND:20270227T180000Z
 SUMMARY:（予定）NEC vs AZ（オランダ）
 DESCRIPTION:日本時間 2/27(土) 25:00（28日 午前1:00）　※時刻
  は予定です。リーグの発表で変わることがあります\n日
- 本人選手：毎熊晟矢、市原吏音\nしおやフットボール ht
- tps://football.shioya-soft.com/
+ 本人選手：トビアス・ストーム、毎熊晟矢、市原吏音\n
+ しおやフットボール https://football.shioya-soft.com/
 LOCATION:Goffertstadion\, Nijmegen
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:efeab7582cdf
+X-SHIOYA-HASH:5a9ad1f44b86
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1552340@football.shioya-soft.com

@@ -139,7 +139,7 @@ function seasonsOf(id, untilYear) {
         const byTeam = new Map();
         for (const s of st) {
             // クラブの親善試合・日本代表（年代別を含む）・チームの分からない行は除く
-            if (!s.team || !s.team.name || !s.league || s.league.id === 667 || /Japan|^(Germany|England) U\d/.test(s.team.name)) continue;
+            if (!s.team || !s.team.name || !s.league || s.league.id === 667 || /Japan|^(Germany|England|Denmark) U\d/.test(s.team.name)) continue;
             const apps = s.games.appearences || 0;
             if (!apps) continue;
             const k = s.team.name;

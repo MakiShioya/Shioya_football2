@@ -11,6 +11,8 @@ let PLAYER_INFO = {};
 var isFav = (key, full) => (window.isFavoritePlayer ? window.isFavoritePlayer(key, full) : (!!key && key === window.currentFavoriteId));
 
 // 1. 初回読み込み処理
+const FLAG_OF = {}; // 国旗を付ける選手（今は別の国の代表に入っている選手だけ。選手辞書の flag）
+const flagName = name => (FLAG_OF[name] ? FLAG_OF[name] + ' ' : '') + name;
 async function loadDashboard() {
     try {
         // 選手名簿（辞書）を先に読み込む
@@ -20,6 +22,7 @@ async function loadDashboard() {
             const rawDict = await resDict.json();
             for (const team in rawDict) {
                 for (const [id, pInfo] of Object.entries(rawDict[team])) {
+                    if (pInfo.flag) FLAG_OF[pInfo.full] = pInfo.flag;
                     NAME_TO_ID_MAP[pInfo.full] = id;
                     NAME_TO_ID_MAP[pInfo.short] = id;
                 }
@@ -109,7 +112,7 @@ function renderLeaders() {
         <div class="leader-row ${getShineClass(p.name)}">
             <div class="leader-title">${title}</div>
             <div class="leader-main">
-                <span class="leader-name player-name">${p.name}</span>
+                <span class="leader-name player-name">${flagName(p.name)}</span>
                 <span class="leader-sub">${clubOf(p)}</span>
             </div>
             <div class="leader-stat">${stat}${unit ? `<span class="leader-unit">${unit}</span>` : ''}</div>
@@ -179,7 +182,7 @@ function renderTable() {
         return `
             <tr class="${rowClass}">
                 <td class="player-cell">
-                    ${p.name}
+                    ${flagName(p.name)}
                     <div class="team-league">${clubOf(p)}</div>
                 </td>
                 <td class="num-strong">${p.goals}</td>

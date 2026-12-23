@@ -282,21 +282,21 @@ X-SHIOYA-HASH:2e482a1626c3
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1575394@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
+DTSTAMP:20261223T140256Z
+LAST-MODIFIED:20261223T140256Z
+SEQUENCE:2
 DTSTART:20270410T133000Z
 DTEND:20270410T153000Z
 SUMMARY:（予定）ホッフェンハイム vs フライブルク（ブン
  デス）
 DESCRIPTION:日本時間 4/10(土) 22:30　※時刻は予定です。リ
  ーグの発表で変わることがあります\n日本人選手：町田
- 浩樹、鈴木唯人、後藤啓介、山本理仁\nしおやフットボ
- ール https://football.shioya-soft.com/
+ 浩樹、鈴木唯人、後藤啓介、山本理仁、長田澪\nしおや
+ フットボール https://football.shioya-soft.com/
 LOCATION:PreZero Arena\, Sinsheim
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:5b88422e21bc
+X-SHIOYA-HASH:eada52d76f57
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1575401@football.shioya-soft.com

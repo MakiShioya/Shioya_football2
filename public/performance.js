@@ -1,4 +1,5 @@
 let NAME_TO_ID_MAP = {}; // 名前からIDを引くための辞書
+const FLAG_OF = {}; // 国旗を付ける選手（今は別の国の代表に入っている選手だけ。選手辞書の flag）
 // 最推しかどうか（auth.js の共通の判定。フルネームで比べる）
 var isFav = (key, full) => (window.isFavoritePlayer ? window.isFavoritePlayer(key, full) : (!!key && key === window.currentFavoriteId));
 
@@ -6,7 +7,8 @@ var isFav = (key, full) => (window.isFavoritePlayer ? window.isFavoritePlayer(ke
 const teamJP = name => (window.TEAM_NAMES_JA || {})[name] || name;
 // 選手ページへのリンク（Web版だけ。アプリの中では名前だけ）
 const IS_APP = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
-const playerNameHtml = name => (!IS_APP && NAME_TO_ID_MAP[name]) ? `<a href="player/${encodeURIComponent(name)}/" style="color: inherit;">${name}</a>` : name;
+const flagName = name => (FLAG_OF[name] ? FLAG_OF[name] + ' ' : '') + name;
+const playerNameHtml = name => (!IS_APP && NAME_TO_ID_MAP[name]) ? `<a href="player/${encodeURIComponent(name)}/" style="color: inherit;">${flagName(name)}</a>` : flagName(name);
 
 // 評点の段階（best11.js の getRankClass と同じ段階。色は performance.html の rank-*。2026-12-17 作り直し）
 function rankClass(score) {
@@ -77,6 +79,7 @@ async function loadPerformance() {
             for (const team in rawDict) {
                 // ここが rawDict になっている必要があります
                 for (const [id, pInfo] of Object.entries(rawDict[team])) {
+                    if (pInfo.flag) FLAG_OF[pInfo.full] = pInfo.flag;
                     NAME_TO_ID_MAP[pInfo.full] = id;
                     NAME_TO_ID_MAP[pInfo.short] = id;
                 }

@@ -91,7 +91,9 @@ function mjst(utc) {
     };
 }
 
+const { FLAG_OF, NAT_OF, addFlags } = require('./player_flags.js'); // 今は別の国の代表に入っている選手の国旗
 function writeIfChanged(file, content) {
+    if (file.endsWith('.html')) content = addFlags(content);
     if (fs.existsSync(file) && fs.readFileSync(file, 'utf8') === content) return false;
     fs.mkdirSync(path.dirname(file), { recursive: true });
     fs.writeFileSync(file, content, 'utf8');
@@ -257,7 +259,7 @@ function lastSeasonOf(p) {
     }
     const compName = l => LEAGUE_NAME_BY_ID[l.id] || (/E-1/.test(l.name || '') ? 'E-1選手権' : null) || (COMPETITION_LABELS[l.name] || {}).jp || l.name;
     const rows = (profileOnly ? [] : (r.statistics || []))
-        .filter(s => s.league && s.league.id !== 667 && !/^England U\d+$/.test(s.team.name) && (s.games.appearences || 0) > 0) // 667＝クラブの親善試合。イングランドの年代別代表（ローリングス・ルーク）はクラブの成績に数えない
+        .filter(s => s.league && s.league.id !== 667 && !/^(England|Germany|Denmark) U\d+$/.test(s.team.name) && (s.games.appearences || 0) > 0) // 667＝クラブの親善試合。イングランドの年代別代表（ローリングス・ルーク）はクラブの成績に数えない
         .map(s => ({ comp: compName(s.league), team: teamJP(s.team.name), national: /^Japan/.test(s.team.name),
             apps: s.games.appearences || 0, minutes: s.games.minutes || 0, goals: s.goals.total || 0, assists: s.goals.assists || 0, position: s.games.position }))
         .sort((a, b) => (a.national - b.national) || b.apps - a.apps);
@@ -356,7 +358,7 @@ function notesHtml(p) {
 }
 // アルファベットの名前（選手ページの名前の下と JSON-LD。2026-12-23〜）。API の firstname・lastname から。長音の記号は外す（Dōan → Doan）。
 // API に無い選手・ふだんの表記と違う選手だけ、公式の表記を確かめて ROMAN_FIX に書く
-const ROMAN_FIX = { '安部大晴': 'Taisei Abe', '高橋仁胡': 'Niko Takahashi', '山本天翔': 'Takato Yamamoto', '村松秀司': 'Shuji Muramatsu' };
+const ROMAN_FIX = { '長田澪': 'Mio Backhaus', 'トビアス・ストーム': 'Tobias Storm', '安部大晴': 'Taisei Abe', '高橋仁胡': 'Niko Takahashi', '山本天翔': 'Takato Yamamoto', '村松秀司': 'Shuji Muramatsu' };
 const romanOf = p => ROMAN_FIX[p.full] || String(p.last?.roman || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 const alternateNames = p => [...new Set([...(PLAYER_NOTES[p.full]?.aliases || []), romanOf(p)].filter(Boolean))];
 const isThin = p => (p.total.apps === 0 && !INDEX_ANYWAY.includes(p.full) && !PLAYER_NOTES[p.full]) || HIDDEN_UNTIL_REFETCH.includes(p.full);
@@ -761,7 +763,7 @@ ${matesHtml}${leagueHtml}
             ]
         },
         {
-            '@context': 'https://schema.org', '@type': 'Person', name: p.full, ...(alternateNames(p).length ? { alternateName: alternateNames(p) } : {}), nationality: 'Japan',
+            '@context': 'https://schema.org', '@type': 'Person', name: p.full, ...(alternateNames(p).length ? { alternateName: alternateNames(p) } : {}), nationality: NAT_OF[p.full] || 'Japan',
             ...(p.last && p.last.birth ? { birthDate: p.last.birth } : {}),
             ...(p.last && p.last.height ? { height: { '@type': 'QuantitativeValue', value: p.last.height, unitCode: 'CMT' } } : {}),
             jobTitle: 'サッカー選手', affiliation: { '@type': 'SportsTeam', name: tJP, sport: 'サッカー' }, url: canonical
@@ -823,7 +825,7 @@ function indexPage() {
                 </table>
             </div>
             <div class="pp-empty" id="pl-empty" hidden>見つかりませんでした。</div>
-            <div class="pp-note">${SEASON_LABEL}シーズンのリーグ戦・カップ戦・欧州大会の合計。</div>
+            <div class="pp-note">${SEASON_LABEL}シーズンのリーグ戦・カップ戦・欧州大会の合計。${Object.keys(FLAG_OF).length ? '名前の前に国旗のある選手は、日本にルーツがあり、今はその国の年代別代表に入っている選手です。' : ''}</div>
         </section>
     <script>
     (function () {
@@ -2027,7 +2029,7 @@ const idxChanged = writeIfChanged(path.join(PLAYER_DIR, 'index.html'), indexPage
     const players = built.map(p => {
         const key = Object.entries(dict[p.team] || {}).find(([, v]) => v.full === p.full)?.[0] || '';
         return {
-            key, full: p.full, short: p.short, team: p.team, teamJP: teamJP(p.team),
+            key, full: p.full, short: p.short, ...(FLAG_OF[p.full] ? { flag: FLAG_OF[p.full] } : {}), team: p.team, teamJP: teamJP(p.team),
             lg: p.league || 'other', lgOrder: p.league && order.has(p.league) ? order.get(p.league) : 99,
             reading: readingOf({ full: p.full, first: p.last?.first, last: p.last?.family, key }),
             roman: p.last?.roman || '', ga: p.total.goals + p.total.assists, age: ageOf(p),

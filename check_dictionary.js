@@ -73,7 +73,7 @@ if (missingTeams.length === 0 && noRecord.length === 0) {
 // 無いと API のポジションの仮の適性で選ばれる。本当の得意なポジションを表に足す
 {
     const { PLAYER_MASTER } = require('./public/player_master.js');
-    const all = Object.values(dict).flatMap(ps => Object.values(ps).map(p => p.full));
+    const all = Object.values(dict).flatMap(ps => Object.values(ps).filter(p => !p.flag).map(p => p.full)); // 国旗の付く選手（今は別の国の代表）は選考の対象外
     const noSuit = all.filter(n => !PLAYER_MASTER[n]);
     const stale = Object.keys(PLAYER_MASTER).filter(n => !all.includes(n));
     if (noSuit.length) console.log(`[Best11][Warn] ポジション適性の表（player_master.js）に無い選手 ${noSuit.length}：${noSuit.join('、')}（今は API のポジションの仮の適性で計算。得意なポジションを表に足す）`);
