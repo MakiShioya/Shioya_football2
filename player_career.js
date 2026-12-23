@@ -131,6 +131,9 @@ function sidelinedOf(id, todayYmd, lastSeenYmd) {
 
 // ---------- シーズンごとの成績（クラブ） ----------
 // players_<年>/<番号>.json の大会ごとの行を、シーズン×チームでまとめる。日本の大会は暦年なので「2024年」、ほかは「2024-25」
+// 元データの誤りと分かった行（選手番号|年|チーム）。
+// 永田滉太朗：FCポルトへの移籍は2025年7月（横浜FCの発表）なのに、2023・2024年にポルトBの同じ数字の行がある
+const SEASON_ROW_SKIP = new Set(['370138|2023|FC Porto B', '370138|2024|FC Porto B']);
 function seasonsOf(id, untilYear) {
     const rows = [];
     for (let y = untilYear; y >= 2015; y--) {
@@ -141,7 +144,7 @@ function seasonsOf(id, untilYear) {
             // クラブの親善試合・日本代表（年代別を含む）・チームの分からない行は除く
             if (!s.team || !s.team.name || !s.league || s.league.id === 667 || /Japan|^(Germany|England|Denmark) U\d/.test(s.team.name)) continue;
             const apps = s.games.appearences || 0;
-            if (!apps) continue;
+            if (!apps || SEASON_ROW_SKIP.has(`${id}|${y}|${s.team.name}`)) continue;
             const k = s.team.name;
             const t = byTeam.get(k) || { team: teamJP(k), japan: false, apps: 0, goals: 0, assists: 0, minutes: 0, league: null, leagueApps: -1 };
             t.apps += apps; t.goals += s.goals.total || 0; t.assists += s.goals.assists || 0; t.minutes += s.games.minutes || 0;
