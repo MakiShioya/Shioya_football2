@@ -8,7 +8,12 @@
 
     "Brighton": { "Mitoma": { "full": "三笘薫", "short": "三笘", "id": 106835 } },
     "Coventry": { "Sakamoto Tatsuhiro": { "full": "坂元達裕", "short": "坂元", "id": 33462 } },
-    "Wolves": { "Rawlings": { "full": "ローリングス・ルーク", "short": "ローリングス", "id": 401098 } },
+    "Patro Eisden": { "Takaoka": { "full": "高岡伶颯", "short": "高岡", "id": 423803 } },
+"FK Košice": { "Seguchi": { "full": "瀬口大翔", "short": "瀬口", "id": 500913 } },
+"Borussia Dortmund II": { "Yamamoto Takato": { "full": "山本天翔", "short": "山本", "id": 568612 } },
+"Eintracht Frankfurt II": { "Kumashiro": { "full": "神代慶人", "short": "神代", "id": 457180 } },
+"Los Angeles FC": { "Muramatsu": { "full": "村松秀司", "short": "村松", "id": 542400, "apiNames": ["Scally"] } },
+"Wolves": { "Rawlings": { "full": "ローリングス・ルーク", "short": "ローリングス", "id": 401098 } },
 "Hull City": { "Morita": { "full": "守田英正", "short": "守田", "id": 32960 } },
     "Ipswich": { "Maeda": { "full": "前田大然", "short": "前田", "id": 33224 } }, 
     "Southampton": { "Matsuki": { "full": "松木玖生", "short": "松木", "id": 351013 }

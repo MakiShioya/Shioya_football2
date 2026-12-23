@@ -1,0 +1,263 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Shioya Soft//Shioya Football//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:高岡伶颯の試合日程
+X-WR-CALDESC:高岡伶颯（パトロ・アイスデン）のこれから
+ の試合（しおやフットボール）。時刻が変わると自動
+ で直ります。
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:fixture-1559237@football.shioya-soft.com
+DTSTAMP:20261223T135309Z
+LAST-MODIFIED:20261223T135309Z
+SEQUENCE:1
+DTSTART:20270116T150000Z
+DTEND:20270116T170000Z
+SUMMARY:ロケレン＝テムセ vs パトロ・アイスデン（ベルギ
+ ー2部）
+DESCRIPTION:日本時間 1/16(土) 24:00（17日 午前0:00）\n日本人
+ 選手：高岡伶颯\nしおやフットボール https://football.shioya
+ -soft.com/
+LOCATION:Daknamstadion\, Lokeren
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:83994262172e
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1559244@football.shioya-soft.com
+DTSTAMP:20261223T135309Z
+LAST-MODIFIED:20261223T135309Z
+SEQUENCE:1
+DTSTART:20270123T190000Z
+DTEND:20270123T210000Z
+SUMMARY:（予定）パトロ・アイスデン vs RFCリエージュ（ベ
+ ルギー2部）
+DESCRIPTION:日本時間 1/23(土) 28:00（24日 午前4:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：高岡伶颯\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Patrostadion\, Maasmechelen
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:81ee1a8ea915
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1559247@football.shioya-soft.com
+DTSTAMP:20261223T135309Z
+LAST-MODIFIED:20261223T135309Z
+SEQUENCE:1
+DTSTART:20270130T190000Z
+DTEND:20270130T210000Z
+SUMMARY:（予定）オイペン vs パトロ・アイスデン（ベルギ
+ ー2部）
+DESCRIPTION:日本時間 1/30(土) 28:00（31日 午前4:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：高岡伶颯\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Kehrwegstadion\, Eupen
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:256a393e4142
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1559256@football.shioya-soft.com
+DTSTAMP:20261223T135309Z
+LAST-MODIFIED:20261223T135309Z
+SEQUENCE:1
+DTSTART:20270206T190000Z
+DTEND:20270206T210000Z
+SUMMARY:（予定）パトロ・アイスデン vs ハッセルト（ベル
+ ギー2部）
+DESCRIPTION:日本時間 2/6(土) 28:00（7日 午前4:00）　※時刻は
+ 予定です。リーグの発表で変わることがあります\n日本
+ 人選手：高岡伶颯\nしおやフットボール https://football.shi
+ oya-soft.com/
+LOCATION:Patrostadion\, Maasmechelen
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:1eab217028ef
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1559265@football.shioya-soft.com
+DTSTAMP:20261223T135309Z
+LAST-MODIFIED:20261223T135309Z
+SEQUENCE:1
+DTSTART:20270213T190000Z
+DTEND:20270213T210000Z
+SUMMARY:（予定）ヘントB vs パトロ・アイスデン（ベルギ
+ ー2部）
+DESCRIPTION:日本時間 2/13(土) 28:00（14日 午前4:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：高岡伶颯\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Planet Group Arena\, Gent
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:e49b8b82842e
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1559269@football.shioya-soft.com
+DTSTAMP:20261223T135309Z
+LAST-MODIFIED:20261223T135309Z
+SEQUENCE:1
+DTSTART:20270220T190000Z
+DTEND:20270220T210000Z
+SUMMARY:（予定）ヘンクU23 vs パトロ・アイスデン（ベルギ
+ ー2部）
+DESCRIPTION:日本時間 2/20(土) 28:00（21日 午前4:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：高岡伶颯\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Cegeka Arena\, Genk
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:ef6ad584350c
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1559278@football.shioya-soft.com
+DTSTAMP:20261223T135309Z
+LAST-MODIFIED:20261223T135309Z
+SEQUENCE:1
+DTSTART:20270227T190000Z
+DTEND:20270227T210000Z
+SUMMARY:（予定）パトロ・アイスデン vs リールセ（ベルギ
+ ー2部）
+DESCRIPTION:日本時間 2/27(土) 28:00（28日 午前4:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：高岡伶颯\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Patrostadion\, Maasmechelen
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:56b5f54bf15f
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1559293@football.shioya-soft.com
+DTSTAMP:20261223T135309Z
+LAST-MODIFIED:20261223T135309Z
+SEQUENCE:1
+DTSTART:20270313T190000Z
+DTEND:20270313T210000Z
+SUMMARY:（予定）パトロ・アイスデン vs スラン（ベルギー
+ 2部）
+DESCRIPTION:日本時間 3/13(土) 28:00（14日 午前4:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：高岡伶颯\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Patrostadion\, Maasmechelen
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:b302ad3f87a5
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1559299@football.shioya-soft.com
+DTSTAMP:20261223T135309Z
+LAST-MODIFIED:20261223T135309Z
+SEQUENCE:1
+DTSTART:20270320T190000Z
+DTEND:20270320T210000Z
+SUMMARY:（予定）パトロ・アイスデン vs フラン・ボラン（
+ ベルギー2部）
+DESCRIPTION:日本時間 3/20(土) 28:00（21日 午前4:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：高岡伶颯\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Patrostadion\, Maasmechelen
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:4726edeaf0ab
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1559303@football.shioya-soft.com
+DTSTAMP:20261223T135309Z
+LAST-MODIFIED:20261223T135309Z
+SEQUENCE:1
+DTSTART:20270403T180000Z
+DTEND:20270403T200000Z
+SUMMARY:（予定）クラブ・ブルッヘII vs パトロ・アイスデ
+ ン（ベルギー2部）
+DESCRIPTION:日本時間 4/3(土) 27:00（4日 午前3:00）　※時刻は
+ 予定です。リーグの発表で変わることがあります\n日本
+ 人選手：高岡伶颯\nしおやフットボール https://football.shi
+ oya-soft.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:ac5670ad48ec
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1559313@football.shioya-soft.com
+DTSTAMP:20261223T135309Z
+LAST-MODIFIED:20261223T135309Z
+SEQUENCE:1
+DTSTART:20270410T180000Z
+DTEND:20270410T200000Z
+SUMMARY:（予定）パトロ・アイスデン vs ベールスホット（
+ ベルギー2部）
+DESCRIPTION:日本時間 4/10(土) 27:00（11日 午前3:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：高岡伶颯\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Patrostadion\, Maasmechelen
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:ca6c1a3472f6
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1559316@football.shioya-soft.com
+DTSTAMP:20261223T135309Z
+LAST-MODIFIED:20261223T135309Z
+SEQUENCE:1
+DTSTART:20270417T180000Z
+DTEND:20270417T200000Z
+SUMMARY:（予定）アンデルレヒトII vs パトロ・アイスデン
+ （ベルギー2部）
+DESCRIPTION:日本時間 4/17(土) 27:00（18日 午前3:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：高岡伶颯\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Lotto Park\, Anderlecht
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:928ecfa0940b
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1559327@football.shioya-soft.com
+DTSTAMP:20261223T135309Z
+LAST-MODIFIED:20261223T135309Z
+SEQUENCE:1
+DTSTART:20270424T180000Z
+DTEND:20270424T200000Z
+SUMMARY:（予定）パトロ・アイスデン vs デンデル（ベルギ
+ ー2部）
+DESCRIPTION:日本時間 4/24(土) 27:00（25日 午前3:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：高岡伶颯\nしおやフットボール https://football.
+ shioya-soft.com/
+LOCATION:Patrostadion\, Maasmechelen
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:abc24821f346
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1559336@football.shioya-soft.com
+DTSTAMP:20261223T135309Z
+LAST-MODIFIED:20261223T135309Z
+SEQUENCE:1
+DTSTART:20270501T180000Z
+DTEND:20270501T200000Z
+SUMMARY:（予定）ヴィルトン vs パトロ・アイスデン（ベル
+ ギー2部）
+DESCRIPTION:日本時間 5/1(土) 27:00（2日 午前3:00）　※時刻は
+ 予定です。リーグの発表で変わることがあります\n日本
+ 人選手：高岡伶颯\nしおやフットボール https://football.shi
+ oya-soft.com/
+LOCATION:Stade Yvan Georges\, Virton
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:686b5186f67d
+END:VEVENT
+END:VCALENDAR

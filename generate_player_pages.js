@@ -248,6 +248,13 @@ function lastSeasonOf(p) {
     if (!fs.existsSync(f)) return null;
     const r = (JSON.parse(fs.readFileSync(f, 'utf8')).response || [])[0];
     if (!r) return null;
+    // 昨季の返事に名前や生年月日が入っていない選手（高岡伶颯）は、今季の返事から補う
+    if (!r.player.lastname || !(r.player.birth && r.player.birth.date)) {
+        try {
+            const now = JSON.parse(fs.readFileSync(path.join(__dirname, 'data_raw', 'players_2026', `${p.id}.json`), 'utf8')).response[0];
+            if (now && now.player.lastname) r.player = now.player;
+        } catch (e) { /* 無ければそのまま */ }
+    }
     const compName = l => LEAGUE_NAME_BY_ID[l.id] || (/E-1/.test(l.name || '') ? 'E-1選手権' : null) || (COMPETITION_LABELS[l.name] || {}).jp || l.name;
     const rows = (profileOnly ? [] : (r.statistics || []))
         .filter(s => s.league && s.league.id !== 667 && !/^England U\d+$/.test(s.team.name) && (s.games.appearences || 0) > 0) // 667＝クラブの親善試合。イングランドの年代別代表（ローリングス・ルーク）はクラブの成績に数えない
@@ -280,6 +287,17 @@ function birthInfo(date) {
     return { text: `${y}年${m}月${d}日`, age };
 }
 
+// 選手の紹介文（public/data/player_notes.json。手で編集。公式発表で確かめたことだけを、出典つきで書く。2026-12-23〜）。
+// 紹介文のある選手は、今季の出場が無くても中身があるので検索に出す。
+//   number   … 背番号（API の登録一覧が誤っているときだけ書く）
+//   seasonLead … 今季の記録がまだ無い選手の、冒頭の今季の文（いつの時点かも書く。記録が付いたら自動でふつうの文に戻る）
+//   profile … API に登録情報の無い選手の { birth, height, weight, position }（公式の数字）
+//   nextNote … 「次の試合」の下の注意 { text, until }（until の日を過ぎたら自動で消える）
+//   statsNote … 今季の成績の欄に足す注記（どの試合が入っていないか）
+//   hideStats … 元データに選手ごとの記録が無いリーグの選手。0 が並ぶと出ていないように見えるので、成績の数字と試合ごとの記録を出さない（記録が付いたら自動で出る）
+//   youthOnly … 過去のシーズンが下部組織の試合だけの選手。API には一部の試合しか無く、少なく見えるので、過去のシーズンの成績を出さない
+const PLAYER_NOTES = (() => { try { return JSON.parse(fs.readFileSync(path.join(PUBLIC_DIR, 'data', 'player_notes.json'), 'utf8')).players || {}; } catch (e) { console.log(`[Page][Warn] 選手の紹介文を読めませんでした：${e.message}`); return {}; } })();
+
 // ---------- 1人分の集計 ----------
 function buildPlayer(p) {
     const recs = Object.values(records[p.full] || {}).sort((a, b) => b.match.utcDate.localeCompare(a.match.utcDate));
@@ -300,9 +318,15 @@ function buildPlayer(p) {
     const upcoming = upcomingAll.filter(m => m.homeTeam.name === p.team || m.awayTeam.name === p.team);
     if (!league) league = upcoming.map(m => m.competition.code).find(c => MAIN_LEAGUES.includes(c)) || null;
     const lastDay = recs[0] ? recs[0].match.utcDate.substring(0, 10) : null;
-    return { ...p, recs, total, league, upcoming, lastDay, last: lastSeasonOf(p) };
+    return { ...p, recs, total, league, upcoming, lastDay, last: withNoteProfile(p, lastSeasonOf(p)) };
 }
 
+// 紹介文の profile（公式の数字）で、API に無い登録情報を補う
+function withNoteProfile(p, last) {
+    const f = PLAYER_NOTES[p.full]?.profile;
+    if (!f) return last;
+    return { profileOnly: true, rows: [], club: { apps: 0, goals: 0, assists: 0, minutes: 0 }, roman: '', first: '', family: '', number: null, ...(last || {}), ...f, fromNote: true };
+}
 const built = players.map(buildPlayer);
 // 今季まだ1分も出ていない選手のページは中身が薄いので、検索に出さない（出場したら自動で戻る）
 // 英語名の不一致で、2026-12-15 までの出場記録が欠けている選手（名前の照合は 2026-12-16 に修正済み）。
@@ -317,12 +341,6 @@ const HIDDEN_UNTIL_REFETCH = PARTIAL_RECORDS.filter(n => HIDDEN_LIST.includes(n)
 // 今季の出場が無い選手のページは検索に出さない（中身が薄いため）。ただし、名前でよく検索される選手で、けがの状況・次の試合・昨季の成績・経歴が
 // そろっているページは出す（「三笘薫 試合出てない」などの検索に答える。2026-12-23）
 const INDEX_ANYWAY = ['三笘薫', '遠藤航'];
-// 選手の紹介文（public/data/player_notes.json。手で編集。公式発表で確かめたことだけを、出典つきで書く。2026-12-23〜）。
-// 紹介文のある選手は、今季の出場が無くても中身があるので検索に出す。
-//   number   … 背番号（API の登録一覧が誤っているときだけ書く）
-//   youthNow … 今の下部組織での出場を1文で（いつの時点かも書く。冒頭の文に出る）
-//   youthOnly … 過去のシーズンが下部組織の試合だけの選手。API には一部の試合しか無く、少なく見えるので、過去のシーズンの成績を出さない
-const PLAYER_NOTES = (() => { try { return JSON.parse(fs.readFileSync(path.join(PUBLIC_DIR, 'data', 'player_notes.json'), 'utf8')).players || {}; } catch (e) { console.log(`[Page][Warn] 選手の紹介文を読めませんでした：${e.message}`); return {}; } })();
 function notesHtml(p) {
     const n = PLAYER_NOTES[p.full];
     if (!n) return '';
@@ -338,7 +356,7 @@ function notesHtml(p) {
 }
 // アルファベットの名前（選手ページの名前の下と JSON-LD。2026-12-23〜）。API の firstname・lastname から。長音の記号は外す（Dōan → Doan）。
 // API に無い選手・ふだんの表記と違う選手だけ、公式の表記を確かめて ROMAN_FIX に書く
-const ROMAN_FIX = { '安部大晴': 'Taisei Abe', '高橋仁胡': 'Niko Takahashi' };
+const ROMAN_FIX = { '安部大晴': 'Taisei Abe', '高橋仁胡': 'Niko Takahashi', '山本天翔': 'Takato Yamamoto', '村松秀司': 'Shuji Muramatsu' };
 const romanOf = p => ROMAN_FIX[p.full] || String(p.last?.roman || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 const alternateNames = p => [...new Set([...(PLAYER_NOTES[p.full]?.aliases || []), romanOf(p)].filter(Boolean))];
 const isThin = p => (p.total.apps === 0 && !INDEX_ANYWAY.includes(p.full) && !PLAYER_NOTES[p.full]) || HIDDEN_UNTIL_REFETCH.includes(p.full);
@@ -621,8 +639,7 @@ function playerPage(p) {
 
     const lead = T.apps > 0
         ? `${SEASON_LABEL}シーズンは${T.apps}試合に出場し、${T.goals}ゴール・${T.assists}アシスト、出場時間は合計${T.minutes}分です。`
-        : PLAYER_NOTES[p.full]?.youthOnly ? `${SEASON_LABEL}シーズンは、トップチームでの出場はまだありません。${PLAYER_NOTES[p.full].youthNow || ''}`
-        : `${SEASON_LABEL}シーズンの出場記録はまだありません。`;
+        : PLAYER_NOTES[p.full]?.seasonLead || `${SEASON_LABEL}シーズンの出場記録はまだありません。`;
 
     const upcomingHtml = p.upcoming.length
         ? p.upcoming.slice(0, NEXT_DETAIL).map(m => upcomingRow(m, p)).join('')
@@ -654,8 +671,10 @@ function playerPage(p) {
     ].filter(x => x[1]) : [];
     const profileHtml = profItems.length ? `
             <div class="pp-prof">${profItems.map(([k, v, sub]) => `<div><span>${k}</span><b>${esc(v)}</b>${sub ? `<span>${esc(sub)}</span>` : ''}</div>`).join('')}</div>
-            <div class="pp-note" style="margin:6px 0 0;">プロフィールは API-Sports の登録情報（背番号・ポジションは今季の登録）。</div>` : '';
+            <div class="pp-note" style="margin:6px 0 0;">${L.fromNote ? '生年月日・身長・体重は JFA・クラブ・Jリーグの公式の情報。' : 'プロフィールは API-Sports の登録情報（背番号・ポジションは今季の登録）。'}</div>` : '';
+    const nn = PLAYER_NOTES[p.full]?.nextNote, nextNote = nn && jst(new Date().toISOString()).ymd <= nn.until ? nn.text : '';
     const youthOnly = !!PLAYER_NOTES[p.full]?.youthOnly;
+    const hideStats = !!PLAYER_NOTES[p.full]?.hideStats && !p.recs.length;
     const lastSentence = L && !youthOnly && L.club.apps > 0 ? `昨シーズン（${LAST_SEASON_LABEL}）は、クラブの公式戦${L.club.apps}試合に出場し、${L.club.goals}ゴール・${L.club.assists}アシストでした。` : '';
     const lastHtml = (L && !L.profileOnly && !youthOnly) ? `<section class="pp-card">
             <h2>昨シーズン（${LAST_SEASON_LABEL}）の成績</h2>${L.rows.length ? `
@@ -701,7 +720,8 @@ function playerPage(p) {
 
         <section class="pp-card">
             <h2>${esc(p.short)}の次の試合（日本時間）</h2>${upcomingHtml}${p.upcoming.slice(0, NEXT_DETAIL).some(m => m.tentative) ? `
-            <div class="pp-note">${TENTATIVE_NOTE}</div>` : ''}${p.id && p.upcoming.length ? calButtons(`p/${p.id}`, p.full) : ''}
+            <div class="pp-note">${TENTATIVE_NOTE}</div>` : ''}${nextNote ? `
+            <p class="pp-lead">${esc(nextNote)}</p>` : ''}${p.id && p.upcoming.length ? calButtons(`p/${p.id}`, p.full) : ''}
             <div class="pp-note web-only"><a href="../../schedule/">海外日本人選手の今週の試合日程（全選手）</a></div>
         </section>
 ${notesHtml(p)}${restHtml}
@@ -711,7 +731,8 @@ ${teamBroadcasts(p.team).length ? `
         </section>
 ` : ''}
         <section class="pp-card">
-            <h2>${SEASON_LABEL}シーズンの成績</h2>
+            <h2>${SEASON_LABEL}シーズンの成績</h2>${hideStats ? `
+            <div class="pp-empty">${esc(PLAYER_NOTES[p.full].statsNote || '')}</div>` : `
             <div class="pp-stats">
                 <div class="pp-stat"><b>${T.apps}</b><span>出場</span></div>
                 <div class="pp-stat"><b>${T.goals}</b><span>ゴール</span></div>
@@ -720,14 +741,14 @@ ${teamBroadcasts(p.team).length ? `
                 <div class="pp-stat"><b>${T.minutes}</b><span>出場時間(分)</span></div>
                 <div class="pp-stat"><b>${avg}</b><span>平均評価点</span></div>
             </div>
-            <div class="pp-note">${youthOnly ? 'トップチームの公式戦だけの数字です（U-21チームの試合は含みません）。' : ''}リーグ戦・カップ戦・欧州大会の合計。評価点は API-Sports の数値。${Object.values(records[p.full] || {}).some(r => r.stat.src === 'lineup') ? '一部のカップ戦・予選は選手ごとの成績が無いため、出場時間はメンバー表と交代の記録から数えています（その試合の評価点はありません）。' : ''}</div>
+            <div class="pp-note">${PLAYER_NOTES[p.full]?.statsNote ? esc(PLAYER_NOTES[p.full].statsNote) : ''}リーグ戦・カップ戦・欧州大会の合計。評価点は API-Sports の数値。${Object.values(records[p.full] || {}).some(r => r.stat.src === 'lineup') ? '一部のカップ戦・予選は選手ごとの成績が無いため、出場時間はメンバー表と交代の記録から数えています（その試合の評価点はありません）。' : ''}</div>`}
         </section>
 
         ${videoSection(`${esc(p.short)}の公式ハイライト動画`, VIDEOS.filter(v => v.players.includes(p.full)), 3)}
         ${monthlyHtml(p)}${lastHtml}${careerHtml(p, { todayYmd: jst(new Date().toISOString()).ymd, lastSeasonYear: 2025, playerName: p.short, lastSeenYmd: lastSeenYmd(p), hideSeasons: youthOnly }).html}
-        <section class="pp-card">
+        ${hideStats ? '' : `<section class="pp-card">
             <h2>試合ごとの記録（新しい順）</h2>${recsHtml}
-        </section>
+        </section>`}
 ${matesHtml}${leagueHtml}
         <div class="pp-back"><a href="../">海外日本人選手の一覧へ</a></div>`;
 
@@ -776,7 +797,7 @@ function indexPage() {
         const T = p.total, key = Object.entries(dict[p.team] || {}).find(([, v]) => v.full === p.full)?.[0] || '';
         const search = [p.full, p.short, p.last?.roman || '', key, teamJP(p.team), p.team, lgShort(p), readingOf({ full: p.full, first: p.last?.first, last: p.last?.family, key }).replace(/ /g, '')].join(' ').toLowerCase();
         return `
-                    <tr class="pl-row" data-lg="${p.league || 'other'}" data-s="${esc(search)}" data-ga="${T.goals + T.assists}" data-g="${T.goals}" data-a="${T.assists}" data-m="${T.minutes}" data-p="${T.apps}" data-age="${ageOf(p)}"><td class="pl"><a class="jp" href="${encodeURIComponent(p.full)}/">${esc(p.full)}</a><br><span>${esc(teamJP(p.team))}・${esc(lgShort(p))}</span></td><td>${T.apps}</td><td>${T.goals}</td><td>${T.assists}</td><td>${T.minutes}</td><td>${ageOf(p)}</td></tr>`;
+                    <tr class="pl-row" data-lg="${p.league || 'other'}" data-s="${esc(search.normalize('NFD').replace(/[\u0300-\u036f]/g, '').normalize('NFC'))}" data-ga="${T.goals + T.assists}" data-g="${T.goals}" data-a="${T.assists}" data-m="${T.minutes}" data-p="${T.apps}" data-age="${ageOf(p)}"><td class="pl"><a class="jp" href="${encodeURIComponent(p.full)}/">${esc(p.full)}</a><br><span>${esc(teamJP(p.team))}・${esc(lgShort(p))}</span></td><td>${T.apps}</td><td>${T.goals}</td><td>${T.assists}</td><td>${T.minutes}</td><td>${ageOf(p)}</td></tr>`;
     }).join('');
     const tableHtml = `
         <style>

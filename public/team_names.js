@@ -106,6 +106,20 @@ var TEAM_NAMES_JA = {
     "Universitatea Craiova": "クラヨーヴァ", "Debreceni VSC": "デブレツェン", "Inter Turku": "インテル・トゥルク", "Mjallby AIF": "ミェルビー",
     "FC Iberia 1999": "イベリア1999", "Ararat-Armenia": "アララト・アルメニア", "Inter Club d'Escaldes": "インテル・エスカルデス",
     "Nottingham Forest U21": "ノッティンガム・フォレストU21", "Fulham U21": "フラムU21", "Aston Villa U21": "アストン・ヴィラU21",
+    // 2026-12-23：コシツェ・ドルトムントII・フランクフルトII・パトロ・アイスデンの対戦相手
+    "Roeselare Daisel": "ルーセラーレ・ダイセル", "Žilina": "ジリナ", "AS Trencin": "トレンチーン", "Dunajska Streda": "ドゥナイスカー・ストレダ",
+    "Skalica": "スカリツァ", "Podbrezová": "ポドブレゾヴァー", "Dukla Banská Bystrica": "ドゥクラ・バンスカー・ビストリツァ", "Spartak Trnava": "スパルタク・トルナヴァ",
+    "Ružomberok": "ルジョムベロク", "Komárno": "コマールノ", "Zemplín Michalovce": "ゼンプリーン・ミハロフツェ", "Raslavice": "ラスラヴィツェ",
+    "Harichovce": "ハリホフツェ", "Považská Bystrica": "ポヴァシュスカー・ビストリツァ", "Lokomotíva Zvolen": "ロコモティーヴァ・ズヴォレン", "Bochum II": "ボーフムII",
+    "Köln II": "ケルンII", "Bergisch Gladbach": "ベルギッシュ・グラートバッハ", "Westfalia Rhynern": "ヴェストファーリア・リュネルン", "Hilden": "ヒルデン",
+    "Schalke 04 II": "シャルケII", "SV Rodinghausen": "レーディングハウゼン", "Paderborn II": "パーダーボルンII", "FC Bocholt": "ボホルト",
+    "Sportfreunde Siegen": "シュポルトフロインデ・ジーゲン", "SG Wattenscheid 09": "ヴァッテンシャイト", "Wiedenbrück": "ヴィーデンブリュック", "Bonner SC": "ボナーSC",
+    "FC Gutersloh": "ギュータースロー", "Rot-weiss Oberhausen": "オーバーハウゼン", "Sportfreunde Lotte": "シュポルトフロインデ・ロッテ", "Hessen Kassel": "ヘッセン・カッセル",
+    "Stuttgarter Kickers": "シュトゥットガルター・キッカーズ", "VfR Aalen": "アーレン", "SGV Freiberg": "フライベルク", "FC Astoria Walldorf": "アストリア・ヴァルドルフ",
+    "Barockstadt Fulda-Lehn.": "バロックシュタット・フルダ", "FC 08 Homburg": "ホンブルク", "TSV Steinbach": "シュタインバッハ", "Freiburg II": "フライブルクII",
+    "VfR Mannheim": "VfRマンハイム", "SSV Ulm 1846": "ウルム", "Kaiserslautern II": "カイザースラウテルンII", "FSV Frankfurt": "FSVフランクフルト",
+    "Kickers Offenbach": "キッカーズ・オッフェンバッハ", "SV Sandhausen": "ザントハウゼン", "Eintracht Trier": "アイントラハト・トリーア",
+    "Borussia Dortmund II": "ドルトムントII", "Eintracht Frankfurt II": "フランクフルトII", "FK Košice": "コシツェ", "Los Angeles FC": "ロサンゼルスFC", "Los Angeles FC II": "LAFC2",
     "Wolves U21": "ウルヴズU21", "Wolves U18": "ウルヴズU18",
     "Leicester City U21": "レスター・シティU21",
     // 昨シーズン（2025-26）の成績に出てくるチーム（2026-12-16 追加）
@@ -186,7 +200,13 @@ var COMPETITION_LABELS = {
     "Schweizer Cup": { flag: "🇨🇭", jp: "スイスカップ" },
     "Premier League International Cup": { flag: "", jp: "PLインターナショナルカップ（U21）" },
     "Bundesliga": { flag: "🇦🇹", jp: "オーストリア" },
-    "Friendlies Clubs": { flag: "", jp: "親善試合" }
+    "Friendlies Clubs": { flag: "", jp: "親善試合" },
+    // 2026-12-23：年代別代表の海外組（瀬口・山本・神代・村松）のリーグ。「Super Liga」はセルビアも同じ名前だが、日本人のいるチームの試合だけで使う
+    "Challenger Pro League": { flag: "🇧🇪", jp: "ベルギー2部" },
+    "Super Liga": { flag: "🇸🇰", jp: "スロバキア" },
+    "Regionalliga - West": { flag: "🇩🇪", jp: "ドイツ4部" },
+    "Regionalliga - SudWest": { flag: "🇩🇪", jp: "ドイツ4部" },
+    "Major League Soccer": { flag: "🇺🇸", jp: "MLS" }
 };
 
 // 日本人のいるクラブと同じ名前の、別の国のチーム（API のチーム番号）。日本人の試合として扱わない

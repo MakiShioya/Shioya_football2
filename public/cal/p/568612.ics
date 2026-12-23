@@ -1,0 +1,242 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Shioya Soft//Shioya Football//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:山本天翔の試合日程
+X-WR-CALDESC:山本天翔（ドルトムントII）のこれからの試合
+ （しおやフットボール）。時刻が変わると自動で直り
+ ます。
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:fixture-1587587@football.shioya-soft.com
+DTSTAMP:20261223T135217Z
+LAST-MODIFIED:20261223T135217Z
+SEQUENCE:0
+DTSTART:20270213T130000Z
+DTEND:20270213T150000Z
+SUMMARY:（予定）ヴェストファーリア・リュネルン vs ドル
+ トムントII（ドイツ4部）
+DESCRIPTION:日本時間 2/13(土) 22:00　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：山本
+ 天翔\nしおやフットボール https://football.shioya-soft.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:d99639293318
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1587590@football.shioya-soft.com
+DTSTAMP:20261223T135217Z
+LAST-MODIFIED:20261223T135217Z
+SEQUENCE:0
+DTSTART:20270220T130000Z
+DTEND:20270220T150000Z
+SUMMARY:（予定）ドルトムントII vs ヒルデン（ドイツ4部）
+DESCRIPTION:日本時間 2/20(土) 22:00　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：山本
+ 天翔\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Stadion Rote Erde\, Dortmund
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:6a134afdb5a7
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1587604@football.shioya-soft.com
+DTSTAMP:20261223T135217Z
+LAST-MODIFIED:20261223T135217Z
+SEQUENCE:0
+DTSTART:20270227T130000Z
+DTEND:20270227T150000Z
+SUMMARY:（予定）シャルケII vs ドルトムントII（ドイツ4部
+ ）
+DESCRIPTION:日本時間 2/27(土) 22:00　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：山本
+ 天翔\nしおやフットボール https://football.shioya-soft.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:a34d7ef2c46a
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1587607@football.shioya-soft.com
+DTSTAMP:20261223T135217Z
+LAST-MODIFIED:20261223T135217Z
+SEQUENCE:0
+DTSTART:20270306T130000Z
+DTEND:20270306T150000Z
+SUMMARY:（予定）ドルトムントII vs ボルシアMG II（ドイツ4
+ 部）
+DESCRIPTION:日本時間 3/6(土) 22:00　※時刻は予定です。リー
+ グの発表で変わることがあります\n日本人選手：山本天
+ 翔\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Stadion Rote Erde\, Dortmund
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:b9e4b91d70f3
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1587621@football.shioya-soft.com
+DTSTAMP:20261223T135217Z
+LAST-MODIFIED:20261223T135217Z
+SEQUENCE:0
+DTSTART:20270313T130000Z
+DTEND:20270313T150000Z
+SUMMARY:（予定）レーディングハウゼン vs ドルトムントII
+ （ドイツ4部）
+DESCRIPTION:日本時間 3/13(土) 22:00　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：山本
+ 天翔\nしおやフットボール https://football.shioya-soft.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:320fa668ab17
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1587626@football.shioya-soft.com
+DTSTAMP:20261223T135217Z
+LAST-MODIFIED:20261223T135217Z
+SEQUENCE:0
+DTSTART:20270320T130000Z
+DTEND:20270320T150000Z
+SUMMARY:（予定）ドルトムントII vs パーダーボルンII（ド
+ イツ4部）
+DESCRIPTION:日本時間 3/20(土) 22:00　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：山本
+ 天翔\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Stadion Rote Erde\, Dortmund
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:0df69f113c77
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1587634@football.shioya-soft.com
+DTSTAMP:20261223T135217Z
+LAST-MODIFIED:20261223T135217Z
+SEQUENCE:0
+DTSTART:20270325T183000Z
+DTEND:20270325T203000Z
+SUMMARY:（予定）ボホルト vs ドルトムントII（ドイツ4部）
+DESCRIPTION:日本時間 3/25(木) 27:30（26日 午前3:30）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：山本天翔\nしおやフットボール https://football.
+ shioya-soft.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:93910a063ff2
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1587644@football.shioya-soft.com
+DTSTAMP:20261223T135217Z
+LAST-MODIFIED:20261223T135217Z
+SEQUENCE:0
+DTSTART:20270403T120000Z
+DTEND:20270403T140000Z
+SUMMARY:（予定）ドルトムントII vs シュポルトフロインデ
+ ・ジーゲン（ドイツ4部）
+DESCRIPTION:日本時間 4/3(土) 21:00　※時刻は予定です。リー
+ グの発表で変わることがあります\n日本人選手：山本天
+ 翔\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Stadion Rote Erde\, Dortmund
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:db9a288b88fb
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1587658@football.shioya-soft.com
+DTSTAMP:20261223T135217Z
+LAST-MODIFIED:20261223T135217Z
+SEQUENCE:0
+DTSTART:20270410T120000Z
+DTEND:20270410T140000Z
+SUMMARY:（予定）ヴァッテンシャイト vs ドルトムントII（
+ ドイツ4部）
+DESCRIPTION:日本時間 4/10(土) 21:00　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：山本
+ 天翔\nしおやフットボール https://football.shioya-soft.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:d914a7bcb0a1
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1587662@football.shioya-soft.com
+DTSTAMP:20261223T135217Z
+LAST-MODIFIED:20261223T135217Z
+SEQUENCE:0
+DTSTART:20270417T120000Z
+DTEND:20270417T140000Z
+SUMMARY:（予定）ドルトムントII vs ヴィーデンブリュック
+ （ドイツ4部）
+DESCRIPTION:日本時間 4/17(土) 21:00　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：山本
+ 天翔\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Stadion Rote Erde\, Dortmund
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:fa56331e9cec
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1587671@football.shioya-soft.com
+DTSTAMP:20261223T135217Z
+LAST-MODIFIED:20261223T135217Z
+SEQUENCE:0
+DTSTART:20270424T120000Z
+DTEND:20270424T140000Z
+SUMMARY:（予定）ボナーSC vs ドルトムントII（ドイツ4部）
+DESCRIPTION:日本時間 4/24(土) 21:00　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：山本
+ 天翔\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Sportpark Nord\, Bonn
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:8654f1d1529b
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1587680@football.shioya-soft.com
+DTSTAMP:20261223T135217Z
+LAST-MODIFIED:20261223T135217Z
+SEQUENCE:0
+DTSTART:20270508T120000Z
+DTEND:20270508T140000Z
+SUMMARY:（予定）ギュータースロー vs ドルトムントII（ド
+ イツ4部）
+DESCRIPTION:日本時間 5/8(土) 21:00　※時刻は予定です。リー
+ グの発表で変わることがあります\n日本人選手：山本天
+ 翔\nしおやフットボール https://football.shioya-soft.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:c61feaf87e7c
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1587689@football.shioya-soft.com
+DTSTAMP:20261223T135217Z
+LAST-MODIFIED:20261223T135217Z
+SEQUENCE:0
+DTSTART:20270515T120000Z
+DTEND:20270515T140000Z
+SUMMARY:（予定）ドルトムントII vs オーバーハウゼン（ド
+ イツ4部）
+DESCRIPTION:日本時間 5/15(土) 21:00　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：山本
+ 天翔\nしおやフットボール https://football.shioya-soft.com/
+LOCATION:Stadion Rote Erde\, Dortmund
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:78a24abe8ca1
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1587701@football.shioya-soft.com
+DTSTAMP:20261223T135217Z
+LAST-MODIFIED:20261223T135217Z
+SEQUENCE:0
+DTSTART:20270522T120000Z
+DTEND:20270522T140000Z
+SUMMARY:（予定）シュポルトフロインデ・ロッテ vs ドルト
+ ムントII（ドイツ4部）
+DESCRIPTION:日本時間 5/22(土) 21:00　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：山本
+ 天翔\nしおやフットボール https://football.shioya-soft.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:4db0dab69d4b
+END:VEVENT
+END:VCALENDAR

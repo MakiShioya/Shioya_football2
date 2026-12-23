@@ -66,7 +66,8 @@ const { TEAM_NAMES_JA, COMPETITION_LABELS } = require('./public/team_names.js');
 scanText(Object.values(TEAM_NAMES_JA).join('') + Object.values(COMPETITION_LABELS).map(c => c.jp).join(''), 'public/team_names.js');
 
 // 2. 手で編集するデータ
-scanFile(path.join(PUBLIC_DIR, 'japanese_players.json'));
+// 選手辞書は、名前（値）だけ。左側のチーム名（API の表記。FK Košice など）は画面に出ない
+for (const team of Object.values(JSON.parse(fs.readFileSync(path.join(PUBLIC_DIR, 'japanese_players.json'), 'utf8')))) for (const v of Object.values(team)) scanText(`${v.full}${v.short}`, 'public/japanese_players.json');
 scanFile(path.join(PUBLIC_DIR, 'data', 'transfers.json'));
 
 // 3. 画面にそのまま出る API の名前（日本人選手のいるチームの試合のチーム名・大会名。直近の試合ファイル）

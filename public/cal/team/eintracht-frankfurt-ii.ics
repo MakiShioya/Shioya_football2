@@ -1,0 +1,253 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Shioya Soft//Shioya Football//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:フランクフルトIIの試合日程
+X-WR-CALDESC:フランクフルトIIのこれからの試合（しおやフ
+ ットボール）。時刻が変わると自動で直ります。
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:fixture-1587264@football.shioya-soft.com
+DTSTAMP:20261223T135217Z
+LAST-MODIFIED:20261223T135217Z
+SEQUENCE:0
+DTSTART:20270220T130000Z
+DTEND:20270220T150000Z
+SUMMARY:（予定）フランクフルトII vs アーレン（ドイツ4部
+ ）
+DESCRIPTION:日本時間 2/20(土) 22:00　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：神代
+ 慶人\nしおやフットボール https://football.shioya-soft.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:9a1bedf174bd
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1587274@football.shioya-soft.com
+DTSTAMP:20261223T135217Z
+LAST-MODIFIED:20261223T135217Z
+SEQUENCE:0
+DTSTART:20270227T130000Z
+DTEND:20270227T150000Z
+SUMMARY:（予定）フランクフルトII vs フライベルク（ドイ
+ ツ4部）
+DESCRIPTION:日本時間 2/27(土) 22:00　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：神代
+ 慶人\nしおやフットボール https://football.shioya-soft.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:e53f701a6b10
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1587290@football.shioya-soft.com
+DTSTAMP:20261223T135217Z
+LAST-MODIFIED:20261223T135217Z
+SEQUENCE:0
+DTSTART:20270306T130000Z
+DTEND:20270306T150000Z
+SUMMARY:（予定）アストリア・ヴァルドルフ vs フランクフ
+ ルトII（ドイツ4部）
+DESCRIPTION:日本時間 3/6(土) 22:00　※時刻は予定です。リー
+ グの発表で変わることがあります\n日本人選手：神代慶
+ 人\nしおやフットボール https://football.shioya-soft.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:7c8b56276982
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1587291@football.shioya-soft.com
+DTSTAMP:20261223T135217Z
+LAST-MODIFIED:20261223T135217Z
+SEQUENCE:0
+DTSTART:20270313T130000Z
+DTEND:20270313T150000Z
+SUMMARY:（予定）フランクフルトII vs バロックシュタット
+ ・フルダ（ドイツ4部）
+DESCRIPTION:日本時間 3/13(土) 22:00　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：神代
+ 慶人\nしおやフットボール https://football.shioya-soft.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:dca6ce143d03
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1587302@football.shioya-soft.com
+DTSTAMP:20261223T135217Z
+LAST-MODIFIED:20261223T135217Z
+SEQUENCE:0
+DTSTART:20270320T130000Z
+DTEND:20270320T150000Z
+SUMMARY:（予定）ホンブルク vs フランクフルトII（ドイツ4
+ 部）
+DESCRIPTION:日本時間 3/20(土) 22:00　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：神代
+ 慶人\nしおやフットボール https://football.shioya-soft.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:6b2901f9b9fe
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1587314@football.shioya-soft.com
+DTSTAMP:20261223T135217Z
+LAST-MODIFIED:20261223T135217Z
+SEQUENCE:0
+DTSTART:20270327T130000Z
+DTEND:20270327T150000Z
+SUMMARY:（予定）シュタインバッハ vs フランクフルトII（
+ ドイツ4部）
+DESCRIPTION:日本時間 3/27(土) 22:00　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：神代
+ 慶人\nしおやフットボール https://football.shioya-soft.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:628766d287b9
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1587319@football.shioya-soft.com
+DTSTAMP:20261223T135217Z
+LAST-MODIFIED:20261223T135217Z
+SEQUENCE:0
+DTSTART:20270403T120000Z
+DTEND:20270403T140000Z
+SUMMARY:（予定）フランクフルトII vs フライブルクII（ド
+ イツ4部）
+DESCRIPTION:日本時間 4/3(土) 21:00　※時刻は予定です。リー
+ グの発表で変わることがあります\n日本人選手：神代慶
+ 人\nしおやフットボール https://football.shioya-soft.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:501793b2f458
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1587334@football.shioya-soft.com
+DTSTAMP:20261223T135217Z
+LAST-MODIFIED:20261223T135217Z
+SEQUENCE:0
+DTSTART:20270410T120000Z
+DTEND:20270410T140000Z
+SUMMARY:（予定）VfRマンハイム vs フランクフルトII（ドイ
+ ツ4部）
+DESCRIPTION:日本時間 4/10(土) 21:00　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：神代
+ 慶人\nしおやフットボール https://football.shioya-soft.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:b7349d67174e
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1587337@football.shioya-soft.com
+DTSTAMP:20261223T135217Z
+LAST-MODIFIED:20261223T135217Z
+SEQUENCE:0
+DTSTART:20270417T120000Z
+DTEND:20270417T140000Z
+SUMMARY:（予定）フランクフルトII vs ウルム（ドイツ4部）
+DESCRIPTION:日本時間 4/17(土) 21:00　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：神代
+ 慶人\nしおやフットボール https://football.shioya-soft.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:9dc1ed315cd3
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1587348@football.shioya-soft.com
+DTSTAMP:20261223T135217Z
+LAST-MODIFIED:20261223T135217Z
+SEQUENCE:0
+DTSTART:20270424T120000Z
+DTEND:20270424T140000Z
+SUMMARY:（予定）カイザースラウテルンII vs フランクフル
+ トII（ドイツ4部）
+DESCRIPTION:日本時間 4/24(土) 21:00　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：神代
+ 慶人\nしおやフットボール https://football.shioya-soft.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:204edb1fc84a
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1587355@football.shioya-soft.com
+DTSTAMP:20261223T135217Z
+LAST-MODIFIED:20261223T135217Z
+SEQUENCE:0
+DTSTART:20270501T120000Z
+DTEND:20270501T140000Z
+SUMMARY:（予定）フランクフルトII vs FSVフランクフルト（
+ ドイツ4部）
+DESCRIPTION:日本時間 5/1(土) 21:00　※時刻は予定です。リー
+ グの発表で変わることがあります\n日本人選手：神代慶
+ 人\nしおやフットボール https://football.shioya-soft.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:6965d30da79d
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1587368@football.shioya-soft.com
+DTSTAMP:20261223T135217Z
+LAST-MODIFIED:20261223T135217Z
+SEQUENCE:0
+DTSTART:20270504T170000Z
+DTEND:20270504T190000Z
+SUMMARY:（予定）キッカーズ・オッフェンバッハ vs フラン
+ クフルトII（ドイツ4部）
+DESCRIPTION:日本時間 5/4(火) 26:00（5日 午前2:00）　※時刻は
+ 予定です。リーグの発表で変わることがあります\n日本
+ 人選手：神代慶人\nしおやフットボール https://football.shi
+ oya-soft.com/
+LOCATION:Bieberer Berg Stadion\, Offenbach am Main
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:48d23ea36aa5
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1587372@football.shioya-soft.com
+DTSTAMP:20261223T135217Z
+LAST-MODIFIED:20261223T135217Z
+SEQUENCE:0
+DTSTART:20270508T120000Z
+DTEND:20270508T140000Z
+SUMMARY:（予定）フランクフルトII vs ザントハウゼン（ド
+ イツ4部）
+DESCRIPTION:日本時間 5/8(土) 21:00　※時刻は予定です。リー
+ グの発表で変わることがあります\n日本人選手：神代慶
+ 人\nしおやフットボール https://football.shioya-soft.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:6d9c44ea4cef
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1587385@football.shioya-soft.com
+DTSTAMP:20261223T135217Z
+LAST-MODIFIED:20261223T135217Z
+SEQUENCE:0
+DTSTART:20270515T120000Z
+DTEND:20270515T140000Z
+SUMMARY:（予定）マインツII vs フランクフルトII（ドイツ4
+ 部）
+DESCRIPTION:日本時間 5/15(土) 21:00　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：神代
+ 慶人\nしおやフットボール https://football.shioya-soft.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:2043ac75f2fa
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1587390@football.shioya-soft.com
+DTSTAMP:20261223T135217Z
+LAST-MODIFIED:20261223T135217Z
+SEQUENCE:0
+DTSTART:20270522T120000Z
+DTEND:20270522T140000Z
+SUMMARY:（予定）フランクフルトII vs アイントラハト・ト
+ リーア（ドイツ4部）
+DESCRIPTION:日本時間 5/22(土) 21:00　※時刻は予定です。リ
+ ーグの発表で変わることがあります\n日本人選手：神代
+ 慶人\nしおやフットボール https://football.shioya-soft.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:048a408b3b5d
+END:VEVENT
+END:VCALENDAR

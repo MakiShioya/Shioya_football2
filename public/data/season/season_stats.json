@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T06:00:40.220Z",
+  "updated": "2026-12-23T13:52:18.097Z",
   "players": [
     {
       "name": "常本佳吾",
@@ -541,6 +541,17 @@
       "appearances": 23
     },
     {
+      "name": "高岡伶颯",
+      "team": "Patro Eisden",
+      "league": "Challenger Pro League",
+      "leagueCode": "OTHER",
+      "goals": 3,
+      "assists": 4,
+      "rating": "7.15",
+      "minutes": 930,
+      "appearances": 15
+    },
+    {
       "name": "渡辺剛",
       "team": "Feyenoord",
       "league": "Eredivisie",
@@ -904,6 +915,17 @@
       "appearances": 16
     },
     {
+      "name": "瀬口大翔",
+      "team": "FK Košice",
+      "league": "Super Liga",
+      "leagueCode": "OTHER",
+      "goals": 0,
+      "assists": 0,
+      "rating": "6.71",
+      "minutes": 255,
+      "appearances": 11
+    },
+    {
       "name": "宇野禅斗",
       "team": "Borussia Mönchengladbach",
       "league": "Bundesliga",
@@ -924,6 +946,17 @@
       "rating": "6.69",
       "minutes": 119,
       "appearances": 15
+    },
+    {
+      "name": "ローリングス・ルーク",
+      "team": "Wolves",
+      "league": "Championship",
+      "leagueCode": "ELC",
+      "goals": 0,
+      "assists": 0,
+      "rating": "0.00",
+      "minutes": 0,
+      "appearances": 1
     },
     {
       "name": "チェイス・アンリ",
