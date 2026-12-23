@@ -320,6 +320,7 @@ const INDEX_ANYWAY = ['三笘薫', '遠藤航'];
 // 選手の紹介文（public/data/player_notes.json。手で編集。公式発表で確かめたことだけを、出典つきで書く。2026-12-23〜）。
 // 紹介文のある選手は、今季の出場が無くても中身があるので検索に出す。
 //   number   … 背番号（API の登録一覧が誤っているときだけ書く）
+//   youthNow … 今の下部組織での出場を1文で（いつの時点かも書く。冒頭の文に出る）
 //   youthOnly … 過去のシーズンが下部組織の試合だけの選手。API には一部の試合しか無く、少なく見えるので、過去のシーズンの成績を出さない
 const PLAYER_NOTES = (() => { try { return JSON.parse(fs.readFileSync(path.join(PUBLIC_DIR, 'data', 'player_notes.json'), 'utf8')).players || {}; } catch (e) { console.log(`[Page][Warn] 選手の紹介文を読めませんでした：${e.message}`); return {}; } })();
 function notesHtml(p) {
@@ -620,6 +621,7 @@ function playerPage(p) {
 
     const lead = T.apps > 0
         ? `${SEASON_LABEL}シーズンは${T.apps}試合に出場し、${T.goals}ゴール・${T.assists}アシスト、出場時間は合計${T.minutes}分です。`
+        : PLAYER_NOTES[p.full]?.youthOnly ? `${SEASON_LABEL}シーズンは、トップチームでの出場はまだありません。${PLAYER_NOTES[p.full].youthNow || ''}`
         : `${SEASON_LABEL}シーズンの出場記録はまだありません。`;
 
     const upcomingHtml = p.upcoming.length
@@ -718,7 +720,7 @@ ${teamBroadcasts(p.team).length ? `
                 <div class="pp-stat"><b>${T.minutes}</b><span>出場時間(分)</span></div>
                 <div class="pp-stat"><b>${avg}</b><span>平均評価点</span></div>
             </div>
-            <div class="pp-note">リーグ戦・カップ戦・欧州大会の合計。評価点は API-Sports の数値。${Object.values(records[p.full] || {}).some(r => r.stat.src === 'lineup') ? '一部のカップ戦・予選は選手ごとの成績が無いため、出場時間はメンバー表と交代の記録から数えています（その試合の評価点はありません）。' : ''}</div>
+            <div class="pp-note">${youthOnly ? 'トップチームの公式戦だけの数字です（U-21チームの試合は含みません）。' : ''}リーグ戦・カップ戦・欧州大会の合計。評価点は API-Sports の数値。${Object.values(records[p.full] || {}).some(r => r.stat.src === 'lineup') ? '一部のカップ戦・予選は選手ごとの成績が無いため、出場時間はメンバー表と交代の記録から数えています（その試合の評価点はありません）。' : ''}</div>
         </section>
 
         ${videoSection(`${esc(p.short)}の公式ハイライト動画`, VIDEOS.filter(v => v.players.includes(p.full)), 3)}
