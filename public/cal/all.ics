@@ -1060,20 +1060,18 @@ X-SHIOYA-HASH:fb7b127f45b5
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1659884@football.shioya-soft.com
-DTSTAMP:20261223T135217Z
-LAST-MODIFIED:20261223T135217Z
-SEQUENCE:1
+DTSTAMP:20261224T000309Z
+LAST-MODIFIED:20261224T000309Z
+SEQUENCE:2
 DTSTART:20270106T153000Z
 DTEND:20270106T173000Z
-SUMMARY:（予定）Antequera vs レアル・ソシエダ（コパ・デル
- ・レイ）
-DESCRIPTION:日本時間 1/6(水) 24:30（7日 午前0:30）　※時刻は
- 予定です。リーグの発表で変わることがあります\n日本
- 人選手：久保建英\nしおやフットボール https://football.shi
- oya-soft.com/
-STATUS:TENTATIVE
+SUMMARY:Antequera vs レアル・ソシエダ（コパ・デル・レイ）
+DESCRIPTION:日本時間 1/6(水) 24:30（7日 午前0:30）\n日本人選
+ 手：久保建英\nしおやフットボール https://football.shioya-so
+ ft.com/
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:a330566ee334
+X-SHIOYA-HASH:e56bf4d44e88
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1557559@football.shioya-soft.com
