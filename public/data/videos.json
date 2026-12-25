@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "channels": [
   {
    "id": "UCoFLB_Gw_AoxUuuzKjXrc_Q",
@@ -15,6 +15,17 @@
   }
  ],
  "videos": [
+  {
+   "id": "5lTV8VfYDY8",
+   "title": "【2026年最終週もスポーツ三昧！】サウサンプトン松木玖生＆Bリーグ地域偏愛解説「長崎編」：DAZN TIMES ＃171",
+   "channel": "DAZN Japan",
+   "channelId": "UCoFLB_Gw_AoxUuuzKjXrc_Q",
+   "published": "2026-12-24T08:00:05+00:00",
+   "players": [
+    "松木玖生"
+   ],
+   "thumb": "https://i.ytimg.com/vi/5lTV8VfYDY8/hqdefault.jpg"
+  },
   {
    "id": "ypRR3sX3DlM",
    "title": "【スーパーストップ連発💥】鈴木彩艶（アストン・ヴィラ）｜チェルシー v アストン・ヴィラ｜プレミアリーグ2026/27 第16節 #今週の鈴木彩艶",

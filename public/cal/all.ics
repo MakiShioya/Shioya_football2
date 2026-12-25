@@ -1139,21 +1139,19 @@ X-SHIOYA-HASH:dba3012bacfa
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1659891@football.shioya-soft.com
-DTSTAMP:20261223T135217Z
-LAST-MODIFIED:20261223T135217Z
-SEQUENCE:1
+DTSTAMP:20261225T000309Z
+LAST-MODIFIED:20261225T000309Z
+SEQUENCE:2
 DTSTART:20270107T200000Z
 DTEND:20270107T220000Z
-SUMMARY:（予定）バレンシア vs アラベス（コパ・デル・レ
- イ）
-DESCRIPTION:日本時間 1/7(木) 29:00（8日 午前5:00）　※時刻は
- 予定です。リーグの発表で変わることがあります\n日本
- 人選手：佐藤龍之介\nしおやフットボール https://football.
- shioya-soft.com/
+SUMMARY:バレンシア vs アラベス（コパ・デル・レイ）
+DESCRIPTION:日本時間 1/7(木) 29:00（8日 午前5:00）\n日本人選
+ 手：佐藤龍之介\nしおやフットボール https://football.shioya
+ -soft.com/
 LOCATION:Estadio de Mestalla\, Valencia
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:ec175b160442
+X-SHIOYA-HASH:e18a66f14b3b
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1575266@football.shioya-soft.com
