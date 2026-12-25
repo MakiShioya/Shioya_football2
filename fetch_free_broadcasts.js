@@ -7,7 +7,8 @@
 // ・robots.txt の Crawl-delay: 10 を守り、ページの間を11秒空ける。
 // ・日本人のいるチームの試合（public/data/schedule/upcoming.json）と、日本時間の時刻（前後3時間）＋チーム名で照合する。
 // ・自分で足した分（auto: true）だけを直したり消したりする。手で書いた分には触らない。
-// ・ページの形が変わって試合が1つも読めないときは、[Free][Warn] を書いて何も消さない。
+// ・ページに試合が1つも無いときは何も消さない。そのリーグの試合が QUIET_DAYS 日以内にあれば [Free][Warn]（ページの形が変わったかもしれない）、
+//   無ければ中断中とみなして警告にせず [Free][Info] だけ書く（2026-12-26 塩谷さん。年末年始に毎朝警告が出たため）。
 // 結果は cron_update.log に [Free] の行で残る（朝の見回りが読む）。
 const fs = require('fs');
 const path = require('path');
@@ -15,14 +16,15 @@ const https = require('https');
 const { TEAM_NAMES_JA } = require('./public/team_names.js');
 
 const PAGES = [
-    { label: 'ブンデスリーガ', url: 'https://www.soccer-king.jp/news/world/ger/fixed/2053663.html' },
-    { label: 'プレミアリーグ', url: 'https://www.soccer-king.jp/news/world/eng/fixed/2050664.html' },
-    { label: 'ラ・リーガ', url: 'https://www.soccer-king.jp/news/world/esp/fixed/2053628.html' },
-    { label: 'リーグ・アン', url: 'https://www.soccer-king.jp/news/world/fra/fixed/2205671.html' },
+    { label: 'ブンデスリーガ', code: 'BL1', url: 'https://www.soccer-king.jp/news/world/ger/fixed/2053663.html' },
+    { label: 'プレミアリーグ', code: 'PL', url: 'https://www.soccer-king.jp/news/world/eng/fixed/2050664.html' },
+    { label: 'ラ・リーガ', code: 'PD', url: 'https://www.soccer-king.jp/news/world/esp/fixed/2053628.html' },
+    { label: 'リーグ・アン', code: 'FL1', url: 'https://www.soccer-king.jp/news/world/fra/fixed/2205671.html' },
 ];
 const BROADCASTS_FILE = path.join(__dirname, 'public/data/broadcasts.json');
 const UPCOMING_FILE = path.join(__dirname, 'public/data/schedule/upcoming.json');
 const SOURCE = 'サッカーキングの放送・配信情報（自動）';
+const QUIET_DAYS = 3; // ページが空のとき、この日数の中に試合が無いリーグは警告にしない
 const KEEP_DAYS = 14; // 自動で足した分は、試合の日から14日たったら消す
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -123,6 +125,13 @@ function findFixture(c, fixtures, now) {
 }
 const jstDay = utc => new Date(new Date(utc).getTime() + 9 * 3600 * 1000).toISOString().slice(0, 10);
 
+// そのリーグの、これからのいちばん早い試合（日本人のいるチームの試合。始まって3時間以内の試合も含む）。無ければ null
+function nextFixtureUtc(fixtures, code, now) {
+    const ts = fixtures.filter(f => f.competition && f.competition.code === code)
+        .map(f => new Date(f.utcDate).getTime()).filter(t => t > now.getTime() - 3 * 3600 * 1000);
+    return ts.length ? new Date(Math.min(...ts)).toISOString() : null;
+}
+
 (async () => {
     const now = new Date();
     const todayJst = jstDay(now);
@@ -132,6 +141,7 @@ const jstDay = utc => new Date(new Date(utc).getTime() + 9 * 3600 * 1000).toISOS
     const before = JSON.stringify(B.byMatch);
     const seenPaid = []; // ページにあって無料ではない試合（自動で足した無料を取り消すため）
     let readOk = 0;
+    let quiet = 0; // 中断中で、ページに試合が無いリーグの数
 
     for (let i = 0; i < PAGES.length; i++) {
         if (i) await sleep(11000); // Crawl-delay: 10
@@ -139,6 +149,15 @@ const jstDay = utc => new Date(new Date(utc).getTime() + 9 * 3600 * 1000).toISOS
         let cards;
         try { cards = parseCards(await get(pg.url)); }
         catch (e) { console.log(`[Free][Warn] ${pg.label}のページを読めませんでした（${e.message}）`); continue; }
+        if (!cards.length && fixtures.length) {
+            // 日程が丸ごと空（取得の失敗）のときは中断中と決めつけず、下の警告を出す
+            const next = nextFixtureUtc(fixtures, pg.code, now);
+            if (!next || new Date(next).getTime() - now.getTime() > QUIET_DAYS * 86400000) {
+                quiet++;
+                console.log(`[Free][Info] ${pg.label}は${QUIET_DAYS}日以内に試合がなく、ページにもまだ載っていません（次の試合：${next ? jstDay(next) : '日程になし'}）`);
+                continue;
+            }
+        }
         if (!cards.length) { console.log(`[Free][Warn] ${pg.label}のページに試合が見つかりません（ページの形が変わったかもしれません）: ${pg.url}`); continue; }
         readOk++;
         for (const c of cards) {
@@ -191,6 +210,6 @@ const jstDay = utc => new Date(new Date(utc).getTime() + 9 * 3600 * 1000).toISOS
         fs.writeFileSync(BROADCASTS_FILE, JSON.stringify(B, null, 2) + '\n');
         console.log(`[Free] broadcasts.json を更新しました（1試合ごとの配信 ${B.byMatch.length} 件）`);
     } else {
-        console.log(`[Free] 無料中継の変更はありません（読めたページ ${readOk}/${PAGES.length}）`);
+        console.log(`[Free] 無料中継の変更はありません（読めたページ ${readOk}/${PAGES.length}${quiet ? `、中断中 ${quiet}` : ''}）`);
     }
 })().catch(e => { console.log('[Free][Warn] 無料中継の取り込みに失敗しました: ' + e.message); });
