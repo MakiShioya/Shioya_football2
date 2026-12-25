@@ -238,6 +238,36 @@
         }
       ],
       "source": "ABEMA アプリの番組表（塩谷さん確認 2026-12-16）"
+    },
+    {
+      "date": "2026-12-28",
+      "teams": [
+        "Genk",
+        "Lommel United"
+      ],
+      "services": [
+        {
+          "name": "DAZN Freemium",
+          "type": "無料",
+          "note": "無料の会員登録で視聴"
+        }
+      ],
+      "source": "DAZN 公式の今週の無料配信予定（2026-12-26 確認、塩谷さん了解）"
+    },
+    {
+      "date": "2026-12-28",
+      "teams": [
+        "Gent",
+        "Antwerp"
+      ],
+      "services": [
+        {
+          "name": "DAZN Freemium",
+          "type": "無料",
+          "note": "無料の会員登録で視聴"
+        }
+      ],
+      "source": "DAZN 公式の今週の無料配信予定（2026-12-26 確認、塩谷さん了解）"
     }
   ],
   "officialLinks": {
