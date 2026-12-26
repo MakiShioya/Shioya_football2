@@ -59,20 +59,19 @@ X-SHIOYA-HASH:a753a663b301
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1654651@football.shioya-soft.com
-DTSTAMP:20261223T132244Z
-LAST-MODIFIED:20261223T132244Z
-SEQUENCE:0
+DTSTAMP:20261226T000302Z
+LAST-MODIFIED:20261226T000302Z
+SEQUENCE:1
 DTSTART:20270108T193000Z
 DTEND:20270108T213000Z
-SUMMARY:（予定）ウルヴズ vs エヴァートン（FAカップ）
-DESCRIPTION:日本時間 1/8(金) 28:30（9日 午前4:30）　※時刻は
- 予定です。リーグの発表で変わることがあります\n日本
- 人選手：ローリングス・ルーク\nしおやフットボール ht
- tps://football.shioya-soft.com/
+SUMMARY:ウルヴズ vs エヴァートン（FAカップ）
+DESCRIPTION:日本時間 1/8(金) 28:30（9日 午前4:30）\n日本人選
+ 手：ローリングス・ルーク\nしおやフットボール https://
+ football.shioya-soft.com/
 LOCATION:Molineux Stadium\, Wolverhampton
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:8339035b7273
+X-SHIOYA-HASH:21925ebe4d0c
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1563394@football.shioya-soft.com

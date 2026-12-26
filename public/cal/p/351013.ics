@@ -59,20 +59,18 @@ X-SHIOYA-HASH:bd5a99f56147
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1654648@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
+DTSTAMP:20261226T000302Z
+LAST-MODIFIED:20261226T000302Z
+SEQUENCE:1
 DTSTART:20270108T193000Z
 DTEND:20270108T213000Z
-SUMMARY:（予定）サウサンプトン vs ミルウォール（FAカッ
- プ）
-DESCRIPTION:日本時間 1/8(金) 28:30（9日 午前4:30）　※時刻は
- 予定です。リーグの発表で変わることがあります\n日本
- 人選手：松木玖生\nしおやフットボール https://football.shi
- oya-soft.com/
-STATUS:TENTATIVE
+SUMMARY:サウサンプトン vs ミルウォール（FAカップ）
+DESCRIPTION:日本時間 1/8(金) 28:30（9日 午前4:30）\n日本人選
+ 手：松木玖生\nしおやフットボール https://football.shioya-so
+ ft.com/
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:dec461288e06
+X-SHIOYA-HASH:e43a2560807d
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1563384@football.shioya-soft.com
