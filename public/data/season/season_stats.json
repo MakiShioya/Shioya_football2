@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T05:53:40.512Z",
+  "updated": "2026-12-27T05:46:00.324Z",
   "players": [
     {
       "name": "常本佳吾",
@@ -63,9 +63,9 @@
       "leagueCode": "PL",
       "goals": 0,
       "assists": 1,
-      "rating": "6.72",
-      "minutes": 1197,
-      "appearances": 19
+      "rating": "6.70",
+      "minutes": 1287,
+      "appearances": 20
     },
     {
       "name": "ハーフナー・ニッキ",
@@ -76,7 +76,7 @@
       "assists": 1,
       "rating": "7.15",
       "minutes": 1048,
-      "appearances": 21
+      "appearances": 22
     },
     {
       "name": "トビアス・ストーム",
@@ -97,8 +97,8 @@
       "goals": 1,
       "assists": 0,
       "rating": "6.54",
-      "minutes": 945,
-      "appearances": 21
+      "minutes": 968,
+      "appearances": 22
     },
     {
       "name": "横田大祐",
@@ -140,9 +140,9 @@
       "leagueCode": "BSA",
       "goals": 0,
       "assists": 1,
-      "rating": "6.95",
-      "minutes": 688,
-      "appearances": 14
+      "rating": "6.88",
+      "minutes": 774,
+      "appearances": 15
     },
     {
       "name": "斉藤光毅",
@@ -151,9 +151,9 @@
       "leagueCode": "ELC",
       "goals": 1,
       "assists": 0,
-      "rating": "6.77",
-      "minutes": 628,
-      "appearances": 20
+      "rating": "6.75",
+      "minutes": 655,
+      "appearances": 21
     },
     {
       "name": "森下龍矢",
@@ -173,9 +173,9 @@
       "leagueCode": "ELC",
       "goals": 1,
       "assists": 2,
-      "rating": "6.63",
-      "minutes": 379,
-      "appearances": 14
+      "rating": "6.60",
+      "minutes": 469,
+      "appearances": 15
     },
     {
       "name": "岩田智輝",
@@ -184,9 +184,9 @@
       "leagueCode": "ELC",
       "goals": 0,
       "assists": 2,
-      "rating": "6.86",
-      "minutes": 1976,
-      "appearances": 24
+      "rating": "6.84",
+      "minutes": 2066,
+      "appearances": 25
     },
     {
       "name": "松木玖生",
@@ -195,9 +195,9 @@
       "leagueCode": "ELC",
       "goals": 5,
       "assists": 1,
-      "rating": "6.83",
-      "minutes": 1624,
-      "appearances": 23
+      "rating": "6.80",
+      "minutes": 1633,
+      "appearances": 24
     },
     {
       "name": "塩貝健人",
@@ -296,7 +296,7 @@
       "assists": 0,
       "rating": "6.66",
       "minutes": 1343,
-      "appearances": 16
+      "appearances": 17
     },
     {
       "name": "坂本一彩",
@@ -306,8 +306,8 @@
       "goals": 3,
       "assists": 4,
       "rating": "6.65",
-      "minutes": 1138,
-      "appearances": 17
+      "minutes": 1223,
+      "appearances": 18
     },
     {
       "name": "齋藤俊輔",
@@ -316,9 +316,9 @@
       "leagueCode": "BSA",
       "goals": 8,
       "assists": 2,
-      "rating": "7.29",
-      "minutes": 1306,
-      "appearances": 17
+      "rating": "7.24",
+      "minutes": 1391,
+      "appearances": 18
     },
     {
       "name": "秋山裕紀",
@@ -505,7 +505,7 @@
       "assists": 0,
       "rating": "6.49",
       "minutes": 479,
-      "appearances": 14
+      "appearances": 15
     },
     {
       "name": "山田新",
@@ -514,9 +514,9 @@
       "leagueCode": "BSA",
       "goals": 0,
       "assists": 0,
-      "rating": "6.37",
-      "minutes": 244,
-      "appearances": 16
+      "rating": "6.36",
+      "minutes": 301,
+      "appearances": 17
     },
     {
       "name": "高橋仁胡",
@@ -713,8 +713,8 @@
       "goals": 1,
       "assists": 0,
       "rating": "6.39",
-      "minutes": 669,
-      "appearances": 18
+      "minutes": 693,
+      "appearances": 19
     },
     {
       "name": "佐藤龍之介",
@@ -833,9 +833,9 @@
       "leagueCode": "PL",
       "goals": 0,
       "assists": 0,
-      "rating": "7.08",
-      "minutes": 1935,
-      "appearances": 24
+      "rating": "7.10",
+      "minutes": 2025,
+      "appearances": 25
     },
     {
       "name": "田中聡",
@@ -868,7 +868,7 @@
       "assists": 1,
       "rating": "6.32",
       "minutes": 226,
-      "appearances": 13
+      "appearances": 14
     },
     {
       "name": "堂安律",
@@ -888,9 +888,9 @@
       "leagueCode": "ELC",
       "goals": 3,
       "assists": 1,
-      "rating": "6.74",
-      "minutes": 672,
-      "appearances": 17
+      "rating": "6.72",
+      "minutes": 685,
+      "appearances": 18
     },
     {
       "name": "町田浩樹",
