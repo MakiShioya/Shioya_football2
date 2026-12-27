@@ -28,21 +28,20 @@ X-SHIOYA-HASH:81911c69323c
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1660741@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
-DTSTART:20270109T130000Z
-DTEND:20270109T150000Z
-SUMMARY:（予定）ストラスブール vs ル・アーヴル（クープ
- ・ドゥ・フランス）
-DESCRIPTION:日本時間 1/9(土) 22:00　※時刻は予定です。リー
- グの発表で変わることがあります\n日本人選手：瀬古歩
- 夢、中村草太、水多海斗\nしおやフットボール https://foo
- tball.shioya-soft.com/
+DTSTAMP:20261227T000432Z
+LAST-MODIFIED:20261227T000432Z
+SEQUENCE:1
+DTSTART:20270109T140000Z
+DTEND:20270109T160000Z
+SUMMARY:ストラスブール vs ル・アーヴル（クープ・ドゥ・
+ フランス）
+DESCRIPTION:日本時間 1/9(土) 23:00\n日本人選手：瀬古歩夢、
+ 中村草太、水多海斗\nしおやフットボール https://football.
+ shioya-soft.com/
 LOCATION:Stade de la Meinau\, Strasbourg
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:e1fbfbb6bf63
+X-SHIOYA-HASH:7bb8b9469172
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1552869@football.shioya-soft.com

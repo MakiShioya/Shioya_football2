@@ -76,21 +76,19 @@ X-SHIOYA-HASH:e8c51a96c4b3
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1654636@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
+DTSTAMP:20261227T000432Z
+LAST-MODIFIED:20261227T000432Z
+SEQUENCE:1
 DTSTART:20270109T174500Z
 DTEND:20270109T194500Z
-SUMMARY:（予定）リーズ vs クリスタル・パレス（FAカップ
- ）
-DESCRIPTION:日本時間 1/9(土) 26:45（10日 午前2:45）　※時刻
- は予定です。リーグの発表で変わることがあります\n日
- 本人選手：田中碧、鎌田大地、冨安健洋\nしおやフット
- ボール https://football.shioya-soft.com/
+SUMMARY:リーズ vs クリスタル・パレス（FAカップ）
+DESCRIPTION:日本時間 1/9(土) 26:45（10日 午前2:45）\n日本人選
+ 手：田中碧、鎌田大地、冨安健洋\nしおやフットボール
+  https://football.shioya-soft.com/
 LOCATION:Elland Road\, Leeds
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:a7ea19a2e6c9
+X-SHIOYA-HASH:27c9d167c64f
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1659626@football.shioya-soft.com
