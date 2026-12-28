@@ -26,21 +26,19 @@ X-SHIOYA-HASH:b8d5cf57b5e7
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1570100@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
+DTSTAMP:20261228T000342Z
+LAST-MODIFIED:20261228T000342Z
+SEQUENCE:1
 DTSTART:20270110T160000Z
 DTEND:20270110T180000Z
-SUMMARY:（予定）サバデル vs バジャドリード（スペイン2
- 部）
-DESCRIPTION:日本時間 1/10(日) 25:00（11日 午前1:00）　※時刻
- は予定です。リーグの発表で変わることがあります\n日
- 本人選手：伊藤涼太郎\nしおやフットボール https://footba
- ll.shioya-soft.com/
+SUMMARY:サバデル vs バジャドリード（スペイン2部）
+DESCRIPTION:日本時間 1/10(日) 25:00（11日 午前1:00）\n日本人
+ 選手：伊藤涼太郎\nしおやフットボール https://football.shi
+ oya-soft.com/
 LOCATION:Estadi de la Nova Creu Alta\, Sabadell
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:c83eee2d885c
+X-SHIOYA-HASH:df80198fee4e
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1570112@football.shioya-soft.com

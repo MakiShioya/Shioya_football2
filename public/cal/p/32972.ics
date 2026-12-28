@@ -28,20 +28,18 @@ X-SHIOYA-HASH:a18cef0e2d4e
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1570092@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
+DTSTAMP:20261228T000342Z
+LAST-MODIFIED:20261228T000342Z
+SEQUENCE:1
 DTSTART:20270110T160000Z
 DTEND:20270110T180000Z
-SUMMARY:（予定）アルメリア vs ラス・パルマス（スペイン
- 2部）
-DESCRIPTION:日本時間 1/10(日) 25:00（11日 午前1:00）　※時刻
- は予定です。リーグの発表で変わることがあります\n日
- 本人選手：宮代大聖\nしおやフットボール https://football.
- shioya-soft.com/
-STATUS:TENTATIVE
+SUMMARY:アルメリア vs ラス・パルマス（スペイン2部）
+DESCRIPTION:日本時間 1/10(日) 25:00（11日 午前1:00）\n日本人
+ 選手：宮代大聖\nしおやフットボール https://football.shioya
+ -soft.com/
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:46e42dcc55b5
+X-SHIOYA-HASH:14896189af6d
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1570110@football.shioya-soft.com

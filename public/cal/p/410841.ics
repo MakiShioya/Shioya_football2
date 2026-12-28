@@ -28,21 +28,19 @@ X-SHIOYA-HASH:cef15370f995
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1570099@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
+DTSTAMP:20261228T000342Z
+LAST-MODIFIED:20261228T000342Z
+SEQUENCE:1
 DTSTART:20270110T160000Z
 DTEND:20270110T180000Z
-SUMMARY:（予定）レアル・ソシエダB vs エルデンセ（スペ
- イン2部）
-DESCRIPTION:日本時間 1/10(日) 25:00（11日 午前1:00）　※時刻
- は予定です。リーグの発表で変わることがあります\n日
- 本人選手：喜多壱也\nしおやフットボール https://football.
- shioya-soft.com/
+SUMMARY:レアル・ソシエダB vs エルデンセ（スペイン2部）
+DESCRIPTION:日本時間 1/10(日) 25:00（11日 午前1:00）\n日本人
+ 選手：喜多壱也\nしおやフットボール https://football.shioya
+ -soft.com/
 LOCATION:Anoeta\, San Sebastian
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:28c468a2bf41
+X-SHIOYA-HASH:286ef62227cf
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1570109@football.shioya-soft.com

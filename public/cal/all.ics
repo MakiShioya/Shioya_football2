@@ -10,100 +10,20 @@ X-WR-TIMEZONE:Asia/Tokyo
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:fixture-1558716@football.shioya-soft.com
-DTSTAMP:20261226T000302Z
-LAST-MODIFIED:20261226T000302Z
-SEQUENCE:1
-DTSTART:20261227T123000Z
-DTEND:20261227T143000Z
-SUMMARY:アンデルレヒト vs シント＝トロイデン（ベルギー
- ）
-DESCRIPTION:日本時間 12/27(日) 21:30\n日本人選手：新川志音
- 、松澤海斗、荒木遼太郎、石渡ネルソン、畑大雅、小
- 久保玲央ブライアン、谷口彰悟、高井幸大\nしおやフッ
- トボール https://football.shioya-soft.com/
-LOCATION:Lotto Park\, Brussels
-STATUS:CONFIRMED
-TRANSP:TRANSPARENT
-X-SHIOYA-HASH:411d3785ab9a
-END:VEVENT
-BEGIN:VEVENT
-UID:fixture-1557528@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
-DTSTART:20261227T140000Z
-DTEND:20261227T160000Z
-SUMMARY:コヴェントリー vs チェルシー（プレミア）
-DESCRIPTION:日本時間 12/27(日) 23:00\n日本人選手：坂元達裕\n
- しおやフットボール https://football.shioya-soft.com/
-LOCATION:Coventry Building Society Arena\, Coventry
-STATUS:CONFIRMED
-TRANSP:TRANSPARENT
-X-SHIOYA-HASH:900dc36c4c3e
-END:VEVENT
-BEGIN:VEVENT
-UID:fixture-1558718@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
-DTSTART:20261227T150000Z
-DTEND:20261227T170000Z
-SUMMARY:ヘンク vs ロンメル（ベルギー）
-DESCRIPTION:日本時間 12/27(日) 24:00（28日 午前0:00）\n日本人
- 選手：伊東純也、横山歩夢\nしおやフットボール https://
- football.shioya-soft.com/
-LOCATION:Cegeka Arena\, Genk
-STATUS:CONFIRMED
-TRANSP:TRANSPARENT
-X-SHIOYA-HASH:ba45417f649c
-END:VEVENT
-BEGIN:VEVENT
-UID:fixture-1558719@football.shioya-soft.com
-DTSTAMP:20261226T000302Z
-LAST-MODIFIED:20261226T000302Z
-SEQUENCE:1
-DTSTART:20261227T173000Z
-DTEND:20261227T193000Z
-SUMMARY:ヘント vs アントワープ（ベルギー）
-DESCRIPTION:日本時間 12/27(日) 26:30（28日 午前2:30）\n日本人
- 選手：野澤大志ブランドン、綱島悠斗、安藤晃希\nしお
- やフットボール https://football.shioya-soft.com/
-LOCATION:Planet Group Arena\, Ghent
-STATUS:CONFIRMED
-TRANSP:TRANSPARENT
-X-SHIOYA-HASH:597f6110a563
-END:VEVENT
-BEGIN:VEVENT
-UID:fixture-1557529@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
-DTSTART:20261227T190000Z
-DTEND:20261227T210000Z
-SUMMARY:クリスタル・パレス vs アーセナル（プレミア）
-DESCRIPTION:日本時間 12/27(日) 28:00（28日 午前4:00）\n日本人
- 選手：鎌田大地、冨安健洋\nしおやフットボール https://
- football.shioya-soft.com/
-LOCATION:Selhurst Park\, London
-STATUS:CONFIRMED
-TRANSP:TRANSPARENT
-X-SHIOYA-HASH:448276a93482
-END:VEVENT
-BEGIN:VEVENT
 UID:fixture-1575585@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
+DTSTAMP:20261228T000342Z
+LAST-MODIFIED:20261228T000342Z
+SEQUENCE:1
 DTSTART:20261228T184500Z
 DTEND:20261228T204500Z
 SUMMARY:ジル・ヴィセンテ vs アロウカ（ポルトガル）
 DESCRIPTION:日本時間 12/28(月) 27:45（29日 午前3:45）\n日本人
  選手：福井太智\nしおやフットボール https://football.shioya
  -soft.com/
+LOCATION:Estadio Cidade de Barcelos\, Barcelos
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:2f107c53d8a4
+X-SHIOYA-HASH:643ee870aa86
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1563370@football.shioya-soft.com
@@ -1299,19 +1219,18 @@ X-SHIOYA-HASH:811538420ba9
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1654630@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
+DTSTAMP:20261228T000342Z
+LAST-MODIFIED:20261228T000342Z
+SEQUENCE:1
 DTSTART:20270110T120000Z
 DTEND:20270110T140000Z
-SUMMARY:（予定）コヴェントリー vs バロー（FAカップ）
-DESCRIPTION:日本時間 1/10(日) 21:00　※時刻は予定です。リ
- ーグの発表で変わることがあります\n日本人選手：坂元
- 達裕\nしおやフットボール https://football.shioya-soft.com/
+SUMMARY:コヴェントリー vs バロー（FAカップ）
+DESCRIPTION:日本時間 1/10(日) 21:00\n日本人選手：坂元達裕\n
+ しおやフットボール https://football.shioya-soft.com/
 LOCATION:Coventry Building Society Arena\, Coventry
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:61cb9a6fe5f7
+X-SHIOYA-HASH:607ed63790da
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1570513@football.shioya-soft.com
@@ -1345,107 +1264,97 @@ X-SHIOYA-HASH:c5bb3cc593c1
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1660730@football.shioya-soft.com
-DTSTAMP:20261227T000432Z
-LAST-MODIFIED:20261227T000432Z
-SEQUENCE:1
+DTSTAMP:20261228T000342Z
+LAST-MODIFIED:20261228T000342Z
+SEQUENCE:2
 DTSTART:20270110T140000Z
 DTEND:20270110T160000Z
-SUMMARY:（予定）Chambly Thelle FC vs モナコ（クープ・ドゥ・
- フランス）
-DESCRIPTION:日本時間 1/10(日) 23:00　※時刻は予定です。リ
- ーグの発表で変わることがあります\n日本人選手：南野
- 拓実\nしおやフットボール https://football.shioya-soft.com/
-STATUS:TENTATIVE
+SUMMARY:Chambly Thelle FC vs モナコ（クープ・ドゥ・フランス
+ ）
+DESCRIPTION:日本時間 1/10(日) 23:00\n日本人選手：南野拓実\n
+ しおやフットボール https://football.shioya-soft.com/
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:132134f52058
+X-SHIOYA-HASH:3a7420191f5b
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1654627@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
+DTSTAMP:20261228T000342Z
+LAST-MODIFIED:20261228T000342Z
+SEQUENCE:1
 DTSTART:20270110T143000Z
 DTEND:20270110T163000Z
-SUMMARY:（予定）ブレントフォード vs ハル・シティ（FAカ
- ップ）
-DESCRIPTION:日本時間 1/10(日) 23:30　※時刻は予定です。リ
- ーグの発表で変わることがあります\n日本人選手：守田
- 英正\nしおやフットボール https://football.shioya-soft.com/
+SUMMARY:ブレントフォード vs ハル・シティ（FAカップ）
+DESCRIPTION:日本時間 1/10(日) 23:30\n日本人選手：守田英正\n
+ しおやフットボール https://football.shioya-soft.com/
 LOCATION:Gtech Community Stadium\, London
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:125ae1784711
+X-SHIOYA-HASH:ab8e97c86818
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1570092@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
+DTSTAMP:20261228T000342Z
+LAST-MODIFIED:20261228T000342Z
+SEQUENCE:1
 DTSTART:20270110T160000Z
 DTEND:20270110T180000Z
-SUMMARY:（予定）アルメリア vs ラス・パルマス（スペイン
- 2部）
-DESCRIPTION:日本時間 1/10(日) 25:00（11日 午前1:00）　※時刻
- は予定です。リーグの発表で変わることがあります\n日
- 本人選手：宮代大聖\nしおやフットボール https://football.
- shioya-soft.com/
-STATUS:TENTATIVE
+SUMMARY:アルメリア vs ラス・パルマス（スペイン2部）
+DESCRIPTION:日本時間 1/10(日) 25:00（11日 午前1:00）\n日本人
+ 選手：宮代大聖\nしおやフットボール https://football.shioya
+ -soft.com/
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:46e42dcc55b5
+X-SHIOYA-HASH:14896189af6d
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1570099@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
+DTSTAMP:20261228T000342Z
+LAST-MODIFIED:20261228T000342Z
+SEQUENCE:1
 DTSTART:20270110T160000Z
 DTEND:20270110T180000Z
-SUMMARY:（予定）レアル・ソシエダB vs エルデンセ（スペ
- イン2部）
-DESCRIPTION:日本時間 1/10(日) 25:00（11日 午前1:00）　※時刻
- は予定です。リーグの発表で変わることがあります\n日
- 本人選手：喜多壱也\nしおやフットボール https://football.
- shioya-soft.com/
+SUMMARY:レアル・ソシエダB vs エルデンセ（スペイン2部）
+DESCRIPTION:日本時間 1/10(日) 25:00（11日 午前1:00）\n日本人
+ 選手：喜多壱也\nしおやフットボール https://football.shioya
+ -soft.com/
 LOCATION:Anoeta\, San Sebastian
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:28c468a2bf41
+X-SHIOYA-HASH:286ef62227cf
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1570100@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
+DTSTAMP:20261228T000342Z
+LAST-MODIFIED:20261228T000342Z
+SEQUENCE:1
 DTSTART:20270110T160000Z
 DTEND:20270110T180000Z
-SUMMARY:（予定）サバデル vs バジャドリード（スペイン2
- 部）
-DESCRIPTION:日本時間 1/10(日) 25:00（11日 午前1:00）　※時刻
- は予定です。リーグの発表で変わることがあります\n日
- 本人選手：伊藤涼太郎\nしおやフットボール https://footba
- ll.shioya-soft.com/
+SUMMARY:サバデル vs バジャドリード（スペイン2部）
+DESCRIPTION:日本時間 1/10(日) 25:00（11日 午前1:00）\n日本人
+ 選手：伊藤涼太郎\nしおやフットボール https://football.shi
+ oya-soft.com/
 LOCATION:Estadi de la Nova Creu Alta\, Sabadell
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:c83eee2d885c
+X-SHIOYA-HASH:df80198fee4e
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1597872@football.shioya-soft.com
-DTSTAMP:20261223T141357Z
-LAST-MODIFIED:20261223T141357Z
-SEQUENCE:0
+DTSTAMP:20261228T000342Z
+LAST-MODIFIED:20261228T000342Z
+SEQUENCE:1
 DTSTART:20270110T160000Z
 DTEND:20270110T180000Z
-SUMMARY:（予定）オリヴェイレンセ vs コヴィリャン（ポル
- トガル3部）
-DESCRIPTION:日本時間 1/10(日) 25:00（11日 午前1:00）　※時刻
- は予定です。リーグの発表で変わることがあります\n日
- 本人選手：永田滉太朗\nしおやフットボール https://footba
- ll.shioya-soft.com/
+SUMMARY:オリヴェイレンセ vs コヴィリャン（ポルトガル3
+ 部）
+DESCRIPTION:日本時間 1/10(日) 25:00（11日 午前1:00）\n日本人
+ 選手：永田滉太朗\nしおやフットボール https://football.shi
+ oya-soft.com/
 LOCATION:Estadio Carlos Osorio\, Oliveira de Azemeis
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:5e07e5748888
+X-SHIOYA-HASH:074a56c58381
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1575592@football.shioya-soft.com

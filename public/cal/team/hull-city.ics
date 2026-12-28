@@ -59,20 +59,18 @@ X-SHIOYA-HASH:268a7c3fd31d
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1654627@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
+DTSTAMP:20261228T000342Z
+LAST-MODIFIED:20261228T000342Z
+SEQUENCE:1
 DTSTART:20270110T143000Z
 DTEND:20270110T163000Z
-SUMMARY:（予定）ブレントフォード vs ハル・シティ（FAカ
- ップ）
-DESCRIPTION:日本時間 1/10(日) 23:30　※時刻は予定です。リ
- ーグの発表で変わることがあります\n日本人選手：守田
- 英正\nしおやフットボール https://football.shioya-soft.com/
+SUMMARY:ブレントフォード vs ハル・シティ（FAカップ）
+DESCRIPTION:日本時間 1/10(日) 23:30\n日本人選手：守田英正\n
+ しおやフットボール https://football.shioya-soft.com/
 LOCATION:Gtech Community Stadium\, London
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:125ae1784711
+X-SHIOYA-HASH:ab8e97c86818
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1557572@football.shioya-soft.com

@@ -28,21 +28,20 @@ X-SHIOYA-HASH:39d46ffdefcd
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1597872@football.shioya-soft.com
-DTSTAMP:20261223T141357Z
-LAST-MODIFIED:20261223T141357Z
-SEQUENCE:0
+DTSTAMP:20261228T000342Z
+LAST-MODIFIED:20261228T000342Z
+SEQUENCE:1
 DTSTART:20270110T160000Z
 DTEND:20270110T180000Z
-SUMMARY:（予定）オリヴェイレンセ vs コヴィリャン（ポル
- トガル3部）
-DESCRIPTION:日本時間 1/10(日) 25:00（11日 午前1:00）　※時刻
- は予定です。リーグの発表で変わることがあります\n日
- 本人選手：永田滉太朗\nしおやフットボール https://footba
- ll.shioya-soft.com/
+SUMMARY:オリヴェイレンセ vs コヴィリャン（ポルトガル3
+ 部）
+DESCRIPTION:日本時間 1/10(日) 25:00（11日 午前1:00）\n日本人
+ 選手：永田滉太朗\nしおやフットボール https://football.shi
+ oya-soft.com/
 LOCATION:Estadio Carlos Osorio\, Oliveira de Azemeis
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:5e07e5748888
+X-SHIOYA-HASH:074a56c58381
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1597883@football.shioya-soft.com
