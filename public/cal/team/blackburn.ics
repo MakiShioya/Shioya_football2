@@ -43,21 +43,19 @@ X-SHIOYA-HASH:e5082638a31c
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1654623@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
+DTSTAMP:20261229T000321Z
+LAST-MODIFIED:20261229T000321Z
+SEQUENCE:1
 DTSTART:20270111T193000Z
 DTEND:20270111T213000Z
-SUMMARY:（予定）ブラックバーン vs ニューカッスル（FAカ
- ップ）
-DESCRIPTION:日本時間 1/11(月) 28:30（12日 午前4:30）　※時刻
- は予定です。リーグの発表で変わることがあります\n日
- 本人選手：大橋祐紀、森下龍矢\nしおやフットボール ht
- tps://football.shioya-soft.com/
+SUMMARY:ブラックバーン vs ニューカッスル（FAカップ）
+DESCRIPTION:日本時間 1/11(月) 28:30（12日 午前4:30）\n日本人
+ 選手：大橋祐紀、森下龍矢\nしおやフットボール https://
+ football.shioya-soft.com/
 LOCATION:Ewood Park\, Blackburn
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:373f23090bc2
+X-SHIOYA-HASH:fba710af3d98
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1563383@football.shioya-soft.com
