@@ -268,6 +268,36 @@
         }
       ],
       "source": "DAZN 公式の今週の無料配信予定（2026-12-26 確認、塩谷さん了解）"
+    },
+    {
+      "date": "2027-01-02",
+      "teams": [
+        "Cagliari",
+        "Genoa"
+      ],
+      "services": [
+        {
+          "name": "DAZN Freemium",
+          "type": "無料",
+          "note": "無料の会員登録で視聴"
+        }
+      ],
+      "source": "DAZN 公式の今週の無料配信予定（2026-12-31 確認、塩谷さん了解）"
+    },
+    {
+      "date": "2027-01-03",
+      "teams": [
+        "Le Mans",
+        "Lyon"
+      ],
+      "services": [
+        {
+          "name": "DAZN Freemium",
+          "type": "無料",
+          "note": "無料の会員登録で視聴"
+        }
+      ],
+      "source": "DAZN 公式の今週の無料配信予定（2026-12-31 確認、塩谷さん了解）"
     }
   ],
   "officialLinks": {
