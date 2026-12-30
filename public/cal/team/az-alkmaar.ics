@@ -27,20 +27,19 @@ X-SHIOYA-HASH:33bd29b5712b
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1659128@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
+DTSTAMP:20261230T000402Z
+LAST-MODIFIED:20261230T000402Z
+SEQUENCE:1
 DTSTART:20270112T200000Z
 DTEND:20270112T220000Z
-SUMMARY:（予定）AZ vs ユトレヒト（KNVBカップ）
-DESCRIPTION:日本時間 1/12(火) 29:00（13日 午前5:00）　※時刻
- は予定です。リーグの発表で変わることがあります\n日
- 本人選手：毎熊晟矢、市原吏音\nしおやフットボール ht
- tps://football.shioya-soft.com/
+SUMMARY:AZ vs ユトレヒト（KNVBカップ）
+DESCRIPTION:日本時間 1/12(火) 29:00（13日 午前5:00）\n日本人
+ 選手：毎熊晟矢、市原吏音\nしおやフットボール https://
+ football.shioya-soft.com/
 LOCATION:AFAS Stadion\, Alkmaar
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:05a841edad61
+X-SHIOYA-HASH:4f2790f31e4d
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1552283@football.shioya-soft.com

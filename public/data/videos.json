@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28",
+ "updated": "2026-12-30",
  "channels": [
   {
    "id": "UCoFLB_Gw_AoxUuuzKjXrc_Q",
@@ -15,6 +15,17 @@
   }
  ],
  "videos": [
+  {
+   "id": "nFUjGCxl1F8",
+   "title": "【🇯🇵田中碧が先発出場｜ハル v リーズ｜ショートハイライト】プレミアリーグ2026/27 第18節",
+   "channel": "U-NEXT フットボール",
+   "channelId": "UCMjvvElkdLRTgcTKklAUkSw",
+   "published": "2026-12-29T23:09:58+00:00",
+   "players": [
+    "田中碧"
+   ],
+   "thumb": "https://i.ytimg.com/vi/nFUjGCxl1F8/hqdefault.jpg"
+  },
   {
    "id": "ibMRQauUK7Y",
    "title": "【野澤大志ブランドン、綱島悠斗が先発出場｜ヘント×アントワープ｜ハイライト】ベルギーリーグ第16節｜2026-27シーズン",
