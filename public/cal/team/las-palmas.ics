@@ -329,21 +329,21 @@ X-SHIOYA-HASH:d8bc0cc832cc
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1570284@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
+DTSTAMP:20261230T142212Z
+LAST-MODIFIED:20261230T142212Z
+SEQUENCE:1
 DTSTART:20270509T150000Z
 DTEND:20270509T170000Z
 SUMMARY:（予定）エルデンセ vs ラス・パルマス（スペイン
  2部）
 DESCRIPTION:日本時間 5/9(日) 24:00（10日 午前0:00）　※時刻
  は予定です。リーグの発表で変わることがあります\n日
- 本人選手：宮代大聖\nしおやフットボール https://football.
- shioya-soft.com/
+ 本人選手：佐藤龍之介、宮代大聖\nしおやフットボール
+  https://football.shioya-soft.com/
 LOCATION:Estadio Nuevo Pepico Amat\, Elda
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:b43ed14ad153
+X-SHIOYA-HASH:3f8c935f124b
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1570296@football.shioya-soft.com

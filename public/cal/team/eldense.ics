@@ -3,384 +3,389 @@ VERSION:2.0
 PRODID:-//Shioya Soft//Shioya Football//JA
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
-X-WR-CALNAME:バレンシアの試合日程
-X-WR-CALDESC:バレンシアのこれからの試合（しおやフット
+X-WR-CALNAME:エルデンセの試合日程
+X-WR-CALDESC:エルデンセのこれからの試合（しおやフット
  ボール）。時刻が変わると自動で直ります。
 X-WR-TIMEZONE:Asia/Tokyo
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:fixture-1570506@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
+UID:fixture-1570083@football.shioya-soft.com
+DTSTAMP:20261230T142212Z
+LAST-MODIFIED:20261230T142212Z
 SEQUENCE:0
-DTSTART:20270102T151500Z
-DTEND:20270102T171500Z
-SUMMARY:レバンテ vs バレンシア（ラ・リーガ）
-DESCRIPTION:日本時間 1/2(土) 24:15（3日 午前0:15）\n日本人選
+DTSTART:20270104T200000Z
+DTEND:20270104T220000Z
+SUMMARY:エルデンセ vs セウタ（スペイン2部）
+DESCRIPTION:日本時間 1/4(月) 29:00（5日 午前5:00）\n日本人選
  手：佐藤龍之介\nしおやフットボール https://football.shioya
  -soft.com/
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:284d81740f7e
+X-SHIOYA-HASH:a01b5caa1d21
 END:VEVENT
 BEGIN:VEVENT
-UID:fixture-1659891@football.shioya-soft.com
-DTSTAMP:20261225T000309Z
-LAST-MODIFIED:20261225T000309Z
-SEQUENCE:2
-DTSTART:20270107T200000Z
-DTEND:20270107T220000Z
-SUMMARY:バレンシア vs アラベス（コパ・デル・レイ）
-DESCRIPTION:日本時間 1/7(木) 29:00（8日 午前5:00）\n日本人選
- 手：佐藤龍之介\nしおやフットボール https://football.shioya
- -soft.com/
-LOCATION:Estadio de Mestalla\, Valencia
+UID:fixture-1570099@football.shioya-soft.com
+DTSTAMP:20261230T142212Z
+LAST-MODIFIED:20261230T142212Z
+SEQUENCE:3
+DTSTART:20270111T193000Z
+DTEND:20270111T213000Z
+SUMMARY:レアル・ソシエダB vs エルデンセ（スペイン2部）
+DESCRIPTION:日本時間 1/11(月) 28:30（12日 午前4:30）\n日本人
+ 選手：喜多壱也、佐藤龍之介\nしおやフットボール https
+ ://football.shioya-soft.com/
+LOCATION:Estadio Zubieta\, San Sebastian
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:e18a66f14b3b
+X-SHIOYA-HASH:e1500443288b
 END:VEVENT
 BEGIN:VEVENT
-UID:fixture-1570522@football.shioya-soft.com
-DTSTAMP:20261229T000321Z
-LAST-MODIFIED:20261229T000321Z
-SEQUENCE:1
-DTSTART:20270110T151500Z
-DTEND:20270110T171500Z
-SUMMARY:バレンシア vs マラガ（ラ・リーガ）
-DESCRIPTION:日本時間 1/10(日) 24:15（11日 午前0:15）\n日本人
- 選手：佐藤龍之介\nしおやフットボール https://football.shi
- oya-soft.com/
-LOCATION:Estadio de Mestalla\, Valencia
-STATUS:CONFIRMED
-TRANSP:TRANSPARENT
-X-SHIOYA-HASH:5c18c24800c7
-END:VEVENT
-BEGIN:VEVENT
-UID:fixture-1570526@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
+UID:fixture-1570108@football.shioya-soft.com
+DTSTAMP:20261230T142212Z
+LAST-MODIFIED:20261230T142212Z
 SEQUENCE:0
 DTSTART:20270117T160000Z
 DTEND:20270117T180000Z
-SUMMARY:（予定）セルタ vs バレンシア（ラ・リーガ）
+SUMMARY:（予定）エルデンセ vs アルバセテ（スペイン2部
+ ）
 DESCRIPTION:日本時間 1/17(日) 25:00（18日 午前1:00）　※時刻
  は予定です。リーグの発表で変わることがあります\n日
  本人選手：佐藤龍之介\nしおやフットボール https://footba
  ll.shioya-soft.com/
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:29196ab4d9bd
+X-SHIOYA-HASH:3d7229bf6ad9
 END:VEVENT
 BEGIN:VEVENT
-UID:fixture-1570542@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
+UID:fixture-1570115@football.shioya-soft.com
+DTSTAMP:20261230T142212Z
+LAST-MODIFIED:20261230T142212Z
 SEQUENCE:0
 DTSTART:20270124T160000Z
 DTEND:20270124T180000Z
-SUMMARY:（予定）バレンシア vs セビージャ（ラ・リーガ）
+SUMMARY:（予定）カディス vs エルデンセ（スペイン2部）
 DESCRIPTION:日本時間 1/24(日) 25:00（25日 午前1:00）　※時刻
  は予定です。リーグの発表で変わることがあります\n日
  本人選手：佐藤龍之介\nしおやフットボール https://footba
  ll.shioya-soft.com/
-LOCATION:Estadio de Mestalla\, Valencia
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:194d94d34c7f
+X-SHIOYA-HASH:3466c3e66877
 END:VEVENT
 BEGIN:VEVENT
-UID:fixture-1570544@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
+UID:fixture-1570129@football.shioya-soft.com
+DTSTAMP:20261230T142212Z
+LAST-MODIFIED:20261230T142212Z
 SEQUENCE:0
 DTSTART:20270131T160000Z
 DTEND:20270131T180000Z
-SUMMARY:（予定）バルセロナ vs バレンシア（ラ・リーガ）
+SUMMARY:（予定）エルデンセ vs カステジョン（スペイン2
+ 部）
 DESCRIPTION:日本時間 1/31(日) 25:00（1日 午前1:00）　※時刻
  は予定です。リーグの発表で変わることがあります\n日
  本人選手：佐藤龍之介\nしおやフットボール https://footba
  ll.shioya-soft.com/
-LOCATION:Camp Nou\, Barcelona
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:6587e5fe989d
+X-SHIOYA-HASH:78a1d2c2092c
 END:VEVENT
 BEGIN:VEVENT
-UID:fixture-1570562@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
+UID:fixture-1570142@football.shioya-soft.com
+DTSTAMP:20261230T142212Z
+LAST-MODIFIED:20261230T142212Z
 SEQUENCE:0
 DTSTART:20270207T160000Z
 DTEND:20270207T180000Z
-SUMMARY:（予定）バレンシア vs ラシン・サンタンデール（
- ラ・リーガ）
+SUMMARY:（予定）マジョルカ vs エルデンセ（スペイン2部
+ ）
 DESCRIPTION:日本時間 2/7(日) 25:00（8日 午前1:00）　※時刻は
  予定です。リーグの発表で変わることがあります\n日本
  人選手：佐藤龍之介\nしおやフットボール https://football.
  shioya-soft.com/
-LOCATION:Estadio de Mestalla\, Valencia
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:fc39ba9426ed
+X-SHIOYA-HASH:f638842d508b
 END:VEVENT
 BEGIN:VEVENT
-UID:fixture-1570571@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
+UID:fixture-1570151@football.shioya-soft.com
+DTSTAMP:20261230T142212Z
+LAST-MODIFIED:20261230T142212Z
 SEQUENCE:0
 DTSTART:20270214T160000Z
 DTEND:20270214T180000Z
-SUMMARY:（予定）バレンシア vs アラベス（ラ・リーガ）
+SUMMARY:（予定）エルデンセ vs テネリフェ（スペイン2部
+ ）
 DESCRIPTION:日本時間 2/14(日) 25:00（15日 午前1:00）　※時刻
  は予定です。リーグの発表で変わることがあります\n日
  本人選手：佐藤龍之介\nしおやフットボール https://footba
  ll.shioya-soft.com/
-LOCATION:Estadio de Mestalla\, Valencia
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:ea0e692367b6
+X-SHIOYA-HASH:adc1cd5c6bd3
 END:VEVENT
 BEGIN:VEVENT
-UID:fixture-1570582@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
+UID:fixture-1570166@football.shioya-soft.com
+DTSTAMP:20261230T142212Z
+LAST-MODIFIED:20261230T142212Z
 SEQUENCE:0
 DTSTART:20270221T160000Z
 DTEND:20270221T180000Z
-SUMMARY:（予定）ビジャレアル vs バレンシア（ラ・リーガ
- ）
+SUMMARY:（予定）サバデル vs エルデンセ（スペイン2部）
 DESCRIPTION:日本時間 2/21(日) 25:00（22日 午前1:00）　※時刻
  は予定です。リーグの発表で変わることがあります\n日
  本人選手：佐藤龍之介\nしおやフットボール https://footba
  ll.shioya-soft.com/
-LOCATION:Estadio de la Ceramica\, Villarreal
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:39e08c98c737
+X-SHIOYA-HASH:0919d977170c
 END:VEVENT
 BEGIN:VEVENT
-UID:fixture-1570591@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
+UID:fixture-1570172@football.shioya-soft.com
+DTSTAMP:20261230T142212Z
+LAST-MODIFIED:20261230T142212Z
 SEQUENCE:0
 DTSTART:20270228T160000Z
 DTEND:20270228T180000Z
-SUMMARY:（予定）レアル・マドリード vs バレンシア（ラ・
- リーガ）
+SUMMARY:（予定）エルデンセ vs セルタB（スペイン2部）
 DESCRIPTION:日本時間 2/28(日) 25:00（1日 午前1:00）　※時刻
  は予定です。リーグの発表で変わることがあります\n日
  本人選手：佐藤龍之介\nしおやフットボール https://footba
  ll.shioya-soft.com/
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:bdc709cc9217
+X-SHIOYA-HASH:890646b7546b
 END:VEVENT
 BEGIN:VEVENT
-UID:fixture-1570601@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
+UID:fixture-1570184@football.shioya-soft.com
+DTSTAMP:20261230T142212Z
+LAST-MODIFIED:20261230T142212Z
 SEQUENCE:0
 DTSTART:20270307T160000Z
 DTEND:20270307T180000Z
-SUMMARY:（予定）バレンシア vs レバンテ（ラ・リーガ）
+SUMMARY:（予定）エイバル vs エルデンセ（スペイン2部）
 DESCRIPTION:日本時間 3/7(日) 25:00（8日 午前1:00）　※時刻は
  予定です。リーグの発表で変わることがあります\n日本
  人選手：佐藤龍之介\nしおやフットボール https://football.
  shioya-soft.com/
-LOCATION:Estadio de Mestalla\, Valencia
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:008d8f8af91c
+X-SHIOYA-HASH:f821989017e6
 END:VEVENT
 BEGIN:VEVENT
-UID:fixture-1570604@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
+UID:fixture-1570194@football.shioya-soft.com
+DTSTAMP:20261230T142212Z
+LAST-MODIFIED:20261230T142212Z
 SEQUENCE:0
 DTSTART:20270314T160000Z
 DTEND:20270314T180000Z
-SUMMARY:（予定）ビルバオ vs バレンシア（ラ・リーガ）
+SUMMARY:（予定）エルデンセ vs スポルティング・ヒホン（
+ スペイン2部）
 DESCRIPTION:日本時間 3/14(日) 25:00（15日 午前1:00）　※時刻
  は予定です。リーグの発表で変わることがあります\n日
  本人選手：佐藤龍之介\nしおやフットボール https://footba
  ll.shioya-soft.com/
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:22c78a3daa65
+X-SHIOYA-HASH:ce25c4f8d8af
 END:VEVENT
 BEGIN:VEVENT
-UID:fixture-1570621@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
+UID:fixture-1570204@football.shioya-soft.com
+DTSTAMP:20261230T142212Z
+LAST-MODIFIED:20261230T142212Z
 SEQUENCE:0
 DTSTART:20270321T160000Z
 DTEND:20270321T180000Z
-SUMMARY:（予定）バレンシア vs デポルティーボ（ラ・リー
- ガ）
+SUMMARY:（予定）コルドバ vs エルデンセ（スペイン2部）
 DESCRIPTION:日本時間 3/21(日) 25:00（22日 午前1:00）　※時刻
  は予定です。リーグの発表で変わることがあります\n日
  本人選手：佐藤龍之介\nしおやフットボール https://footba
  ll.shioya-soft.com/
-LOCATION:Estadio de Mestalla\, Valencia
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:4e28e53badc3
+X-SHIOYA-HASH:08f16b6e7371
 END:VEVENT
 BEGIN:VEVENT
-UID:fixture-1570632@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
+UID:fixture-1570217@football.shioya-soft.com
+DTSTAMP:20261230T142212Z
+LAST-MODIFIED:20261230T142212Z
+SEQUENCE:0
+DTSTART:20270328T150000Z
+DTEND:20270328T170000Z
+SUMMARY:（予定）エルデンセ vs レガネス（スペイン2部）
+DESCRIPTION:日本時間 3/28(日) 24:00（29日 午前0:00）　※時刻
+ は予定です。リーグの発表で変わることがあります\n日
+ 本人選手：佐藤龍之介\nしおやフットボール https://footba
+ ll.shioya-soft.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:9e19078a98cf
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1570223@football.shioya-soft.com
+DTSTAMP:20261230T142212Z
+LAST-MODIFIED:20261230T142212Z
 SEQUENCE:0
 DTSTART:20270404T150000Z
 DTEND:20270404T170000Z
-SUMMARY:（予定）レアル・ソシエダ vs バレンシア（ラ・リ
- ーガ）
+SUMMARY:（予定）アンドラ vs エルデンセ（スペイン2部）
 DESCRIPTION:日本時間 4/4(日) 24:00（5日 午前0:00）　※時刻は
  予定です。リーグの発表で変わることがあります\n日本
- 人選手：久保建英、佐藤龍之介\nしおやフットボール ht
- tps://football.shioya-soft.com/
-LOCATION:Anoeta\, San Sebastian
+ 人選手：佐藤龍之介\nしおやフットボール https://football.
+ shioya-soft.com/
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:7c454caac05a
+X-SHIOYA-HASH:6792ea8c8813
 END:VEVENT
 BEGIN:VEVENT
-UID:fixture-1570641@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
+UID:fixture-1570243@football.shioya-soft.com
+DTSTAMP:20261230T142212Z
+LAST-MODIFIED:20261230T142212Z
 SEQUENCE:0
 DTSTART:20270411T150000Z
 DTEND:20270411T170000Z
-SUMMARY:（予定）バレンシア vs ヘタフェ（ラ・リーガ）
+SUMMARY:（予定）オビエド vs エルデンセ（スペイン2部）
 DESCRIPTION:日本時間 4/11(日) 24:00（12日 午前0:00）　※時刻
  は予定です。リーグの発表で変わることがあります\n日
  本人選手：佐藤龍之介\nしおやフットボール https://footba
  ll.shioya-soft.com/
-LOCATION:Estadio de Mestalla\, Valencia
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:fbc98c0fa9b3
+X-SHIOYA-HASH:0e2b49ddba3b
 END:VEVENT
 BEGIN:VEVENT
-UID:fixture-1570651@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
+UID:fixture-1570249@football.shioya-soft.com
+DTSTAMP:20261230T142212Z
+LAST-MODIFIED:20261230T142212Z
 SEQUENCE:0
 DTSTART:20270418T150000Z
 DTEND:20270418T170000Z
-SUMMARY:（予定）マラガ vs バレンシア（ラ・リーガ）
+SUMMARY:（予定）エルデンセ vs ブルゴス（スペイン2部）
 DESCRIPTION:日本時間 4/18(日) 24:00（19日 午前0:00）　※時刻
  は予定です。リーグの発表で変わることがあります\n日
  本人選手：佐藤龍之介\nしおやフットボール https://footba
  ll.shioya-soft.com/
-LOCATION:Estadio La Rosaleda
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:166c84fe84c0
+X-SHIOYA-HASH:96014d3a8e54
 END:VEVENT
 BEGIN:VEVENT
-UID:fixture-1570661@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
+UID:fixture-1570261@football.shioya-soft.com
+DTSTAMP:20261230T142212Z
+LAST-MODIFIED:20261230T142212Z
 SEQUENCE:0
-DTSTART:20270421T150000Z
-DTEND:20270421T170000Z
-SUMMARY:（予定）バレンシア vs ラージョ（ラ・リーガ）
-DESCRIPTION:日本時間 4/21(水) 24:00（22日 午前0:00）　※時刻
+DTSTART:20270425T150000Z
+DTEND:20270425T170000Z
+SUMMARY:（予定）セウタ vs エルデンセ（スペイン2部）
+DESCRIPTION:日本時間 4/25(日) 24:00（26日 午前0:00）　※時刻
  は予定です。リーグの発表で変わることがあります\n日
  本人選手：佐藤龍之介\nしおやフットボール https://footba
  ll.shioya-soft.com/
-LOCATION:Estadio de Mestalla\, Valencia
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:830ecde7fcf8
+X-SHIOYA-HASH:b5c9aa753f05
 END:VEVENT
 BEGIN:VEVENT
-UID:fixture-1570665@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
+UID:fixture-1570271@football.shioya-soft.com
+DTSTAMP:20261230T142212Z
+LAST-MODIFIED:20261230T142212Z
 SEQUENCE:0
 DTSTART:20270502T150000Z
 DTEND:20270502T170000Z
-SUMMARY:（予定）ベティス vs バレンシア（ラ・リーガ）
+SUMMARY:（予定）エルデンセ vs アルメリア（スペイン2部
+ ）
 DESCRIPTION:日本時間 5/2(日) 24:00（3日 午前0:00）　※時刻は
  予定です。リーグの発表で変わることがあります\n日本
  人選手：佐藤龍之介\nしおやフットボール https://football.
  shioya-soft.com/
-LOCATION:Estadio de La Cartuja\, Sevilla
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:f122a08f9d8c
+X-SHIOYA-HASH:61a98b5570b1
 END:VEVENT
 BEGIN:VEVENT
-UID:fixture-1570681@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
+UID:fixture-1570284@football.shioya-soft.com
+DTSTAMP:20261230T142212Z
+LAST-MODIFIED:20261230T142212Z
+SEQUENCE:1
 DTSTART:20270509T150000Z
 DTEND:20270509T170000Z
-SUMMARY:（予定）バレンシア vs アトレティコ（ラ・リーガ
- ）
+SUMMARY:（予定）エルデンセ vs ラス・パルマス（スペイン
+ 2部）
 DESCRIPTION:日本時間 5/9(日) 24:00（10日 午前0:00）　※時刻
  は予定です。リーグの発表で変わることがあります\n日
- 本人選手：佐藤龍之介\nしおやフットボール https://footba
- ll.shioya-soft.com/
-LOCATION:Estadio de Mestalla\, Valencia
+ 本人選手：佐藤龍之介、宮代大聖\nしおやフットボール
+  https://football.shioya-soft.com/
+LOCATION:Estadio Nuevo Pepico Amat\, Elda
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:3e8d036abb2d
+X-SHIOYA-HASH:3f8c935f124b
 END:VEVENT
 BEGIN:VEVENT
-UID:fixture-1570686@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
+UID:fixture-1570295@football.shioya-soft.com
+DTSTAMP:20261230T142212Z
+LAST-MODIFIED:20261230T142212Z
 SEQUENCE:0
 DTSTART:20270516T150000Z
 DTEND:20270516T170000Z
-SUMMARY:（予定）エスパニョール vs バレンシア（ラ・リー
- ガ）
+SUMMARY:（予定）ジローナ vs エルデンセ（スペイン2部）
 DESCRIPTION:日本時間 5/16(日) 24:00（17日 午前0:00）　※時刻
  は予定です。リーグの発表で変わることがあります\n日
  本人選手：佐藤龍之介\nしおやフットボール https://footba
  ll.shioya-soft.com/
-LOCATION:RCDE Stadium\, Cornella de Llobregat
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:bb7053f09a50
+X-SHIOYA-HASH:6a9d8545cc1e
 END:VEVENT
 BEGIN:VEVENT
-UID:fixture-1570701@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
+UID:fixture-1570305@football.shioya-soft.com
+DTSTAMP:20261230T142212Z
+LAST-MODIFIED:20261230T142212Z
+SEQUENCE:1
 DTSTART:20270523T150000Z
 DTEND:20270523T170000Z
-SUMMARY:（予定）バレンシア vs エルチェ（ラ・リーガ）
+SUMMARY:（予定）エルデンセ vs レアル・ソシエダB（スペ
+ イン2部）
 DESCRIPTION:日本時間 5/23(日) 24:00（24日 午前0:00）　※時刻
  は予定です。リーグの発表で変わることがあります\n日
- 本人選手：佐藤龍之介\nしおやフットボール https://footba
- ll.shioya-soft.com/
-LOCATION:Estadio de Mestalla\, Valencia
+ 本人選手：佐藤龍之介、喜多壱也\nしおやフットボール
+  https://football.shioya-soft.com/
+LOCATION:Estadio Nuevo Pepico Amat\, Elda
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:068eac2dcebb
+X-SHIOYA-HASH:893146b4a812
 END:VEVENT
 BEGIN:VEVENT
-UID:fixture-1570710@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
+UID:fixture-1570316@football.shioya-soft.com
+DTSTAMP:20261230T142212Z
+LAST-MODIFIED:20261230T142212Z
+SEQUENCE:1
 DTSTART:20270530T150000Z
 DTEND:20270530T170000Z
-SUMMARY:（予定）オサスナ vs バレンシア（ラ・リーガ）
+SUMMARY:（予定）エルデンセ vs バジャドリード（スペイン
+ 2部）
 DESCRIPTION:日本時間 5/30(日) 24:00（31日 午前0:00）　※時刻
  は予定です。リーグの発表で変わることがあります\n日
- 本人選手：佐藤龍之介\nしおやフットボール https://footba
- ll.shioya-soft.com/
-LOCATION:Estadio El Sadar\, Pamplona
+ 本人選手：佐藤龍之介、伊藤涼太郎\nしおやフットボー
+ ル https://football.shioya-soft.com/
+LOCATION:Estadio Nuevo Pepico Amat\, Elda
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:9e2860d32235
+X-SHIOYA-HASH:2809c3b2bdf2
+END:VEVENT
+BEGIN:VEVENT
+UID:fixture-1570327@football.shioya-soft.com
+DTSTAMP:20261230T142212Z
+LAST-MODIFIED:20261230T142212Z
+SEQUENCE:0
+DTSTART:20270606T150000Z
+DTEND:20270606T170000Z
+SUMMARY:（予定）グラナダ vs エルデンセ（スペイン2部）
+DESCRIPTION:日本時間 6/6(日) 24:00（7日 午前0:00）　※時刻は
+ 予定です。リーグの発表で変わることがあります\n日本
+ 人選手：佐藤龍之介\nしおやフットボール https://football.
+ shioya-soft.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+X-SHIOYA-HASH:02438ceb1601
 END:VEVENT
 END:VCALENDAR

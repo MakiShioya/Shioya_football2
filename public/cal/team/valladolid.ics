@@ -371,21 +371,21 @@ X-SHIOYA-HASH:5abc95e19d0f
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1570316@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
+DTSTAMP:20261230T142212Z
+LAST-MODIFIED:20261230T142212Z
+SEQUENCE:1
 DTSTART:20270530T150000Z
 DTEND:20270530T170000Z
 SUMMARY:（予定）エルデンセ vs バジャドリード（スペイン
  2部）
 DESCRIPTION:日本時間 5/30(日) 24:00（31日 午前0:00）　※時刻
  は予定です。リーグの発表で変わることがあります\n日
- 本人選手：伊藤涼太郎\nしおやフットボール https://footba
- ll.shioya-soft.com/
+ 本人選手：佐藤龍之介、伊藤涼太郎\nしおやフットボー
+ ル https://football.shioya-soft.com/
 LOCATION:Estadio Nuevo Pepico Amat\, Elda
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:1b8fe6537458
+X-SHIOYA-HASH:2809c3b2bdf2
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1570332@football.shioya-soft.com

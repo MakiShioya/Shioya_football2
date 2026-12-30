@@ -274,7 +274,8 @@ function lastSeasonOf(p) {
         const me = Object.values(ids).find(v => v.id === p.id);
         const sq = me && JSON.parse(fs.readFileSync(path.join(__dirname, 'data_raw', 'squads', `${me.teamId}.json`), 'utf8')).response[0];
         const x = sq && sq.players.find(y => y.id === p.id);
-        if (x) { number = x.number || null; nowPos = POSITION_JP[x.position] || null; }
+        // 移籍した直後（登録一覧が前のクラブのまま）は、前のクラブの背番号を出さない（2026-12-30〜）
+        if (x) { number = me.team === p.team ? x.number || null : null; nowPos = POSITION_JP[x.position] || null; }
     } catch (e) { /* 一覧が無ければ出さない */ }
     return { profileOnly, rows, club, roman: [r.player.firstname, r.player.lastname].filter(Boolean).join(' '), first: r.player.firstname || '', family: r.player.lastname || '', birth: r.player.birth && r.player.birth.date, height: parseInt(r.player.height, 10) || null, weight: parseInt(r.player.weight, 10) || null,
         number, position: nowPos || (pos ? POSITION_JP[pos[0]] : null) };
@@ -541,7 +542,7 @@ function descriptionOf(p, tJP, lgJP) {
     if (r) {
         const t = mjst(r.match.utcDate), home = r.match.homeTeam.name === p.team, isTeam = home || r.match.awayTeam.name === p.team;
         const min = parseInt(r.stat.minutes || 0), g = parseInt(r.stat.goals || 0), as = parseInt(r.stat.assists || 0);
-        const opp = isTeam ? `${teamJP(home ? r.match.awayTeam.name : r.match.homeTeam.name)}戦` : '';
+        const opp = isTeam ? `${teamJP(home ? r.match.awayTeam.name : r.match.homeTeam.name)}戦` : `${teamJP(r.match.homeTeam.name)}対${teamJP(r.match.awayTeam.name)}戦`; // 移籍前のクラブの試合は両チームを書く
         parts.push(`直近は${mdJP(t)}の${opp}で${min > 0 ? `${min}分出場${g ? `・${g}ゴール` : ''}${as ? `・${as}アシスト` : ''}` : '出場なし'}。`);
     }
     if (p.total.apps > 0) parts.push(`${SEASON_LABEL}シーズンは${p.total.apps}試合${p.total.goals}ゴール${p.total.assists}アシスト。`);

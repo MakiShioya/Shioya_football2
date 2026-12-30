@@ -267,21 +267,21 @@ X-SHIOYA-HASH:5d2b83615988
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1570632@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
+DTSTAMP:20261230T142212Z
+LAST-MODIFIED:20261230T142212Z
+SEQUENCE:1
 DTSTART:20270404T150000Z
 DTEND:20270404T170000Z
 SUMMARY:（予定）レアル・ソシエダ vs バレンシア（ラ・リ
  ーガ）
 DESCRIPTION:日本時間 4/4(日) 24:00（5日 午前0:00）　※時刻は
  予定です。リーグの発表で変わることがあります\n日本
- 人選手：久保建英、佐藤龍之介\nしおやフットボール ht
- tps://football.shioya-soft.com/
+ 人選手：久保建英\nしおやフットボール https://football.shi
+ oya-soft.com/
 LOCATION:Anoeta\, San Sebastian
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:7c454caac05a
+X-SHIOYA-HASH:a69a5c1dedb1
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1570639@football.shioya-soft.com
