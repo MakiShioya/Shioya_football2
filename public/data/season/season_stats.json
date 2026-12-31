@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T14:22:20.304Z",
+  "updated": "2026-12-31T06:22:12.659Z",
   "players": [
     {
       "name": "常本佳吾",
@@ -646,9 +646,9 @@
       "leagueCode": "PL",
       "goals": 3,
       "assists": 0,
-      "rating": "6.82",
-      "minutes": 1070,
-      "appearances": 19
+      "rating": "6.76",
+      "minutes": 1160,
+      "appearances": 20
     },
     {
       "name": "久保建英",
@@ -690,9 +690,9 @@
       "leagueCode": "PL",
       "goals": 4,
       "assists": 4,
-      "rating": "7.00",
-      "minutes": 1946,
-      "appearances": 26
+      "rating": "6.99",
+      "minutes": 2036,
+      "appearances": 27
     },
     {
       "name": "冨安健洋",
@@ -713,8 +713,8 @@
       "goals": 1,
       "assists": 0,
       "rating": "6.39",
-      "minutes": 693,
-      "appearances": 19
+      "minutes": 749,
+      "appearances": 20
     },
     {
       "name": "佐藤龍之介",
@@ -833,9 +833,9 @@
       "leagueCode": "PL",
       "goals": 0,
       "assists": 0,
-      "rating": "7.10",
-      "minutes": 2025,
-      "appearances": 25
+      "rating": "7.07",
+      "minutes": 2115,
+      "appearances": 26
     },
     {
       "name": "田中聡",
