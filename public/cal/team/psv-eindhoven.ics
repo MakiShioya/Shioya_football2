@@ -26,20 +26,19 @@ X-SHIOYA-HASH:c5bb3cc593c1
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1659129@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
+DTSTAMP:20261231T000340Z
+LAST-MODIFIED:20261231T000340Z
+SEQUENCE:1
 DTSTART:20270113T200000Z
 DTEND:20270113T220000Z
-SUMMARY:（予定）FC Eindhoven vs PSV（KNVBカップ）
-DESCRIPTION:日本時間 1/13(水) 29:00（14日 午前5:00）　※時刻
- は予定です。リーグの発表で変わることがあります\n日
- 本人選手：佐野航大\nしおやフットボール https://football.
- shioya-soft.com/
+SUMMARY:FC Eindhoven vs PSV（KNVBカップ）
+DESCRIPTION:日本時間 1/13(水) 29:00（14日 午前5:00）\n日本人
+ 選手：佐野航大\nしおやフットボール https://football.shioya
+ -soft.com/
 LOCATION:Jan Louwers Stadion\, Eindhoven
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:a32d75bafab4
+X-SHIOYA-HASH:df9e7438f7bb
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1552285@football.shioya-soft.com

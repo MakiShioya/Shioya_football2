@@ -27,21 +27,19 @@ X-SHIOYA-HASH:c5bb3cc593c1
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1659127@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
+DTSTAMP:20261231T000340Z
+LAST-MODIFIED:20261231T000340Z
+SEQUENCE:1
 DTSTART:20270113T174500Z
 DTEND:20270113T194500Z
-SUMMARY:（予定）アヤックス vs フェイエノールト（KNVBカ
- ップ）
-DESCRIPTION:日本時間 1/13(水) 26:45（14日 午前2:45）　※時刻
- は予定です。リーグの発表で変わることがあります\n日
- 本人選手：渡辺剛\nしおやフットボール https://football.shi
- oya-soft.com/
+SUMMARY:アヤックス vs フェイエノールト（KNVBカップ）
+DESCRIPTION:日本時間 1/13(水) 26:45（14日 午前2:45）\n日本人
+ 選手：渡辺剛\nしおやフットボール https://football.shioya-so
+ ft.com/
 LOCATION:Johan Cruijff Arena\, Amsterdam
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:83c5df050dbe
+X-SHIOYA-HASH:efd02d98161d
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1552282@football.shioya-soft.com

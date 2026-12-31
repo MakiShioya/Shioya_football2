@@ -27,20 +27,19 @@ X-SHIOYA-HASH:811538420ba9
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1659624@football.shioya-soft.com
-DTSTAMP:20261223T140204Z
-LAST-MODIFIED:20261223T140204Z
-SEQUENCE:0
+DTSTAMP:20261231T000340Z
+LAST-MODIFIED:20261231T000340Z
+SEQUENCE:1
 DTSTART:20270113T190000Z
 DTEND:20270113T210000Z
-SUMMARY:（予定）ヘーレンフェーン vs NEC（KNVBカップ）
-DESCRIPTION:日本時間 1/13(水) 28:00（14日 午前4:00）　※時刻
- は予定です。リーグの発表で変わることがあります\n日
- 本人選手：トビアス・ストーム\nしおやフットボール ht
- tps://football.shioya-soft.com/
+SUMMARY:ヘーレンフェーン vs NEC（KNVBカップ）
+DESCRIPTION:日本時間 1/13(水) 28:00（14日 午前4:00）\n日本人
+ 選手：トビアス・ストーム\nしおやフットボール https://
+ football.shioya-soft.com/
 LOCATION:Abe Lenstra Stadion\, Heerenveen
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:d93eef0ae4d2
+X-SHIOYA-HASH:1dbb5a1542ed
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1552286@football.shioya-soft.com
