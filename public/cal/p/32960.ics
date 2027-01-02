@@ -59,126 +59,113 @@ X-SHIOYA-HASH:ab8e97c86818
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1557572@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:1
 DTSTART:20270116T150000Z
 DTEND:20270116T170000Z
-SUMMARY:（予定）ハル・シティ vs アーセナル（プレミア）
-DESCRIPTION:日本時間 1/16(土) 24:00（17日 午前0:00）　※時刻
- は予定です。リーグの発表で変わることがあります\n日
- 本人選手：守田英正\nしおやフットボール https://football.
- shioya-soft.com/
+SUMMARY:ハル・シティ vs アーセナル（プレミア）
+DESCRIPTION:日本時間 1/16(土) 24:00（17日 午前0:00）\n日本人
+ 選手：守田英正\nしおやフットボール https://football.shioya
+ -soft.com/
 LOCATION:MKM Stadium\, Hull
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:8c045e4a4d59
+X-SHIOYA-HASH:aa4423fb7313
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1557582@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:1
 DTSTART:20270123T150000Z
 DTEND:20270123T170000Z
-SUMMARY:（予定）イプスウィッチ vs ハル・シティ（プレミ
- ア）
-DESCRIPTION:日本時間 1/23(土) 24:00（24日 午前0:00）　※時刻
- は予定です。リーグの発表で変わることがあります\n日
- 本人選手：前田大然、守田英正\nしおやフットボール ht
- tps://football.shioya-soft.com/
+SUMMARY:イプスウィッチ vs ハル・シティ（プレミア）
+DESCRIPTION:日本時間 1/23(土) 24:00（24日 午前0:00）\n日本人
+ 選手：前田大然、守田英正\nしおやフットボール https://
+ football.shioya-soft.com/
 LOCATION:Portman Road\, Ipswich
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:97108b96307f
+X-SHIOYA-HASH:e863b2b73b01
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1557592@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270131T140000Z
 DTEND:20270131T160000Z
-SUMMARY:（予定）ハル・シティ vs クリスタル・パレス（プ
- レミア）
-DESCRIPTION:日本時間 1/31(日) 23:00　※時刻は予定です。リ
- ーグの発表で変わることがあります\n日本人選手：守田
- 英正、鎌田大地、冨安健洋\nしおやフットボール https://
- football.shioya-soft.com/
+SUMMARY:ハル・シティ vs クリスタル・パレス（プレミア）
+DESCRIPTION:日本時間 1/31(日) 23:00\n日本人選手：守田英正、
+ 鎌田大地、冨安健洋\nしおやフットボール https://football.
+ shioya-soft.com/
 LOCATION:MKM Stadium\, Hull
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:b3b728ac14b0
+X-SHIOYA-HASH:03c52510c8f2
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1557598@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:1
 DTSTART:20270206T150000Z
 DTEND:20270206T170000Z
-SUMMARY:（予定）ブライトン vs ハル・シティ（プレミア）
-DESCRIPTION:日本時間 2/6(土) 24:00（7日 午前0:00）　※時刻は
- 予定です。リーグの発表で変わることがあります\n日本
- 人選手：三笘薫、守田英正\nしおやフットボール https://
- football.shioya-soft.com/
+SUMMARY:ブライトン vs ハル・シティ（プレミア）
+DESCRIPTION:日本時間 2/6(土) 24:00（7日 午前0:00）\n日本人選
+ 手：三笘薫、守田英正\nしおやフットボール https://footba
+ ll.shioya-soft.com/
 LOCATION:Amex Stadium\, Brighton
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:ade85a36d83f
+X-SHIOYA-HASH:6fb27b819bd5
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1557612@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270209T193000Z
 DTEND:20270209T213000Z
-SUMMARY:（予定）ハル・シティ vs サンダーランド（プレミ
- ア）
-DESCRIPTION:日本時間 2/9(火) 28:30（10日 午前4:30）　※時刻
- は予定です。リーグの発表で変わることがあります\n日
- 本人選手：守田英正\nしおやフットボール https://football.
- shioya-soft.com/
+SUMMARY:ハル・シティ vs サンダーランド（プレミア）
+DESCRIPTION:日本時間 2/9(火) 28:30（10日 午前4:30）\n日本人選
+ 手：守田英正\nしおやフットボール https://football.shioya-so
+ ft.com/
 LOCATION:MKM Stadium\, Hull
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:d97dd962b1df
+X-SHIOYA-HASH:2c245cf6dfdc
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1557623@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270221T140000Z
 DTEND:20270221T160000Z
-SUMMARY:（予定）リヴァプール vs ハル・シティ（プレミア
- ）
-DESCRIPTION:日本時間 2/21(日) 23:00　※時刻は予定です。リ
- ーグの発表で変わることがあります\n日本人選手：遠藤
- 航、守田英正\nしおやフットボール https://football.shioya-so
- ft.com/
+SUMMARY:リヴァプール vs ハル・シティ（プレミア）
+DESCRIPTION:日本時間 2/21(日) 23:00\n日本人選手：遠藤航、守
+ 田英正\nしおやフットボール https://football.shioya-soft.com/
 LOCATION:Anfield\, Liverpool
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:0e342ef7ed98
+X-SHIOYA-HASH:36a98264c472
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1557632@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270227T123000Z
 DTEND:20270227T143000Z
-SUMMARY:（予定）ハル・シティ vs マンチェスター・C（プ
- レミア）
-DESCRIPTION:日本時間 2/27(土) 21:30　※時刻は予定です。リ
- ーグの発表で変わることがあります\n日本人選手：守田
- 英正\nしおやフットボール https://football.shioya-soft.com/
+SUMMARY:ハル・シティ vs マンチェスター・C（プレミア）
+DESCRIPTION:日本時間 2/27(土) 21:30\n日本人選手：守田英正\n
+ しおやフットボール https://football.shioya-soft.com/
 LOCATION:MKM Stadium\, Hull
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:dcea46f988be
+X-SHIOYA-HASH:d9bd5b93cbfa
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1557642@football.shioya-soft.com

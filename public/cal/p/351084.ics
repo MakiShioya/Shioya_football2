@@ -76,73 +76,68 @@ X-SHIOYA-HASH:4b1a63a28047
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1575310@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:1
 DTSTART:20270130T143000Z
 DTEND:20270130T163000Z
-SUMMARY:（予定）エルフェアスベルク vs ボルシアMG（ブン
- デス）
-DESCRIPTION:日本時間 1/30(土) 23:30　※時刻は予定です。リ
- ーグの発表で変わることがあります\n日本人選手：町野
- 修斗、宇野禅斗、板倉滉、橋岡大樹\nしおやフットボー
- ル https://football.shioya-soft.com/
+SUMMARY:エルフェアスベルク vs ボルシアMG（ブンデス）
+DESCRIPTION:日本時間 1/30(土) 23:30\n日本人選手：町野修斗、
+ 宇野禅斗、板倉滉、橋岡大樹\nしおやフットボール https
+ ://football.shioya-soft.com/
 LOCATION:Waldstadion Kaiserlinde\, Spiesen-Elversberg
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:3eb6a2b77633
+X-SHIOYA-HASH:92ea93eba744
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1575315@football.shioya-soft.com
-DTSTAMP:20261223T140256Z
-LAST-MODIFIED:20261223T140256Z
-SEQUENCE:2
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:3
 DTSTART:20270206T143000Z
 DTEND:20270206T163000Z
-SUMMARY:（予定）ボルシアMG vs フライブルク（ブンデス）
-DESCRIPTION:日本時間 2/6(土) 23:30　※時刻は予定です。リー
- グの発表で変わることがあります\n日本人選手：町野修
- 斗、宇野禅斗、板倉滉、橋岡大樹、鈴木唯人、後藤啓
- 介、山本理仁、長田澪\nしおやフットボール https://footba
- ll.shioya-soft.com/
+SUMMARY:ボルシアMG vs フライブルク（ブンデス）
+DESCRIPTION:日本時間 2/6(土) 23:30\n日本人選手：町野修斗、
+ 宇野禅斗、板倉滉、橋岡大樹、鈴木唯人、後藤啓介、
+ 山本理仁、長田澪\nしおやフットボール https://football.shi
+ oya-soft.com/
 LOCATION:Borussia-Park
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:7b9d9f1597c7
+X-SHIOYA-HASH:3929635cc24b
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1575325@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:1
 DTSTART:20270213T143000Z
 DTEND:20270213T163000Z
-SUMMARY:（予定）マインツ vs ボルシアMG（ブンデス）
-DESCRIPTION:日本時間 2/13(土) 23:30　※時刻は予定です。リ
- ーグの発表で変わることがあります\n日本人選手：川崎
- 颯太、佐野海舟、町野修斗、宇野禅斗、板倉滉、橋岡
- 大樹\nしおやフットボール https://football.shioya-soft.com/
+SUMMARY:マインツ vs ボルシアMG（ブンデス）
+DESCRIPTION:日本時間 2/13(土) 23:30\n日本人選手：川崎颯太、
+ 佐野海舟、町野修斗、宇野禅斗、板倉滉、橋岡大樹\nし
+ おやフットボール https://football.shioya-soft.com/
 LOCATION:Mewa Arena\, Mainz
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:e59eb81db8a5
+X-SHIOYA-HASH:a15b81f5cd2d
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1575333@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270221T143000Z
 DTEND:20270221T163000Z
-SUMMARY:（予定）ボルシアMG vs ケルン（ブンデス）
-DESCRIPTION:日本時間 2/21(日) 23:30　※時刻は予定です。リ
- ーグの発表で変わることがあります\n日本人選手：町野
- 修斗、宇野禅斗、板倉滉、橋岡大樹\nしおやフットボー
- ル https://football.shioya-soft.com/
+SUMMARY:ボルシアMG vs ケルン（ブンデス）
+DESCRIPTION:日本時間 2/21(日) 23:30\n日本人選手：町野修斗、
+ 宇野禅斗、板倉滉、橋岡大樹\nしおやフットボール https
+ ://football.shioya-soft.com/
 LOCATION:Borussia-Park
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:95e901a7de90
+X-SHIOYA-HASH:b7bd9bdd2036
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1575341@football.shioya-soft.com

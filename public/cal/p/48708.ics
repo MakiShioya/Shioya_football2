@@ -45,21 +45,19 @@ X-SHIOYA-HASH:03f7def41e37
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1558741@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270124T150000Z
 DTEND:20270124T170000Z
-SUMMARY:（予定）サン＝ジロワーズ vs ベフェレン（ベルギ
- ー）
-DESCRIPTION:日本時間 1/24(日) 24:00（25日 午前0:00）　※時刻
- は予定です。リーグの発表で変わることがあります\n日
- 本人選手：ハーフナー・ニッキ\nしおやフットボール ht
- tps://football.shioya-soft.com/
+SUMMARY:サン＝ジロワーズ vs ベフェレン（ベルギー）
+DESCRIPTION:日本時間 1/24(日) 24:00（25日 午前0:00）\n日本人
+ 選手：ハーフナー・ニッキ\nしおやフットボール https://
+ football.shioya-soft.com/
 LOCATION:Stade Joseph Marien\, Brussels
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:4a093aed0c55
+X-SHIOYA-HASH:f0d064a240d8
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1636327@football.shioya-soft.com
@@ -80,21 +78,20 @@ X-SHIOYA-HASH:02c60669f0a6
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1558750@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270131T150000Z
 DTEND:20270131T170000Z
-SUMMARY:（予定）ズルテ・ワレヘム vs サン＝ジロワーズ（
- ベルギー）
-DESCRIPTION:日本時間 1/31(日) 24:00（1日 午前0:00）　※時刻
- は予定です。リーグの発表で変わることがあります\n日
- 本人選手：ハーフナー・ニッキ\nしおやフットボール ht
- tps://football.shioya-soft.com/
+SUMMARY:ズルテ・ワレヘム vs サン＝ジロワーズ（ベルギー
+ ）
+DESCRIPTION:日本時間 1/31(日) 24:00（1日 午前0:00）\n日本人選
+ 手：ハーフナー・ニッキ\nしおやフットボール https://foo
+ tball.shioya-soft.com/
 LOCATION:Elindus Arena\, Waregem
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:499a6ecf7dd7
+X-SHIOYA-HASH:ac1f56b43971
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1654577@football.shioya-soft.com
@@ -116,130 +113,119 @@ X-SHIOYA-HASH:140612dba6b5
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1558759@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270207T150000Z
 DTEND:20270207T170000Z
-SUMMARY:（予定）サン＝ジロワーズ vs シント＝トロイデン
- （ベルギー）
-DESCRIPTION:日本時間 2/7(日) 24:00（8日 午前0:00）　※時刻は
- 予定です。リーグの発表で変わることがあります\n日本
- 人選手：ハーフナー・ニッキ、新川志音、松澤海斗、
- 荒木遼太郎、石渡ネルソン、畑大雅、小久保玲央ブラ
- イアン、谷口彰悟、高井幸大\nしおやフットボール https
- ://football.shioya-soft.com/
+SUMMARY:サン＝ジロワーズ vs シント＝トロイデン（ベルギ
+ ー）
+DESCRIPTION:日本時間 2/7(日) 24:00（8日 午前0:00）\n日本人選
+ 手：ハーフナー・ニッキ、新川志音、松澤海斗、荒木
+ 遼太郎、石渡ネルソン、畑大雅、小久保玲央ブライア
+ ン、谷口彰悟、高井幸大\nしおやフットボール https://foo
+ tball.shioya-soft.com/
 LOCATION:Stade Joseph Marien\, Brussels
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:2ae47328220e
+X-SHIOYA-HASH:40cc7c979eb5
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1558765@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270214T123000Z
 DTEND:20270214T143000Z
-SUMMARY:（予定）ロンメル vs サン＝ジロワーズ（ベルギー
- ）
-DESCRIPTION:日本時間 2/14(日) 21:30　※時刻は予定です。リ
- ーグの発表で変わることがあります\n日本人選手：ハー
- フナー・ニッキ\nしおやフットボール https://football.shioya
- -soft.com/
+SUMMARY:ロンメル vs サン＝ジロワーズ（ベルギー）
+DESCRIPTION:日本時間 2/14(日) 21:30\n日本人選手：ハーフナー
+ ・ニッキ\nしおやフットボール https://football.shioya-soft.com
+ /
 LOCATION:Soevereinstadion\, Lommel
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:00000690fd52
+X-SHIOYA-HASH:9bff3d85f50b
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1558776@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270221T123000Z
 DTEND:20270221T143000Z
-SUMMARY:（予定）サン＝ジロワーズ vs ウェステルロー（ベ
- ルギー）
-DESCRIPTION:日本時間 2/21(日) 21:30　※時刻は予定です。リ
- ーグの発表で変わることがあります\n日本人選手：ハー
- フナー・ニッキ、坂本一彩、齋藤俊輔、木村誠二\nしお
- やフットボール https://football.shioya-soft.com/
+SUMMARY:サン＝ジロワーズ vs ウェステルロー（ベルギー）
+DESCRIPTION:日本時間 2/21(日) 21:30\n日本人選手：ハーフナー
+ ・ニッキ、坂本一彩、齋藤俊輔、木村誠二\nしおやフッ
+ トボール https://football.shioya-soft.com/
 LOCATION:Stade Joseph Marien\, Brussels
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:6bc1988b6916
+X-SHIOYA-HASH:8cbf0fcb3605
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1558783@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270228T123000Z
 DTEND:20270228T143000Z
-SUMMARY:（予定）ヘンク vs サン＝ジロワーズ（ベルギー）
-DESCRIPTION:日本時間 2/28(日) 21:30　※時刻は予定です。リ
- ーグの発表で変わることがあります\n日本人選手：伊東
- 純也、横山歩夢、ハーフナー・ニッキ\nしおやフットボ
- ール https://football.shioya-soft.com/
+SUMMARY:ヘンク vs サン＝ジロワーズ（ベルギー）
+DESCRIPTION:日本時間 2/28(日) 21:30\n日本人選手：伊東純也、
+ 横山歩夢、ハーフナー・ニッキ\nしおやフットボール ht
+ tps://football.shioya-soft.com/
 LOCATION:Cegeka Arena\, Genk
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:2545d5d9891e
+X-SHIOYA-HASH:ffd6c6ee2871
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1558793@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270307T173000Z
 DTEND:20270307T193000Z
-SUMMARY:（予定）サン＝ジロワーズ vs S・リエージュ（ベ
- ルギー）
-DESCRIPTION:日本時間 3/7(日) 26:30（8日 午前2:30）　※時刻は
- 予定です。リーグの発表で変わることがあります\n日本
- 人選手：ハーフナー・ニッキ\nしおやフットボール https
- ://football.shioya-soft.com/
+SUMMARY:サン＝ジロワーズ vs S・リエージュ（ベルギー）
+DESCRIPTION:日本時間 3/7(日) 26:30（8日 午前2:30）\n日本人選
+ 手：ハーフナー・ニッキ\nしおやフットボール https://foo
+ tball.shioya-soft.com/
 LOCATION:Stade Joseph Marien\, Brussels
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:747d0310f076
+X-SHIOYA-HASH:fd57dce4e4c9
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1558800@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270314T150000Z
 DTEND:20270314T170000Z
-SUMMARY:（予定）セルクル・ブルッヘ vs サン＝ジロワーズ
- （ベルギー）
-DESCRIPTION:日本時間 3/14(日) 24:00（15日 午前0:00）　※時刻
- は予定です。リーグの発表で変わることがあります\n日
- 本人選手：ハーフナー・ニッキ\nしおやフットボール ht
- tps://football.shioya-soft.com/
+SUMMARY:セルクル・ブルッヘ vs サン＝ジロワーズ（ベルギ
+ ー）
+DESCRIPTION:日本時間 3/14(日) 24:00（15日 午前0:00）\n日本人
+ 選手：ハーフナー・ニッキ\nしおやフットボール https://
+ football.shioya-soft.com/
 LOCATION:Jan Breydel Stadion\, Brugge
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:4d48d9405da1
+X-SHIOYA-HASH:05c90b181084
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1558809@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270321T150000Z
 DTEND:20270321T170000Z
-SUMMARY:（予定）OHルーヴェン vs サン＝ジロワーズ（ベル
- ギー）
-DESCRIPTION:日本時間 3/21(日) 24:00（22日 午前0:00）　※時刻
- は予定です。リーグの発表で変わることがあります\n日
- 本人選手：山田新、荻原拓也、ハーフナー・ニッキ\nし
- おやフットボール https://football.shioya-soft.com/
+SUMMARY:OHルーヴェン vs サン＝ジロワーズ（ベルギー）
+DESCRIPTION:日本時間 3/21(日) 24:00（22日 午前0:00）\n日本人
+ 選手：山田新、荻原拓也、ハーフナー・ニッキ\nしおや
+ フットボール https://football.shioya-soft.com/
 LOCATION:Den Dreef\, Heverlee
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:7197017919a5
+X-SHIOYA-HASH:930f3cc9026a
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1558822@football.shioya-soft.com

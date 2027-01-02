@@ -74,72 +74,66 @@ X-SHIOYA-HASH:928532c4cfba
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1575302@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270130T173000Z
 DTEND:20270130T193000Z
-SUMMARY:（予定）バイエルン vs シャルケ（ブンデス）
-DESCRIPTION:日本時間 1/30(土) 26:30（31日 午前2:30）　※時刻
- は予定です。リーグの発表で変わることがあります\n日
- 本人選手：伊藤洋輝、田中聡\nしおやフットボール https
- ://football.shioya-soft.com/
+SUMMARY:バイエルン vs シャルケ（ブンデス）
+DESCRIPTION:日本時間 1/30(土) 26:30（31日 午前2:30）\n日本人
+ 選手：伊藤洋輝、田中聡\nしおやフットボール https://foo
+ tball.shioya-soft.com/
 LOCATION:Allianz Arena\, Munich
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:ea25ce96faa6
+X-SHIOYA-HASH:008018c3a623
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1575317@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:1
 DTSTART:20270206T143000Z
 DTEND:20270206T163000Z
-SUMMARY:（予定）シャルケ vs ウニオン・ベルリン（ブンデ
- ス）
-DESCRIPTION:日本時間 2/6(土) 23:30　※時刻は予定です。リー
- グの発表で変わることがあります\n日本人選手：田中聡
- \nしおやフットボール https://football.shioya-soft.com/
+SUMMARY:シャルケ vs ウニオン・ベルリン（ブンデス）
+DESCRIPTION:日本時間 2/6(土) 23:30\n日本人選手：田中聡\nし
+ おやフットボール https://football.shioya-soft.com/
 LOCATION:Veltins Arena\, Gelsenkirchen
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:e2111012c7c7
+X-SHIOYA-HASH:31212723b797
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1575328@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270212T193000Z
 DTEND:20270212T213000Z
-SUMMARY:（予定）エルフェアスベルク vs シャルケ（ブンデ
- ス）
-DESCRIPTION:日本時間 2/12(金) 28:30（13日 午前4:30）　※時刻
- は予定です。リーグの発表で変わることがあります\n日
- 本人選手：田中聡\nしおやフットボール https://football.shi
- oya-soft.com/
+SUMMARY:エルフェアスベルク vs シャルケ（ブンデス）
+DESCRIPTION:日本時間 2/12(金) 28:30（13日 午前4:30）\n日本人
+ 選手：田中聡\nしおやフットボール https://football.shioya-so
+ ft.com/
 LOCATION:Waldstadion Kaiserlinde\, Spiesen-Elversberg
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:1d5e6ac6ef28
+X-SHIOYA-HASH:f1a2b22a3928
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1575336@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:3
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:4
 DTSTART:20270219T193000Z
 DTEND:20270219T213000Z
-SUMMARY:（予定）シャルケ vs フライブルク（ブンデス）
-DESCRIPTION:日本時間 2/19(金) 28:30（20日 午前4:30）　※時刻
- は予定です。リーグの発表で変わることがあります\n日
- 本人選手：田中聡、鈴木唯人、後藤啓介、山本理仁、
- 長田澪\nしおやフットボール https://football.shioya-soft.com/
+SUMMARY:シャルケ vs フライブルク（ブンデス）
+DESCRIPTION:日本時間 2/19(金) 28:30（20日 午前4:30）\n日本人
+ 選手：田中聡、鈴木唯人、後藤啓介、山本理仁、長田
+ 澪\nしおやフットボール https://football.shioya-soft.com/
 LOCATION:Veltins Arena\, Gelsenkirchen
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:c7d95a308315
+X-SHIOYA-HASH:96c881dfb789
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1575344@football.shioya-soft.com

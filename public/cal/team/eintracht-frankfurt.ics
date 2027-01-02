@@ -76,21 +76,19 @@ X-SHIOYA-HASH:97e02a4d333c
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1575306@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270129T193000Z
 DTEND:20270129T213000Z
-SUMMARY:（予定）アウクスブルク vs フランクフルト（ブン
- デス）
-DESCRIPTION:日本時間 1/29(金) 28:30（30日 午前4:30）　※時刻
- は予定です。リーグの発表で変わることがあります\n日
- 本人選手：小杉啓太、堂安律\nしおやフットボール https
- ://football.shioya-soft.com/
+SUMMARY:アウクスブルク vs フランクフルト（ブンデス）
+DESCRIPTION:日本時間 1/29(金) 28:30（30日 午前4:30）\n日本人
+ 選手：小杉啓太、堂安律\nしおやフットボール https://foo
+ tball.shioya-soft.com/
 LOCATION:WWK Arena\, Augsburg
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:f5cea03de6a5
+X-SHIOYA-HASH:f49017b3235a
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1657372@football.shioya-soft.com
@@ -113,57 +111,52 @@ X-SHIOYA-HASH:1ccf90bb14f7
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1575314@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:1
 DTSTART:20270206T143000Z
 DTEND:20270206T163000Z
-SUMMARY:（予定）フランクフルト vs マインツ（ブンデス）
-DESCRIPTION:日本時間 2/6(土) 23:30　※時刻は予定です。リー
- グの発表で変わることがあります\n日本人選手：小杉啓
- 太、堂安律、川崎颯太、佐野海舟\nしおやフットボール
-  https://football.shioya-soft.com/
+SUMMARY:フランクフルト vs マインツ（ブンデス）
+DESCRIPTION:日本時間 2/6(土) 23:30\n日本人選手：小杉啓太、
+ 堂安律、川崎颯太、佐野海舟\nしおやフットボール https
+ ://football.shioya-soft.com/
 LOCATION:Deutsche Bank Park\, Frankfurt
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:17cb1a4cadfa
+X-SHIOYA-HASH:f83d7215e4eb
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1575323@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:3
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:4
 DTSTART:20270214T163000Z
 DTEND:20270214T183000Z
-SUMMARY:（予定）フライブルク vs フランクフルト（ブンデ
- ス）
-DESCRIPTION:日本時間 2/14(日) 25:30（15日 午前1:30）　※時刻
- は予定です。リーグの発表で変わることがあります\n日
- 本人選手：鈴木唯人、後藤啓介、山本理仁、長田澪、
- 小杉啓太、堂安律\nしおやフットボール https://football.shi
- oya-soft.com/
+SUMMARY:フライブルク vs フランクフルト（ブンデス）
+DESCRIPTION:日本時間 2/14(日) 25:30（15日 午前1:30）\n日本人
+ 選手：鈴木唯人、後藤啓介、山本理仁、長田澪、小杉
+ 啓太、堂安律\nしおやフットボール https://football.shioya-so
+ ft.com/
 LOCATION:Europa-Park Stadion\, Freiburg
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:33db2cbc9a71
+X-SHIOYA-HASH:432ce5cd5868
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1575332@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270220T173000Z
 DTEND:20270220T193000Z
-SUMMARY:（予定）フランクフルト vs ライプツィヒ（ブンデ
- ス）
-DESCRIPTION:日本時間 2/20(土) 26:30（21日 午前2:30）　※時刻
- は予定です。リーグの発表で変わることがあります\n日
- 本人選手：小杉啓太、堂安律\nしおやフットボール https
- ://football.shioya-soft.com/
+SUMMARY:フランクフルト vs ライプツィヒ（ブンデス）
+DESCRIPTION:日本時間 2/20(土) 26:30（21日 午前2:30）\n日本人
+ 選手：小杉啓太、堂安律\nしおやフットボール https://foo
+ tball.shioya-soft.com/
 LOCATION:Deutsche Bank Park\, Frankfurt
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:72891eef79f4
+X-SHIOYA-HASH:e56d3e280afb
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1575345@football.shioya-soft.com

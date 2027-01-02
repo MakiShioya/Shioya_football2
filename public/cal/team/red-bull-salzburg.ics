@@ -27,21 +27,20 @@ X-SHIOYA-HASH:cce83f4a8edb
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1561990@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270124T133000Z
 DTEND:20270124T153000Z
-SUMMARY:（予定）オーストリア・ルステナウ vs ザルツブル
- ク（オーストリア）
-DESCRIPTION:日本時間 1/24(日) 22:30　※時刻は予定です。リ
- ーグの発表で変わることがあります\n日本人選手：北野
- 颯太、チェイス・アンリ\nしおやフットボール https://foo
- tball.shioya-soft.com/
+SUMMARY:オーストリア・ルステナウ vs ザルツブルク（オー
+ ストリア）
+DESCRIPTION:日本時間 1/24(日) 22:30\n日本人選手：北野颯太、
+ チェイス・アンリ\nしおやフットボール https://football.shi
+ oya-soft.com/
 LOCATION:Planet Pure Stadion\, Lustenau
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:5967daf39c8f
+X-SHIOYA-HASH:78496adddac1
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1636333@football.shioya-soft.com
@@ -64,38 +63,35 @@ X-SHIOYA-HASH:f7df0643f25a
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1561999@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270131T133000Z
 DTEND:20270131T153000Z
-SUMMARY:（予定）ザルツブルク vs リート（オーストリア）
-DESCRIPTION:日本時間 1/31(日) 22:30　※時刻は予定です。リ
- ーグの発表で変わることがあります\n日本人選手：北野
- 颯太、チェイス・アンリ\nしおやフットボール https://foo
- tball.shioya-soft.com/
+SUMMARY:ザルツブルク vs リート（オーストリア）
+DESCRIPTION:日本時間 1/31(日) 22:30\n日本人選手：北野颯太、
+ チェイス・アンリ\nしおやフットボール https://football.shi
+ oya-soft.com/
 LOCATION:Red Bull Arena\, Salzburg
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:7c31b1e7d846
+X-SHIOYA-HASH:1b83867d404c
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1562005@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270207T133000Z
 DTEND:20270207T153000Z
-SUMMARY:（予定）ハルトベルク vs ザルツブルク（オースト
- リア）
-DESCRIPTION:日本時間 2/7(日) 22:30　※時刻は予定です。リー
- グの発表で変わることがあります\n日本人選手：北野颯
- 太、チェイス・アンリ\nしおやフットボール https://footba
- ll.shioya-soft.com/
+SUMMARY:ハルトベルク vs ザルツブルク（オーストリア）
+DESCRIPTION:日本時間 2/7(日) 22:30\n日本人選手：北野颯太、
+ チェイス・アンリ\nしおやフットボール https://football.shi
+ oya-soft.com/
 LOCATION:Stadion Hartberg\, Hartberg
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:cf60df3613a5
+X-SHIOYA-HASH:22d108d0d305
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1648361@football.shioya-soft.com
@@ -117,21 +113,19 @@ X-SHIOYA-HASH:b1bac82b8489
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1562011@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270213T183000Z
 DTEND:20270213T203000Z
-SUMMARY:（予定）ザルツブルク vs WSGチロル（オーストリア
- ）
-DESCRIPTION:日本時間 2/13(土) 27:30（14日 午前3:30）　※時刻
- は予定です。リーグの発表で変わることがあります\n日
- 本人選手：北野颯太、チェイス・アンリ\nしおやフット
- ボール https://football.shioya-soft.com/
+SUMMARY:ザルツブルク vs WSGチロル（オーストリア）
+DESCRIPTION:日本時間 2/13(土) 27:30（14日 午前3:30）\n日本人
+ 選手：北野颯太、チェイス・アンリ\nしおやフットボー
+ ル https://football.shioya-soft.com/
 LOCATION:Red Bull Arena\, Salzburg
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:4155a5e15f26
+X-SHIOYA-HASH:36c7c72e45f3
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1562018@football.shioya-soft.com

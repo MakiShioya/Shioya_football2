@@ -6,7 +6,21 @@
   <atom:link href="https://football.shioya-soft.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>海外でプレーする日本人サッカー選手のゴール・アシストを、試合ごとにお知らせします（直近14日）。毎朝更新。</description>
   <language>ja</language>
-  <lastBuildDate>Tue, 29 Dec 2026 22:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Fri, 01 Jan 2027 22:00:00 GMT</lastBuildDate>
+  <item>
+    <title>田中碧が1アシスト（リーズ 3-1 エヴァートン・プレミア）</title>
+    <link>https://football.shioya-soft.com/player/%E7%94%B0%E4%B8%AD%E7%A2%A7/</link>
+    <guid isPermaLink="false">1557552-田中碧</guid>
+    <pubDate>Fri, 01 Jan 2027 22:00:00 GMT</pubDate>
+    <description>田中碧（リーズ）が1月1日のプレミア、リーズ 3-1 エヴァートンで83分出場し、1アシスト。</description>
+  </item>
+  <item>
+    <title>伊藤敦樹が1アシスト（レクサム 1-2 ボルトン・英2部）</title>
+    <link>https://football.shioya-soft.com/player/%E4%BC%8A%E8%97%A4%E6%95%A6%E6%A8%B9/</link>
+    <guid isPermaLink="false">1563382-伊藤敦樹</guid>
+    <pubDate>Fri, 01 Jan 2027 17:00:00 GMT</pubDate>
+    <description>伊藤敦樹（ボルトン）が1月1日の英2部、レクサム 1-2 ボルトンで78分出場し、1アシスト。</description>
+  </item>
   <item>
     <title>岩田智輝が1ゴール（バーミンガム 3-4 カーディフ・英2部）</title>
     <link>https://football.shioya-soft.com/player/%E5%B2%A9%E7%94%B0%E6%99%BA%E8%BC%9D/</link>

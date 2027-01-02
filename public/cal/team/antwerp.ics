@@ -27,168 +27,151 @@ X-SHIOYA-HASH:60fd1e8d9b3e
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1558734@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270123T171500Z
 DTEND:20270123T191500Z
-SUMMARY:（予定）シャルルロワ vs アントワープ（ベルギー
- ）
-DESCRIPTION:日本時間 1/23(土) 26:15（24日 午前2:15）　※時刻
- は予定です。リーグの発表で変わることがあります\n日
- 本人選手：名和田我空、野澤大志ブランドン、綱島悠
- 斗、安藤晃希\nしおやフットボール https://football.shioya-so
- ft.com/
+SUMMARY:シャルルロワ vs アントワープ（ベルギー）
+DESCRIPTION:日本時間 1/23(土) 26:15（24日 午前2:15）\n日本人
+ 選手：名和田我空、野澤大志ブランドン、綱島悠斗、
+ 安藤晃希\nしおやフットボール https://football.shioya-soft.com
+ /
 LOCATION:Stade du Pays de Charleroi\, Charleroi
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:fb1f8121fa7a
+X-SHIOYA-HASH:b9e45a715dcb
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1558744@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270131T123000Z
 DTEND:20270131T143000Z
-SUMMARY:（予定）アントワープ vs クラブ・ブルッヘ（ベル
- ギー）
-DESCRIPTION:日本時間 1/31(日) 21:30　※時刻は予定です。リ
- ーグの発表で変わることがあります\n日本人選手：野澤
- 大志ブランドン、綱島悠斗、安藤晃希\nしおやフットボ
- ール https://football.shioya-soft.com/
+SUMMARY:アントワープ vs クラブ・ブルッヘ（ベルギー）
+DESCRIPTION:日本時間 1/31(日) 21:30\n日本人選手：野澤大志ブ
+ ランドン、綱島悠斗、安藤晃希\nしおやフットボール ht
+ tps://football.shioya-soft.com/
 LOCATION:Bosuilstadion
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:9f2714085998
+X-SHIOYA-HASH:624b475491f2
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1558754@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270207T123000Z
 DTEND:20270207T143000Z
-SUMMARY:（予定）ヘンク vs アントワープ（ベルギー）
-DESCRIPTION:日本時間 2/7(日) 21:30　※時刻は予定です。リー
- グの発表で変わることがあります\n日本人選手：伊東純
- 也、横山歩夢、野澤大志ブランドン、綱島悠斗、安藤
- 晃希\nしおやフットボール https://football.shioya-soft.com/
+SUMMARY:ヘンク vs アントワープ（ベルギー）
+DESCRIPTION:日本時間 2/7(日) 21:30\n日本人選手：伊東純也、
+ 横山歩夢、野澤大志ブランドン、綱島悠斗、安藤晃希\n
+ しおやフットボール https://football.shioya-soft.com/
 LOCATION:Cegeka Arena\, Genk
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:bc9ff5610f9a
+X-SHIOYA-HASH:14b638166d82
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1558762@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270214T181500Z
 DTEND:20270214T201500Z
-SUMMARY:（予定）アントワープ vs コルトレイク（ベルギー
- ）
-DESCRIPTION:日本時間 2/14(日) 27:15（15日 午前3:15）　※時刻
- は予定です。リーグの発表で変わることがあります\n日
- 本人選手：野澤大志ブランドン、綱島悠斗、安藤晃希
- 、倍井謙\nしおやフットボール https://football.shioya-soft.com
- /
+SUMMARY:アントワープ vs コルトレイク（ベルギー）
+DESCRIPTION:日本時間 2/14(日) 27:15（15日 午前3:15）\n日本人
+ 選手：野澤大志ブランドン、綱島悠斗、安藤晃希、倍
+ 井謙\nしおやフットボール https://football.shioya-soft.com/
 LOCATION:Bosuilstadion
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:fa83777236fb
+X-SHIOYA-HASH:3b54ad01f60a
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1558775@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270219T194500Z
 DTEND:20270219T214500Z
-SUMMARY:（予定）OHルーヴェン vs アントワープ（ベルギー
- ）
-DESCRIPTION:日本時間 2/19(金) 28:45（20日 午前4:45）　※時刻
- は予定です。リーグの発表で変わることがあります\n日
- 本人選手：山田新、荻原拓也、野澤大志ブランドン、
- 綱島悠斗、安藤晃希\nしおやフットボール https://football.
- shioya-soft.com/
+SUMMARY:OHルーヴェン vs アントワープ（ベルギー）
+DESCRIPTION:日本時間 2/19(金) 28:45（20日 午前4:45）\n日本人
+ 選手：山田新、荻原拓也、野澤大志ブランドン、綱島
+ 悠斗、安藤晃希\nしおやフットボール https://football.shioya
+ -soft.com/
 LOCATION:Den Dreef\, Heverlee
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:19e82fb4a0cb
+X-SHIOYA-HASH:8ac96c8b2d90
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1558780@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270227T194500Z
 DTEND:20270227T214500Z
-SUMMARY:（予定）アントワープ vs ズルテ・ワレヘム（ベル
- ギー）
-DESCRIPTION:日本時間 2/27(土) 28:45（28日 午前4:45）　※時刻
- は予定です。リーグの発表で変わることがあります\n日
- 本人選手：野澤大志ブランドン、綱島悠斗、安藤晃希\n
- しおやフットボール https://football.shioya-soft.com/
+SUMMARY:アントワープ vs ズルテ・ワレヘム（ベルギー）
+DESCRIPTION:日本時間 2/27(土) 28:45（28日 午前4:45）\n日本人
+ 選手：野澤大志ブランドン、綱島悠斗、安藤晃希\nしお
+ やフットボール https://football.shioya-soft.com/
 LOCATION:Bosuilstadion
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:f22cde1c3693
+X-SHIOYA-HASH:377da7c8b3e0
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1558794@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270305T194500Z
 DTEND:20270305T214500Z
-SUMMARY:（予定）シント＝トロイデン vs アントワープ（ベ
- ルギー）
-DESCRIPTION:日本時間 3/5(金) 28:45（6日 午前4:45）　※時刻は
- 予定です。リーグの発表で変わることがあります\n日本
- 人選手：新川志音、松澤海斗、荒木遼太郎、石渡ネル
- ソン、畑大雅、小久保玲央ブライアン、谷口彰悟、高
- 井幸大、野澤大志ブランドン、綱島悠斗、安藤晃希\nし
- おやフットボール https://football.shioya-soft.com/
+SUMMARY:シント＝トロイデン vs アントワープ（ベルギー）
+DESCRIPTION:日本時間 3/5(金) 28:45（6日 午前4:45）\n日本人選
+ 手：新川志音、松澤海斗、荒木遼太郎、石渡ネルソン
+ 、畑大雅、小久保玲央ブライアン、谷口彰悟、高井幸
+ 大、野澤大志ブランドン、綱島悠斗、安藤晃希\nしおや
+ フットボール https://football.shioya-soft.com/
 LOCATION:Daio Wasabi Stayen\, Sint-Truiden
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:9a7093bbf2d2
+X-SHIOYA-HASH:ba2bee8ead21
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1558798@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270313T194500Z
 DTEND:20270313T214500Z
-SUMMARY:（予定）アントワープ vs ラ・ルヴィエール（ベル
- ギー）
-DESCRIPTION:日本時間 3/13(土) 28:45（14日 午前4:45）　※時刻
- は予定です。リーグの発表で変わることがあります\n日
- 本人選手：野澤大志ブランドン、綱島悠斗、安藤晃希\n
- しおやフットボール https://football.shioya-soft.com/
+SUMMARY:アントワープ vs ラ・ルヴィエール（ベルギー）
+DESCRIPTION:日本時間 3/13(土) 28:45（14日 午前4:45）\n日本人
+ 選手：野澤大志ブランドン、綱島悠斗、安藤晃希\nしお
+ やフットボール https://football.shioya-soft.com/
 LOCATION:Bosuilstadion
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:f4793f07fb8c
+X-SHIOYA-HASH:496039813f93
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1558810@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270320T194500Z
 DTEND:20270320T214500Z
-SUMMARY:（予定）ロンメル vs アントワープ（ベルギー）
-DESCRIPTION:日本時間 3/20(土) 28:45（21日 午前4:45）　※時刻
- は予定です。リーグの発表で変わることがあります\n日
- 本人選手：野澤大志ブランドン、綱島悠斗、安藤晃希\n
- しおやフットボール https://football.shioya-soft.com/
+SUMMARY:ロンメル vs アントワープ（ベルギー）
+DESCRIPTION:日本時間 3/20(土) 28:45（21日 午前4:45）\n日本人
+ 選手：野澤大志ブランドン、綱島悠斗、安藤晃希\nしお
+ やフットボール https://football.shioya-soft.com/
 LOCATION:Soevereinstadion\, Lommel
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:41cff7566e49
+X-SHIOYA-HASH:a5e3e63cc130
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1558815@football.shioya-soft.com

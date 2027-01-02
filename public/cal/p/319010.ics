@@ -28,162 +28,147 @@ X-SHIOYA-HASH:6e2b0288ffec
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1558738@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270124T173000Z
 DTEND:20270124T193000Z
-SUMMARY:（予定）コルトレイク vs アンデルレヒト（ベルギ
- ー）
-DESCRIPTION:日本時間 1/24(日) 26:30（25日 午前2:30）　※時刻
- は予定です。リーグの発表で変わることがあります\n日
- 本人選手：倍井謙\nしおやフットボール https://football.shi
- oya-soft.com/
+SUMMARY:コルトレイク vs アンデルレヒト（ベルギー）
+DESCRIPTION:日本時間 1/24(日) 26:30（25日 午前2:30）\n日本人
+ 選手：倍井謙\nしおやフットボール https://football.shioya-so
+ ft.com/
 LOCATION:Guldensporen Stadion\, Kortrijk
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:0de9e68a5860
+X-SHIOYA-HASH:fd29d165706b
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1558745@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270130T194500Z
 DTEND:20270130T214500Z
-SUMMARY:（予定）ベフェレン vs コルトレイク（ベルギー）
-DESCRIPTION:日本時間 1/30(土) 28:45（31日 午前4:45）　※時刻
- は予定です。リーグの発表で変わることがあります\n日
- 本人選手：倍井謙\nしおやフットボール https://football.shi
- oya-soft.com/
+SUMMARY:ベフェレン vs コルトレイク（ベルギー）
+DESCRIPTION:日本時間 1/30(土) 28:45（31日 午前4:45）\n日本人
+ 選手：倍井謙\nしおやフットボール https://football.shioya-so
+ ft.com/
 LOCATION:Freethiel Stadion\, Beveren
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:93baa03ca649
+X-SHIOYA-HASH:6cb7773fc1ed
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1558756@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270206T171500Z
 DTEND:20270206T191500Z
-SUMMARY:（予定）コルトレイク vs ラ・ルヴィエール（ベル
- ギー）
-DESCRIPTION:日本時間 2/6(土) 26:15（7日 午前2:15）　※時刻は
- 予定です。リーグの発表で変わることがあります\n日本
- 人選手：倍井謙\nしおやフットボール https://football.shioya
- -soft.com/
+SUMMARY:コルトレイク vs ラ・ルヴィエール（ベルギー）
+DESCRIPTION:日本時間 2/6(土) 26:15（7日 午前2:15）\n日本人選
+ 手：倍井謙\nしおやフットボール https://football.shioya-soft.
+ com/
 LOCATION:Guldensporen Stadion\, Kortrijk
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:6dc4701bf903
+X-SHIOYA-HASH:4dbb0c8d01c0
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1558762@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270214T181500Z
 DTEND:20270214T201500Z
-SUMMARY:（予定）アントワープ vs コルトレイク（ベルギー
- ）
-DESCRIPTION:日本時間 2/14(日) 27:15（15日 午前3:15）　※時刻
- は予定です。リーグの発表で変わることがあります\n日
- 本人選手：野澤大志ブランドン、綱島悠斗、安藤晃希
- 、倍井謙\nしおやフットボール https://football.shioya-soft.com
- /
+SUMMARY:アントワープ vs コルトレイク（ベルギー）
+DESCRIPTION:日本時間 2/14(日) 27:15（15日 午前3:15）\n日本人
+ 選手：野澤大志ブランドン、綱島悠斗、安藤晃希、倍
+ 井謙\nしおやフットボール https://football.shioya-soft.com/
 LOCATION:Bosuilstadion
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:fa83777236fb
+X-SHIOYA-HASH:3b54ad01f60a
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1558773@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270220T194500Z
 DTEND:20270220T214500Z
-SUMMARY:（予定）コルトレイク vs ヘンク（ベルギー）
-DESCRIPTION:日本時間 2/20(土) 28:45（21日 午前4:45）　※時刻
- は予定です。リーグの発表で変わることがあります\n日
- 本人選手：倍井謙、伊東純也、横山歩夢\nしおやフット
- ボール https://football.shioya-soft.com/
+SUMMARY:コルトレイク vs ヘンク（ベルギー）
+DESCRIPTION:日本時間 2/20(土) 28:45（21日 午前4:45）\n日本人
+ 選手：倍井謙、伊東純也、横山歩夢\nしおやフットボー
+ ル https://football.shioya-soft.com/
 LOCATION:Guldensporen Stadion\, Kortrijk
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:e3a193fb29cc
+X-SHIOYA-HASH:25dc4d6f1e18
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1558784@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270227T150000Z
 DTEND:20270227T170000Z
-SUMMARY:（予定）ロンメル vs コルトレイク（ベルギー）
-DESCRIPTION:日本時間 2/27(土) 24:00（28日 午前0:00）　※時刻
- は予定です。リーグの発表で変わることがあります\n日
- 本人選手：倍井謙\nしおやフットボール https://football.shi
- oya-soft.com/
+SUMMARY:ロンメル vs コルトレイク（ベルギー）
+DESCRIPTION:日本時間 2/27(土) 24:00（28日 午前0:00）\n日本人
+ 選手：倍井謙\nしおやフットボール https://football.shioya-so
+ ft.com/
 LOCATION:Soevereinstadion\, Lommel
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:3f23d94a9e53
+X-SHIOYA-HASH:2bf932aec1ff
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1558790@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270306T171500Z
 DTEND:20270306T191500Z
-SUMMARY:（予定）メヘレン vs コルトレイク（ベルギー）
-DESCRIPTION:日本時間 3/6(土) 26:15（7日 午前2:15）　※時刻は
- 予定です。リーグの発表で変わることがあります\n日本
- 人選手：倍井謙\nしおやフットボール https://football.shioya
- -soft.com/
+SUMMARY:メヘレン vs コルトレイク（ベルギー）
+DESCRIPTION:日本時間 3/6(土) 26:15（7日 午前2:15）\n日本人選
+ 手：倍井謙\nしおやフットボール https://football.shioya-soft.
+ com/
 LOCATION:Achter de Kazerne\, Mechelen
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:4643972aa3ac
+X-SHIOYA-HASH:8a83836fa932
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1558804@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270313T150000Z
 DTEND:20270313T170000Z
-SUMMARY:（予定）コルトレイク vs OHルーヴェン（ベルギー
- ）
-DESCRIPTION:日本時間 3/13(土) 24:00（14日 午前0:00）　※時刻
- は予定です。リーグの発表で変わることがあります\n日
- 本人選手：倍井謙、山田新、荻原拓也\nしおやフットボ
- ール https://football.shioya-soft.com/
+SUMMARY:コルトレイク vs OHルーヴェン（ベルギー）
+DESCRIPTION:日本時間 3/13(土) 24:00（14日 午前0:00）\n日本人
+ 選手：倍井謙、山田新、荻原拓也\nしおやフットボール
+  https://football.shioya-soft.com/
 LOCATION:Guldensporen Stadion\, Kortrijk
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:4ca3e4c5b3d5
+X-SHIOYA-HASH:6cac5b4f25eb
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1558813@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270320T171500Z
 DTEND:20270320T191500Z
-SUMMARY:（予定）ズルテ・ワレヘム vs コルトレイク（ベル
- ギー）
-DESCRIPTION:日本時間 3/20(土) 26:15（21日 午前2:15）　※時刻
- は予定です。リーグの発表で変わることがあります\n日
- 本人選手：倍井謙\nしおやフットボール https://football.shi
- oya-soft.com/
+SUMMARY:ズルテ・ワレヘム vs コルトレイク（ベルギー）
+DESCRIPTION:日本時間 3/20(土) 26:15（21日 午前2:15）\n日本人
+ 選手：倍井謙\nしおやフットボール https://football.shioya-so
+ ft.com/
 LOCATION:Elindus Arena\, Waregem
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:c94d79f85392
+X-SHIOYA-HASH:ed2e7a71cd55
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1558820@football.shioya-soft.com

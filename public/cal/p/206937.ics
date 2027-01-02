@@ -30,37 +30,34 @@ X-SHIOYA-HASH:29e1bf3ca037
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1549077@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270222T180000Z
 DTEND:20270222T200000Z
-SUMMARY:（予定）リンビー vs ブレンビー（デンマーク）
-DESCRIPTION:日本時間 2/22(月) 27:00（23日 午前3:00）　※時刻
- は予定です。リーグの発表で変わることがあります\n日
- 本人選手：福田翔生\nしおやフットボール https://football.
- shioya-soft.com/
+SUMMARY:リンビー vs ブレンビー（デンマーク）
+DESCRIPTION:日本時間 2/22(月) 27:00（23日 午前3:00）\n日本人
+ 選手：福田翔生\nしおやフットボール https://football.shioya
+ -soft.com/
 LOCATION:Lyngby Stadion\, Kongens Lyngby
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:bb3a4d705bd4
+X-SHIOYA-HASH:687d07321ea8
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1549083@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270228T150000Z
 DTEND:20270228T170000Z
-SUMMARY:（予定）ブレンビー vs ノアシェラン（デンマーク
- ）
-DESCRIPTION:日本時間 2/28(日) 24:00（1日 午前0:00）　※時刻
- は予定です。リーグの発表で変わることがあります\n日
- 本人選手：福田翔生\nしおやフットボール https://football.
- shioya-soft.com/
-STATUS:TENTATIVE
+SUMMARY:ブレンビー vs ノアシェラン（デンマーク）
+DESCRIPTION:日本時間 2/28(日) 24:00（1日 午前0:00）\n日本人選
+ 手：福田翔生\nしおやフットボール https://football.shioya-so
+ ft.com/
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:a26e9e5c4804
+X-SHIOYA-HASH:eef11d822824
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1657576@football.shioya-soft.com
@@ -81,37 +78,35 @@ X-SHIOYA-HASH:2606de9feb0e
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1549093@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:1
 DTSTART:20270307T170000Z
 DTEND:20270307T190000Z
-SUMMARY:（予定）シルケボー vs ブレンビー（デンマーク）
-DESCRIPTION:日本時間 3/7(日) 26:00（8日 午前2:00）　※時刻は
- 予定です。リーグの発表で変わることがあります\n日本
- 人選手：福田翔生\nしおやフットボール https://football.shi
- oya-soft.com/
+SUMMARY:シルケボー vs ブレンビー（デンマーク）
+DESCRIPTION:日本時間 3/7(日) 26:00（8日 午前2:00）\n日本人選
+ 手：福田翔生\nしおやフットボール https://football.shioya-so
+ ft.com/
 LOCATION:Jysk Park\, Silkeborg
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:bb2328dadf6e
+X-SHIOYA-HASH:e61a62c4638b
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1549099@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270314T150000Z
 DTEND:20270314T170000Z
-SUMMARY:（予定）ヴィボー vs ブレンビー（デンマーク）
-DESCRIPTION:日本時間 3/14(日) 24:00（15日 午前0:00）　※時刻
- は予定です。リーグの発表で変わることがあります\n日
- 本人選手：福田翔生\nしおやフットボール https://football.
- shioya-soft.com/
+SUMMARY:ヴィボー vs ブレンビー（デンマーク）
+DESCRIPTION:日本時間 3/14(日) 24:00（15日 午前0:00）\n日本人
+ 選手：福田翔生\nしおやフットボール https://football.shioya
+ -soft.com/
 LOCATION:Energi Viborg Arena\, Viborg
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:703de0c11d44
+X-SHIOYA-HASH:1de1e4f07f13
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1549100@football.shioya-soft.com

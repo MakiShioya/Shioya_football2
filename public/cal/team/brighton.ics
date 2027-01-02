@@ -58,127 +58,115 @@ X-SHIOYA-HASH:043c626f23e5
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1557569@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270118T200000Z
 DTEND:20270118T220000Z
-SUMMARY:（予定）ブレントフォード vs ブライトン（プレミ
- ア）
-DESCRIPTION:日本時間 1/18(月) 29:00（19日 午前5:00）　※時刻
- は予定です。リーグの発表で変わることがあります\n日
- 本人選手：三笘薫\nしおやフットボール https://football.shi
- oya-soft.com/
+SUMMARY:ブレントフォード vs ブライトン（プレミア）
+DESCRIPTION:日本時間 1/18(月) 29:00（19日 午前5:00）\n日本人
+ 選手：三笘薫\nしおやフットボール https://football.shioya-so
+ ft.com/
 LOCATION:Gtech Community Stadium\, London
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:14365e6e1d6b
+X-SHIOYA-HASH:66831eaafb0c
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1557578@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270123T200000Z
 DTEND:20270123T220000Z
-SUMMARY:（予定）ブライトン vs マンチェスター・C（プレ
- ミア）
-DESCRIPTION:日本時間 1/23(土) 29:00（24日 午前5:00）　※時刻
- は予定です。リーグの発表で変わることがあります\n日
- 本人選手：三笘薫\nしおやフットボール https://football.shi
- oya-soft.com/
+SUMMARY:ブライトン vs マンチェスター・C（プレミア）
+DESCRIPTION:日本時間 1/23(土) 29:00（24日 午前5:00）\n日本人
+ 選手：三笘薫\nしおやフットボール https://football.shioya-so
+ ft.com/
 LOCATION:Amex Stadium\, Brighton
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:2adaecbb56c5
+X-SHIOYA-HASH:470ae317bb21
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1557595@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:1
 DTSTART:20270130T150000Z
 DTEND:20270130T170000Z
-SUMMARY:（予定）ニューカッスル vs ブライトン（プレミア
- ）
-DESCRIPTION:日本時間 1/30(土) 24:00（31日 午前0:00）　※時刻
- は予定です。リーグの発表で変わることがあります\n日
- 本人選手：三笘薫\nしおやフットボール https://football.shi
- oya-soft.com/
+SUMMARY:ニューカッスル vs ブライトン（プレミア）
+DESCRIPTION:日本時間 1/30(土) 24:00（31日 午前0:00）\n日本人
+ 選手：三笘薫\nしおやフットボール https://football.shioya-so
+ ft.com/
 LOCATION:St James’ Park\, Newcastle
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:70faca6928fa
+X-SHIOYA-HASH:17fd890fe85a
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1557598@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:1
 DTSTART:20270206T150000Z
 DTEND:20270206T170000Z
-SUMMARY:（予定）ブライトン vs ハル・シティ（プレミア）
-DESCRIPTION:日本時間 2/6(土) 24:00（7日 午前0:00）　※時刻は
- 予定です。リーグの発表で変わることがあります\n日本
- 人選手：三笘薫、守田英正\nしおやフットボール https://
- football.shioya-soft.com/
+SUMMARY:ブライトン vs ハル・シティ（プレミア）
+DESCRIPTION:日本時間 2/6(土) 24:00（7日 午前0:00）\n日本人選
+ 手：三笘薫、守田英正\nしおやフットボール https://footba
+ ll.shioya-soft.com/
 LOCATION:Amex Stadium\, Brighton
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:ade85a36d83f
+X-SHIOYA-HASH:6fb27b819bd5
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1557614@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270209T201500Z
 DTEND:20270209T221500Z
-SUMMARY:（予定）マンチェスター・U vs ブライトン（プレ
- ミア）
-DESCRIPTION:日本時間 2/9(火) 29:15（10日 午前5:15）　※時刻
- は予定です。リーグの発表で変わることがあります\n日
- 本人選手：三笘薫\nしおやフットボール https://football.shi
- oya-soft.com/
+SUMMARY:マンチェスター・U vs ブライトン（プレミア）
+DESCRIPTION:日本時間 2/9(火) 29:15（10日 午前5:15）\n日本人選
+ 手：三笘薫\nしおやフットボール https://football.shioya-soft.
+ com/
 LOCATION:Old Trafford\, Manchester
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:4427c8fbca5a
+X-SHIOYA-HASH:b7b9e76bdb9b
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1557620@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270222T200000Z
 DTEND:20270222T220000Z
-SUMMARY:（予定）ブライトン vs トッテナム（プレミア）
-DESCRIPTION:日本時間 2/22(月) 29:00（23日 午前5:00）　※時刻
- は予定です。リーグの発表で変わることがあります\n日
- 本人選手：三笘薫\nしおやフットボール https://football.shi
- oya-soft.com/
+SUMMARY:ブライトン vs トッテナム（プレミア）
+DESCRIPTION:日本時間 2/22(月) 29:00（23日 午前5:00）\n日本人
+ 選手：三笘薫\nしおやフットボール https://football.shioya-so
+ ft.com/
 LOCATION:Amex Stadium\, Brighton
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:f149b5b4bde4
+X-SHIOYA-HASH:ec8b9b5522e5
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1557633@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:1
 DTSTART:20270227T150000Z
 DTEND:20270227T170000Z
-SUMMARY:（予定）イプスウィッチ vs ブライトン（プレミア
- ）
-DESCRIPTION:日本時間 2/27(土) 24:00（28日 午前0:00）　※時刻
- は予定です。リーグの発表で変わることがあります\n日
- 本人選手：前田大然、三笘薫\nしおやフットボール https
- ://football.shioya-soft.com/
+SUMMARY:イプスウィッチ vs ブライトン（プレミア）
+DESCRIPTION:日本時間 2/27(土) 24:00（28日 午前0:00）\n日本人
+ 選手：前田大然、三笘薫\nしおやフットボール https://foo
+ tball.shioya-soft.com/
 LOCATION:Portman Road\, Ipswich
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:efcee26430da
+X-SHIOYA-HASH:5a4e805e42ed
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1557640@football.shioya-soft.com

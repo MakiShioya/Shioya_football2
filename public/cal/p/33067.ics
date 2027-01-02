@@ -109,73 +109,66 @@ X-SHIOYA-HASH:8bd26d1db565
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1575303@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270131T163000Z
 DTEND:20270131T183000Z
-SUMMARY:（予定）ドルトムント vs ホッフェンハイム（ブン
- デス）
-DESCRIPTION:日本時間 1/31(日) 25:30（1日 午前1:30）　※時刻
- は予定です。リーグの発表で変わることがあります\n日
- 本人選手：町田浩樹\nしおやフットボール https://football.
- shioya-soft.com/
+SUMMARY:ドルトムント vs ホッフェンハイム（ブンデス）
+DESCRIPTION:日本時間 1/31(日) 25:30（1日 午前1:30）\n日本人選
+ 手：町田浩樹\nしおやフットボール https://football.shioya-so
+ ft.com/
 LOCATION:Signal Iduna Park\, Dortmund
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:c4ab5dd7535c
+X-SHIOYA-HASH:a146b769037d
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1575312@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:1
 DTSTART:20270206T143000Z
 DTEND:20270206T163000Z
-SUMMARY:（予定）シュトゥットガルト vs ホッフェンハイム
- （ブンデス）
-DESCRIPTION:日本時間 2/6(土) 23:30　※時刻は予定です。リー
- グの発表で変わることがあります\n日本人選手：町田浩
- 樹\nしおやフットボール https://football.shioya-soft.com/
+SUMMARY:シュトゥットガルト vs ホッフェンハイム（ブンデ
+ ス）
+DESCRIPTION:日本時間 2/6(土) 23:30\n日本人選手：町田浩樹\n
+ しおやフットボール https://football.shioya-soft.com/
 LOCATION:MHPArena\, Stuttgart
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:832fef17b161
+X-SHIOYA-HASH:d3289e5b72d9
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1575322@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270213T143000Z
 DTEND:20270213T163000Z
-SUMMARY:（予定）ホッフェンハイム vs パーダーボルン（ブ
- ンデス）
-DESCRIPTION:日本時間 2/13(土) 23:30　※時刻は予定です。リ
- ーグの発表で変わることがあります\n日本人選手：町田
- 浩樹\nしおやフットボール https://football.shioya-soft.com/
+SUMMARY:ホッフェンハイム vs パーダーボルン（ブンデス）
+DESCRIPTION:日本時間 2/13(土) 23:30\n日本人選手：町田浩樹\n
+ しおやフットボール https://football.shioya-soft.com/
 LOCATION:SNP Arena\, Sinsheim
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:fb36a02d1393
+X-SHIOYA-HASH:46e5e8984b83
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1575334@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270221T163000Z
 DTEND:20270221T183000Z
-SUMMARY:（予定）ハンブルガーSV vs ホッフェンハイム（ブ
- ンデス）
-DESCRIPTION:日本時間 2/21(日) 25:30（22日 午前1:30）　※時刻
- は予定です。リーグの発表で変わることがあります\n日
- 本人選手：町田浩樹\nしおやフットボール https://football.
- shioya-soft.com/
+SUMMARY:ハンブルガーSV vs ホッフェンハイム（ブンデス）
+DESCRIPTION:日本時間 2/21(日) 25:30（22日 午前1:30）\n日本人
+ 選手：町田浩樹\nしおやフットボール https://football.shioya
+ -soft.com/
 LOCATION:Volksparkstadion\, Hamburg
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:7dfcdce63c38
+X-SHIOYA-HASH:b8c17d9517b1
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1575341@football.shioya-soft.com

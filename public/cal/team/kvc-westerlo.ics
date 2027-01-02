@@ -27,164 +27,148 @@ X-SHIOYA-HASH:6e2b0288ffec
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1558742@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270124T123000Z
 DTEND:20270124T143000Z
-SUMMARY:（予定）S・リエージュ vs ウェステルロー（ベル
- ギー）
-DESCRIPTION:日本時間 1/24(日) 21:30　※時刻は予定です。リ
- ーグの発表で変わることがあります\n日本人選手：坂本
- 一彩、齋藤俊輔、木村誠二\nしおやフットボール https://
- football.shioya-soft.com/
+SUMMARY:S・リエージュ vs ウェステルロー（ベルギー）
+DESCRIPTION:日本時間 1/24(日) 21:30\n日本人選手：坂本一彩、
+ 齋藤俊輔、木村誠二\nしおやフットボール https://football.
+ shioya-soft.com/
 LOCATION:Maurice Dufrasnestadion
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:7b57854a3d68
+X-SHIOYA-HASH:0b428567e2cd
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1558751@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270130T194500Z
 DTEND:20270130T214500Z
-SUMMARY:（予定）ウェステルロー vs ヘンク（ベルギー）
-DESCRIPTION:日本時間 1/30(土) 28:45（31日 午前4:45）　※時刻
- は予定です。リーグの発表で変わることがあります\n日
- 本人選手：坂本一彩、齋藤俊輔、木村誠二、伊東純也
- 、横山歩夢\nしおやフットボール https://football.shioya-soft.
- com/
+SUMMARY:ウェステルロー vs ヘンク（ベルギー）
+DESCRIPTION:日本時間 1/30(土) 28:45（31日 午前4:45）\n日本人
+ 選手：坂本一彩、齋藤俊輔、木村誠二、伊東純也、横
+ 山歩夢\nしおやフットボール https://football.shioya-soft.com/
 LOCATION:Het Kuipje\, Westerlo
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:6f376c798071
+X-SHIOYA-HASH:f0562fd701ed
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1558752@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270206T150000Z
 DTEND:20270206T170000Z
-SUMMARY:（予定）シャルルロワ vs ウェステルロー（ベルギ
- ー）
-DESCRIPTION:日本時間 2/6(土) 24:00（7日 午前0:00）　※時刻は
- 予定です。リーグの発表で変わることがあります\n日本
- 人選手：名和田我空、坂本一彩、齋藤俊輔、木村誠二\n
- しおやフットボール https://football.shioya-soft.com/
+SUMMARY:シャルルロワ vs ウェステルロー（ベルギー）
+DESCRIPTION:日本時間 2/6(土) 24:00（7日 午前0:00）\n日本人選
+ 手：名和田我空、坂本一彩、齋藤俊輔、木村誠二\nしお
+ やフットボール https://football.shioya-soft.com/
 LOCATION:Stade du Pays de Charleroi\, Charleroi
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:52c826c4e493
+X-SHIOYA-HASH:c2bfae650581
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1558769@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270213T150000Z
 DTEND:20270213T170000Z
-SUMMARY:（予定）ウェステルロー vs クラブ・ブルッヘ（ベ
- ルギー）
-DESCRIPTION:日本時間 2/13(土) 24:00（14日 午前0:00）　※時刻
- は予定です。リーグの発表で変わることがあります\n日
- 本人選手：坂本一彩、齋藤俊輔、木村誠二\nしおやフッ
- トボール https://football.shioya-soft.com/
+SUMMARY:ウェステルロー vs クラブ・ブルッヘ（ベルギー）
+DESCRIPTION:日本時間 2/13(土) 24:00（14日 午前0:00）\n日本人
+ 選手：坂本一彩、齋藤俊輔、木村誠二\nしおやフットボ
+ ール https://football.shioya-soft.com/
 LOCATION:Het Kuipje\, Westerlo
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:da9a44552445
+X-SHIOYA-HASH:0ac6dd787917
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1558776@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270221T123000Z
 DTEND:20270221T143000Z
-SUMMARY:（予定）サン＝ジロワーズ vs ウェステルロー（ベ
- ルギー）
-DESCRIPTION:日本時間 2/21(日) 21:30　※時刻は予定です。リ
- ーグの発表で変わることがあります\n日本人選手：ハー
- フナー・ニッキ、坂本一彩、齋藤俊輔、木村誠二\nしお
- やフットボール https://football.shioya-soft.com/
+SUMMARY:サン＝ジロワーズ vs ウェステルロー（ベルギー）
+DESCRIPTION:日本時間 2/21(日) 21:30\n日本人選手：ハーフナー
+ ・ニッキ、坂本一彩、齋藤俊輔、木村誠二\nしおやフッ
+ トボール https://football.shioya-soft.com/
 LOCATION:Stade Joseph Marien\, Brussels
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:6bc1988b6916
+X-SHIOYA-HASH:8cbf0fcb3605
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1558787@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270227T194500Z
 DTEND:20270227T214500Z
-SUMMARY:（予定）ウェステルロー vs メヘレン（ベルギー）
-DESCRIPTION:日本時間 2/27(土) 28:45（28日 午前4:45）　※時刻
- は予定です。リーグの発表で変わることがあります\n日
- 本人選手：坂本一彩、齋藤俊輔、木村誠二\nしおやフッ
- トボール https://football.shioya-soft.com/
+SUMMARY:ウェステルロー vs メヘレン（ベルギー）
+DESCRIPTION:日本時間 2/27(土) 28:45（28日 午前4:45）\n日本人
+ 選手：坂本一彩、齋藤俊輔、木村誠二\nしおやフットボ
+ ール https://football.shioya-soft.com/
 LOCATION:Het Kuipje\, Westerlo
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:2f6b5a546b3a
+X-SHIOYA-HASH:faca8109a832
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1558796@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270306T194500Z
 DTEND:20270306T214500Z
-SUMMARY:（予定）ウェステルロー vs アンデルレヒト（ベル
- ギー）
-DESCRIPTION:日本時間 3/6(土) 28:45（7日 午前4:45）　※時刻は
- 予定です。リーグの発表で変わることがあります\n日本
- 人選手：坂本一彩、齋藤俊輔、木村誠二\nしおやフット
- ボール https://football.shioya-soft.com/
+SUMMARY:ウェステルロー vs アンデルレヒト（ベルギー）
+DESCRIPTION:日本時間 3/6(土) 28:45（7日 午前4:45）\n日本人選
+ 手：坂本一彩、齋藤俊輔、木村誠二\nしおやフットボー
+ ル https://football.shioya-soft.com/
 LOCATION:Het Kuipje\, Westerlo
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:23e3898460a6
+X-SHIOYA-HASH:33bd7550afe3
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1558799@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270313T194500Z
 DTEND:20270313T214500Z
-SUMMARY:（予定）ベフェレン vs ウェステルロー（ベルギー
- ）
-DESCRIPTION:日本時間 3/13(土) 28:45（14日 午前4:45）　※時刻
- は予定です。リーグの発表で変わることがあります\n日
- 本人選手：坂本一彩、齋藤俊輔、木村誠二\nしおやフッ
- トボール https://football.shioya-soft.com/
+SUMMARY:ベフェレン vs ウェステルロー（ベルギー）
+DESCRIPTION:日本時間 3/13(土) 28:45（14日 午前4:45）\n日本人
+ 選手：坂本一彩、齋藤俊輔、木村誠二\nしおやフットボ
+ ール https://football.shioya-soft.com/
 LOCATION:Freethiel Stadion\, Beveren
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:42805d72dce5
+X-SHIOYA-HASH:0a0958e15841
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1558814@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270319T194500Z
 DTEND:20270319T214500Z
-SUMMARY:（予定）ウェステルロー vs セルクル・ブルッヘ（
- ベルギー）
-DESCRIPTION:日本時間 3/19(金) 28:45（20日 午前4:45）　※時刻
- は予定です。リーグの発表で変わることがあります\n日
- 本人選手：坂本一彩、齋藤俊輔、木村誠二\nしおやフッ
- トボール https://football.shioya-soft.com/
+SUMMARY:ウェステルロー vs セルクル・ブルッヘ（ベルギー
+ ）
+DESCRIPTION:日本時間 3/19(金) 28:45（20日 午前4:45）\n日本人
+ 選手：坂本一彩、齋藤俊輔、木村誠二\nしおやフットボ
+ ール https://football.shioya-soft.com/
 LOCATION:Het Kuipje\, Westerlo
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:4f4175d9aa4b
+X-SHIOYA-HASH:38c481de1c95
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1558819@football.shioya-soft.com

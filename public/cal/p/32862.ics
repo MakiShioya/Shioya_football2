@@ -58,21 +58,19 @@ X-SHIOYA-HASH:934107ac9131
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1570523@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270116T151500Z
 DTEND:20270116T171500Z
-SUMMARY:（予定）アトレティコ vs レアル・ソシエダ（ラ・
- リーガ）
-DESCRIPTION:日本時間 1/16(土) 24:15（17日 午前0:15）　※時刻
- は予定です。リーグの発表で変わることがあります\n日
- 本人選手：久保建英\nしおやフットボール https://football.
- shioya-soft.com/
+SUMMARY:アトレティコ vs レアル・ソシエダ（ラ・リーガ）
+DESCRIPTION:日本時間 1/16(土) 24:15（17日 午前0:15）\n日本人
+ 選手：久保建英\nしおやフットボール https://football.shioya
+ -soft.com/
 LOCATION:Metropolitano Stadium\, Madrid
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:2a60c252b4b1
+X-SHIOYA-HASH:76faa66daa3f
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1636320@football.shioya-soft.com

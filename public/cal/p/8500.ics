@@ -77,21 +77,19 @@ X-SHIOYA-HASH:b6cfb7daad79
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1557573@football.shioya-soft.com
-DTSTAMP:20261222T152925Z
-LAST-MODIFIED:20261222T152925Z
-SEQUENCE:0
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:1
 DTSTART:20270116T150000Z
 DTEND:20270116T170000Z
-SUMMARY:（予定）リヴァプール vs クリスタル・パレス（プ
- レミア）
-DESCRIPTION:日本時間 1/16(土) 24:00（17日 午前0:00）　※時刻
- は予定です。リーグの発表で変わることがあります\n日
- 本人選手：遠藤航、鎌田大地、冨安健洋\nしおやフット
- ボール https://football.shioya-soft.com/
+SUMMARY:リヴァプール vs クリスタル・パレス（プレミア）
+DESCRIPTION:日本時間 1/16(土) 24:00（17日 午前0:00）\n日本人
+ 選手：遠藤航、鎌田大地、冨安健洋\nしおやフットボー
+ ル https://football.shioya-soft.com/
 LOCATION:Anfield\, Liverpool
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:d09ed11b2d09
+X-SHIOYA-HASH:250800a76d04
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1635670@football.shioya-soft.com
@@ -110,21 +108,19 @@ X-SHIOYA-HASH:26272343c3b3
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1557584@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270124T163000Z
 DTEND:20270124T183000Z
-SUMMARY:（予定）マンチェスター・U vs リヴァプール（プ
- レミア）
-DESCRIPTION:日本時間 1/24(日) 25:30（25日 午前1:30）　※時刻
- は予定です。リーグの発表で変わることがあります\n日
- 本人選手：遠藤航\nしおやフットボール https://football.shi
- oya-soft.com/
+SUMMARY:マンチェスター・U vs リヴァプール（プレミア）
+DESCRIPTION:日本時間 1/24(日) 25:30（25日 午前1:30）\n日本人
+ 選手：遠藤航\nしおやフットボール https://football.shioya-so
+ ft.com/
 LOCATION:Old Trafford\, Manchester
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:18f0c7d5952c
+X-SHIOYA-HASH:805f205c6989
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1635689@football.shioya-soft.com
@@ -145,20 +141,18 @@ X-SHIOYA-HASH:e6f16e37e5e8
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1557593@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270130T123000Z
 DTEND:20270130T143000Z
-SUMMARY:（予定）リヴァプール vs エヴァートン（プレミア
- ）
-DESCRIPTION:日本時間 1/30(土) 21:30　※時刻は予定です。リ
- ーグの発表で変わることがあります\n日本人選手：遠藤
- 航\nしおやフットボール https://football.shioya-soft.com/
+SUMMARY:リヴァプール vs エヴァートン（プレミア）
+DESCRIPTION:日本時間 1/30(土) 21:30\n日本人選手：遠藤航\nし
+ おやフットボール https://football.shioya-soft.com/
 LOCATION:Anfield\, Liverpool
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:d8733bba665b
+X-SHIOYA-HASH:34bd0fab607c
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1659627@football.shioya-soft.com
@@ -180,73 +174,66 @@ X-SHIOYA-HASH:09a8484b1bdd
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1557597@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270207T163000Z
 DTEND:20270207T183000Z
-SUMMARY:（予定）アーセナル vs リヴァプール（プレミア）
-DESCRIPTION:日本時間 2/7(日) 25:30（8日 午前1:30）　※時刻は
- 予定です。リーグの発表で変わることがあります\n日本
- 人選手：遠藤航\nしおやフットボール https://football.shioya
- -soft.com/
+SUMMARY:アーセナル vs リヴァプール（プレミア）
+DESCRIPTION:日本時間 2/7(日) 25:30（8日 午前1:30）\n日本人選
+ 手：遠藤航\nしおやフットボール https://football.shioya-soft.
+ com/
 LOCATION:Emirates Stadium\, London
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:7e05083ca3d2
+X-SHIOYA-HASH:4995de0c74e0
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1557608@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270210T193000Z
 DTEND:20270210T213000Z
-SUMMARY:（予定）コヴェントリー vs リヴァプール（プレミ
- ア）
-DESCRIPTION:日本時間 2/10(水) 28:30（11日 午前4:30）　※時刻
- は予定です。リーグの発表で変わることがあります\n日
- 本人選手：坂元達裕、遠藤航\nしおやフットボール https
- ://football.shioya-soft.com/
+SUMMARY:コヴェントリー vs リヴァプール（プレミア）
+DESCRIPTION:日本時間 2/10(水) 28:30（11日 午前4:30）\n日本人
+ 選手：坂元達裕、遠藤航\nしおやフットボール https://foo
+ tball.shioya-soft.com/
 LOCATION:Coventry Building Society Arena\, Coventry
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:8c46c4e257e9
+X-SHIOYA-HASH:ee7ce0a4b334
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1557623@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270221T140000Z
 DTEND:20270221T160000Z
-SUMMARY:（予定）リヴァプール vs ハル・シティ（プレミア
- ）
-DESCRIPTION:日本時間 2/21(日) 23:00　※時刻は予定です。リ
- ーグの発表で変わることがあります\n日本人選手：遠藤
- 航、守田英正\nしおやフットボール https://football.shioya-so
- ft.com/
+SUMMARY:リヴァプール vs ハル・シティ（プレミア）
+DESCRIPTION:日本時間 2/21(日) 23:00\n日本人選手：遠藤航、守
+ 田英正\nしおやフットボール https://football.shioya-soft.com/
 LOCATION:Anfield\, Liverpool
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:0e342ef7ed98
+X-SHIOYA-HASH:36a98264c472
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1557636@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270227T173000Z
 DTEND:20270227T193000Z
-SUMMARY:（予定）トッテナム vs リヴァプール（プレミア）
-DESCRIPTION:日本時間 2/27(土) 26:30（28日 午前2:30）　※時刻
- は予定です。リーグの発表で変わることがあります\n日
- 本人選手：遠藤航\nしおやフットボール https://football.shi
- oya-soft.com/
+SUMMARY:トッテナム vs リヴァプール（プレミア）
+DESCRIPTION:日本時間 2/27(土) 26:30（28日 午前2:30）\n日本人
+ 選手：遠藤航\nしおやフットボール https://football.shioya-so
+ ft.com/
 LOCATION:Tottenham Hotspur Stadium\, London
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:d2d7120580b2
+X-SHIOYA-HASH:6e63a5dc7154
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1557643@football.shioya-soft.com

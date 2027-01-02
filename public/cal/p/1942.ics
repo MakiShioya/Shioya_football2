@@ -27,38 +27,35 @@ X-SHIOYA-HASH:561587bfa436
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1558736@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270124T181500Z
 DTEND:20270124T201500Z
-SUMMARY:（予定）ヘンク vs ズルテ・ワレヘム（ベルギー）
-DESCRIPTION:日本時間 1/24(日) 27:15（25日 午前3:15）　※時刻
- は予定です。リーグの発表で変わることがあります\n日
- 本人選手：伊東純也、横山歩夢\nしおやフットボール ht
- tps://football.shioya-soft.com/
+SUMMARY:ヘンク vs ズルテ・ワレヘム（ベルギー）
+DESCRIPTION:日本時間 1/24(日) 27:15（25日 午前3:15）\n日本人
+ 選手：伊東純也、横山歩夢\nしおやフットボール https://
+ football.shioya-soft.com/
 LOCATION:Cegeka Arena\, Genk
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:feab246c4b66
+X-SHIOYA-HASH:a68f539ccd9a
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1558751@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270130T194500Z
 DTEND:20270130T214500Z
-SUMMARY:（予定）ウェステルロー vs ヘンク（ベルギー）
-DESCRIPTION:日本時間 1/30(土) 28:45（31日 午前4:45）　※時刻
- は予定です。リーグの発表で変わることがあります\n日
- 本人選手：坂本一彩、齋藤俊輔、木村誠二、伊東純也
- 、横山歩夢\nしおやフットボール https://football.shioya-soft.
- com/
+SUMMARY:ウェステルロー vs ヘンク（ベルギー）
+DESCRIPTION:日本時間 1/30(土) 28:45（31日 午前4:45）\n日本人
+ 選手：坂本一彩、齋藤俊輔、木村誠二、伊東純也、横
+ 山歩夢\nしおやフットボール https://football.shioya-soft.com/
 LOCATION:Het Kuipje\, Westerlo
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:6f376c798071
+X-SHIOYA-HASH:f0562fd701ed
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1654574@football.shioya-soft.com
@@ -79,125 +76,117 @@ X-SHIOYA-HASH:16c825ad84cc
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1558754@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270207T123000Z
 DTEND:20270207T143000Z
-SUMMARY:（予定）ヘンク vs アントワープ（ベルギー）
-DESCRIPTION:日本時間 2/7(日) 21:30　※時刻は予定です。リー
- グの発表で変わることがあります\n日本人選手：伊東純
- 也、横山歩夢、野澤大志ブランドン、綱島悠斗、安藤
- 晃希\nしおやフットボール https://football.shioya-soft.com/
+SUMMARY:ヘンク vs アントワープ（ベルギー）
+DESCRIPTION:日本時間 2/7(日) 21:30\n日本人選手：伊東純也、
+ 横山歩夢、野澤大志ブランドン、綱島悠斗、安藤晃希\n
+ しおやフットボール https://football.shioya-soft.com/
 LOCATION:Cegeka Arena\, Genk
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:bc9ff5610f9a
+X-SHIOYA-HASH:14b638166d82
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1558763@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270214T150000Z
 DTEND:20270214T170000Z
-SUMMARY:（予定）ベフェレン vs ヘンク（ベルギー）
-DESCRIPTION:日本時間 2/14(日) 24:00（15日 午前0:00）　※時刻
- は予定です。リーグの発表で変わることがあります\n日
- 本人選手：伊東純也、横山歩夢\nしおやフットボール ht
- tps://football.shioya-soft.com/
+SUMMARY:ベフェレン vs ヘンク（ベルギー）
+DESCRIPTION:日本時間 2/14(日) 24:00（15日 午前0:00）\n日本人
+ 選手：伊東純也、横山歩夢\nしおやフットボール https://
+ football.shioya-soft.com/
 LOCATION:Freethiel Stadion\, Beveren
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:a9f9dd91bec2
+X-SHIOYA-HASH:cb74dda76b89
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1558773@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270220T194500Z
 DTEND:20270220T214500Z
-SUMMARY:（予定）コルトレイク vs ヘンク（ベルギー）
-DESCRIPTION:日本時間 2/20(土) 28:45（21日 午前4:45）　※時刻
- は予定です。リーグの発表で変わることがあります\n日
- 本人選手：倍井謙、伊東純也、横山歩夢\nしおやフット
- ボール https://football.shioya-soft.com/
+SUMMARY:コルトレイク vs ヘンク（ベルギー）
+DESCRIPTION:日本時間 2/20(土) 28:45（21日 午前4:45）\n日本人
+ 選手：倍井謙、伊東純也、横山歩夢\nしおやフットボー
+ ル https://football.shioya-soft.com/
 LOCATION:Guldensporen Stadion\, Kortrijk
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:e3a193fb29cc
+X-SHIOYA-HASH:25dc4d6f1e18
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1558783@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270228T123000Z
 DTEND:20270228T143000Z
-SUMMARY:（予定）ヘンク vs サン＝ジロワーズ（ベルギー）
-DESCRIPTION:日本時間 2/28(日) 21:30　※時刻は予定です。リ
- ーグの発表で変わることがあります\n日本人選手：伊東
- 純也、横山歩夢、ハーフナー・ニッキ\nしおやフットボ
- ール https://football.shioya-soft.com/
+SUMMARY:ヘンク vs サン＝ジロワーズ（ベルギー）
+DESCRIPTION:日本時間 2/28(日) 21:30\n日本人選手：伊東純也、
+ 横山歩夢、ハーフナー・ニッキ\nしおやフットボール ht
+ tps://football.shioya-soft.com/
 LOCATION:Cegeka Arena\, Genk
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:2545d5d9891e
+X-SHIOYA-HASH:ffd6c6ee2871
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1558791@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270307T150000Z
 DTEND:20270307T170000Z
-SUMMARY:（予定）OHルーヴェン vs ヘンク（ベルギー）
-DESCRIPTION:日本時間 3/7(日) 24:00（8日 午前0:00）　※時刻は
- 予定です。リーグの発表で変わることがあります\n日本
- 人選手：山田新、荻原拓也、伊東純也、横山歩夢\nしお
- やフットボール https://football.shioya-soft.com/
+SUMMARY:OHルーヴェン vs ヘンク（ベルギー）
+DESCRIPTION:日本時間 3/7(日) 24:00（8日 午前0:00）\n日本人選
+ 手：山田新、荻原拓也、伊東純也、横山歩夢\nしおやフ
+ ットボール https://football.shioya-soft.com/
 LOCATION:Den Dreef\, Heverlee
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:f99397c3900f
+X-SHIOYA-HASH:5743f95f1278
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1558802@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270314T123000Z
 DTEND:20270314T143000Z
-SUMMARY:（予定）ヘンク vs シント＝トロイデン（ベルギー
- ）
-DESCRIPTION:日本時間 3/14(日) 21:30　※時刻は予定です。リ
- ーグの発表で変わることがあります\n日本人選手：伊東
- 純也、横山歩夢、新川志音、松澤海斗、荒木遼太郎、
- 石渡ネルソン、畑大雅、小久保玲央ブライアン、谷口
- 彰悟、高井幸大\nしおやフットボール https://football.shioya
- -soft.com/
+SUMMARY:ヘンク vs シント＝トロイデン（ベルギー）
+DESCRIPTION:日本時間 3/14(日) 21:30\n日本人選手：伊東純也、
+ 横山歩夢、新川志音、松澤海斗、荒木遼太郎、石渡ネ
+ ルソン、畑大雅、小久保玲央ブライアン、谷口彰悟、
+ 高井幸大\nしおやフットボール https://football.shioya-soft.com
+ /
 LOCATION:Cegeka Arena\, Genk
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:76a33cbbfb44
+X-SHIOYA-HASH:855a13b72804
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1558811@football.shioya-soft.com
-DTSTAMP:20270101T000311Z
-LAST-MODIFIED:20270101T000311Z
-SEQUENCE:1
+DTSTAMP:20270102T000420Z
+LAST-MODIFIED:20270102T000420Z
+SEQUENCE:2
 DTSTART:20270320T194500Z
 DTEND:20270320T214500Z
-SUMMARY:（予定）ラ・ルヴィエール vs ヘンク（ベルギー）
-DESCRIPTION:日本時間 3/20(土) 28:45（21日 午前4:45）　※時刻
- は予定です。リーグの発表で変わることがあります\n日
- 本人選手：伊東純也、横山歩夢\nしおやフットボール ht
- tps://football.shioya-soft.com/
+SUMMARY:ラ・ルヴィエール vs ヘンク（ベルギー）
+DESCRIPTION:日本時間 3/20(土) 28:45（21日 午前4:45）\n日本人
+ 選手：伊東純也、横山歩夢\nしおやフットボール https://
+ football.shioya-soft.com/
 LOCATION:Easi Arena
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-X-SHIOYA-HASH:b1f3f2cbffd1
+X-SHIOYA-HASH:cc8721b689a7
 END:VEVENT
 BEGIN:VEVENT
 UID:fixture-1558818@football.shioya-soft.com
